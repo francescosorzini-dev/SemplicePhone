@@ -738,5 +738,7 @@
  "fall_low": "Baja: solo caídas claras, menos avisos en el coche",
  "fall_medium": "Media (recomendada)",
  "fall_high": "Alta: también caídas suaves, más falsas alarmas",
- "fall_sens_hint": "Si salta en el coche o en el autobús, elige Baja. Hasta la versión 0.18 de la app el nivel era fijo en Alta."
+ "fall_sens_hint": "Si salta en el coche o en el autobús, elige Baja. Hasta la versión 0.18 de la app el nivel era fijo en Alta.",
+ "conn_banner": "Aviso de internet apagado",
+ "conn_banner_hint": "En el inicio, un recuadro avisa cuando internet está apagado o el modo avión está activado. Quítalo si el teléfono está a menudo sin internet a propósito."
 }

@@ -738,5 +738,7 @@
  "fall_low": "Low: only clear falls, fewer alarms in the car",
  "fall_medium": "Medium (recommended)",
  "fall_high": "High: soft falls too, more false alarms",
- "fall_sens_hint": "If it goes off in the car or on the bus, choose Low. Up to app version 0.18 the level was fixed at High."
+ "fall_sens_hint": "If it goes off in the car or on the bus, choose Low. Up to app version 0.18 the level was fixed at High.",
+ "conn_banner": "Internet-off warning",
+ "conn_banner_hint": "On the Home screen, a box warns when internet is off or airplane mode is on. Turn it off if the phone is often without internet on purpose."
 }

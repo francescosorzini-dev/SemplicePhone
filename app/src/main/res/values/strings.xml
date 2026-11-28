@@ -566,6 +566,8 @@
     <string name="phone_fall_low">Low: only clear falls, fewer alarms in the car</string>
     <string name="phone_fall_medium">Medium (recommended)</string>
     <string name="phone_fall_high">High: soft falls too, more false alarms</string>
+    <string name="phone_conn_banner">Internet-off warning</string>
+    <string name="phone_conn_banner_detail">On the Home screen, a box warns when internet is off or airplane mode is on (and says it aloud). Turn it off if the phone is often without internet on purpose.</string>
     <string name="color_blue">Blue</string>
     <string name="color_green">Green</string>
     <string name="color_purple">Purple</string>

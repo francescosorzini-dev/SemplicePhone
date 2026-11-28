@@ -42,6 +42,8 @@ data class PhoneConfig(
     val ringVolumePercent: Int = 100,
     /** Sotto questa percentuale, SMS ai numeri SOS e avviso in Home. 0 = disattivato. */
     val batteryAlertPercent: Int = 15,
+    /** Avviso in Home quando internet è spento o c'è la modalità aereo (si può togliere). */
+    val connectivityBanner: Boolean = true,
     /** Pallino con chiamate perse e messaggi non letti sui riquadri delle app. */
     val badges: Boolean = true,
     /** Un SMS «#AGGIORNA» da un numero SOS fa scaricare subito la configurazione remota. */

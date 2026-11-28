@@ -1,0 +1,2 @@
+- El aviso «Internet apagado» del inicio se puede quitar (ajustes del teléfono, Comodidad, y portal)
+- Más legible con texto grande: «ARREGLAR ›» va debajo de la frase

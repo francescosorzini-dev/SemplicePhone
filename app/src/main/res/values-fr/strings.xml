@@ -565,6 +565,8 @@
     <string name="phone_fall_low">Basse : seulement les chutes nettes, moins d\'alertes en voiture</string>
     <string name="phone_fall_medium">Moyenne (conseillée)</string>
     <string name="phone_fall_high">Haute : aussi les chutes douces, plus de fausses alertes</string>
+    <string name="phone_conn_banner">Alerte internet coupé</string>
+    <string name="phone_conn_banner_detail">Sur l\'accueil, un cadre prévient quand internet est coupé ou que le mode avion est activé (et le dit à voix haute). Désactivez-le si le téléphone reste souvent sans internet exprès.</string>
     <string name="color_blue">Bleu</string>
     <string name="color_green">Vert</string>
     <string name="color_purple">Violet</string>

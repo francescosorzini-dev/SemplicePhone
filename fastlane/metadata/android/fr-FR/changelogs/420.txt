@@ -1,0 +1,2 @@
+- L'alerte « Internet coupé » sur l'accueil peut être désactivée (paramètres du téléphone, Confort, et portail)
+- Plus lisible avec un grand texte : « RÉGLER › » passe sous la phrase

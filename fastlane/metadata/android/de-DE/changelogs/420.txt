@@ -1,0 +1,2 @@
+- Der Hinweis „Internet aus“ auf dem Startbildschirm lässt sich abschalten (Telefon-Einstellungen, Komfort, und Portal)
+- Mit großer Schrift besser lesbar: „BEHEBEN ›“ steht unter dem Satz

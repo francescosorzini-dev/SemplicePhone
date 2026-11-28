@@ -1669,7 +1669,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   cfg.pages = cfg.pages || [{cols: 2, rows: 5, tiles: []}];
   cfg.sos = cfg.sos || {numbers: [], holdSeconds: 3, countdownSeconds: 5, message: T('def_sos_message')};
   cfg.reminders = cfg.reminders || [];
-  cfg.phone = Object.assign({ringerLock: false, ringVolumePercent: 100, batteryAlertPercent: 15, badges: true, smsUpdateCommand: false, freshStart: true, remoteAppAlert: true, scamGuard: true}, cfg.phone || {});
+  cfg.phone = Object.assign({ringerLock: false, ringVolumePercent: 100, batteryAlertPercent: 15, badges: true, smsUpdateCommand: false, freshStart: true, remoteAppAlert: true, scamGuard: true, connectivityBanner: true}, cfg.phone || {});
   // Colori predefiniti delle versioni vecchie → quelli nuovi più vicini (una volta, poi si pubblica).
   let recolored = 0;
   cfg.pages.forEach(pg => (pg.tiles || []).forEach(t => { const n = OLD_COLORS[(t.color || '').toUpperCase()]; if (n) { t.color = n; recolored++; } }));
@@ -2143,6 +2143,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         el('div', {class: 'row'},
           field(T('screen_timeout'), select({0: T('unchanged'), 60: '1 min', 120: '2 min', 300: '5 min', 600: '10 min', 1800: '30 min'}, String(p.screenTimeoutSeconds || 0), v => set('screenTimeoutSeconds', +v))),
           field(T('brightness'), select({0: T('unchanged'), 50: '50%', 70: '70%', 90: '90%', 100: '100%'}, String(p.brightnessPercent || 0), v => set('brightnessPercent', +v)))),
+        check('connectivityBanner', T('conn_banner'), T('conn_banner_hint')),
         check('morningBrief', T('morning'), T('morning_hint')),
         p.morningBrief ? field(T('morning_time'), select(Object.fromEntries([6, 7, 8, 9, 10, 11].map(h => [`${String(h).padStart(2, '0')}:00`, `${h}:00`])), p.morningTime || '09:00', v => set('morningTime', v))) : ''
       ),

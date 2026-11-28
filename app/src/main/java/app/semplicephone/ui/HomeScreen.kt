@@ -116,7 +116,7 @@ fun HomeScreen(
         message?.let { MessageBanner(it, onOpenMessage) }
         val threshold = config.phone.batteryAlertPercent.takeIf { it > 0 } ?: 15
         battery?.let { b -> if (!b.charging && b.level in 0..threshold) BatteryBanner(b.level) }
-        ConnectivityBanner()
+        if (config.phone.connectivityBanner) ConnectivityBanner()
 
         HorizontalPager(
             state = pagerState,
@@ -313,7 +313,11 @@ private fun ConnectivityBanner() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(Symbols.get("web"), null, Modifier.size(32.dp).padding(end = 8.dp), tint = Palette.Warn)
-        Text(text, color = Palette.Ink, fontSize = TextSize.Label, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        Text(androidx.compose.ui.res.stringResource(R.string.conn_fix), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold)
+        // «SISTEMA ›» sotto il testo, non accanto: con il testo grande la frase finiva in una colonna stretta.
+        Column(Modifier.weight(1f)) {
+            Text(text, color = Palette.Ink, fontSize = TextSize.Label, fontWeight = FontWeight.Bold)
+            Text(androidx.compose.ui.res.stringResource(R.string.conn_fix), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.End))
+        }
     }
 }

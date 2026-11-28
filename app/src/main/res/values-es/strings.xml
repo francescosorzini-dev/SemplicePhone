@@ -565,6 +565,8 @@
     <string name="phone_fall_low">Baja: solo caídas claras, menos avisos en el coche</string>
     <string name="phone_fall_medium">Media (recomendada)</string>
     <string name="phone_fall_high">Alta: también caídas suaves, más falsas alarmas</string>
+    <string name="phone_conn_banner">Aviso de internet apagado</string>
+    <string name="phone_conn_banner_detail">En el inicio, un recuadro avisa cuando internet está apagado o el modo avión está activado (y lo dice en voz alta). Apágalo si el teléfono está a menudo sin internet a propósito.</string>
     <string name="color_blue">Azul</string>
     <string name="color_green">Verde</string>
     <string name="color_purple">Morado</string>

@@ -738,5 +738,7 @@
  "fall_low": "Basse : seulement les chutes nettes, moins d'alertes en voiture",
  "fall_medium": "Moyenne (conseillée)",
  "fall_high": "Haute : aussi les chutes douces, plus de fausses alertes",
- "fall_sens_hint": "S'il se déclenche en voiture ou en bus, choisissez Basse. Jusqu'à la version 0.18 de l'appli, le niveau était fixé sur Haute."
+ "fall_sens_hint": "S'il se déclenche en voiture ou en bus, choisissez Basse. Jusqu'à la version 0.18 de l'appli, le niveau était fixé sur Haute.",
+ "conn_banner": "Alerte internet coupé",
+ "conn_banner_hint": "Sur l'accueil, un cadre prévient quand internet est coupé ou que le mode avion est activé. Désactivez-le si le téléphone reste souvent sans internet exprès."
 }

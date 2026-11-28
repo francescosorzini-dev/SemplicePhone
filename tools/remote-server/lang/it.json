@@ -738,5 +738,7 @@
  "fall_low": "Bassa: solo cadute nette, meno allarmi in auto",
  "fall_medium": "Media (consigliata)",
  "fall_high": "Alta: anche cadute morbide, più falsi allarmi",
- "fall_sens_hint": "Se scatta in auto o sul bus, scegli Bassa. Fino alla versione 0.18 dell'app il livello era fisso su Alta."
+ "fall_sens_hint": "Se scatta in auto o sul bus, scegli Bassa. Fino alla versione 0.18 dell'app il livello era fisso su Alta.",
+ "conn_banner": "Avviso internet spento",
+ "conn_banner_hint": "In Home, un riquadro avvisa quando internet è spento o c'è la modalità aereo. Toglilo se il telefono resta spesso senza internet apposta."
 }

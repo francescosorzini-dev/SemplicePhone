@@ -1,0 +1,2 @@
+- L'avviso «Internet spento» in Home si può togliere (impostazioni del telefono, Comodità, e portale)
+- Avviso più leggibile con il testo grande: «SISTEMA ›» va sotto la frase

@@ -1,0 +1,2 @@
+- The "Internet off" warning on the Home screen can be turned off (phone settings, Comfort, and portal)
+- Warning easier to read with large text: "FIX ›" goes below the sentence

@@ -227,6 +227,7 @@ fun PhoneEditor(
                 { if (it == 0) context.getString(R.string.phone_unchanged) else if (it < 60) "$it s" else "${it / 60} min" }) { p = p.copy(screenTimeoutSeconds = it) }
             Stepper(stringResource(R.string.phone_brightness), p.brightnessPercent / 10, 0..10, { p = p.copy(brightnessPercent = it * 10) },
                 format = { if (it == 0) context.getString(R.string.phone_unchanged) else "${it * 10}%" })
+            Toggle(stringResource(R.string.phone_conn_banner), stringResource(R.string.phone_conn_banner_detail), p.connectivityBanner) { p = p.copy(connectivityBanner = it) }
             Toggle(stringResource(R.string.phone_morning), stringResource(R.string.phone_morning_detail), p.morningBrief) { p = p.copy(morningBrief = it) }
             if (p.morningBrief) Stepper(stringResource(R.string.phone_morning_time), p.morningTime.take(2).toIntOrNull() ?: 9, 6..12,
                 { p = p.copy(morningTime = "%02d:00".format(it)) }, format = { "$it:00" })
