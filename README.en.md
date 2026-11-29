@@ -34,7 +34,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Search apps.** A tile opens search inside the launcher: type or say part of the name (even
   the initials, "gm" for Google Maps) and one tap opens the app.
 - **Voice.** A long press reads a tile aloud, or the time on the clock. Before calling, the phone
-  says "Calling Maria".
+  says "Calling Maria". Works with TalkBack too: every tile has a name to read, even those without text.
 - **Weather, family photos and a bedside clock** while charging.
 - **Safer, easier calls.** Unknown numbers can be blocked: only contacts and family get through.
   Automatic speakerphone, the phone says who is calling and, if a family member calls and nobody
@@ -50,7 +50,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Safety**: fall detection with "Are you OK?" and adjustable sensitivity, alerts for SIM removed and phone unused, extreme heat,
   safe zone (Full edition), rescuers' card on the SOS screen.
 - **Comfort**: voice replies to family messages, pill stock, spoken good morning, loud calls, large text
-  in all apps.
+  in all apps, a Home banner when internet is off or airplane mode is on (can be turned off).
 - **Album.** Uploaded photos plus the phone's folders (Camera, WhatsApp) change by themselves; a tap on a
   video opens it full screen, loud, with a single button to close.
 - **Radio.** A tile with favourite stations: huge PLAY/STOP buttons, next station, volume.
@@ -115,10 +115,22 @@ of the Home screen, then the PIN.
 1. Open the APK link on the phone and allow the browser to install apps.
 2. If Play Protect says *"Harmful app blocked"*, it is a false positive caused by the SOS
    permissions (SMS, location, calls): choose *Install anyway*. The source code is right here.
+   If it says *"App blocked to protect your device"* with only an "OK" button, see below.
 3. Open SemplicePhone and make it the Home app.
 4. For unread messages and badges on Android 13+: Settings › Apps › SemplicePhone › ⋮ menu ›
    *Allow restricted settings*, then grant notification access.
 5. Tap **5 times quickly** on the clock or on an empty spot of the Home screen (also between tiles), choose a PIN, set up tiles, SOS numbers and reminders, then **Save**.
+
+**"App blocked to protect your device"** is Google Play Protect's *enhanced fraud protection*,
+active in a growing number of countries. It blocks, with no "install anyway", apps downloaded from
+a browser, messaging app or file manager that declare sensitive permissions: receiving or reading
+SMS, **notification access**, accessibility. SemplicePhone declares notification access in the
+standard edition too (unread badges and the "Unread messages" tile), and the full edition also
+receives SMS. It checks permissions and where the file came from, not what the app does. To install:
+Play Store › profile icon › **Play Protect** › gear › turn off **"Scan apps with Play Protect"**,
+install the APK, then **turn scanning back on straight away**. Or, from a computer with USB
+debugging: `adb install -r SemplicePhone.apk`. Once the app is on F-Droid and Google Play,
+installing from there avoids the block.
 
 If Android says *"For your security, this setting is currently unavailable"*, open App info › ⋮ ›
 *Allow restricted settings*, or run `adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow`.

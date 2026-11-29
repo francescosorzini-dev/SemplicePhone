@@ -30,6 +30,8 @@ SemplicePhone sustituye la pantalla de inicio por unos pocos mosaicos grandes y 
 
 <b>Gestión remota (opcional)</b>: un familiar cambia los mosaicos desde un portal PHP alojado por él mismo (incluido). Las configuraciones están firmadas con Ed25519; el portal recibe avisos de SOS, recordatorios perdidos y batería, también por Telegram o correo.
 
+El teléfono se conecta al portal escaneando un código QR (luego PIN y confirmación); el acceso al portal puede usar la verificación en dos pasos. A elegir: todo en mayúsculas, sensibilidad de la detección de caídas, aviso de internet apagado. Compatible con TalkBack.
+
 Idiomas: alemán, español, francés, inglés, italiano.
 
 Sin publicidad, sin rastreo, sin cuentas. Software libre (GPL-3.0).

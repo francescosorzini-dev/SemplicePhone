@@ -30,6 +30,8 @@ SemplicePhone replaces the home screen with a few large, clear tiles for people 
 
 <b>Optional remote management</b>: a family member edits the tiles from a self-hosted PHP portal (included). Configurations are signed with Ed25519; the portal receives SOS, missed-reminder and battery alerts, also via Telegram or email.
 
+The phone connects to the portal by scanning a QR code (then PIN and confirmation); portal sign-in can use two-step verification. Optional: all capital letters, fall detection sensitivity, internet-off banner. Works with TalkBack.
+
 Languages: English, French, German, Italian, Spanish.
 
 No ads, no tracking, no account. Free software (GPL-3.0).

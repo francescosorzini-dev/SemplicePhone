@@ -30,6 +30,8 @@ SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln fü
 
 <b>Fernverwaltung (optional)</b>: Ein Angehöriger ändert die Kacheln über ein selbst gehostetes PHP-Portal (im Projekt enthalten). Die Konfigurationen sind mit Ed25519 signiert; das Portal empfängt Hinweise zu SOS, verpassten Erinnerungen und Akku, auch per Telegram oder E-Mail.
 
+Das Handy verbindet sich mit dem Portal per QR-Code (dann PIN und Bestätigung); die Anmeldung im Portal kann eine Bestätigung in zwei Schritten verwenden. Wahlweise: nur Großbuchstaben, Empfindlichkeit der Sturzerkennung, Hinweis bei ausgeschaltetem Internet. Funktioniert mit TalkBack.
+
 Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch.
 
 Keine Werbung, kein Tracking, kein Konto. Freie Software (GPL-3.0).

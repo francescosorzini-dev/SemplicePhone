@@ -30,6 +30,8 @@ SemplicePhone remplace l'écran d'accueil par quelques grandes tuiles claires, p
 
 <b>Gestion à distance (facultative)</b> : un proche modifie les tuiles depuis un portail PHP qu'il héberge lui-même (inclus). Les configurations sont signées avec Ed25519 ; le portail reçoit les alertes SOS, rappels manqués et batterie, aussi par Telegram ou e-mail.
 
+Le téléphone se connecte au portail en scannant un code QR (puis PIN et confirmation) ; la connexion au portail peut utiliser la validation en deux étapes. Au choix : tout en majuscules, sensibilité de la détection des chutes, avis internet coupé. Compatible avec TalkBack.
+
 Langues : allemand, anglais, espagnol, français, italien.
 
 Sans publicité, sans pistage, sans compte. Logiciel libre (GPL-3.0).

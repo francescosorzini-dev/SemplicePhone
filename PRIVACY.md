@@ -18,7 +18,7 @@ invia dati allo sviluppatore.
 | Numeri delle chiamate bloccate | blocco dei numeri sconosciuti (se attivato) | solo se è attiva la gestione da remoto, verso il portale del familiare |
 | Foto scelte per i riquadri o i promemoria | foto di famiglia, foto del farmaco | no (le foto caricate dal portale vengono scaricate dal telefono) |
 | Registro chiamate (numero, tipo, ora) | riquadro «Chiamate perse» (edizioni fuori da Google Play) | no |
-| Messaggi non letti (mittente, app, testo, dalle notifiche) | riquadro «Messaggi da leggere» (edizione completa) | no: restano in memoria sul telefono, non vengono salvati né inviati al portale |
+| Messaggi non letti (mittente, app, testo, dalle notifiche) | riquadro «Messaggi da leggere» (edizioni standard e completa) | no: restano in memoria sul telefono, non vengono salvati né inviati al portale |
 | Copie di sicurezza della configurazione | tornare a una versione precedente, passare a un telefono nuovo | no; il file esportato va dove lo salva chi lo esporta |
 | Cartelle del telefono collegate all'album | mostrare foto e video in un riquadro | no: il telefono le legge solo localmente, con il permesso dato sulla singola cartella |
 | Videomessaggi della famiglia | mostrarli a tutto schermo | caricati dal familiare sul suo portale; il telefono li scarica e li cancella dopo «HO VISTO» |
@@ -51,6 +51,11 @@ finché non vengono letti.
 Se il familiare inserisce nel portale l'indirizzo di un calendario (iCal), è il portale a leggerlo
 e a trasformare gli appuntamenti dei 14 giorni seguenti in promemoria; il telefono riceve solo i
 promemoria.
+
+Il telefono si può collegare al portale anche inquadrando un QR: la pagina che si apre contiene
+solo l'indirizzo del portale e la sua chiave pubblica (dati non segreti), e sul telefono servono
+comunque il PIN e una conferma. Per bloccare i tentativi ripetuti, il portale conserva per 15
+minuti un'impronta (hash) dell'indirizzo IP di chi sbaglia la password o il codice di accesso.
 
 Il collegamento usa HTTPS. Le configurazioni ricevute devono essere firmate con la chiave del
 portale. Per interrompere l'invio basta spegnere «Gestione da remoto» o disinstallare l'app; i

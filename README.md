@@ -35,7 +35,8 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Cerca app.** Un riquadro apre la ricerca dentro il launcher: si scrive o si dice una parte del
   nome (anche le iniziali, «gm» per Google Maps) e un tocco apre l'app.
 - **Voce.** Una pressione lunga legge il riquadro ad alta voce, o l'ora sull'orologio. Prima di
-  chiamare il telefono dice «Chiamo Maria».
+  chiamare il telefono dice «Chiamo Maria». Funziona anche con TalkBack: ogni riquadro ha un nome
+  da leggere, anche quelli senza scritta.
 - **Meteo, foto di famiglia e orologio da comodino** quando il telefono è in carica.
 - **Chiamate più sicure e più facili.** I numeri sconosciuti si possono bloccare: passano solo
   rubrica e familiari. Vivavoce automatico, il telefono dice chi chiama e, se chiama un familiare e
@@ -52,7 +53,8 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Sicurezza**: rilevamento cadute con «Stai bene?» e sensibilità regolabile, avvisi per SIM tolta e telefono non usato,
   caldo estremo, zona sicura (edizione completa), scheda per i soccorsi nella schermata SOS.
 - **Comodità**: risposte vocali ai messaggi della famiglia, scorta delle pastiglie, buongiorno parlato,
-  volume delle chiamate alto, testo grande in tutte le app.
+  volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
+  attiva la modalità aereo (disattivabile).
 - **Album.** Le foto caricate e quelle delle cartelle del telefono (Fotocamera, WhatsApp) scorrono da sole;
   un tocco su un video lo apre a tutto schermo, volume alto, un solo pulsante per chiudere.
 - **Radio.** Un riquadro con le stazioni preferite: ASCOLTA/FERMA enormi, stazione dopo, volume.
@@ -114,7 +116,7 @@ spazio vuoto della Home, poi il PIN.
 | | **Standard** | **Completa** |
 |---|---|---|
 | Download | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) |
-| Si installa | dal browser del telefono | con ADB da computer |
+| Si installa | dal browser del telefono ² | con ADB da computer |
 | Home, SOS, promemoria, suoneria, batteria, remoto | ✅ | ✅ |
 | Pallini dei non letti, riquadro «Messaggi da leggere» | ✅ ¹ | ✅ |
 | Comando SMS «#AGGIORNA» | — | ✅ |
@@ -122,6 +124,9 @@ spazio vuoto della Home, poi il PIN.
 
 ¹ Su Android 13 e successivi l'accesso alle notifiche di un'app scaricata dal browser va sbloccato
 una volta: Impostazioni › App › SemplicePhone › menu ⋮ › «Consenti impostazioni con restrizioni».
+
+² Dove Google ha attivato la protezione avanzata contro le frodi, Play Protect può bloccare
+l'installazione: vedi [«App bloccata per proteggere il tuo dispositivo»](#app-bloccata-per-proteggere-il-tuo-dispositivo).
 
 La Completa usa in più la ricezione SMS e l'installazione di APK, che
 Google Play Protect blocca sulle app scaricate da internet. Per questo si installa con ADB.
@@ -136,10 +141,37 @@ sopra, senza perdere le impostazioni.
    nuova versione, finché Google non conosce quel file.
 4. Se compare **«App dannosa bloccata»**, è un falso positivo dovuto ai permessi dell'SOS
    (SMS, posizione, chiamate). Premi **Installa comunque**. Il codice sorgente è qui, verificabile.
+   Se invece compare **«App bloccata per proteggere il tuo dispositivo»** con il solo pulsante
+   «Ok», leggi [la sezione qui sotto](#app-bloccata-per-proteggere-il-tuo-dispositivo).
 5. Apri SemplicePhone e tocca il banner «usa SemplicePhone come schermata Home».
 6. Tocca **5 volte di seguito, in fretta,** l'orologio o uno spazio vuoto della Home (anche tra i riquadri) e scegli il PIN.
 7. Configura riquadri, numeri SOS e promemoria, poi premi **Salva**. Vengono chiesti solo i
    permessi che servono.
+
+### «App bloccata per proteggere il tuo dispositivo»
+
+È la *protezione avanzata contro le frodi* di Google Play Protect, attiva in un numero crescente
+di Paesi (Italia compresa, su alcuni telefoni). Blocca **senza possibilità di «Installa comunque»**
+le app scaricate da browser, app di messaggistica o file manager che dichiarano certi permessi
+sensibili: ricezione o lettura degli SMS, **accesso alle notifiche**, accessibilità. Sono i
+permessi usati dai trojan bancari.
+
+SemplicePhone dichiara l'accesso alle notifiche anche nell'edizione standard (pallini dei non letti
+e riquadro «Messaggi da leggere»), la completa anche la ricezione SMS: per questo può scattare il
+blocco. Non vuol dire che sia stato trovato qualcosa di dannoso: il controllo guarda i permessi e
+la provenienza del file, non il contenuto.
+
+Come installare:
+1. **Spegni la scansione per il tempo dell'installazione**: Play Store › icona del profilo ›
+   **Play Protect** › rotella in alto › spegni **«Esegui la scansione delle app con Play Protect»**.
+2. Installa l'APK.
+3. **Riaccendi subito la scansione**, sempre dallo stesso menu.
+
+In alternativa, da computer con il debug USB: `adb install -r SemplicePhone.apk` (vedi
+[Edizione completa](#edizione-completa-adb)). Gli aggiornamenti firmati con la stessa chiave in
+genere non vengono bloccati.
+
+Quando l'app sarà su F-Droid e Google Play, installandola da lì il blocco non si presenterà.
 
 ### «Per la tua sicurezza, questa impostazione non è disponibile»
 
@@ -230,7 +262,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | | |
 |---|---|
 | **Home** | griglia per pagine (1–4 colonne × 1–8 righe), tile w×h, swipe tra pagine, tasto Home → pagina 1 |
-| **Tile** | `app` (package o ruoli `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio` |
+| **Tile** | `app` (package o ruoli `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
 | **Contatti** | scelta dalla rubrica, foto in cerchio (o iniziali) oppure a tutto riquadro, chiamata diretta con `CALL_PHONE` |
 | **App dall'inizio** | toccando un riquadro l'app riparte dalla sua schermata iniziale (elenco chat, messaggi…), non dall'ultima pagina vista; si sceglie per tutto il telefono e per singolo riquadro |
 | **SOS** | pressione prolungata → conto alla rovescia annullabile → SMS con posizione a tutti i numeri → chiamata al primo |
@@ -245,7 +277,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | **Chiamate perse** | riquadro con chi ha chiamato e non è stato richiamato (ultimi 3 giorni), richiamata in un tocco; nell'edizione Play apre il registro chiamate |
 | **Pulsante «Casa»** | sopra le altre app (permesso «Mostra sopra altre app»): un tocco torna alla Home; si sposta trascinandolo, si nasconde durante le chiamate; si può escludere per singoli riquadri (giochi, app a tutto schermo) |
 | **Editor** | protetto da PIN (PBKDF2, blocco dopo 5 errori); bozza applicata solo dopo validazione; riquadri trascinabili; scorciatoie guidate; esporta/importa su file |
-| **Remoto** | busta firmata Ed25519, anti-replay, PIN impostabile, controllo ogni 15 min (ETag), SMS «#AGGIORNA», eventi urgenti, «Dov'è?» (posizione su richiesta, con consenso sul telefono); portale con editor visuale (vede anche le modifiche fatte sul telefono, foto comprese), avvisi Telegram/email, riepilogo settimanale, avviso dei permessi mancanti sul telefono, storico versioni: [`tools/remote-server`](tools/remote-server) |
+| **Remoto** | busta firmata Ed25519, anti-replay, PIN impostabile, controllo ogni 15 min (ETag), SMS «#AGGIORNA», eventi urgenti, «Dov'è?» (posizione su richiesta, con consenso sul telefono); portale con editor visuale (vede anche le modifiche fatte sul telefono, foto comprese), avvisi Telegram/email, riepilogo settimanale, avviso dei permessi mancanti sul telefono, storico versioni, collegamento col QR (link `semplicephone://pair`, sempre con PIN e conferma), verifica in due passaggi TOTP facoltativa e blocco dei tentativi: [`tools/remote-server`](tools/remote-server) |
 | **Aggiornamenti** | `update.json` + verifica SHA-256 + PackageInstaller |
 
 ### Build
@@ -269,7 +301,7 @@ Valori di default sovrascrivibili con `-P` o in `gradle.properties`: `semplice.r
 
 ```json
 { "id": "t1", "col": 0, "row": 1, "w": 2, "h": 1,
-  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio",
+  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news",
   "target": "package | @ruolo | numero | https://… | pacchetto/shortcutId",
   "label": "Telefono",
   "icon": { "kind": "auto | app | symbol | photo | none", "ref": "phone | contact:<lookupKey>" },
@@ -308,6 +340,9 @@ validazione.
 
 ### Limiti noti
 
+- **Play Protect**: dove è attiva la protezione avanzata contro le frodi, l'APK scaricato dal
+  browser può essere bloccato per via dell'accesso alle notifiche (vedi sopra). Si risolve con
+  F-Droid e Google Play.
 - **Videochiamata WhatsApp**: usa la data row del contatto, che non è documentata da WhatsApp.
   Se manca apre la chat.
 - **Tendina e impostazioni di sistema**: bloccabili solo con Device Owner.
