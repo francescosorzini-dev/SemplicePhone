@@ -10,20 +10,26 @@ SRC, DEST = Path(sys.argv[1]), Path(sys.argv[2])
 ROOT = Path(__file__).resolve().parents[2]
 BOLD = str(ROOT / 'app/src/main/res/font/atkinson_bold.ttf')
 LOCALES = {'it': 'it-IT', 'en': 'en-US', 'de': 'de-DE', 'fr': 'fr-FR', 'es': 'es-ES'}
-SHOTS = ['1_home', '2_sos', '3_reminder', '4_editor', '5_tile', '6_home_button']
+SHOTS = ['1_home', '2_sos', '3_reminder', '4_editor', '5_tile', '6_home_button', '7_tools', '8_pair']
 COLORS = {'1_home': ('#1F4FA8', '#163A7D'), '2_sos': ('#B71C1C', '#7F1313'), '3_reminder': ('#1B6E34', '#124A24'),
-          '4_editor': ('#6A1B9A', '#4A126C'), '5_tile': ('#00695C', '#00473E'), '6_home_button': ('#E65100', '#9C3700')}
+          '4_editor': ('#6A1B9A', '#4A126C'), '5_tile': ('#00695C', '#00473E'), '6_home_button': ('#E65100', '#9C3700'),
+          '7_tools': ('#37474F', '#232E33'), '8_pair': ('#1F4FA8', '#0F2E66')}
 CAPTIONS = {
     'it': ['Riquadri grandi: chiamate, meteo, chiamate perse', 'SOS: chiamata e posizione ai familiari', 'Promemoria per farmaci e attività',
-           'Ogni riquadro si personalizza', 'Chiamate, app, WhatsApp, siti, SOS', 'Un tocco su «CASA» e si torna qui'],
+           'Ogni riquadro si personalizza', 'Chiamate, app, WhatsApp, siti, SOS', 'Un tocco su «CASA» e si torna qui',
+           'Torcia, lente, «Dove sono?», musica, notizie', 'Si collega al portale di famiglia col QR'],
     'en': ['Big tiles: calls, weather, missed calls', 'SOS: call and location to family', 'Reminders for medicines and activities',
-           'Every tile is customizable', 'Calls, apps, WhatsApp, websites, SOS', 'One tap on HOME to come back'],
+           'Every tile is customizable', 'Calls, apps, WhatsApp, websites, SOS', 'One tap on HOME to come back',
+           'Torch, magnifier, "Where am I?", music, news', 'Connects to the family portal by QR code'],
     'de': ['Große Kacheln: Anrufe, Wetter, verpasste Anrufe', 'SOS: Anruf und Standort an die Familie', 'Erinnerungen für Medikamente und Tätigkeiten',
-           'Jede Kachel ist anpassbar', 'Anrufe, Apps, WhatsApp, Webseiten, SOS', 'Ein Tipp auf START und zurück'],
+           'Jede Kachel ist anpassbar', 'Anrufe, Apps, WhatsApp, Webseiten, SOS', 'Ein Tipp auf START und zurück',
+           'Lampe, Lupe, „Wo bin ich?“, Musik, Nachrichten', 'Mit dem Familienportal per QR-Code verbinden'],
     'fr': ['Grandes tuiles : appels, météo, appels manqués', 'SOS : appel et position à la famille', 'Rappels pour médicaments et activités',
-           'Chaque tuile est personnalisable', 'Appels, applis, WhatsApp, sites, SOS', 'Un appui sur ACCUEIL pour revenir'],
+           'Chaque tuile est personnalisable', 'Appels, applis, WhatsApp, sites, SOS', 'Un appui sur ACCUEIL pour revenir',
+           'Lampe, loupe, « Où suis-je ? », musique, actus', 'Se connecte au portail familial par QR'],
     'es': ['Mosaicos grandes: llamadas, tiempo, perdidas', 'SOS: llamada y ubicación a la familia', 'Recordatorios de medicinas y actividades',
-           'Cada mosaico se personaliza', 'Llamadas, apps, WhatsApp, webs, SOS', 'Un toque en INICIO para volver'],
+           'Cada mosaico se personaliza', 'Llamadas, apps, WhatsApp, webs, SOS', 'Un toque en INICIO para volver',
+           'Linterna, lupa, «¿Dónde estoy?», música, noticias', 'Se conecta al portal familiar con QR'],
 }
 W, H, S = 1080, 1920, 2  # disegno a 2× e riduco alla fine per bordi morbidi
 

@@ -80,6 +80,15 @@ for L in it en de fr es; do
   # Pulsante «Casa» dentro un'altra app (il tastierino del telefono)
   adb shell am start -W -a android.intent.action.DIAL >/dev/null
   shot "${L}_6_home_button" 4
-  home
+  home; sleep 2
+  # Seconda pagina della Home: gli strumenti
+  adb shell input swipe 900 1300 150 1300 250; shot "${L}_7_tools" 3
+  home; sleep 1
+  # Collegamento al portale dal QR: link semplicephone://pair, PIN, conferma con il nome del sito
+  adb shell am start -W -a android.intent.action.VIEW -d "'semplicephone://pair?u=https%3A%2F%2Ffamiglia.example.org%2Fsemplicephone%2F%3Fdevice%3D%7Bdevice%7D&k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8%3D'" >/dev/null; sleep 2
+  for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done
+  python3 tap.py "${CONFIRM[$L]}" >/dev/null
+  shot "${L}_8_pair" 3
+  adb shell input keyevent BACK; sleep 1; home
 done
 ls -la "$OUT"
