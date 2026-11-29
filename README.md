@@ -63,7 +63,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Un solo modo di usare tutto.** Ogni schermata grande ha il titolo con il suo simbolo in alto e
   CHIUDI in basso; i colori hanno un significato (rosso solo per l'SOS, verde per «sì», arancio per
   «attenzione»); simboli disegnati apposta al posto delle emoji, uguali sul telefono e nel portale.
-  A scelta, icone delle app a tinta unita nel colore del riquadro.
+  A scelta, icone delle app a tinta unita nel colore del riquadro e scritte tutte maiuscole.
 - **Copia di sicurezza** delle impostazioni sul telefono, da esportare in un file e reimportare
   su un telefono nuovo, anche senza portale.
 - **SOS di Android**: su molti telefoni premere 5 volte il tasto di accensione chiama i soccorsi
@@ -100,6 +100,8 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
 - **Le modifiche fatte sul telefono** (foto comprese) diventano la versione attuale anche nel portale,
   con l'elenco di cosa è cambiato; segnala i permessi che mancano.
 - **Storico delle versioni**, copia della configurazione da un telefono all'altro.
+- **Accesso protetto**: verifica in due passaggi facoltativa (codice da un'app di autenticazione,
+  codici di recupero) e blocco dopo 5 tentativi sbagliati.
 
 Le impostazioni si possono cambiare anche sul telefono: 5 tocchi rapidi (entro 3 secondi) sull'orologio o su uno
 spazio vuoto della Home, poi il PIN.
@@ -301,6 +303,7 @@ validazione.
 | M16 – rifinitura di portale ed editor (schede, simboli, cambio tipo, colori) | ✅ |
 | M17 – Telegram, strumenti, anti-truffa, cadute, sicurezza, risposte vocali | ✅ |
 | M18 – stile unico (simboli, colori, misure, schermate grandi, conferme) su telefono e portale | ✅ |
+| M19 – verso la 1.0: cadute regolabili, scritte maiuscole, verifica in due passaggi nel portale | ✅ |
 
 ### Limiti noti
 

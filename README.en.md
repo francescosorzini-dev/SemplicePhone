@@ -61,7 +61,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **One way to use everything.** Every large screen has its title with symbol at the top and CLOSE
   at the bottom; colours have a meaning (red only for SOS, green for "yes", orange for "careful");
   purpose-drawn symbols instead of emoji, the same on the phone and in the portal. Optionally,
-  single-colour app icons in the tile colour.
+  single-colour app icons in the tile colour and all capital letters.
 - **Backup** of the settings on the phone, exportable to a file and importable on a new phone, even
   without the portal.
 - **Android's own SOS**: on many phones pressing the power button 5 times calls emergency services
@@ -98,6 +98,8 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Changes made on the phone** (photos included) become the current version in the portal too,
   with a list of what changed; it flags missing permissions.
 - **Version history**, copy a configuration from one phone to another.
+- **Protected sign-in**: optional two-step verification (code from an authenticator app,
+  recovery codes) and lockout after 5 wrong attempts.
 
 Settings can also be changed on the phone: 5 quick taps (within 3 seconds) on the clock or on an empty spot
 of the Home screen, then the PIN.
