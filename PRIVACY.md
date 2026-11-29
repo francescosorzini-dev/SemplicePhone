@@ -1,6 +1,8 @@
 # Informativa sulla privacy – SemplicePhone
 
-*Ultimo aggiornamento: 3 novembre 2026 (0.10.0)*
+**Italiano** · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
+
+*Ultimo aggiornamento: 29 novembre 2026 (0.20.0)*
 
 SemplicePhone è un launcher (schermata Home) per Android, software libero distribuito
 gratuitamente da Francesco Sorzini. Non ha pubblicità, analisi statistiche o account e non
@@ -28,6 +30,9 @@ invia dati allo sviluppatore.
 | Posizione per la zona sicura (edizione completa) | avviso di uscita/rientro | solo all'uscita e al rientro, al portale |
 | Movimento (accelerometro) per le cadute | riconoscere una caduta | no: si analizza sul telefono, solo l'avviso va al portale |
 | Stazioni radio scelte | riquadro «Radio» | sì, il telefono si collega all'indirizzo della stazione per ascoltarla |
+| Immagine della fotocamera | riquadro «Lente» (ingrandire e fermare l'immagine) | no: non viene salvata |
+| Posizione per «Dove sono?» | dire a voce dove ci si trova | per trovare l'indirizzo il telefono usa il servizio di Android e, se non risponde, OpenStreetMap (nominatim.openstreetmap.org); solo le coordinate |
+| Indirizzi dei notiziari scelti | riquadro «Notizie» | sì, il telefono scarica le notizie da quegli indirizzi |
 | Coordinate della località del meteo | riquadro meteo | sì, al servizio Open-Meteo (open-meteo.com) per ottenere le previsioni; nessun dato personale |
 
 ## Gestione da remoto (facoltativa, disattivata all'installazione)
@@ -72,7 +77,8 @@ dati già inviati si cancellano dal portale.
   gestione da remoto usa sempre HTTPS.
 - Rispondere alle chiamate e stato del telefono: solo per la risposta automatica ai numeri SOS, se
   attivata (per rispondere e mostrare poi la schermata della chiamata).
-- Posizione: per l'SOS.
+- Posizione: per l'SOS, «Dove sono?» e la zona sicura.
+- Fotocamera: per il riquadro «Lente».
 - Notifiche e sveglie: per i promemoria.
 - «Non disturbare»: per togliere il silenzioso.
 - Amministratore del dispositivo: solo se un familiare la attiva, per bloccare le modifiche

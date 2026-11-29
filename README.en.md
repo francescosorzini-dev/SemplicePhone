@@ -9,7 +9,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Languages](https://img.shields.io/badge/languages-en%20%C2%B7%20it%20%C2%B7%20de%20%C2%B7%20fr%20%C2%B7%20es-orange)
 
-*[Versione italiana](README.md)*
+[Italiano](README.md) · **English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="260" alt="Home with big tiles, weather and missed calls">
@@ -17,7 +17,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_home_button.png" width="260" alt="Home button over other apps">
 </p>
 
-**[⬇ Download the APK](../../releases/latest/download/SemplicePhone.apk)** · [How to install](#download-and-install) · [Family portal](#for-the-family-the-portal) · [Privacy](PRIVACY.md)
+**[⬇ Download the APK](../../releases/latest/download/SemplicePhone.apk)** · [How to install](#download-and-install) · [Family portal](#for-the-family-the-portal) · [Privacy](PRIVACY.en.md)
 
 ## For the person using it
 
@@ -46,9 +46,10 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Tools**: torch, magnifier (camera with zoom and freeze), "Where am I?" read aloud, "Call me?" to a
   family member, music from the phone's folders, news read aloud.
 - **Against scams**: alert when a remote-control app is installed (AnyDesk, TeamViewer…), links from
-  strangers flagged and not openable, premium and foreign calls blocked, alert on long calls with strangers.
-- **Safety**: fall detection with "Are you OK?" and adjustable sensitivity, alerts for SIM removed and phone unused, extreme heat,
-  safe zone (Full edition), rescuers' card on the SOS screen.
+  strangers flagged and not openable, premium and foreign calls blocked, alert to the family on long
+  calls with strangers.
+- **Safety**: fall detection with "Are you OK?" and adjustable sensitivity, alerts for SIM removed and
+  phone unused, extreme heat, safe zone (Full edition), rescuers' card on the SOS screen.
 - **Comfort**: voice replies to family messages, pill stock, spoken good morning, loud calls, large text
   in all apps, a Home banner when internet is off or airplane mode is on (can be turned off).
 - **Album.** Uploaded photos plus the phone's folders (Camera, WhatsApp) change by themselves; a tap on a
@@ -71,12 +72,13 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_sos.png" width="200" alt="SOS countdown">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_editor.png" width="200" alt="Screen editor">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_tile.png" width="200" alt="Editing a tile">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_tools.png" width="200" alt="Tools page: torch, magnifier, Where am I?, Call me?, music, news">
 </p>
 
 ## For the family: the portal
 
-A single PHP file for your own web space ([`tools/remote-server`](tools/remote-server)). From
-there you set up tiles, SOS and reminders with a visual editor and publish them to the phone.
+A single PHP file for your own web space ([`tools/remote-server`](tools/remote-server/README.en.md)).
+From there you set up tiles, SOS and reminders with a visual editor and publish them to the phone.
 Changes are signed: the phone only accepts those from its own portal.
 
 <p align="center"><img src="docs/images/portal-en.png" width="720" alt="Portal editor"></p>
@@ -102,46 +104,159 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Protected sign-in**: optional two-step verification (code from an authenticator app,
   recovery codes) and lockout after 5 wrong attempts.
 
-Settings can also be changed on the phone: 5 quick taps (within 3 seconds) on the clock or on an empty spot
-of the Home screen, then the PIN.
+Settings can also be changed on the phone: 5 quick taps (within 3 seconds) on the clock or on an empty
+spot of the Home screen, then the PIN.
+
+### Connecting the phone with a QR code
+
+The portal's "Phones" page shows a QR code. Scan it with the camera of the phone to connect (or with
+Google Lens), open the link and press "Connect to SemplicePhone". The phone asks for the settings PIN
+and shows the site's name: it only connects after "Connect".
+
+<p align="center">
+  <img src="docs/images/portal-qr-en.png" width="430" alt="Pairing QR code in the portal">
+  <img src="docs/images/portal-pair-en.png" width="180" alt="Page opened from the QR code on the phone">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8_pair.png" width="180" alt="Confirming the connection on the phone">
+</p>
+
+### Protected sign-in to the portal
+
+On the "Sign-in" page you can turn on two-step verification: after the password the portal asks for a
+6-digit code from an authenticator app (Aegis, 2FAS, Google or Microsoft Authenticator…). When you turn
+it on, it shows 8 recovery codes to keep. After 5 wrong attempts the portal waits 15 minutes. Details in
+the [portal guide](tools/remote-server/README.en.md).
+
+<p align="center"><img src="docs/images/portal-access-en.png" width="520" alt="Turning on two-step verification"></p>
 
 ## Download and install
 
-| Edition | Download | Install |
+### Which edition
+
+| | **Standard** | **Full** |
 |---|---|---|
-| **Standard** | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | from the phone's browser |
-| **Full** (adds the `#UPDATE` SMS command and silent updates) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) | with ADB |
+| Download | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) |
+| Installed | from the phone's browser ² | with ADB from a computer |
+| Home, SOS, reminders, ringer, battery, remote | ✅ | ✅ |
+| Unread badges, "Unread messages" tile | ✅ ¹ | ✅ |
+| "#UPDATE" SMS command | — | ✅ |
+| Automatic update (silent with Device Owner) | download from the browser | ✅ |
 
-1. Open the APK link on the phone and allow the browser to install apps.
-2. If Play Protect says *"Harmful app blocked"*, it is a false positive caused by the SOS
-   permissions (SMS, location, calls): choose *Install anyway*. The source code is right here.
-   If it says *"App blocked to protect your device"* with only an "OK" button, see below.
-3. Open SemplicePhone and make it the Home app.
-4. For unread messages and badges on Android 13+: Settings › Apps › SemplicePhone › ⋮ menu ›
-   *Allow restricted settings*, then grant notification access.
-5. Tap **5 times quickly** on the clock or on an empty spot of the Home screen (also between tiles), choose a PIN, set up tiles, SOS numbers and reminders, then **Save**.
+¹ On Android 13 and later, notification access for an app downloaded from the browser has to be
+unlocked once: Settings › Apps › SemplicePhone › ⋮ menu › "Allow restricted settings".
 
-**"App blocked to protect your device"** is Google Play Protect's *enhanced fraud protection*,
-active in a growing number of countries. It blocks, with no "install anyway", apps downloaded from
-a browser, messaging app or file manager that declare sensitive permissions: receiving or reading
-SMS, **notification access**, accessibility. SemplicePhone declares notification access in the
-standard edition too (unread badges and the "Unread messages" tile), and the full edition also
-receives SMS. It checks permissions and where the file came from, not what the app does. To install:
-Play Store › profile icon › **Play Protect** › gear › turn off **"Scan apps with Play Protect"**,
-install the APK, then **turn scanning back on straight away**. Or, from a computer with USB
-debugging: `adb install -r SemplicePhone.apk`. Once the app is on F-Droid and Google Play,
-installing from there avoids the block.
+² Where Google has turned on enhanced fraud protection, Play Protect may block the installation: see
+["App blocked to protect your device"](#app-blocked-to-protect-your-device).
 
-If Android says *"For your security, this setting is currently unavailable"*, open App info › ⋮ ›
-*Allow restricted settings*, or run `adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow`.
+The Full edition also uses SMS reception and APK installation, which Google Play Protect blocks on
+apps downloaded from the internet. That is why it is installed with ADB. Both editions are signed
+with the same key: you can switch from one to the other by installing over it, without losing settings.
 
-All editions share the package name and signing key: install one over another without losing
-settings. Google Play and F-Droid builds are prepared ([`tools/play`](tools/play),
-[`tools/fdroid`](tools/fdroid)).
+### Standard edition, step by step
 
-Optional: `adb shell dpm set-device-owner app.semplicephone/.admin.AdminReceiver` on a freshly
-reset phone locks the notification shade, blocks installs and factory reset, grants permissions
-automatically and enables silent updates (full edition).
+1. On the phone, open the **SemplicePhone.apk** link and confirm the download.
+2. **"Install unknown apps?"**: allow the browser to install apps. You only do this once.
+3. **"App scan recommended"** (Play Protect): press **Scan app**. It appears for every new version,
+   until Google knows that file.
+4. If **"Harmful app blocked"** appears, it is a false positive caused by the SOS permissions (SMS,
+   location, calls). Press **Install anyway**. The source code is right here, open to inspection.
+   If instead **"App blocked to protect your device"** appears with only an "OK" button, read
+   [the section below](#app-blocked-to-protect-your-device).
+5. Open SemplicePhone and tap the banner "use SemplicePhone as Home screen".
+6. Tap the clock or an empty spot of the Home screen (also between tiles) **5 times in a row,
+   quickly**, and choose the PIN.
+7. Set up tiles, SOS numbers and reminders, then press **Save**. Only the permissions that are
+   needed are requested.
+
+### "App blocked to protect your device"
+
+This is Google Play Protect's *enhanced fraud protection*, active in a growing number of countries.
+It blocks, **with no "Install anyway" option**, apps downloaded from a browser, messaging app or file
+manager that declare certain sensitive permissions: receiving or reading SMS, **notification access**,
+accessibility. These are the permissions used by banking trojans.
+
+SemplicePhone declares notification access in the standard edition too (unread badges and the
+"Unread messages" tile), and the full edition also receives SMS: that is why the block can appear.
+It does not mean anything harmful was found: the check looks at the permissions and where the file
+came from, not at what the app does.
+
+How to install:
+1. **Turn off scanning just for the installation**: Play Store › profile icon › **Play Protect** ›
+   gear at the top › turn off **"Scan apps with Play Protect"**.
+2. Install the APK.
+3. **Turn scanning back on straight away**, from the same menu.
+
+Alternatively, from a computer with USB debugging: `adb install -r SemplicePhone.apk` (see
+[Full edition](#full-edition-adb)). Later updates signed with the same key are generally not blocked.
+
+Once the app is on F-Droid and Google Play, installing it from there avoids the block.
+
+### "For your security, this setting is currently unavailable"
+
+These are Android's *restricted settings*. They apply to apps installed from a downloaded file:
+- from Android 13 they block notification access;
+- from Android 15 also the **SMS** permissions, i.e. the SOS SMS and the battery alert.
+
+How to unlock them:
+1. try once to grant the permission, so the option appears;
+2. go to SemplicePhone's **App info** (the editor has an "Open App info" button), tap **⋮** at the
+   top right and choose **Allow restricted settings**;
+3. go back to the editor and press "Grant permissions".
+
+On some phones (OnePlus, Oppo, Realme with recent OxygenOS/ColorOS) the ⋮ menu is missing. Then, from
+a computer:
+
+```
+adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
+```
+
+While the SMS permission stays blocked, SOS still works: the call starts and the screen shows
+**"SEND LOCATION"**, which opens Messages with recipients, text and location ready. The alert to
+the portal (Telegram/email) goes out anyway over the internet.
+
+### Full edition (ADB)
+
+1. On the phone, turn on **Developer options → USB debugging**.
+2. Connect the phone to the computer and accept the fingerprint. Then:
+
+```
+adb install -r SemplicePhone-completo.apk
+adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
+```
+
+Later updates are installed by the app itself (Remote management → Check for updates), silently if it
+is Device Owner.
+
+### Stores
+
+| | Edition | Status | Guide |
+|---|---|---|---|
+| **F-Droid** | full, the same APK signed by us (verified reproducible build) | waiting: F-Droid accepts apps at least 3 months old, to be submitted again from February 2027 | [`tools/fdroid`](tools/fdroid) |
+| **Google Play** | play: like the standard edition, but without automatic SMS sending (SOS opens Messages ready to send) | to be published | [`tools/play`](tools/play) |
+
+All editions share the package name and the signing key: you can switch from one to another by
+installing over it. If the app comes from a store, the in-app update turns off and the store updates it.
+
+### From 2027
+
+Google will extend to Italy the requirement to install apps only from verified developers, registered
+in the Android Developer Console. Before then the project will have to be registered, or Android's
+advanced procedure or ADB will be needed.
+
+### Advanced protection (optional, Device Owner)
+
+On a freshly reset phone with no accounts added:
+
+```
+adb shell dpm set-device-owner app.semplicephone/.admin.AdminReceiver
+```
+
+This unlocks:
+- **Locks**: fixed Home, notification shade locked, no installs or uninstalls, no factory reset.
+- **Permissions** granted automatically (not notification access).
+- **Silent app updates**, full edition only.
+- **No screen lock**: it turns on and you are already on the Home screen.
+
+Each option can be removed from Settings › Protection, including the Device Owner role.
 
 ## Languages and privacy
 
@@ -149,20 +264,86 @@ automatically and enables silent updates (full edition).
   language; Android 13+ can set one just for SemplicePhone. Family alerts come in the phone's
   language, or in the one chosen in the portal for that phone. To translate: [TRANSLATING.md](TRANSLATING.md).
 - No account, no analytics, no data to the developer. With remote management, data only goes to
-  the family's own portal: [PRIVACY.md](PRIVACY.md) (in Italian).
+  the family's own portal: [PRIVACY.en.md](PRIVACY.en.md).
 
 ## For developers
 
-Kotlin + Jetpack Compose, minSdk 29 / targetSdk 36, Atkinson Hyperlegible font (OFL). Build and
-release instructions, tile model and milestones are in the [Italian README](README.md#per-sviluppatori);
-the release checklist is [RELEASING.md](RELEASING.md).
+Kotlin + Jetpack Compose, minSdk 29 / targetSdk 36, Atkinson Hyperlegible font (OFL). JSON config:
+`assets/default_config.json` (default) → `filesDir/config.json` (local) → remote config signed with
+Ed25519 (replaces the local one when a newer version arrives).
 
+| | |
+|---|---|
+| **Home** | grid by pages (1–4 columns × 1–8 rows), w×h tiles, swipe between pages, Home key → page 1 |
+| **Tiles** | `app` (package or roles `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
+| **Contacts** | picked from the address book, round photo (or initials) or full-tile photo, direct call with `CALL_PHONE` |
+| **Apps from the start** | tapping a tile restarts the app from its first screen (chat list, messages…), not the last page seen; set for the whole phone and per tile |
+| **SOS** | long press → cancellable countdown → SMS with location to all numbers → call to the first |
+| **Badges** | missed calls and unread messages on app tiles (notification access) |
+| **Protected ringer** | silent mode and low volume go back to the chosen level, alarms too |
+| **Battery** | Home alert and SMS to SOS numbers below the threshold, once per discharge |
+| **Reminders** | medicines and activities (shower, shopping, appointment, cards…), recurring or on one date, with symbol and photo; full-screen alarm even on the lock screen, "TAKEN"/"DONE" / snooze, repeats until confirmed, outcome log |
+| **Calls** | blocking of unknown numbers (system call screening: address book, SOS and tiles get through), automatic speakerphone and maximum volume |
+| **Voice** | long press: the tile is read aloud; spoken confirmation before calling or opening ("Calling Maria") |
+| **Weather and photos** | weather tile (Open-Meteo, no account) and a tile with family photos that change, chosen on the phone or uploaded from the portal |
+| **Bedside** | while charging: big clock at low brightness after one minute without touches |
+| **Missed calls** | tile with who called and was not called back (last 3 days), call back in one tap; in the Play edition it opens the call log |
+| **"Home" button** | over other apps ("Display over other apps" permission): one tap goes back Home; drag to move it, hidden during calls; can be excluded for single tiles (games, full-screen apps) |
+| **Editor** | protected by PIN (PBKDF2, lock after 5 errors); draft applied only after validation; draggable tiles; guided shortcuts; export/import to file |
+| **Remote** | Ed25519-signed envelope, anti-replay, settable PIN, check every 15 min (ETag), "#UPDATE" SMS, urgent events, "Where is it?" (location on request, with consent on the phone); portal with visual editor (also sees changes made on the phone, photos included), Telegram/email alerts, weekly summary, missing-permission warnings, version history, QR pairing (`semplicephone://pair` link, always with PIN and confirmation), optional TOTP two-step verification and attempt lockout: [`tools/remote-server`](tools/remote-server/README.en.md) |
+| **Updates** | `update.json` + SHA-256 check + PackageInstaller |
+
+### Build
+
+- Every push to `main` runs CI: debug APK as artifact, unit tests and an R8 release build as a check.
+- Full checklist for every release (GitHub, portal, F-Droid, Play, documentation): [RELEASING.md](RELEASING.md) (in Italian).
+- Signed release: the key and GitHub secrets are created once with
+  [`tools/release/new-keystore.ps1`](tools/release/new-keystore.ps1). Then, for each version:
+  1. in `app/build.gradle.kts` update `versionName` and raise `versionCode` by 10;
+  2. add `fastlane/metadata/android/*/changelogs/<versionCode>.txt`;
+  3. run the **release** workflow with the same version.
+
+  The GitHub Release will contain the signed APKs, the Play AAB, the `update.json` files and `index.php`.
+  The workflow also checks that the build is reproducible.
+- Locally: `./gradlew assembleStandardDebug testStandardDebugUnitTest` (JDK 21, Android SDK 36).
+
+Defaults can be overridden with `-P` or in `gradle.properties`: `semplice.remoteUrl`,
+`semplice.remotePubkey`, `semplice.updateUrl`.
+
+### Tile model
+
+```json
+{ "id": "t1", "col": 0, "row": 1, "w": 2, "h": 1,
+  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news",
+  "target": "package | @role | number | https://… | package/shortcutId",
+  "label": "Phone",
+  "icon": { "kind": "auto | app | symbol | photo | none", "ref": "phone | contact:<lookupKey>" },
+  "color": "#1F4FA8", "body": "SMS text",
+  "stations": [{ "name": "Radio", "url": "https://…/stream.mp3" }] }
 ```
-./gradlew assembleStandardDebug testStandardDebugUnitTest
-```
+
+A config with tiles outside the grid, overlapping, duplicate ids or invalid times is rejected and the
+last valid one stays in use. The app, the PHP server and the unit tests apply the same validation.
+
+### Known limits
+
+- **Play Protect**: where enhanced fraud protection is active, the APK downloaded from the browser can
+  be blocked because of notification access (see above). F-Droid and Google Play solve this.
+- **WhatsApp video call**: uses the contact's data row, which WhatsApp does not document. If it is
+  missing, the chat opens.
+- **Notification shade and system settings**: can only be locked with Device Owner.
+- **Badges**: need "Notification access", granted by hand (not even the Device Owner can grant it).
+- **Check every 15 minutes**: the minimum Android allows; in deep battery saving (Doze) it can slip.
+  To apply at once: "Update now" or the "#UPDATE" SMS.
+
+Milestones are in the [Italian README](README.md#milestone).
 
 ## License
 
-Free software, Copyright (C) 2026 Francesco Sorzini. App: [GPL-3.0-or-later](LICENSE); portal:
-[AGPL-3.0-or-later](tools/remote-server/LICENSE). See [`NOTICE.md`](NOTICE.md). The SOS button
-contacts the numbers you set: it does not replace emergency services.
+Free software, Copyright (C) 2026 Francesco Sorzini:
+- **Android app**: [GPL-3.0-or-later](LICENSE).
+- **Portal** (`tools/remote-server`): [AGPL-3.0-or-later](tools/remote-server/LICENSE).
+
+Anyone who modifies and redistributes it, or offers the portal to others over a network, must publish
+the source code under the same license. Third-party components and notices in [`NOTICE.md`](NOTICE.md).
+The SOS button contacts the numbers you set and does not replace emergency services (112 in Europe).

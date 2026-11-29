@@ -24,9 +24,9 @@ CAPTIONS = {
     'de': ['Große Kacheln: Anrufe, Wetter, verpasste Anrufe', 'SOS: Anruf und Standort an die Familie', 'Erinnerungen für Medikamente und Tätigkeiten',
            'Jede Kachel ist anpassbar', 'Anrufe, Apps, WhatsApp, Webseiten, SOS', 'Ein Tipp auf START und zurück',
            'Lampe, Lupe, „Wo bin ich?“, Musik, Nachrichten', 'Mit dem Familienportal per QR-Code verbinden'],
-    'fr': ['Grandes tuiles : appels, météo, appels manqués', 'SOS : appel et position à la famille', 'Rappels pour médicaments et activités',
+    'fr': ['Grandes tuiles\u00a0: appels, météo, appels manqués', 'SOS\u00a0: appel et position à la famille', 'Rappels pour médicaments et activités',
            'Chaque tuile est personnalisable', 'Appels, applis, WhatsApp, sites, SOS', 'Un appui sur ACCUEIL pour revenir',
-           'Lampe, loupe, « Où suis-je ? », musique, actus', 'Se connecte au portail familial par QR'],
+           'Lampe, loupe, «\u00a0Où suis-je\u00a0?\u00a0», musique, actus', 'Se connecte au portail familial par QR'],
     'es': ['Mosaicos grandes: llamadas, tiempo, perdidas', 'SOS: llamada y ubicación a la familia', 'Recordatorios de medicinas y actividades',
            'Cada mosaico se personaliza', 'Llamadas, apps, WhatsApp, webs, SOS', 'Un toque en INICIO para volver',
            'Linterna, lupa, «¿Dónde estoy?», música, noticias', 'Se conecta al portal familiar con QR'],
@@ -42,7 +42,8 @@ def gradient(top, bottom):
 
 
 def wrap(draw, text, font, width):
-    words, lines, cur = text.split(), [], ''
+    # Solo gli spazi normali: quelli non separabili (francese « ? ») tengono insieme le parole.
+    words, lines, cur = text.split(' '), [], ''
     for w in words:
         test = (cur + ' ' + w).strip()
         if draw.textlength(test, font=font) <= width or not cur:

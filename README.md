@@ -9,7 +9,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
 ![Lingue](https://img.shields.io/badge/lingue-it%20%C2%B7%20en%20%C2%B7%20de%20%C2%B7%20fr%20%C2%B7%20es-orange)
 
-*[English version](README.en.md)*
+**Italiano** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 <p align="center">
   <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/1_home.png" width="260" alt="Home con riquadri grandi, meteo e chiamate perse">
@@ -75,6 +75,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/2_sos.png" width="200" alt="SOS con conto alla rovescia">
   <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/4_editor.png" width="200" alt="Editor della schermata">
   <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/5_tile.png" width="200" alt="Modifica di un riquadro">
+  <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/7_tools.png" width="200" alt="Pagina degli strumenti: torcia, lente, Dove sono?, Mi chiami?, musica, notizie">
 </p>
 
 ## Per la famiglia: il portale
@@ -108,6 +109,27 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
 
 Le impostazioni si possono cambiare anche sul telefono: 5 tocchi rapidi (entro 3 secondi) sull'orologio o su uno
 spazio vuoto della Home, poi il PIN.
+
+### Collegare il telefono col QR
+
+Nella pagina «Telefoni» del portale c'è un QR. Lo si inquadra con la fotocamera del telefono da
+collegare (o con Google Lens), si apre il link e si preme «Collega a SemplicePhone». Il telefono
+chiede il PIN delle impostazioni e mostra il nome del sito: si collega solo dopo un «Collega».
+
+<p align="center">
+  <img src="docs/images/portal-qr-it.png" width="430" alt="QR di collegamento nel portale">
+  <img src="docs/images/portal-pair-it.png" width="180" alt="Pagina aperta dal QR sul telefono">
+  <img src="fastlane/metadata/android/it-IT/images/phoneScreenshots/8_pair.png" width="180" alt="Conferma del collegamento sul telefono">
+</p>
+
+### Accesso protetto al portale
+
+Nella pagina «Accesso» si può attivare la verifica in due passaggi: dopo la password il portale
+chiede un codice di 6 cifre da un'app di autenticazione (Aegis, 2FAS, Google o Microsoft
+Authenticator…). All'attivazione mostra 8 codici di recupero da conservare. Dopo 5 tentativi
+sbagliati il portale aspetta 15 minuti. Dettagli nella [guida del portale](tools/remote-server/README.md).
+
+<p align="center"><img src="docs/images/portal-access-it.png" width="520" alt="Attivazione della verifica in due passaggi"></p>
 
 ## Scarica e installa
 

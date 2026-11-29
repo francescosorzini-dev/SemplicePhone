@@ -1,0 +1,96 @@
+# Política de privacidad – SemplicePhone
+
+[Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · **Español**
+
+*Última actualización: 29 de noviembre de 2026 (0.20.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
+
+SemplicePhone es un launcher (pantalla de inicio) para Android, software libre distribuido gratis por
+Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía datos al desarrollador.
+
+## Datos usados en el teléfono
+
+| Dato | Para qué sirve | ¿Sale del teléfono? |
+|---|---|---|
+| Contactos (nombre, número, foto) | recuadros de llamada, SMS y videollamada | no |
+| Ubicación | solo al pulsar SOS, para indicarla a los números de emergencia | solo a los números SOS (SMS o app Mensajes) y, si está activa, al portal del familiar |
+| Lista de apps instaladas | elegir la app que se pone en un recuadro | solo si la gestión remota está activa, hacia el portal del familiar |
+| Recordatorios y resultados (tomada, aplazado, no confirmado) | alarmas de las medicinas | solo si la gestión remota está activa |
+| Nivel de batería, versión de la app | aviso de batería baja | solo si la gestión remota está activa |
+| Números de las llamadas bloqueadas | bloqueo de números desconocidos (si está activado) | solo si la gestión remota está activa, hacia el portal del familiar |
+| Fotos elegidas para recuadros o recordatorios | fotos de familia, foto de la medicina | no (las fotos subidas desde el portal las descarga el teléfono) |
+| Registro de llamadas (número, tipo, hora) | recuadro «Llamadas perdidas» (ediciones fuera de Google Play) | no |
+| Mensajes sin leer (remitente, app, texto, de las notificaciones) | recuadro «Mensajes sin leer» (ediciones estándar y completa) | no: se quedan en la memoria del teléfono, no se guardan ni se envían al portal |
+| Copias de seguridad de la configuración | volver a una versión anterior, pasar a un teléfono nuevo | no; el archivo exportado va donde lo guarda quien lo exporta |
+| Carpetas del teléfono vinculadas al álbum | mostrar fotos y vídeos en un recuadro | no: el teléfono solo las lee en local, con permiso para cada carpeta |
+| Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra después de «LO HE VISTO» |
+| Ficha para emergencias (medicinas, alergias, notas) | mostrarla después del SOS | sí, si se ha rellenado en el portal; se queda en el teléfono y en el portal |
+| Respuestas de voz a los mensajes | que las escuche la familia | sí, al portal de la familia (las 30 últimas) |
+| Remitente de un mensaje sospechoso (no el texto) | avisar a la familia | sí, si el aviso está activo |
+| Ubicación para la zona segura (edición completa) | aviso de salida/regreso | solo al salir y al regresar, al portal |
+| Movimiento (acelerómetro) para las caídas | reconocer una caída | no: se analiza en el teléfono, solo el aviso va al portal |
+| Imagen de la cámara | recuadro «Lupa» (ampliar y congelar la imagen) | no: no se guarda |
+| Ubicación para «¿Dónde estoy?» | decir en voz alta dónde se está | para encontrar la dirección el teléfono usa el servicio de Android y, si no responde, OpenStreetMap (nominatim.openstreetmap.org); solo las coordenadas |
+| Direcciones de las fuentes de noticias elegidas | recuadro «Noticias» | sí, el teléfono descarga las noticias de esas direcciones |
+| Coordenadas del lugar del tiempo | recuadro del tiempo | sí, al servicio Open-Meteo (open-meteo.com) para obtener la previsión; ningún dato personal |
+| Emisoras de radio elegidas | recuadro «Radio» | sí, el teléfono se conecta a la dirección de la emisora para escucharla |
+
+## Gestión remota (opcional, desactivada al instalar)
+
+Si un familiar la activa, el teléfono se conecta a una dirección elegida por él: un portal que instala y
+gestiona en su propio espacio web. El desarrollador de SemplicePhone no lo gestiona ni recibe sus datos.
+
+El teléfono envía al portal:
+- un identificador aleatorio del teléfono;
+- los datos de la tabla marcados «gestión remota»;
+- la configuración del teléfono (recuadros, recordatorios, SOS) y las fotos elegidas en el teléfono,
+  para que el familiar vea también los cambios hechos en el teléfono;
+- qué accesos faltan a las funciones activas (p. ej. «Mostrar sobre otras apps»), para avisar al
+  familiar;
+- los avisos de SOS (con la ubicación), de recordatorios no confirmados y de llamadas bloqueadas;
+- la ubicación a petición del familiar («¿Dónde está?»), solo si se ha permitido en el teléfono;
+- la confirmación de lectura de los mensajes de la familia y el resultado de «Hacer sonar».
+
+Desde el portal el teléfono recibe, firmados, los mensajes escritos por el familiar: se quedan en el
+teléfono hasta que se leen.
+
+Si el familiar introduce en el portal la dirección de un calendario (iCal), es el portal quien lo lee y
+convierte las citas de los 14 días siguientes en recordatorios; el teléfono solo recibe los
+recordatorios.
+
+El teléfono también se puede conectar al portal escaneando un código QR: la página que se abre solo
+contiene la dirección del portal y su clave pública (datos no secretos), y el teléfono pide de todos
+modos el PIN y una confirmación. Para bloquear los intentos repetidos, el portal guarda durante 15
+minutos una huella (hash) de la dirección IP de quien se equivoca de contraseña o de código de acceso.
+
+La conexión usa HTTPS. Las configuraciones recibidas deben estar firmadas con la clave del portal. Para
+dejar de enviar basta con apagar «Gestión remota» o desinstalar la app; los datos ya enviados se borran
+del portal.
+
+## Permisos
+
+- Teléfono: para llamar.
+- Contactos: para los recuadros y para reconocer los contactos en el filtro de llamadas.
+- Registro de llamadas: para el recuadro «Llamadas perdidas» (no en la edición de Google Play).
+- Mostrar sobre otras apps: para el botón «INICIO», si está activado.
+- Servicio de reproducción en primer plano: para la radio, que sigue sonando con la pantalla apagada.
+- Conexiones sin cifrar (HTTP): solo para las emisoras de radio que emiten sin HTTPS; la gestión remota
+  usa siempre HTTPS.
+- Responder llamadas y estado del teléfono: solo para la respuesta automática a los números SOS, si está
+  activada (para contestar y mostrar luego la pantalla de la llamada).
+- Ubicación: para el SOS, «¿Dónde estoy?» y la zona segura.
+- Cámara: para el recuadro «Lupa».
+- Notificaciones y alarmas: para los recordatorios.
+- «No molestar»: para quitar el modo silencio.
+- Administrador del dispositivo: solo si un familiar lo activa, para bloquear los cambios accidentales.
+
+Las ediciones distribuidas fuera de Google Play también pueden usar los SMS y la lectura de las
+notificaciones, siempre y solo en el teléfono.
+
+## Menores
+
+La app no está dirigida a menores.
+
+## Contacto
+
+Preguntas: abre una incidencia en
+<https://github.com/francescosorzini-dev/SemplicePhone/issues>.
