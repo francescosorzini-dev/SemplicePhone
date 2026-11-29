@@ -92,8 +92,21 @@ private fun Typography.withFamily(f: FontFamily) = Typography(
     labelSmall = labelSmall.copy(fontFamily = f, lineHeight = androidx.compose.ui.unit.TextUnit.Unspecified),
 )
 
+/** Scritte tutte maiuscole (opzione «phone.uppercase»), solo nelle schermate per chi usa il telefono. */
+val LocalCaps = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** Il testo come va mostrato: in maiuscolo se l'opzione è attiva, con le regole della lingua (ß → SS). */
 @Composable
-fun SempliceTheme(content: @Composable () -> Unit) {
+fun shown(text: String): String =
+    if (LocalCaps.current) text.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]) else text
+
+@Composable
+fun SempliceTheme(caps: Boolean = false, content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalCaps provides caps) { SempliceThemeInner(content) }
+}
+
+@Composable
+private fun SempliceThemeInner(content: @Composable () -> Unit) {
     MaterialTheme(
         // Nero dello stile al posto del viola predefinito di Material (pulsanti, interruttori, campi, + e −).
         colorScheme = lightColorScheme(

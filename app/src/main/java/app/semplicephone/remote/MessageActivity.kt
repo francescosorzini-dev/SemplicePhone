@@ -72,11 +72,12 @@ class MessageActivity : ComponentActivity() {
         val symbol = notice?.symbol ?: "message"
         val spoken = "$title. $body"
         val video = m?.let { FamilyMessages.videoFile(this, it) }?.takeIf { it.exists() }
+        val caps = runCatching { app.semplicephone.data.ConfigRepository.readCurrent(this).phone.uppercase }.getOrDefault(false)
 
         if (video != null) {
             // Videomessaggio: il video parte da solo (senza voce sopra), poi «HO VISTO».
             setContent {
-                SempliceTheme {
+                SempliceTheme(caps = caps) {
                     app.semplicephone.ui.VideoPlayer(
                         android.net.Uri.fromFile(video), getString(R.string.message_seen),
                         onClose = {
@@ -93,7 +94,7 @@ class MessageActivity : ComponentActivity() {
 
         setContent {
             LaunchedEffect(spoken) { Voice.speak(this@MessageActivity, spoken) }
-            SempliceTheme {
+            SempliceTheme(caps = caps) {
                 Column(
                     Modifier.fillMaxSize().background(Palette.InfoSoft).windowInsetsPadding(WindowInsets.safeDrawing).padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -101,7 +102,7 @@ class MessageActivity : ComponentActivity() {
                 ) {
                     Spacer(Modifier.heightIn(min = 12.dp))
                     Icon(Symbols.get(symbol), null, Modifier.size(96.dp), tint = Palette.Ink)
-                    Text(title, fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
+                    Text(app.semplicephone.ui.shown(title), fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(body, fontSize = TextSize.Big, lineHeight = 44.sp, color = Palette.Ink, textAlign = TextAlign.Center)
                     }

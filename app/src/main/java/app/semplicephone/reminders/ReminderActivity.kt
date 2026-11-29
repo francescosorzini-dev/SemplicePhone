@@ -93,11 +93,12 @@ class ReminderActivity : ComponentActivity() {
         enqueue(intent)
         if (queue.isEmpty()) return finish()
 
+        val caps = runCatching { ConfigRepository.readCurrent(this).phone.uppercase }.getOrDefault(false)
         setContent {
             val id = queue.lastOrNull() ?: return@setContent
             // Ricalcolato anche al cambio lingua (titoli predefiniti tradotti).
             val r = androidx.compose.runtime.remember(id, androidx.compose.ui.platform.LocalConfiguration.current.locales[0]) { reminder(id) } ?: return@setContent
-            SempliceTheme {
+            SempliceTheme(caps = caps) {
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -109,7 +110,7 @@ class ReminderActivity : ComponentActivity() {
                 ) {
                     Spacer(Modifier.height(24.dp))
                     Text(r.time, fontSize = 72.sp, fontWeight = FontWeight.Bold, color = Palette.Ink)
-                    Text(r.title, fontSize = TextSize.Big, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
+                    Text(app.semplicephone.ui.shown(r.title), fontSize = TextSize.Big, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
                     val photo = androidx.compose.runtime.remember(r.photo) {
                         app.semplicephone.data.Media.bitmap(this@ReminderActivity, r.photo, 900)?.asImageBitmap()
                     }

@@ -166,7 +166,9 @@ class MainActivity : ComponentActivity() {
             val config = androidx.compose.runtime.remember(stored, locale) {
                 app.semplicephone.data.LocalizedDefaults.apply(this@MainActivity, stored)
             }
-            SempliceTheme {
+            // Maiuscole solo dove arriva chi usa il telefono, non nelle impostazioni della famiglia.
+            val senior = screen.let { it is Screen.Home || it is Screen.SosCountdown || it is Screen.Search || it is Screen.Radio || it is Screen.Video || it is Screen.Tool || it is Screen.Emergency }
+            SempliceTheme(caps = config.phone.uppercase && senior) {
                 when (val s = screen) {
                     Screen.Home -> HomeScreen(
                         config = config,

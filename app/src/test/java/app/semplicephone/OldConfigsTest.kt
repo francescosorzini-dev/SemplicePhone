@@ -48,5 +48,6 @@ class OldConfigsTest {
         assertEquals("medium", c.phone.fallSensitivity)
         assertEquals("original", c.phone.appIcons)
         assertTrue("l'avviso internet resta acceso per chi aggiorna", c.phone.connectivityBanner)
+        assertTrue("le maiuscole restano spente per chi aggiorna", !c.phone.uppercase)
     }
 }

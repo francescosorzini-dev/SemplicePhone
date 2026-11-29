@@ -20,5 +20,6 @@ di emergenza: il pulsante SOS contatta i numeri impostati, non il 112.
 | AndroidX, Jetpack Compose, WorkManager | Apache License 2.0 |
 | Kotlin, kotlinx.serialization, kotlinx.coroutines | Apache License 2.0 |
 | Bouncy Castle (bcprov) | Bouncy Castle License (MIT) |
+| qrcode-generator 1.4.4 (Kazuhiko Arase), nel portale per il QR della verifica in due passaggi | MIT — testo in `tools/remote-server/index.php`, funzione `qr_js()` |
 
-Tutte compatibili con la GPL-3.0.
+Tutte compatibili con la GPL-3.0 e con l'AGPL-3.0.

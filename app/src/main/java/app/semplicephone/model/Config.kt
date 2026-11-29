@@ -82,6 +82,8 @@ data class PhoneConfig(
      * nel colore del riquadro, solo se l'app fornisce la sua versione monocromatica, Android 13+).
      */
     val appIcons: String = "original",
+    /** Scritte tutte maiuscole su riquadri, titoli e pulsanti grandi (solo come appaiono: voce e TalkBack leggono il testo normale). */
+    val uppercase: Boolean = false,
     /** Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…). */
     val remoteAppAlert: Boolean = true,
     /** Messaggi da sconosciuti con link segnalati come possibile truffa e non apribili col tocco. */

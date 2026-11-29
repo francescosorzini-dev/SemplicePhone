@@ -47,6 +47,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -232,9 +233,10 @@ private fun Badge(count: Int, modifier: Modifier) {
 @Composable
 private fun TileLabel(text: String, color: Color, size: TextUnit, align: TextAlign, modifier: Modifier) {
     if (text.isBlank()) return
+    val show = app.semplicephone.ui.shown(text)
     Text(
-        text,
-        modifier = modifier,
+        show,
+        modifier = if (show != text) modifier.clearAndSetSemantics { contentDescription = text } else modifier,
         color = color,
         fontSize = size,
         lineHeight = size * 1.1f,
@@ -424,7 +426,7 @@ private fun SosTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modifier
             Icon(Symbols.get("alert"), null, Modifier.size(40.dp), tint = fg)
             Spacer(Modifier.width(12.dp))
             Column {
-                Text(tile.label.ifBlank { "SOS" }, color = fg, fontSize = 32.dp.fixedSp(), fontWeight = FontWeight.Bold)
+                Text(shown(tile.label.ifBlank { "SOS" }), color = fg, fontSize = 32.dp.fixedSp(), fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.sos_hold), color = fg, fontSize = 18.dp.fixedSp())
             }
         }

@@ -1,0 +1,2 @@
+- Scritte tutte maiuscole (facoltativo): nomi dei riquadri, titoli e pulsanti grandi in stampatello; la voce legge come sempre.
+- Portale: verifica in due passaggi facoltativa (codice da app di autenticazione, codici di recupero) e blocco dopo 5 tentativi sbagliati.

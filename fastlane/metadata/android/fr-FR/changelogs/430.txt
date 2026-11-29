@@ -1,0 +1,2 @@
+- Tout en majuscules (facultatif) : noms des tuiles, titres et grands boutons en majuscules ; la voix lit comme d'habitude.
+- Portail : validation en deux étapes facultative (code d'une application d'authentification, codes de secours) et blocage après 5 tentatives erronées.

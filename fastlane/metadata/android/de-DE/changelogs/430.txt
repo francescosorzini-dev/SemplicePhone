@@ -1,0 +1,2 @@
+- Nur Großbuchstaben (optional): Kachelnamen, Titel und große Tasten in Großbuchstaben; die Stimme liest wie immer.
+- Portal: optionale Bestätigung in zwei Schritten (Code aus einer Authentifizierungs-App, Wiederherstellungscodes) und Sperre nach 5 falschen Versuchen.

@@ -36,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,8 +68,11 @@ fun FitText(
     text: String, color: Color, max: TextUnit, modifier: Modifier = Modifier, min: TextUnit = 14.sp,
     bold: Boolean = true, align: TextAlign = TextAlign.Center, maxLines: Int = 2,
 ) {
+    val show = shown(text)
     BasicText(
-        text, modifier,
+        show,
+        // Voce e TalkBack leggono il testo normale: alcune voci compitano le parole in maiuscolo come sigle.
+        if (show != text) modifier.clearAndSetSemantics { contentDescription = text } else modifier,
         style = TextStyle(color = color, fontFamily = Atkinson, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, textAlign = align, lineHeight = 1.15.em),
         maxLines = maxLines,
         autoSize = TextAutoSize.StepBased(minFontSize = min, maxFontSize = max, stepSize = 1.sp),

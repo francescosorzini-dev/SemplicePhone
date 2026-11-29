@@ -567,6 +567,8 @@
     <string name="phone_fall_high">Alta: también caídas suaves, más falsas alarmas</string>
     <string name="phone_conn_banner">Aviso de internet apagado</string>
     <string name="phone_conn_banner_detail">En el inicio, un recuadro avisa cuando internet está apagado o el modo avión está activado (y lo dice en voz alta). Apágalo si el teléfono está a menudo sin internet a propósito.</string>
+    <string name="phone_uppercase">Todo en mayúsculas</string>
+    <string name="phone_uppercase_detail">Nombres de los recuadros, títulos y botones grandes en MAYÚSCULAS. Los textos largos (mensajes, noticias) siguen normales; la voz lee como siempre.</string>
     <string name="color_blue">Azul</string>
     <string name="color_green">Verde</string>
     <string name="color_purple">Morado</string>

@@ -72,6 +72,15 @@ a ogni richiesta, al massimo ogni 10 minuti. Se l'hosting lo permette conviene a
 - Se un telefono viene reinstallato, nel pannello usa «Dimentica il segreto registrato».
 - Se perdi `data/signing.key` devi reinserire la nuova chiave pubblica su ogni telefono.
   Fanne una copia sicura.
+- Dopo 5 tentativi di accesso sbagliati (password o codice) dallo stesso indirizzo il pannello
+  attende 15 minuti prima di accettarne altri.
+- **Verifica in due passaggi** (facoltativa, pagina «Accesso»): oltre alla password chiede un
+  codice TOTP di 6 cifre da un'app di autenticazione (Aegis, 2FAS, Google o Microsoft
+  Authenticator…). Si attiva solo da un indirizzo `https://`. All'attivazione il pannello mostra
+  8 codici di recupero da conservare: ognuno vale una volta e sostituisce il codice dell'app.
+  L'ora del server deve essere giusta (scarto tollerato: 30 secondi).
+- Persi telefono e codici di recupero? Apri `data/admin.json` sul server e togli la voce
+  `"totp"`: resta la sola password.
 
 ## Report
 

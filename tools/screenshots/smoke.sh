@@ -405,3 +405,29 @@ done
 adb shell cmd locale set-app-locales $P --locales it
 adb logcat -d | grep -E "FATAL|AndroidRuntime: Process|Caused by" -A6 | head -60 > "$OUT/v18_errors.txt" || true
 home
+
+# ---- 0.20.0: scritte tutte maiuscole (Home, strumento, promemoria, messaggio, fascia), testi lunghi in tedesco
+sed 's/"phone":{"holdToOpen":true/"phone":{"uppercase":true,"holdToOpen":true/' /tmp/c18.json > /tmp/c20.json
+adb push /tmp/c20.json /data/local/tmp/c20.json >/dev/null
+for L in it de; do
+  adb shell cmd locale set-app-locales $P --locales $L
+  adb shell am force-stop $P
+  adb shell "run-as $P sh -c 'cp /data/local/tmp/c20.json files/config.json; cp /data/local/tmp/m18.json files/family_message.json; rm -f shared_prefs/pin.xml'"
+  home; shot "v20_${L}_1_home" 4
+  adb shell input swipe 283 929 283 929 1600; shot "v20_${L}_2_lente" 4
+  adb shell input keyevent BACK; sleep 1
+  adb shell am start -W -n $P/.reminders.ReminderActivity --es id r1 >/dev/null; shot "v20_${L}_3_reminder" 3
+  adb shell input keyevent BACK; sleep 1
+  adb shell "run-as $P sh -c 'cp /data/local/tmp/m18.json files/family_message.json'"
+  adb shell am start -W -n $P/.remote.MessageActivity >/dev/null; shot "v20_${L}_4_message" 3
+  adb shell input keyevent BACK; sleep 1; home
+  python3 tap.py --regex "^(LUCA|Luca)$" >/dev/null || true; shot "v20_${L}_5_hint" 1
+  # Impostazioni: restano in minuscolo
+  python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+  for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py --regex "^(Conferma|Bestätigen)$" >/dev/null; sleep 1; done
+  shot "v20_${L}_6_settings" 2
+  adb shell input keyevent BACK; sleep 1; home; adb shell input keyevent BACK
+done
+adb shell cmd locale set-app-locales $P --locales it
+adb logcat -d | grep -E "FATAL|AndroidRuntime: Process|Caused by" -A6 | head -60 > "$OUT/v20_errors.txt" || true
+home

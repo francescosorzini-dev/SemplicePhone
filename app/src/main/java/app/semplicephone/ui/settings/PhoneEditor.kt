@@ -161,6 +161,7 @@ fun PhoneEditor(
             Toggle(stringResource(R.string.phone_app_icons), stringResource(R.string.phone_app_icons_detail), p.appIcons == "mono") {
                 p = p.copy(appIcons = if (it) "mono" else "original")
             }
+            Toggle(stringResource(R.string.phone_uppercase), stringResource(R.string.phone_uppercase_detail), p.uppercase) { p = p.copy(uppercase = it) }
             Toggle(stringResource(R.string.phone_home_button), stringResource(R.string.phone_home_button_detail), p.homeButton) {
                 p = p.copy(homeButton = it)
                 if (it) requestOverlay()
