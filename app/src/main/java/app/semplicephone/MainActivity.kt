@@ -86,6 +86,8 @@ sealed interface Screen {
     data object Emergency : Screen
     /** Modelli pronti; [firstTime] alla prima apertura delle impostazioni. */
     data class Templates(val firstTime: Boolean) : Screen
+    /** Conferma del collegamento a un portale arrivato dal QR (dopo il PIN). */
+    data class Pair(val target: app.semplicephone.remote.PairLink.Target) : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -149,6 +151,7 @@ class MainActivity : ComponentActivity() {
         pins = PinStore(applicationContext)
         catalog = AppCatalog(applicationContext)
         apps = catalog.roles()
+        if (savedInstanceState == null) handlePairLink(intent)
         lifecycleScope.launch {
             repo.load()
             // Riallinea gli allarmi a ogni avvio (es. dopo un aggiornamento o un restore).
@@ -354,6 +357,20 @@ class MainActivity : ComponentActivity() {
                         else -> androidx.compose.runtime.LaunchedEffect(Unit) { screen = Screen.Home }
                     }
                     Screen.Emergency -> app.semplicephone.sos.EmergencyScreen(config.emergency, onClose = { screen = Screen.Home })
+                    is Screen.Pair -> app.semplicephone.ui.settings.PairScreen(
+                        target = s.target,
+                        current = app.semplicephone.remote.RemoteSettings(this@MainActivity).let { r ->
+                            if (r.enabled && r.url.isNotBlank()) app.semplicephone.remote.PairLink.Target(r.url, r.publicKey).host else ""
+                        },
+                        onConfirm = {
+                            app.semplicephone.remote.RemoteSettings(this@MainActivity).connect(s.target.url, s.target.key)
+                            app.semplicephone.remote.RemoteClient.schedule(applicationContext)
+                            // Si apre «Gestione da remoto» per vedere l'esito del primo collegamento.
+                            navigate(Screen.Layout)
+                            screen = Screen.Remote
+                        },
+                        onCancel = { closeSettings() },
+                    )
                     Screen.Search -> AppSearchScreen(
                         apps = searchApps,
                         launcher = launcher,
@@ -416,9 +433,25 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_SOS, false)) { screen = Screen.SosCountdown; return }
+        if (handlePairLink(intent)) return
         if (intent.hasCategory(Intent.CATEGORY_HOME)) {
             if (screen != Screen.Home) closeSettings() else homePressCount.intValue++
         }
+    }
+
+    /**
+     * Link semplicephone://pair dalla pagina del portale: prima il PIN delle impostazioni, poi la
+     * conferma col nome del sito. Senza PIN chiunque potrebbe mandare un link e prendersi il telefono.
+     */
+    private fun handlePairLink(intent: Intent?): Boolean {
+        if (intent?.action != Intent.ACTION_VIEW || intent.scheme != "semplicephone") return false
+        val target = app.semplicephone.remote.PairLink.parse(intent.dataString)
+        if (target == null) {
+            app.semplicephone.ui.Hint.show(this, getString(R.string.pair_invalid))
+            return true
+        }
+        screen = Screen.Pin(if (pins.isSet()) PinMode.ENTER else PinMode.CREATE, then = Screen.Pair(target))
+        return true
     }
 
     private fun openSettings() {
@@ -449,6 +482,7 @@ class MainActivity : ComponentActivity() {
             is Screen.Pin -> if (draft != null) Screen.Layout else { closeSettings(); Screen.Home }
             Screen.Layout -> { closeSettings(); Screen.Home }
             is Screen.EditTile, Screen.Sos, Screen.Protection, Screen.Reminders, Screen.Remote, Screen.Phone, Screen.Backup, is Screen.Templates -> Screen.Layout
+            is Screen.Pair -> { closeSettings(); Screen.Home }
             Screen.SosCountdown, Screen.Search, is Screen.Radio, is Screen.Video, is Screen.Tool, Screen.Emergency -> Screen.Home
         }
     }

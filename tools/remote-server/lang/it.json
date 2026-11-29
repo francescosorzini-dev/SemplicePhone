@@ -767,5 +767,13 @@
  "mfa_disabled_msg": "Verifica in due passaggi disattivata.",
  "mfa_lost_html": "Persi telefono e codici di recupero? Chi gestisce il sito può riaprire l'accesso togliendo la voce <code>totp</code> dal file {0} sul server.",
  "uppercase": "Scritte tutte maiuscole",
- "uppercase_hint": "Nomi dei riquadri, titoli e pulsanti grandi in STAMPATELLO. I testi lunghi restano normali e la voce legge come sempre."
+ "uppercase_hint": "Nomi dei riquadri, titoli e pulsanti grandi in STAMPATELLO. I testi lunghi restano normali e la voce legge come sempre.",
+ "pair_title": "Collega il telefono",
+ "pair_lead": "Stai aprendo questa pagina dal telefono da collegare. Premi il pulsante: si apre SemplicePhone con indirizzo e chiave già pronti.",
+ "pair_button": "Collega a SemplicePhone",
+ "pair_after": "Il telefono chiede il PIN delle impostazioni e una conferma, poi compare nel portale. Se non succede nulla, aggiorna SemplicePhone alla versione 0.20 o successiva, oppure collega a mano.",
+ "pair_manual": "Collegare a mano",
+ "conn_qr": "Con il QR",
+ "conn_qr_hint": "Inquadra il codice con la fotocamera del telefono da collegare (o con Google Lens), apri il link e premi «Collega a SemplicePhone». Il telefono chiede il PIN delle impostazioni e una conferma.",
+ "conn_manual": "Oppure a mano"
 }

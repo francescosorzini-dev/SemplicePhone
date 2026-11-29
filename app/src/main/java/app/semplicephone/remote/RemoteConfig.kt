@@ -118,6 +118,22 @@ class RemoteSettings(context: Context) {
         get() = prefs.getLong("config_local_at", 0)
         set(v) = prefs.edit().putLong("config_local_at", v).apply()
 
+    /**
+     * Collega il telefono a un portale. Se cambia portale (indirizzo o chiave) si riparte da zero con
+     * numeri di versione, cache e messaggi: il nuovo portale ha i suoi, e con quelli vecchi le sue
+     * configurazioni verrebbero scartate come «già applicate».
+     */
+    fun connect(newUrl: String, newKey: String) {
+        val changed = newUrl.trim() != url || newKey.trim() != publicKey
+        url = newUrl
+        publicKey = newKey
+        if (changed) prefs.edit()
+            .putLong("last_seq", 0).putString("etag", "").putString("config_sent_hash", "").putString("config_remote_hash", "")
+            .putInt("apps_hash", 0).putLong("apps_sent_at", 0).putString("last_ring", "").putString("last_message", "")
+            .apply()
+        enabled = true
+    }
+
     val deviceId: String get() = stable("device_id", 10)
     val deviceSecret: String get() = stable("device_secret", 40)
 
@@ -482,5 +498,29 @@ class RemoteWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             runCatching { app.semplicephone.update.Updater(applicationContext).autoUpdateIfSilent() }
         }
         return if (res.error) Result.retry() else Result.success()
+    }
+}
+
+/**
+ * Link di collegamento del portale (pagina aperta dal QR): semplicephone://pair?u=<indirizzo>&k=<chiave>.
+ * Si accetta solo un indirizzo http(s) con {device} e una chiave Ed25519 valida (32 byte).
+ */
+object PairLink {
+    data class Target(val url: String, val key: String) {
+        val host: String get() = runCatching { java.net.URI(url.replace("{device}", "x")).host }.getOrNull().orEmpty()
+    }
+
+    fun parse(link: String?): Target? {
+        if (link == null || !link.startsWith("semplicephone://pair?")) return null
+        val q = link.substringAfter('?').split('&').mapNotNull {
+            val i = it.indexOf('='); if (i <= 0) null else it.substring(0, i) to runCatching { java.net.URLDecoder.decode(it.substring(i + 1), "UTF-8") }.getOrNull()
+        }.toMap()
+        val url = q["u"]?.trim() ?: return null
+        val key = q["k"]?.trim() ?: return null
+        if (url.length > 500 || !(url.startsWith("https://") || url.startsWith("http://")) || "{device}" !in url) return null
+        val raw = runCatching { java.util.Base64.getDecoder().decode(key) }.getOrNull() ?: return null
+        if (raw.size != 32) return null
+        val t = Target(url, key)
+        return if (t.host.isBlank()) null else t
     }
 }

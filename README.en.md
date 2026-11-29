@@ -98,6 +98,7 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Changes made on the phone** (photos included) become the current version in the portal too,
   with a list of what changed; it flags missing permissions.
 - **Version history**, copy a configuration from one phone to another.
+- **QR pairing**: scan the portal's code with the phone camera, then PIN and confirmation.
 - **Protected sign-in**: optional two-step verification (code from an authenticator app,
   recovery codes) and lockout after 5 wrong attempts.
 

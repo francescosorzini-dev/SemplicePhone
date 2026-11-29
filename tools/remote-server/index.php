@@ -1078,6 +1078,36 @@ session_start();
 $nonce = base64_encode(random_bytes(16));
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-$nonce'; connect-src 'self' https://geocoding-api.open-meteo.com; img-src 'self' blob:; media-src 'self' blob:");
+// Pagina pubblica aperta dal QR di collegamento: un pulsante che passa indirizzo e chiave pubblica all'app
+// (link semplicephone://pair). Niente di segreto: sul telefono servono comunque il PIN e una conferma.
+if (isset($_GET['pair'])) {
+    $u = base_url() . '?device={device}'; $k = public_key_b64();
+    $link = 'semplicephone://pair?u=' . rawurlencode($u) . '&k=' . rawurlencode($k);
+    header('Content-Type: text/html; charset=utf-8');
+    ?><!doctype html>
+<html lang="<?= htmlspecialchars($LANG) ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title><?= htmlspecialchars(t('pair_title')) ?></title>
+<style>
+@font-face{font-family:Atkinson;src:url("?font=regular&v=1") format("truetype");font-weight:400}
+@font-face{font-family:Atkinson;src:url("?font=bold&v=1") format("truetype");font-weight:700}
+body{font:18px/1.45 Atkinson,system-ui,sans-serif;margin:0;padding:24px 16px;background:#F7F5F0;color:#1A1A1A;max-width:560px;margin:0 auto}
+h1{font-size:28px;margin:8px 0 12px}
+a.go{display:block;text-align:center;background:#1B6E34;color:#fff;font-weight:700;font-size:24px;text-decoration:none;padding:22px 16px;border-radius:24px;margin:24px 0}
+.hint{color:#4F4B45;font-size:16px}
+code{display:block;background:#fff;border:1px solid #d9d3c7;border-radius:12px;padding:10px;word-break:break-all;font-size:14px;margin:4px 0 12px}
+</style></head><body>
+<h1><?= htmlspecialchars(t('pair_title')) ?></h1>
+<p><?= htmlspecialchars(t('pair_lead')) ?></p>
+<a class="go" href="<?= htmlspecialchars($link) ?>"><?= htmlspecialchars(t('pair_button')) ?></a>
+<p class="hint"><?= htmlspecialchars(t('pair_after')) ?></p>
+<details><summary class="hint"><?= htmlspecialchars(t('pair_manual')) ?></summary>
+<p class="hint"><?= htmlspecialchars(t('address')) ?></p><code><?= htmlspecialchars($u) ?></code>
+<p class="hint"><?= htmlspecialchars(t('public_key')) ?></p><code><?= htmlspecialchars($k) ?></code>
+</details>
+</body></html>
+<?php
+    exit;
+}
 $adminFile = DATA . '/admin.json';
 $admin = read_json($adminFile);
 $csrf = $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
@@ -1536,6 +1566,11 @@ details summary{cursor:pointer;font-weight:600}
 
   <h2><?= th('connect_phone') ?></h2>
   <div class="card">
+    <div class="row" style="align-items:center;gap:16px">
+      <div style="flex:0 0 auto"><?= qr_svg(base_url() . '?pair', 180) ?></div>
+      <div><h3 style="margin-top:0"><?= th('conn_qr') ?></h3><p class="hint"><?= th('conn_qr_hint') ?></p></div>
+    </div>
+    <h3><?= th('conn_manual') ?></h3>
     <ol class="steps">
       <li><?= t('conn_step1_html') ?></li>
       <li><?= th('conn_step2') ?>

@@ -100,6 +100,7 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
 - **Le modifiche fatte sul telefono** (foto comprese) diventano la versione attuale anche nel portale,
   con l'elenco di cosa è cambiato; segnala i permessi che mancano.
 - **Storico delle versioni**, copia della configurazione da un telefono all'altro.
+- **Collegamento col QR**: si inquadra il codice del portale con la fotocamera del telefono, poi PIN e conferma.
 - **Accesso protetto**: verifica in due passaggi facoltativa (codice da un'app di autenticazione,
   codici di recupero) e blocco dopo 5 tentativi sbagliati.
 

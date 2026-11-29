@@ -569,6 +569,11 @@
     <string name="phone_conn_banner_detail">Auf dem Startbildschirm warnt ein Feld, wenn Internet aus oder der Flugmodus an ist (und sagt es an). Ausschalten, wenn das Telefon absichtlich oft ohne Internet ist.</string>
     <string name="phone_uppercase">Nur Großbuchstaben</string>
     <string name="phone_uppercase_detail">Kachelnamen, Titel und große Tasten in GROSSBUCHSTABEN. Lange Texte (Nachrichten, News) bleiben normal; die Stimme liest wie immer.</string>
+    <string name="pair_title">Mit dem Portal verbinden?</string>
+    <string name="pair_text">Das Handy wird von dieser Website verwaltet: Wer sie betreibt, kann den Startbildschirm und die Erinnerungen ändern, Nachrichten senden und die Warnungen erhalten. Verbinde nur das Portal deiner Familie.</string>
+    <string name="pair_replace">Das Handy ist derzeit mit %1$s verbunden: Es wird ersetzt.</string>
+    <string name="pair_confirm">Verbinden</string>
+    <string name="pair_invalid">Ungültiger Link: Wiederhole es über die Portalseite.</string>
     <string name="color_blue">Blau</string>
     <string name="color_green">Grün</string>
     <string name="color_purple">Violett</string>

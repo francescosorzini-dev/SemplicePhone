@@ -767,5 +767,13 @@
  "mfa_disabled_msg": "Bestätigung in zwei Schritten ausgeschaltet.",
  "mfa_lost_html": "Handy und Wiederherstellungscodes verloren? Wer die Website verwaltet, kann den Zugang wiederherstellen, indem der Eintrag <code>totp</code> aus der Datei {0} auf dem Server entfernt wird.",
  "uppercase": "Nur Großbuchstaben",
- "uppercase_hint": "Kachelnamen, Titel und große Tasten in GROSSBUCHSTABEN. Lange Texte bleiben normal, die Stimme liest wie immer."
+ "uppercase_hint": "Kachelnamen, Titel und große Tasten in GROSSBUCHSTABEN. Lange Texte bleiben normal, die Stimme liest wie immer.",
+ "pair_title": "Handy verbinden",
+ "pair_lead": "Du öffnest diese Seite auf dem Handy, das verbunden werden soll. Drücke die Taste: SemplicePhone öffnet sich mit Adresse und Schlüssel bereits ausgefüllt.",
+ "pair_button": "Mit SemplicePhone verbinden",
+ "pair_after": "Das Handy fragt nach der PIN der Einstellungen und einer Bestätigung und erscheint dann im Portal. Wenn nichts passiert, aktualisiere SemplicePhone auf Version 0.20 oder neuer oder verbinde von Hand.",
+ "pair_manual": "Von Hand verbinden",
+ "conn_qr": "Mit dem QR-Code",
+ "conn_qr_hint": "Scanne den Code mit der Kamera des zu verbindenden Handys (oder mit Google Lens), öffne den Link und drücke „Mit SemplicePhone verbinden“. Das Handy fragt nach der PIN der Einstellungen und einer Bestätigung.",
+ "conn_manual": "Oder von Hand"
 }

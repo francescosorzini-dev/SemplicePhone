@@ -570,6 +570,11 @@
     <string name="phone_conn_banner_detail">On the Home screen, a box warns when internet is off or airplane mode is on (and says it aloud). Turn it off if the phone is often without internet on purpose.</string>
     <string name="phone_uppercase">All capital letters</string>
     <string name="phone_uppercase_detail">Tile names, titles and big buttons in CAPITALS. Long texts (messages, news) stay normal; the voice reads as usual.</string>
+    <string name="pair_title">Connect to the portal?</string>
+    <string name="pair_text">The phone will be managed by this site: whoever runs it can change the Home screen and reminders, send messages and receive the alerts. Only connect your own family\'s portal.</string>
+    <string name="pair_replace">The phone is now connected to %1$s: it will be replaced.</string>
+    <string name="pair_confirm">Connect</string>
+    <string name="pair_invalid">Invalid link: do it again from the portal page.</string>
     <string name="color_blue">Blue</string>
     <string name="color_green">Green</string>
     <string name="color_purple">Purple</string>

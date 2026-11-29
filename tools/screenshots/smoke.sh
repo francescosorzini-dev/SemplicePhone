@@ -431,3 +431,17 @@ done
 adb shell cmd locale set-app-locales $P --locales it
 adb logcat -d | grep -E "FATAL|AndroidRuntime: Process|Caused by" -A6 | head -60 > "$OUT/v20_errors.txt" || true
 home
+
+# ---- 0.20.0: collegamento dal QR (link semplicephone://pair): PIN, conferma col sito, Gestione da remoto
+K=$(python3 -c "import base64;print(base64.b64encode(bytes(range(32))).decode())")
+U='https%3A%2F%2Fexample.invalid%2Fsemplicephone%2F%3Fdevice%3D%7Bdevice%7D'
+KE=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "$K")
+adb shell "run-as $P sh -c 'cp /data/local/tmp/c18.json files/config.json; rm -f shared_prefs/pin.xml'"
+adb shell am force-stop $P; home
+adb shell am start -W -a android.intent.action.VIEW -d "'semplicephone://pair?u=$U&k=$KE'" >/dev/null; sleep 3; shot "v20_7_pair_pin" 1
+for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py --regex "^(Conferma)$" >/dev/null; sleep 1; done
+shot "v20_8_pair_confirm" 2
+python3 tap.py --regex "^Collega$" >/dev/null || true; sleep 3; shot "v20_9_pair_remote" 3
+adb shell am start -W -a android.intent.action.VIEW -d "'semplicephone://pair?u=x&k=y'" >/dev/null; sleep 2; shot "v20_10_pair_invalid" 1
+adb shell "run-as $P cat shared_prefs/remote.xml" > "$OUT/v20_remote_prefs.txt" 2>&1 || true
+adb shell input keyevent BACK; home

@@ -767,5 +767,13 @@
  "mfa_disabled_msg": "Two-step verification turned off.",
  "mfa_lost_html": "Lost both phone and recovery codes? Whoever manages the site can restore access by removing the <code>totp</code> entry from the {0} file on the server.",
  "uppercase": "All capital letters",
- "uppercase_hint": "Tile names, titles and big buttons in CAPITALS. Long texts stay normal and the voice reads as usual."
+ "uppercase_hint": "Tile names, titles and big buttons in CAPITALS. Long texts stay normal and the voice reads as usual.",
+ "pair_title": "Connect the phone",
+ "pair_lead": "You are opening this page on the phone to connect. Press the button: SemplicePhone opens with the address and key already filled in.",
+ "pair_button": "Connect to SemplicePhone",
+ "pair_after": "The phone asks for the settings PIN and a confirmation, then appears in the portal. If nothing happens, update SemplicePhone to version 0.20 or later, or connect by hand.",
+ "pair_manual": "Connect by hand",
+ "conn_qr": "With the QR code",
+ "conn_qr_hint": "Scan the code with the camera of the phone to connect (or with Google Lens), open the link and press “Connect to SemplicePhone”. The phone asks for the settings PIN and a confirmation.",
+ "conn_manual": "Or by hand"
 }

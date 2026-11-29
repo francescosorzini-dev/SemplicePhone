@@ -1,2 +1,3 @@
 - Todo en mayúsculas (opcional): nombres de los recuadros, títulos y botones grandes en mayúsculas; la voz lee como siempre.
 - Portal: verificación en dos pasos opcional (código de una app de autenticación, códigos de recuperación) y bloqueo tras 5 intentos fallidos.
+- Conexión al portal con código QR: se escanea con la cámara, luego PIN y confirmación

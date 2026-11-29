@@ -117,6 +117,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Collegamento al portale dal QR (semplicephone://pair?u=…&k=…): chiede sempre PIN e conferma. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="semplicephone" android:host="pair" />
+            </intent-filter>
         </activity>
         <!-- Processo separato: con la Home e un'attività normale nello stesso processo, Android 14
              non riesce ad applicare la lingua scelta per l'app («Can't change activity type once

@@ -1,2 +1,3 @@
 - All capital letters (optional): tile names, titles and big buttons in capitals; the voice reads as usual.
 - Portal: optional two-step verification (authenticator app code, recovery codes) and lockout after 5 wrong attempts.
+- Portal pairing by QR code: scan it with the camera, then PIN and confirmation

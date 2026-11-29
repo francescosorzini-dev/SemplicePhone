@@ -767,5 +767,13 @@
  "mfa_disabled_msg": "Validation en deux étapes désactivée.",
  "mfa_lost_html": "Téléphone et codes de secours perdus ? La personne qui gère le site peut rétablir l'accès en supprimant l'entrée <code>totp</code> du fichier {0} sur le serveur.",
  "uppercase": "Tout en majuscules",
- "uppercase_hint": "Noms des tuiles, titres et grands boutons en MAJUSCULES. Les textes longs restent normaux et la voix lit comme d'habitude."
+ "uppercase_hint": "Noms des tuiles, titres et grands boutons en MAJUSCULES. Les textes longs restent normaux et la voix lit comme d'habitude.",
+ "pair_title": "Connecter le téléphone",
+ "pair_lead": "Vous ouvrez cette page sur le téléphone à connecter. Appuyez sur le bouton : SemplicePhone s'ouvre avec l'adresse et la clé déjà remplies.",
+ "pair_button": "Connecter à SemplicePhone",
+ "pair_after": "Le téléphone demande le code PIN des réglages et une confirmation, puis apparaît dans le portail. S'il ne se passe rien, mettez SemplicePhone à jour en version 0.20 ou ultérieure, ou connectez-le à la main.",
+ "pair_manual": "Connecter à la main",
+ "conn_qr": "Avec le code QR",
+ "conn_qr_hint": "Scannez le code avec l'appareil photo du téléphone à connecter (ou avec Google Lens), ouvrez le lien et appuyez sur « Connecter à SemplicePhone ». Le téléphone demande le code PIN des réglages et une confirmation.",
+ "conn_manual": "Ou à la main"
 }

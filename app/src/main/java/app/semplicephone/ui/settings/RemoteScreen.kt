@@ -69,8 +69,7 @@ fun RemoteScreen(onBack: () -> Unit) {
     var available by remember { mutableStateOf<UpdateInfo?>(null) }
 
     fun persist() {
-        settings.url = url
-        settings.publicKey = key
+        settings.connect(url, key)
         settings.enabled = enabled
         updater.url = updateUrl
         RemoteClient.schedule(context)
