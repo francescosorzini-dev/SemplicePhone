@@ -204,6 +204,41 @@ Aggiornamenti: a ogni release carica il nuovo `.aab` una volta (il `versionCode`
 promuovilo da una traccia all'altra. Testo «Novità»: `changelogs/<versionCode>.txt`, in tutte le
 lingue.
 
+## 6. Pubblicare dall'API (scheda e AAB in automatico)
+
+Il workflow **play** (Actions › play › Run workflow) aggiorna da solo la scheda nelle 5 lingue
+(testi e screenshot di `listing/`, icona e grafica in evidenza di `fastlane/`) e, se si indica una
+versione, carica l'AAB di quella release nella traccia scelta con le note «Novità». Usa l'API
+ufficiale di Google Play tramite *fastlane supply*.
+
+Configurazione, una volta (meglio da PC):
+1. [Google Cloud Console](https://console.cloud.google.com/projectcreate): crea un progetto (es.
+   «semplicephone-play») con lo stesso account Google di Play Console.
+2. Abilita la [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com)
+   nel progetto.
+3. [Account di servizio](https://console.cloud.google.com/iam-admin/serviceaccounts) › **Crea
+   account di servizio**: nome «github-play», nessun ruolo. Annota l'indirizzo
+   (`github-play@….iam.gserviceaccount.com`).
+4. Apri l'account di servizio › **Chiavi** › **Aggiungi chiave** › **Crea nuova chiave** › JSON:
+   si scarica un file `.json`. È una credenziale: non inviarla per email o in chat.
+5. Play Console › **Utenti e autorizzazioni** › **Invita nuovi utenti**: l'indirizzo del punto 3;
+   in **Autorizzazioni app** aggiungi SemplicePhone con «Rilascia nei canali di test», «Gestisci
+   la presenza nello Store» e, quando servirà, «Rilascia in produzione». **Invita utente**.
+6. GitHub › repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
+   secret**: nome `PLAY_SERVICE_ACCOUNT_JSON`, valore = tutto il contenuto del file `.json`. Poi
+   cancella il file dal computer (o conservalo in un posto protetto).
+
+Uso: **Actions › play › Run workflow**:
+- *listing* acceso → aggiorna la scheda;
+- *version* (es. `0.20.1`) → carica l'AAB; *track* `internal` (test interno), `alpha` (test
+  chiuso) o `production`; *status* `draft` per lasciarla in bozza.
+
+I permessi dell'account di servizio possono metterci fino a un giorno ad attivarsi: se il primo
+avvio risponde «The caller does not have permission», riprovare più tardi.
+
+Fuori dall'API: i contenuti dell'app (sicurezza dei dati, dichiarazioni, video) e la richiesta di
+accesso alla produzione restano nella Console.
+
 ## Requisiti che cambiano
 
 - **Target API**: da agosto 2026 nuove app e aggiornamenti devono avere `targetSdk` 36

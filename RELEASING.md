@@ -36,7 +36,8 @@ Il workflow pubblica e verifica:
 
 ## 5. Google Play
 - [ ] Caricare `SemplicePhone-play-X.Y.Z.aab` **una volta** (test interno) e promuoverlo alle tracce
-  successive: un `versionCode` non si carica due volte.
+  successive: un `versionCode` non si carica due volte. Con l'API: Actions › play › Run workflow,
+  *version* X.Y.Z (e *listing* se sono cambiati testi o screenshot).
 - [ ] Testo «Novità» da `changelogs/<versionCode>.txt`.
 - [ ] Nuovi permessi: controllare `app/src/play/AndroidManifest.xml` e, se serve, le
   dichiarazioni nella Console (`tools/play/README*.md`).

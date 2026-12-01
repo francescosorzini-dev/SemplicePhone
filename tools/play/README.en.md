@@ -201,6 +201,41 @@ Updates: at every release upload the new `.aab` once (the `versionCode` is alrea
 promote it from one track to the next. "What's new" text: `changelogs/<versionCode>.txt`, in every
 language.
 
+## 6. Publishing through the API (listing and AAB automatically)
+
+The **play** workflow (Actions › play › Run workflow) updates the listing in the 5 languages by
+itself (texts and screenshots from `listing/`, icon and feature graphic from `fastlane/`) and, when
+a version is given, uploads that release's AAB to the chosen track with the "What's new" notes. It
+uses the official Google Play API through *fastlane supply*.
+
+Setup, once (better from a computer):
+1. [Google Cloud Console](https://console.cloud.google.com/projectcreate): create a project (e.g.
+   "semplicephone-play") with the same Google account as Play Console.
+2. Enable the [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com)
+   in the project.
+3. [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts) › **Create
+   service account**: name "github-play", no role. Note its address
+   (`github-play@….iam.gserviceaccount.com`).
+4. Open the service account › **Keys** › **Add key** › **Create new key** › JSON: a `.json` file
+   is downloaded. It is a credential: do not send it by email or chat.
+5. Play Console › **Users and permissions** › **Invite new users**: the address from step 3; under
+   **App permissions** add SemplicePhone with "Release to testing tracks", "Manage store presence"
+   and, when needed, "Release to production". **Invite user**.
+6. GitHub › repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
+   secret**: name `PLAY_SERVICE_ACCOUNT_JSON`, value = the whole content of the `.json` file. Then
+   delete the file from the computer (or keep it somewhere protected).
+
+Use: **Actions › play › Run workflow**:
+- *listing* on → updates the listing;
+- *version* (e.g. `0.20.1`) → uploads the AAB; *track* `internal` (internal testing), `alpha`
+  (closed testing) or `production`; *status* `draft` to leave it as a draft.
+
+The service account's permissions can take up to a day to become active: if the first run answers
+"The caller does not have permission", try again later.
+
+Not done through the API: app content (data safety, declarations, videos) and the production
+access request stay in the Console.
+
 ## Changing requirements
 
 - **Target API**: from August 2026 new apps and updates must have `targetSdk` 36 (set).

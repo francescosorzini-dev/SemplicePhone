@@ -212,6 +212,42 @@ Mises à jour : à chaque version, envoyez le nouveau `.aab` une seule fois (le 
 déjà +10) et promouvez-le d'un canal à l'autre. Texte « Nouveautés » :
 `changelogs/<versionCode>.txt`, dans toutes les langues.
 
+## 6. Publier par l'API (fiche et AAB automatiquement)
+
+Le workflow **play** (Actions › play › Run workflow) met à jour tout seul la fiche dans les 5
+langues (textes et captures de `listing/`, icône et image de présentation de `fastlane/`) et, si
+une version est indiquée, envoie l'AAB de cette version dans le canal choisi avec les notes
+« Nouveautés ». Il utilise l'API officielle de Google Play via *fastlane supply*.
+
+Configuration, une fois (de préférence depuis un ordinateur) :
+1. [Google Cloud Console](https://console.cloud.google.com/projectcreate) : créez un projet (par
+   ex. « semplicephone-play ») avec le même compte Google que la Play Console.
+2. Activez la [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com)
+   dans le projet.
+3. [Comptes de service](https://console.cloud.google.com/iam-admin/serviceaccounts) › **Créer un
+   compte de service** : nom « github-play », aucun rôle. Notez son adresse
+   (`github-play@….iam.gserviceaccount.com`).
+4. Ouvrez le compte de service › **Clés** › **Ajouter une clé** › **Créer une clé** › JSON : un
+   fichier `.json` est téléchargé. C'est un identifiant : ne l'envoyez ni par e-mail ni en chat.
+5. Play Console › **Utilisateurs et autorisations** › **Inviter de nouveaux utilisateurs** :
+   l'adresse de l'étape 3 ; dans **Autorisations des applications**, ajoutez SemplicePhone avec
+   « Publier dans les canaux de test », « Gérer la présence sur le Store » et, le moment venu,
+   « Publier en production ». **Inviter l'utilisateur**.
+6. GitHub › dépôt › **Settings** › **Secrets and variables** › **Actions** › **New repository
+   secret** : nom `PLAY_SERVICE_ACCOUNT_JSON`, valeur = tout le contenu du fichier `.json`. Puis
+   supprimez le fichier de l'ordinateur (ou gardez-le dans un endroit protégé).
+
+Utilisation : **Actions › play › Run workflow** :
+- *listing* activé → met à jour la fiche ;
+- *version* (par ex. `0.20.1`) → envoie l'AAB ; *track* `internal` (tests internes), `alpha`
+  (tests fermés) ou `production` ; *status* `draft` pour la laisser en brouillon.
+
+Les autorisations du compte de service peuvent mettre jusqu'à un jour à s'activer : si le premier
+lancement répond « The caller does not have permission », réessayez plus tard.
+
+Hors API : le contenu de l'appli (sécurité des données, déclarations, vidéos) et la demande d'accès
+à la production restent dans la Console.
+
 ## Exigences qui changent
 
 - **API cible** : depuis août 2026, les nouvelles applis et mises à jour doivent avoir

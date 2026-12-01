@@ -1,0 +1,99 @@
+name: play
+
+# Google Play tramite l'API ufficiale (fastlane supply), avvio manuale:
+# - «scheda»: testi e screenshot da tools/play/listing/<lingua>/, icona e grafica in evidenza da
+#   fastlane/metadata/android/<lingua>/images/, in tutte le lingue;
+# - «bundle»: carica SemplicePhone-play-X.Y.Z.aab della release GitHub nella traccia scelta, con le
+#   note «Novità» da fastlane/metadata/android/<lingua>/changelogs/<versionCode>.txt.
+# Secret richiesto: PLAY_SERVICE_ACCOUNT_JSON (chiave JSON di un account di servizio invitato in
+# Play Console). Configurazione: tools/play/README.md, sezione «Pubblicare dall'API».
+on:
+  workflow_dispatch:
+    inputs:
+      listing:
+        description: Aggiorna la scheda dello Store (testi e immagini, 5 lingue)
+        type: boolean
+        default: true
+      version:
+        description: Carica l'AAB di questa release (es. 0.20.1); vuoto = nessun caricamento
+        required: false
+        default: ''
+      track:
+        description: Traccia per l'AAB (internal = test interno, alpha = test chiuso)
+        type: choice
+        options: [internal, alpha, production]
+        default: internal
+      status:
+        description: Stato della release (draft = bozza da completare in Console)
+        type: choice
+        options: [completed, draft]
+        default: completed
+
+permissions:
+  contents: read
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PACKAGE: app.semplicephone
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: fastlane
+        run: gem install fastlane --no-document
+
+      - name: Chiave dell'account di servizio
+        env:
+          KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::Manca il secret PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          umask 077
+          printf '%s' "$KEY" > "$RUNNER_TEMP/play.json"
+
+      # Cartella nel formato di fastlane supply: testi e screenshot dell'edizione play,
+      # icona, grafica e note «Novità» comuni con F-Droid.
+      - name: Metadati per Play
+        run: |
+          M="$RUNNER_TEMP/meta"
+          for d in tools/play/listing/*/; do
+            L=$(basename "$d")
+            mkdir -p "$M/$L/images"
+            cp "$d"title.txt "$d"short_description.txt "$d"full_description.txt "$M/$L/"
+            cp -r "$d"images/phoneScreenshots "$M/$L/images/"
+            cp fastlane/metadata/android/$L/images/icon.png fastlane/metadata/android/$L/images/featureGraphic.png "$M/$L/images/"
+            cp -r fastlane/metadata/android/$L/changelogs "$M/$L/" 2>/dev/null || true
+          done
+          find "$M" -maxdepth 2 | sort
+
+      - name: Scheda dello Store
+        if: inputs.listing
+        run: |
+          fastlane run supply \
+            json_key:"$RUNNER_TEMP/play.json" package_name:"$PACKAGE" \
+            metadata_path:"$RUNNER_TEMP/meta" \
+            skip_upload_apk:true skip_upload_aab:true skip_upload_changelogs:true \
+            sync_image_upload:true
+
+      - name: AAB nella traccia
+        if: inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ inputs.version }}"; V="${V#v}"
+          gh release download "v$V" -p "SemplicePhone-play-$V.aab" -D "$RUNNER_TEMP"
+          fastlane run supply \
+            json_key:"$RUNNER_TEMP/play.json" package_name:"$PACKAGE" \
+            aab:"$RUNNER_TEMP/SemplicePhone-play-$V.aab" \
+            track:"${{ inputs.track }}" release_status:"${{ inputs.status }}" \
+            metadata_path:"$RUNNER_TEMP/meta" \
+            skip_upload_metadata:true skip_upload_images:true skip_upload_screenshots:true
+
+      - name: Pulizia
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play.json"

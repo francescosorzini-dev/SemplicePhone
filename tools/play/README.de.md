@@ -210,6 +210,43 @@ Aktualisierungen: Bei jeder Version das neue `.aab` einmal hochladen (der `versi
 +10) und von Track zu Track übernehmen. Text „Neuerungen“: `changelogs/<versionCode>.txt`, in
 allen Sprachen.
 
+## 6. Über die API veröffentlichen (Eintrag und AAB automatisch)
+
+Der Workflow **play** (Actions › play › Run workflow) aktualisiert den Eintrag in den 5 Sprachen
+von selbst (Texte und Screenshots aus `listing/`, Symbol und Vorstellungsgrafik aus `fastlane/`)
+und lädt, wenn eine Version angegeben ist, das AAB dieser Version mit den Hinweisen „Neuerungen“
+in den gewählten Track. Er nutzt die offizielle Google-Play-API über *fastlane supply*.
+
+Einrichtung, einmalig (besser am Computer):
+1. [Google Cloud Console](https://console.cloud.google.com/projectcreate): ein Projekt anlegen (z. B.
+   „semplicephone-play“), mit demselben Google-Konto wie die Play Console.
+2. Im Projekt die [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com)
+   aktivieren.
+3. [Dienstkonten](https://console.cloud.google.com/iam-admin/serviceaccounts) › **Dienstkonto
+   erstellen**: Name „github-play“, keine Rolle. Die Adresse notieren
+   (`github-play@….iam.gserviceaccount.com`).
+4. Das Dienstkonto öffnen › **Schlüssel** › **Schlüssel hinzufügen** › **Neuen Schlüssel
+   erstellen** › JSON: Eine `.json`-Datei wird heruntergeladen. Sie ist ein Zugangsschlüssel: nicht
+   per E-Mail oder Chat verschicken.
+5. Play Console › **Nutzer und Berechtigungen** › **Neue Nutzer einladen**: die Adresse aus Schritt
+   3; unter **App-Berechtigungen** SemplicePhone mit „In Test-Tracks veröffentlichen“, „Präsenz im
+   Store verwalten“ und, wenn nötig, „In Produktion veröffentlichen“ hinzufügen. **Nutzer
+   einladen**.
+6. GitHub › Repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
+   secret**: Name `PLAY_SERVICE_ACCOUNT_JSON`, Wert = der gesamte Inhalt der `.json`-Datei. Danach
+   die Datei vom Computer löschen (oder geschützt aufbewahren).
+
+Benutzung: **Actions › play › Run workflow**:
+- *listing* an → aktualisiert den Eintrag;
+- *version* (z. B. `0.20.1`) → lädt das AAB hoch; *track* `internal` (interner Test), `alpha`
+  (geschlossener Test) oder `production`; *status* `draft`, um es als Entwurf zu lassen.
+
+Die Berechtigungen des Dienstkontos können bis zu einem Tag brauchen: Antwortet der erste Lauf mit
+„The caller does not have permission“, später erneut versuchen.
+
+Nicht über die API: App-Inhalte (Datensicherheit, Erklärungen, Videos) und der Antrag auf Zugriff
+auf die Produktion bleiben in der Console.
+
 ## Anforderungen, die sich ändern
 
 - **Ziel-API**: Ab August 2026 müssen neue Apps und Updates `targetSdk` 36 haben (eingestellt).
