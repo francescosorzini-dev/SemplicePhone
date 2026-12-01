@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · **Français** · [Español](PRIVACY.es.md)
 
-*Dernière mise à jour : 29 novembre 2026 (0.20.0). La [version italienne](PRIVACY.md) fait foi.*
+*Dernière mise à jour : 1er décembre 2026 (0.20.0). La [version italienne](PRIVACY.md) fait foi.*
 
 SemplicePhone est un launcher (écran d'accueil) pour Android, logiciel libre distribué gratuitement par
 Francesco Sorzini. Il n'a ni publicité, ni statistiques, ni compte, et n'envoie aucune donnée au
@@ -32,6 +32,7 @@ développeur.
 | Image de l'appareil photo | tuile « Loupe » (agrandir et figer l'image) | non : elle n'est pas enregistrée |
 | Position pour « Où suis-je ? » | dire à voix haute où l'on est | pour trouver l'adresse, le téléphone utilise le service d'Android et, s'il ne répond pas, OpenStreetMap (nominatim.openstreetmap.org) ; seulement les coordonnées |
 | Adresses des fils d'actualité choisis | tuile « Actualités » | oui, le téléphone télécharge les actualités à ces adresses |
+| Voix pour la recherche d'applis | trouver une appli en disant son nom | reconnue par le service vocal du téléphone (en général Google), en dehors de SemplicePhone ; l'appli ne reçoit que le texte |
 | Coordonnées du lieu de la météo | tuile météo | oui, au service Open-Meteo (open-meteo.com) pour obtenir les prévisions ; aucune donnée personnelle |
 | Stations de radio choisies | tuile « Radio » | oui, le téléphone se connecte à l'adresse de la station pour l'écouter |
 
@@ -81,6 +82,14 @@ déjà envoyées sont effacées du portail.
   elle est activée (pour décrocher puis montrer l'écran d'appel).
 - Position : pour le SOS, « Où suis-je ? » et la zone sûre.
 - Appareil photo : pour la tuile « Loupe ».
+- Micro : pour les réponses vocales aux messages de la famille.
+- Capteurs de mouvement à fréquence élevée et service « santé » au premier plan : pour la détection
+  des chutes, si elle est activée.
+- Modification des paramètres système : pour le grand texte, la mise en veille de l'écran et la
+  luminosité, si activés.
+- Position en arrière-plan (édition complète seulement) : pour la zone sûre, si elle est activée.
+- Installation d'applis (édition complète seulement) : pour installer les mises à jour de
+  SemplicePhone.
 - Notifications et alarmes : pour les rappels.
 - « Ne pas déranger » : pour enlever le mode silencieux.
 - Administrateur de l'appareil : seulement si un proche l'active, pour bloquer les modifications

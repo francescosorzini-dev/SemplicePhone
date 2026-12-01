@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · **English** · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Last updated: 29 November 2026 (0.20.0). The [Italian version](PRIVACY.md) is the reference text.*
+*Last updated: 1 December 2026 (0.20.0). The [Italian version](PRIVACY.md) is the reference text.*
 
 SemplicePhone is a launcher (Home screen) for Android, free software distributed at no cost by
 Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the developer.
@@ -31,6 +31,7 @@ Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the
 | Camera image | "Magnifier" tile (enlarge and freeze the image) | no: it is not saved |
 | Location for "Where am I?" | saying aloud where you are | to find the address the phone uses Android's service and, if it does not answer, OpenStreetMap (nominatim.openstreetmap.org); only the coordinates |
 | Chosen news feed addresses | "News" tile | yes, the phone downloads the news from those addresses |
+| Voice for app search | finding an app by saying its name | recognised by the phone's speech service (usually Google), outside SemplicePhone; the app only receives the text |
 | Coordinates of the weather location | weather tile | yes, to the Open-Meteo service (open-meteo.com) to get the forecast; no personal data |
 | Chosen radio stations | "Radio" tile | yes, the phone connects to the station's address to play it |
 
@@ -80,6 +81,11 @@ portal.
   and then show the call screen).
 - Location: for SOS, "Where am I?" and the safe zone.
 - Camera: for the "Magnifier" tile.
+- Microphone: for voice replies to family messages.
+- High-rate motion sensors and "health" foreground service: for fall detection, if turned on.
+- Modify system settings: for large text, screen timeout and brightness, if turned on.
+- Background location (full edition only): for the safe zone, if turned on.
+- Install apps (full edition only): to install SemplicePhone updates.
 - Notifications and alarms: for reminders.
 - "Do not disturb": to turn off silent mode.
 - Device administrator: only if a family member turns it on, to block accidental changes.

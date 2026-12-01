@@ -123,7 +123,9 @@ con cada petición, como mucho cada 10 minutos. Si el alojamiento lo permite, co
 - Si pierdes `data/signing.key` hay que volver a introducir la nueva clave pública en cada teléfono.
   Guarda una copia segura.
 - Tras 5 intentos de acceso fallidos (contraseña o código) desde la misma dirección, el portal espera 15
-  minutos antes de aceptar otros.
+  minutos antes de aceptar otros. El recuento usa la dirección IP que ve PHP: si el portal está detrás de
+  un proxy o una CDN (por ejemplo Cloudflare), todos llegan con la misma dirección y alguien podría
+  bloquear el acceso a todos durante 15 minutos. En ese caso es mejor un alojamiento directo.
 
 ### Verificación en dos pasos (opcional)
 

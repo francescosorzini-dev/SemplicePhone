@@ -126,7 +126,10 @@ ajouter une tâche cron :
 - Si vous perdez `data/signing.key`, il faut saisir à nouveau la nouvelle clé publique sur chaque
   téléphone. Gardez-en une copie sûre.
 - Après 5 tentatives d'accès erronées (mot de passe ou code) depuis la même adresse, le portail attend
-  15 minutes avant d'en accepter d'autres.
+  15 minutes avant d'en accepter d'autres. Le comptage utilise l'adresse IP que voit PHP : si le portail
+  est derrière un proxy ou un CDN (Cloudflare, par exemple), tout le monde arrive avec la même adresse,
+  et quelqu'un pourrait bloquer l'accès à tous pendant 15 minutes. Dans ce cas, mieux vaut un hébergement
+  direct.
 
 ### Validation en deux étapes (facultative)
 

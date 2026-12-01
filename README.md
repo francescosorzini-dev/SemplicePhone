@@ -237,7 +237,7 @@ aggiornamenti), in silenzio se è Device Owner.
 | | Edizione | Stato | Guida |
 |---|---|---|---|
 | **F-Droid** | completa, stesso APK firmato da noi (build riproducibile verificata) | in attesa: F-Droid accetta app con almeno 3 mesi di vita, si ripropone da febbraio 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: come la standard, ma senza invio automatico di SMS (l'SOS apre Messaggi già pronto) | da pubblicare | [`tools/play`](tools/play) |
+| **Google Play** | play: come la standard, ma senza invio automatico di SMS (l'SOS apre Messaggi già pronto) e senza accesso alle notifiche (niente pallini né riquadro «Messaggi da leggere») | in preparazione (test chiuso obbligatorio di 14 giorni) | [`tools/play`](tools/play) |
 
 Tutte le edizioni hanno lo stesso pacchetto e la stessa chiave: si passa dall'una all'altra
 installando sopra. Se l'app arriva da uno store, l'aggiornamento in-app si spegne e aggiorna lo
@@ -245,9 +245,11 @@ store.
 
 ### Dal 2027
 
-Google estenderà all'Italia l'obbligo di installare app da sviluppatori verificati,
-registrati nell'Android Developer Console. Prima di allora il progetto andrà registrato, oppure
-si dovrà usare la procedura avanzata di Android o ADB.
+Da gennaio 2027 Google estende a tutti i Paesi, gradualmente nel corso di alcuni mesi, l'obbligo
+di installare sui telefoni certificati solo app di sviluppatori verificati, da qualunque fonte
+(anche GitHub e F-Droid). SemplicePhone verrà registrato tramite la Play Console: la registrazione
+vale per il nome pacchetto e la chiave di firma, quindi anche per gli APK di questa pagina. Senza
+registrazione resterebbero solo la procedura avanzata di Android o ADB.
 
 ### Protezione avanzata (facoltativa, Device Owner)
 

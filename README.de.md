@@ -252,16 +252,18 @@ Device Owner ist.
 | | Ausgabe | Stand | Anleitung |
 |---|---|---|---|
 | **F-Droid** | Vollversion, dieselbe von uns signierte APK (geprüfter reproduzierbarer Build) | wartet: F-Droid nimmt Apps ab 3 Monaten Lebensdauer an, neuer Antrag ab Februar 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: wie die Standardausgabe, aber ohne automatisches Senden von SMS (SOS öffnet die fertige Nachricht) | noch zu veröffentlichen | [`tools/play`](tools/play) |
+| **Google Play** | play: wie die Standardausgabe, aber ohne automatisches Senden von SMS (SOS öffnet die fertige Nachricht) und ohne Zugriff auf Benachrichtigungen (keine Punkte und keine Kachel „Ungelesene Nachrichten“) | in Vorbereitung (vorgeschriebener geschlossener Test von 14 Tagen) | [`tools/play`](tools/play) |
 
 Alle Ausgaben haben denselben Paketnamen und denselben Schlüssel: Man wechselt durch Darüberinstallieren.
 Kommt die App aus einem Store, schaltet sich das Update in der App ab und der Store aktualisiert.
 
 ### Ab 2027
 
-Google wird die Pflicht, Apps nur von verifizierten Entwicklern zu installieren, die in der Android
-Developer Console registriert sind, auf Italien ausweiten. Bis dahin muss das Projekt registriert
-werden, sonst braucht man das erweiterte Verfahren von Android oder ADB.
+Ab Januar 2027 weitet Google schrittweise über mehrere Monate auf alle Länder die Pflicht aus, auf
+zertifizierten Handys nur Apps von verifizierten Entwicklern zu installieren, egal aus welcher Quelle
+(auch GitHub und F-Droid). SemplicePhone wird über die Play Console registriert: Die Registrierung gilt
+für Paketnamen und Signaturschlüssel, also auch für die APKs dieser Seite. Ohne Registrierung blieben
+nur das erweiterte Verfahren von Android oder ADB.
 
 ### Erweiterter Schutz (freiwillig, Device Owner)
 

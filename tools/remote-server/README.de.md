@@ -129,7 +129,9 @@ selbst, höchstens alle 10 Minuten. Wenn das Hosting es erlaubt, lohnt sich ein 
 - Geht `data/signing.key` verloren, muss der neue öffentliche Schlüssel auf jedem Handy neu eingegeben
   werden. Bewahre eine sichere Kopie auf.
 - Nach 5 falschen Anmeldeversuchen (Passwort oder Code) von derselben Adresse wartet das Portal 15
-  Minuten, bevor es weitere annimmt.
+  Minuten, bevor es weitere annimmt. Gezählt wird nach der IP-Adresse, die PHP sieht: Steht das Portal
+  hinter einem Proxy oder CDN (zum Beispiel Cloudflare), kommen alle mit derselben Adresse an, und
+  jemand könnte allen für 15 Minuten den Zugang sperren. Dann ist direktes Hosting besser.
 
 ### Bestätigung in zwei Schritten (freiwillig)
 

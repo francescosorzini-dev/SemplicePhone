@@ -257,7 +257,7 @@ mises à jour), en silence si elle est Device Owner.
 | | Édition | État | Guide |
 |---|---|---|---|
 | **F-Droid** | complète, le même APK signé par nous (build reproductible vérifié) | en attente : F-Droid accepte les applis d'au moins 3 mois, nouvelle demande à partir de février 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play : comme la standard, mais sans envoi automatique de SMS (le SOS ouvre Messages déjà prêt) | à publier | [`tools/play`](tools/play) |
+| **Google Play** | play : comme la standard, mais sans envoi automatique de SMS (le SOS ouvre Messages déjà prêt) et sans accès aux notifications (ni pastilles ni tuile « Messages non lus ») | en préparation (test fermé obligatoire de 14 jours) | [`tools/play`](tools/play) |
 
 Toutes les éditions ont le même paquet et la même clé : on passe de l'une à l'autre en installant
 par-dessus. Si l'appli vient d'un store, la mise à jour dans l'appli se désactive et c'est le store qui
@@ -265,9 +265,11 @@ met à jour.
 
 ### À partir de 2027
 
-Google étendra à l'Italie l'obligation d'installer des applis uniquement de développeurs vérifiés,
-inscrits à l'Android Developer Console. D'ici là, le projet devra être inscrit, sinon il faudra passer
-par la procédure avancée d'Android ou par ADB.
+À partir de janvier 2027, Google étend à tous les pays, progressivement sur plusieurs mois,
+l'obligation de n'installer sur les téléphones certifiés que des applis de développeurs vérifiés,
+quelle qu'en soit la source (GitHub et F-Droid aussi). SemplicePhone sera inscrit via la Play Console :
+l'inscription vaut pour le nom de paquet et la clé de signature, donc aussi pour les APK de cette page.
+Sans inscription, il ne resterait que la procédure avancée d'Android ou ADB.
 
 ### Protection avancée (facultative, Device Owner)
 

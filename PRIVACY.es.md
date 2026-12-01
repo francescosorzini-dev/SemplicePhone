@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · **Español**
 
-*Última actualización: 29 de noviembre de 2026 (0.20.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
+*Última actualización: 1 de diciembre de 2026 (0.20.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
 
 SemplicePhone es un launcher (pantalla de inicio) para Android, software libre distribuido gratis por
 Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía datos al desarrollador.
@@ -31,6 +31,7 @@ Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía da
 | Imagen de la cámara | recuadro «Lupa» (ampliar y congelar la imagen) | no: no se guarda |
 | Ubicación para «¿Dónde estoy?» | decir en voz alta dónde se está | para encontrar la dirección el teléfono usa el servicio de Android y, si no responde, OpenStreetMap (nominatim.openstreetmap.org); solo las coordenadas |
 | Direcciones de las fuentes de noticias elegidas | recuadro «Noticias» | sí, el teléfono descarga las noticias de esas direcciones |
+| Voz para buscar apps | encontrar una app diciendo su nombre | la reconoce el servicio de voz del teléfono (normalmente Google), fuera de SemplicePhone; la app solo recibe el texto |
 | Coordenadas del lugar del tiempo | recuadro del tiempo | sí, al servicio Open-Meteo (open-meteo.com) para obtener la previsión; ningún dato personal |
 | Emisoras de radio elegidas | recuadro «Radio» | sí, el teléfono se conecta a la dirección de la emisora para escucharla |
 
@@ -79,6 +80,13 @@ del portal.
   activada (para contestar y mostrar luego la pantalla de la llamada).
 - Ubicación: para el SOS, «¿Dónde estoy?» y la zona segura.
 - Cámara: para el recuadro «Lupa».
+- Micrófono: para las respuestas de voz a los mensajes de la familia.
+- Sensores de movimiento de alta frecuencia y servicio de «salud» en primer plano: para la detección
+  de caídas, si está activada.
+- Modificar ajustes del sistema: para el texto grande, el tiempo de pantalla y el brillo, si están
+  activados.
+- Ubicación en segundo plano (solo edición completa): para la zona segura, si está activada.
+- Instalar apps (solo edición completa): para instalar las actualizaciones de SemplicePhone.
 - Notificaciones y alarmas: para los recordatorios.
 - «No molestar»: para quitar el modo silencio.
 - Administrador del dispositivo: solo si un familiar lo activa, para bloquear los cambios accidentales.

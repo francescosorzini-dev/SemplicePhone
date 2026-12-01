@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · **Deutsch** · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Letzte Aktualisierung: 29. November 2026 (0.20.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
+*Letzte Aktualisierung: 1. Dezember 2026 (0.20.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
 
 SemplicePhone ist ein Launcher (Startbildschirm) für Android, freie Software, die Francesco Sorzini
 kostenlos verbreitet. Es gibt keine Werbung, keine Statistiken und kein Konto, und es werden keine
@@ -32,6 +32,7 @@ Daten an den Entwickler gesendet.
 | Kamerabild | Kachel „Lupe“ (vergrößern und Bild anhalten) | nein: es wird nicht gespeichert |
 | Standort für „Wo bin ich?“ | vorlesen, wo man ist | für die Adresse nutzt das Handy den Dienst von Android und, wenn er nicht antwortet, OpenStreetMap (nominatim.openstreetmap.org); nur die Koordinaten |
 | Adressen der gewählten Nachrichtenquellen | Kachel „Nachrichten“ | ja, das Handy lädt die Nachrichten von diesen Adressen |
+| Stimme für die App-Suche | eine App durch Sagen des Namens finden | die Erkennung übernimmt der Sprachdienst des Handys (meist Google), außerhalb von SemplicePhone; die App erhält nur den Text |
 | Koordinaten des Wetterorts | Wetterkachel | ja, an den Dienst Open-Meteo (open-meteo.com) für die Vorhersage; keine persönlichen Daten |
 | Gewählte Radiosender | Kachel „Radio“ | ja, das Handy verbindet sich mit der Adresse des Senders, um ihn abzuspielen |
 
@@ -81,6 +82,13 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
   eingeschaltet (um abzunehmen und dann den Anrufbildschirm zu zeigen).
 - Standort: für SOS, „Wo bin ich?“ und die sichere Zone.
 - Kamera: für die Kachel „Lupe“.
+- Mikrofon: für Sprachantworten auf Nachrichten der Familie.
+- Bewegungssensoren mit hoher Abtastrate und Vordergrunddienst „Gesundheit“: für die Sturzerkennung,
+  falls eingeschaltet.
+- Systemeinstellungen ändern: für große Schrift, Bildschirm-Timeout und Helligkeit, falls
+  eingeschaltet.
+- Standort im Hintergrund (nur Vollversion): für die sichere Zone, falls eingeschaltet.
+- Apps installieren (nur Vollversion): um Updates von SemplicePhone zu installieren.
 - Benachrichtigungen und Wecker: für die Erinnerungen.
 - „Bitte nicht stören“: um den Lautlos-Modus aufzuheben.
 - Geräteadministrator: nur wenn ein Angehöriger es einschaltet, um versehentliche Änderungen zu

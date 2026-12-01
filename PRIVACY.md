@@ -2,7 +2,7 @@
 
 **Italiano** · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Ultimo aggiornamento: 29 novembre 2026 (0.20.0)*
+*Ultimo aggiornamento: 1° dicembre 2026 (0.20.0)*
 
 SemplicePhone è un launcher (schermata Home) per Android, software libero distribuito
 gratuitamente da Francesco Sorzini. Non ha pubblicità, analisi statistiche o account e non
@@ -33,6 +33,7 @@ invia dati allo sviluppatore.
 | Immagine della fotocamera | riquadro «Lente» (ingrandire e fermare l'immagine) | no: non viene salvata |
 | Posizione per «Dove sono?» | dire a voce dove ci si trova | per trovare l'indirizzo il telefono usa il servizio di Android e, se non risponde, OpenStreetMap (nominatim.openstreetmap.org); solo le coordinate |
 | Indirizzi dei notiziari scelti | riquadro «Notizie» | sì, il telefono scarica le notizie da quegli indirizzi |
+| Voce per la ricerca delle app | cercare un'app dicendone il nome | la riconosce il servizio vocale del telefono (di solito Google), fuori da SemplicePhone; l'app riceve solo il testo |
 | Coordinate della località del meteo | riquadro meteo | sì, al servizio Open-Meteo (open-meteo.com) per ottenere le previsioni; nessun dato personale |
 
 ## Gestione da remoto (facoltativa, disattivata all'installazione)
@@ -79,6 +80,13 @@ dati già inviati si cancellano dal portale.
   attivata (per rispondere e mostrare poi la schermata della chiamata).
 - Posizione: per l'SOS, «Dove sono?» e la zona sicura.
 - Fotocamera: per il riquadro «Lente».
+- Microfono: per le risposte vocali ai messaggi della famiglia.
+- Sensori di movimento ad alta frequenza e servizio «salute» in primo piano: per il rilevamento
+  delle cadute, se attivato.
+- Modifica delle impostazioni di sistema: per testo grande, durata dello schermo e luminosità, se
+  attivati.
+- Posizione in background (solo edizione completa): per la zona sicura, se attivata.
+- Installazione di app (solo edizione completa): per installare gli aggiornamenti di SemplicePhone.
 - Notifiche e sveglie: per i promemoria.
 - «Non disturbare»: per togliere il silenzioso.
 - Amministratore del dispositivo: solo se un familiare la attiva, per bloccare le modifiche

@@ -118,7 +118,9 @@ at most every 10 minutes. If the hosting allows it, it is worth adding a cron jo
 - If you lose `data/signing.key` you have to enter the new public key on every phone again. Keep a safe
   copy.
 - After 5 wrong sign-in attempts (password or code) from the same address, the panel waits 15 minutes
-  before accepting more.
+  before accepting more. The count uses the IP address PHP sees: if the portal sits behind a proxy or
+  CDN (Cloudflare, for example) everyone arrives with the same address, and someone could lock everyone
+  out for 15 minutes. In that case direct hosting is better.
 
 ### Two-step verification (optional)
 

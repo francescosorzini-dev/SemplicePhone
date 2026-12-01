@@ -27,7 +27,8 @@ Il workflow pubblica e verifica:
 ## 4. F-Droid
 - [ ] `tools/fdroid/app.semplicephone.yml`: nel blocco `Builds` lasciare solo la nuova versione
   (`versionName`, `versionCode`, `commit` = **hash completo** del tag), più `CurrentVersion` e
-  `CurrentVersionCode`.
+  `CurrentVersionCode`. Finché l'app non è su F-Droid basta l'ultima: alla prima inclusione
+  F-Droid compila ogni voce del blocco. Dopo l'inclusione le voci si accumulano da sole.
 - [ ] Se l'app è già su F-Droid, l'aggiornamento è automatico (`UpdateCheckMode: Tags`).
   Altrimenti aggiornare il file anche nel fork GitLab (`francesco.sorzini/fdroiddata`, ramo
   `app.semplicephone`).
@@ -40,7 +41,14 @@ Il workflow pubblica e verifica:
   dichiarazioni nella Console (`tools/play/README.md`).
 
 ## 6. Documentazione
-- [ ] Se è cambiato l'aspetto: rigenerare gli screenshot ([tools/screenshots](tools/screenshots/README.md)).
-- [ ] `README.md` e `README.en.md` (funzioni, edizioni, milestone), `PRIVACY.md` se cambiano i dati
-  trattati, le guide in `tools/` se cambia la procedura.
+Tutta la documentazione è in 5 lingue (it, en, de, fr, es): ogni modifica va riportata in tutte.
+- [ ] Se è cambiato l'aspetto: rigenerare gli screenshot dell'app
+  ([tools/screenshots](tools/screenshots/README.md)) e, se cambia il portale, quelli in `docs/images/`.
+- [ ] `README.md`, `README.en.md`, `README.de.md`, `README.fr.md`, `README.es.md` (funzioni,
+  edizioni, stato degli store; milestone solo in `README.md`).
+- [ ] `PRIVACY.md` e `PRIVACY.<lingua>.md` se cambiano i dati trattati o i permessi
+  (`app/src/*/AndroidManifest.xml`). Aggiornare la data in cima.
+- [ ] `tools/remote-server/README*.md` se cambia il portale; `tools/play/README.md` (sicurezza dei
+  dati, dichiarazioni) se cambiano permessi o dati inviati.
+- [ ] Descrizioni degli store (`full_description.txt`, 5 lingue) se ci sono funzioni nuove.
 - [ ] Link all'APK: `https://github.com/francescosorzini-dev/SemplicePhone/releases/latest/download/SemplicePhone.apk`.

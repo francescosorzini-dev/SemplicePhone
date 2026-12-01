@@ -124,7 +124,9 @@ ogni richiesta, al massimo ogni 10 minuti. Se l'hosting lo permette conviene agg
 - Se perdi `data/signing.key` devi reinserire la nuova chiave pubblica su ogni telefono. Fanne una
   copia sicura.
 - Dopo 5 tentativi di accesso sbagliati (password o codice) dallo stesso indirizzo il pannello
-  attende 15 minuti prima di accettarne altri.
+  attende 15 minuti prima di accettarne altri. Il conteggio usa l'indirizzo IP che arriva a PHP: se il
+  portale sta dietro un proxy o una CDN (per esempio Cloudflare) tutti arrivano con lo stesso indirizzo,
+  e qualcuno potrebbe bloccare l'accesso a tutti per 15 minuti. In quel caso conviene un hosting diretto.
 
 ### Verifica in due passaggi (facoltativa)
 

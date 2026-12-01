@@ -231,16 +231,18 @@ is Device Owner.
 | | Edition | Status | Guide |
 |---|---|---|---|
 | **F-Droid** | full, the same APK signed by us (verified reproducible build) | waiting: F-Droid accepts apps at least 3 months old, to be submitted again from February 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: like the standard edition, but without automatic SMS sending (SOS opens Messages ready to send) | to be published | [`tools/play`](tools/play) |
+| **Google Play** | play: like the standard edition, but without automatic SMS sending (SOS opens Messages ready to send) and without notification access (no badges or "Unread messages" tile) | in preparation (mandatory 14-day closed test) | [`tools/play`](tools/play) |
 
 All editions share the package name and the signing key: you can switch from one to another by
 installing over it. If the app comes from a store, the in-app update turns off and the store updates it.
 
 ### From 2027
 
-Google will extend to Italy the requirement to install apps only from verified developers, registered
-in the Android Developer Console. Before then the project will have to be registered, or Android's
-advanced procedure or ADB will be needed.
+From January 2027 Google extends to all countries, gradually over several months, the requirement
+that certified phones only install apps from verified developers, whatever the source (GitHub and
+F-Droid too). SemplicePhone will be registered through the Play Console: the registration covers the
+package name and signing key, so it also covers the APKs on this page. Without it, only Android's
+advanced procedure or ADB would remain.
 
 ### Advanced protection (optional, Device Owner)
 

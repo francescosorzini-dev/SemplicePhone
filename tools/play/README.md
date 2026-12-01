@@ -1,12 +1,14 @@
 # Pubblicare su Google Play
 
-Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per tre punti:
+Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per quattro punti:
 - **non invia SMS da sola**: la policy di Play riserva il permesso agli SMS predefiniti. Durante
   l'SOS parte la chiamata, poi lo schermo mostra «MANDA LA POSIZIONE», che apre Messaggi già
   compilato;
 - **promemoria con `SCHEDULE_EXACT_ALARM`** invece di `USE_EXACT_ALARM`, che Play riserva a
   sveglie e calendari. Da Android 14 va concesso «Sveglie e promemoria», e l'editor dei
   promemoria lo chiede;
+- **niente accesso alle notifiche e niente registro chiamate**: niente pallini dei non letti né
+  riquadro «Messaggi da leggere»; «Chiamate perse» apre il registro del telefono;
 - **niente aggiornamento in-app**: aggiorna Play.
 
 Stesso nome pacchetto (`app.semplicephone`) e stessa chiave delle altre edizioni: chi ha l'APK
@@ -18,42 +20,54 @@ Ogni release GitHub contiene `SemplicePhone-play-X.Y.Z.aab`, già firmato con la
 ## 1. Account sviluppatore
 
 1. <https://play.google.com/console/signup>: account **personale**, 25 USD una tantum, documento
-   d'identità e verifica del telefono.
-2. Da account personale nuovo, prima della produzione serve un **test chiuso con almeno 12
-   tester per 14 giorni consecutivi**. Familiari e amici con un account Google vanno benissimo:
-   devono accettare l'invito e tenere l'app installata.
+   d'identità e verifica del telefono. Il nome sviluppatore e l'email di contatto sono pubblici.
+2. Da account personale creato dopo il 13 novembre 2023, prima della produzione serve un **test
+   chiuso con almeno 12 tester iscritti per 14 giorni consecutivi**
+   ([requisiti](https://support.google.com/googleplay/android-developer/answer/14151465)). Chi si
+   disiscrive prima azzera il conteggio dei suoi giorni. Familiari e amici con un account Google
+   vanno benissimo: accettano l'invito, installano l'app da Play e la tengono.
 
-## 2. Chiave di firma (una volta)
+La registrazione dell'app su Play vale anche per la **verifica degli sviluppatori Android** che
+Google estende a tutti i Paesi da gennaio 2027: con la stessa chiave di firma copre anche gli APK
+di GitHub. Controlla nella Console che il pacchetto risulti registrato.
 
-Alla creazione dell'app la Console propone **Firma dell'app di Play**. Scegli di usare la
-chiave esistente (*Use existing app signing key → Export and upload a key from Java keystore*):
-- scarica `pepk.jar` dalla Console;
-- esegui il comando mostrato sul keystore di SemplicePhone (quello dei secrets
-  `SIGNING_KEYSTORE_B64`) e carica il file cifrato che produce.
+## 2. Creare l'app e la chiave di firma (una volta)
 
-Così Play firma con la stessa chiave degli APK del sito. La chiave di caricamento resta la
-stessa.
+1. Console › **Crea app**: nome «SemplicePhone», lingua predefinita **Italiano**, tipo «App»,
+   «Senza costi», accetta le dichiarazioni.
+2. **Firma dell'app di Play**
+   ([guida](https://support.google.com/googleplay/android-developer/answer/9842756)): scegli di
+   usare la chiave esistente (*Use existing app signing key → Export and upload a key from Java
+   keystore*):
+   - scarica `pepk.jar` dalla Console;
+   - esegui il comando mostrato sul keystore di SemplicePhone (quello dei secrets
+     `SIGNING_KEYSTORE_B64`) e carica il file cifrato che produce.
+
+   Così Play firma con la stessa chiave degli APK del sito. La chiave di caricamento resta la
+   stessa.
 
 > Se si salta questo passo, Play genera una chiave sua. Gli utenti dovranno disinstallare
-> l'APK del sito per passare a Play, e viceversa.
+> l'APK del sito per passare a Play, e viceversa, e la registrazione per la verifica sviluppatori
+> non coprirebbe gli APK di GitHub.
 
-## 3. Scheda dello Store
+## 3. Scheda dello Store (Crescita › Presenza nello Store › Scheda principale)
 
-I testi e le immagini sono in `fastlane/metadata/android/it-IT/` (e `en-US/`):
+Testi e immagini sono pronti in 5 lingue in `fastlane/metadata/android/<lingua>/` (`it-IT`
+predefinita, poi `en-US`, `de-DE`, `fr-FR`, `es-ES`, da aggiungere con «Gestisci traduzioni»):
 
 | Campo | File |
 |---|---|
 | Nome (max 30) | `title.txt` |
 | Breve descrizione (max 80) | `short_description.txt` |
-| Descrizione completa | `full_description.txt` (la Console accetta `<b>`, `<ul>`, `<li>`) |
+| Descrizione completa (max 4000) | `full_description.txt` |
 | Icona 512×512 | `images/icon.png` |
 | Grafica in evidenza 1024×500 | `images/featureGraphic.png` |
-| Screenshot (2–8, telefono) | da fare: catture dell'app in uso, 9:16 |
+| Screenshot telefono (8) | `images/phoneScreenshots/1_home.png` … `8_pair.png` |
 
-- Categoria: **Personalizzazione**.
+- Categoria: **Personalizzazione**. Tag: launcher, accessibilità.
 - Email di contatto: obbligatoria e visibile.
-- Norme sulla privacy:
-  <https://github.com/francescosorzini-dev/SemplicePhone/blob/main/PRIVACY.md>
+- Norme sulla privacy (un solo indirizzo, quello inglese rimanda alle altre lingue):
+  <https://github.com/francescosorzini-dev/SemplicePhone/blob/main/PRIVACY.en.md>
 
 ## 4. Contenuti dell'app (Policy › Contenuti dell'app)
 
@@ -62,11 +76,18 @@ I testi e le immagini sono in `fastlane/metadata/android/it-IT/` (e `en-US/`):
 - **Target**: 18+. Non rivolta ai bambini.
 - **Annunci**: no.
 - **Accesso all'app**: tutto è accessibile senza login. Indica che le impostazioni si aprono
-  con 5 tocchi rapidi sull'orologio (o su uno spazio vuoto della Home) e che il PIN si sceglie al primo accesso.
-- **App governative / finanziarie / sanitarie**: no. I promemoria sono generici: li scrive il
-  familiare e l'app non tratta dati sanitari.
+  con 5 tocchi rapidi sull'orologio (o su uno spazio vuoto della Home) e che il PIN si sceglie al
+  primo accesso.
+- **App per la salute**
+  ([dichiarazione](https://support.google.com/googleplay/android-developer/answer/14738291),
+  [policy](https://support.google.com/googleplay/android-developer/answer/13996823)): dichiarare
+  le funzioni, senza presentarle come dispositivo medico: promemoria dei farmaci scritti dalla
+  famiglia, rilevamento delle cadute con chiamata ai familiari, scheda per i soccorsi. Nessun
+  accesso a Health Connect.
+- **App governative / finanziarie / di notizie**: no (il riquadro «Notizie» legge fonti scelte
+  dalla famiglia, non è un'app di notizie).
 
-### Sicurezza dei dati (risposte suggerite)
+### Sicurezza dei dati ([guida](https://support.google.com/googleplay/android-developer/answer/10787469))
 
 Dati inviati fuori dal telefono **solo se** un familiare attiva la gestione da remoto, verso un
 server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, facoltativi:
@@ -74,9 +95,11 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 | Tipo | Raccolto | Condiviso | Scopo | Facoltativo |
 |---|---|---|---|---|
 | Posizione › Posizione precisa (SOS e «Dov'è?» su richiesta del familiare, mai in background nell'edizione Play) | sì | no | Funzionalità dell'app | sì |
-| Info app e prestazioni › Altro (batteria, versione) | sì | no | Funzionalità dell'app | sì |
+| Audio › Registrazioni vocali (risposte vocali ai messaggi della famiglia) | sì | no | Funzionalità dell'app | sì |
+| Foto e video › Foto (foto scelte sul telefono per riquadri e promemoria, inviate al portale) | sì | no | Funzionalità dell'app | sì |
+| Info app e prestazioni › Altro (batteria, versione, permessi mancanti) | sì | no | Funzionalità dell'app | sì |
 | Attività nelle app › App installate | sì | no | Funzionalità dell'app | sì |
-| Attività nelle app › Altre azioni (esiti promemoria) | sì | no | Funzionalità dell'app | sì |
+| Attività nelle app › Altre azioni (esiti promemoria, possibile caduta, SIM cambiata, telefono non usato, conferma di lettura) | sì | no | Funzionalità dell'app | sì |
 | ID dispositivo o altri ID (ID casuale) | sì | no | Funzionalità dell'app | sì |
 | Telefono › Registro chiamate (numeri sconosciuti bloccati, solo se il blocco è attivo) | sì | no | Funzionalità dell'app | sì |
 
@@ -84,12 +107,18 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 - Richiesta di eliminazione: **sì**, si spegne la gestione da remoto o si disinstalla l'app; i
   dati si cancellano dal portale.
 - Contatti: usati solo sul telefono, **non** raccolti.
+- Movimento (accelerometro): analizzato solo sul telefono; esce solo l'avviso di caduta, già
+  incluso in «Altre azioni».
+- Ricerca a voce: la riconosce il servizio vocale del telefono, non SemplicePhone.
 - Meteo: il riquadro meteo chiede a Open-Meteo solo le coordinate del luogo scelto dal familiare, senza ID; dichiararlo non è necessario (nessun dato utente).
-- Foto di famiglia/pastiglie: scelte dal familiare, scaricate dal suo portale; restano sul telefono.
+- Foto di famiglia/pastiglie caricate dal portale, scheda per i soccorsi, calendario: arrivano
+  dal portale del familiare al telefono, non dal telefono.
 - Copie di sicurezza: restano sul telefono; l'esportazione la avvia l'utente (selettore file di sistema).
-- Calendario di famiglia: lo legge il portale del familiare, non il telefono.
 
 ### Dichiarazioni dei permessi
+
+Guida ufficiale per servizi in primo piano e notifiche a schermo intero:
+<https://support.google.com/googleplay/android-developer/answer/13392821>
 
 | Permesso | Cosa scrivere |
 |---|---|
@@ -110,15 +139,18 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 
 ## 5. Pubblicazione
 
-1. **Test › Test chiuso**: crea la traccia, carica l'AAB, aggiungi la lista dei 12+ tester e
-   invia per la revisione.
-2. Dopo 14 giorni con almeno 12 tester attivi, sotto **Dashboard** compare «Richiedi accesso
-   alla produzione». Si risponde a qualche domanda sul test e si attende l'approvazione.
-3. **Produzione**: promuovi la release del test o carica di nuovo l'AAB. Prima revisione: da
+1. **Test › Test chiuso**: crea la traccia, carica l'AAB dell'ultima release, aggiungi i tester
+   (elenco di email o un Gruppo Google) e invia per la revisione.
+2. Quando la revisione è passata, manda ai tester il **link di iscrizione** della traccia: ognuno
+   accetta e installa l'app da Play. Dal giorno in cui sono almeno 12 iscritti partono i 14 giorni.
+3. Dopo 14 giorni consecutivi, **Dashboard › Richiedi accesso alla produzione**: domande sul test
+   (come hai trovato i tester, cosa hanno segnalato), sull'app e su cosa hai cambiato. Revisione di
+   solito entro 7 giorni.
+4. **Produzione**: promuovi la release del test, scegli i Paesi e invia. Prima revisione: da
    qualche giorno a un paio di settimane.
 
 Aggiornamenti: a ogni release carica il nuovo `.aab` (il `versionCode` è già +10). Testo
-«Novità»: `changelogs/<versionCode>.txt`.
+«Novità»: `changelogs/<versionCode>.txt`, in tutte le lingue.
 
 ## Requisiti che cambiano
 

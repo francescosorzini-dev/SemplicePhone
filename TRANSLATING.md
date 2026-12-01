@@ -3,13 +3,15 @@
 *English below.*
 
 SemplicePhone è in italiano, inglese, tedesco, francese e spagnolo. Per correggere una traduzione
-o aggiungere una lingua non serve scrivere codice: bastano tre gruppi di file di testo.
+o aggiungere una lingua non serve scrivere codice: bastano alcuni file di testo.
 
 | Cosa | File | Formato |
 |---|---|---|
 | App Android | `app/src/main/res/values-<lingua>/strings.xml` (base: `values/strings.xml`, inglese) | risorse Android |
 | Portale web | `tools/remote-server/lang/<lingua>.json` (base: `en.json`) | JSON chiave → testo |
 | Schede degli store | `fastlane/metadata/android/<lingua-PAESE>/` | testo semplice |
+| Documentazione | `README.<lingua>.md`, `PRIVACY.<lingua>.md`, `tools/remote-server/README.<lingua>.md` (base: le versioni italiane senza suffisso) | Markdown |
+| Immagini degli store | `fastlane/metadata/android/<lingua-PAESE>/images/` (screenshot da [tools/screenshots](tools/screenshots/README.md), grafica in evidenza 1024×500) | PNG |
 
 Regole:
 - Lascia identici i segnaposto: `%1$s` e `%1$d` nell'app, `{0}` e `{1}` nel portale.
@@ -43,6 +45,9 @@ portale (elenco in fondo alla pagina).
 
 Copia i file della base inglese con il codice della lingua (es. `values-pt/strings.xml`,
 `lang/pt.json`, `fastlane/metadata/android/pt-PT/`), traduci i testi e apri una pull request.
+La documentazione si traduce a parte (es. `README.pt.md`, `PRIVACY.pt.md`): aggiungi la lingua
+anche nella riga dei link in cima agli altri file. Per l'informativa sulla privacy fa fede la
+versione italiana.
 
 ---
 
@@ -50,6 +55,11 @@ Copia i file della base inglese con il codice della lingua (es. `values-pt/strin
 
 SemplicePhone ships in Italian, English, German, French and Spanish. Fixing a translation or
 adding a language needs no code, only the text files listed above. English is the base language.
+
+Documentation is translated separately: `README.<lang>.md`, `PRIVACY.<lang>.md` and
+`tools/remote-server/README.<lang>.md` (the Italian files without suffix are the base; the Italian
+privacy policy is the reference text), plus store images in `fastlane/metadata/android/<lang-COUNTRY>/images/`.
+Add a new language to the links at the top of the other files too.
 
 Keep placeholders unchanged: `%1$s` and `%1$d` in the app, `{0}` and `{1}` in the portal. Portal
 keys ending in `_html` may contain `<b>`, `<code>` and `<a>`. Automated checks fail the build if a
