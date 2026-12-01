@@ -49,7 +49,8 @@ zeigt den Namen der Website: Sie verbindet sich erst nach **„Verbinden“**.
 </p>
 
 Die Seite des Links (`?pair`) ist öffentlich, enthält aber nur nicht geheime Daten (Adresse und
-öffentlicher Schlüssel): Ohne PIN verbindet sich das Handy nicht. Liest die Kamera keine QR-Codes, nimmt
+öffentlicher Schlüssel): Ohne PIN verbindet sich das Handy nicht. Nötig ist eine `https://`-Adresse: Bei `http://` zeigt das
+Portal statt des QR-Codes einen Hinweis, weil sich das Handy nur über https synchronisiert. Liest die Kamera keine QR-Codes, nimmt
 man eine QR-Scanner-App oder verbindet von Hand.
 
 ### Von Hand

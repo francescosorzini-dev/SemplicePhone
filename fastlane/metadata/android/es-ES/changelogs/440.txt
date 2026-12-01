@@ -1,0 +1,2 @@
+- Conexión con código QR: se rechazan los portales sin https (antes el teléfono parecía conectado pero nunca se actualizaba); el portal lo indica
+- Documentación y política de privacidad en 5 idiomas

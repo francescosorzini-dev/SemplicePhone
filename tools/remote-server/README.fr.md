@@ -48,7 +48,8 @@ du site : elle ne se connecte qu'après **« Connecter »**.
 </p>
 
 La page du lien (`?pair`) est publique, mais elle ne contient que des données non secrètes (adresse et
-clé publique) : sans le code PIN, le téléphone ne se connecte pas. Si l'appareil photo ne lit pas les
+clé publique) : sans le code PIN, le téléphone ne se connecte pas. Il faut une adresse `https://` : avec `http://`, le
+portail affiche un avertissement à la place du code QR, car le téléphone ne se synchronise qu'en https. Si l'appareil photo ne lit pas les
 codes QR, on utilise une appli de lecture de QR ou la connexion à la main.
 
 ### À la main

@@ -49,7 +49,8 @@ solo dopo **«Collega»**.
 </p>
 
 La pagina del link (`?pair`) è pubblica, ma contiene solo dati non segreti (indirizzo e chiave
-pubblica): senza PIN il telefono non si collega. Se la fotocamera non legge i QR, si usa un'app
+pubblica): senza PIN il telefono non si collega. Serve un indirizzo `https://`: con `http://` il
+portale mostra un avviso al posto del QR, perché il telefono si sincronizza solo in https. Se la fotocamera non legge i QR, si usa un'app
 lettore di QR oppure il collegamento a mano.
 
 ### A mano

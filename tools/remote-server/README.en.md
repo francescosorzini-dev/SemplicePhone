@@ -47,7 +47,8 @@ key already filled in, asks for the settings PIN and shows the site's name: it o
 </p>
 
 The link's page (`?pair`) is public, but it only contains non-secret data (address and public key):
-without the PIN the phone does not connect. If the camera does not read QR codes, use a QR reader app
+without the PIN the phone does not connect. An `https://` address is needed: with `http://` the portal
+shows a warning instead of the QR code, because the phone only syncs over https. If the camera does not read QR codes, use a QR reader app
 or connect by hand.
 
 ### By hand

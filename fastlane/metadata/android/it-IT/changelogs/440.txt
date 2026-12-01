@@ -1,0 +1,2 @@
+- Collegamento col QR: rifiutati i portali senza https (prima il telefono risultava collegato ma non si aggiornava); il portale lo segnala
+- Documentazione e informativa privacy in 5 lingue

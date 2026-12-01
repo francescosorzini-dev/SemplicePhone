@@ -503,7 +503,8 @@ class RemoteWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
 /**
  * Link di collegamento del portale (pagina aperta dal QR): semplicephone://pair?u=<indirizzo>&k=<chiave>.
- * Si accetta solo un indirizzo http(s) con {device} e una chiave Ed25519 valida (32 byte).
+ * Si accetta solo un indirizzo https:// con {device} e una chiave Ed25519 valida (32 byte): la
+ * sincronizzazione funziona solo in https, e un portale http risulterebbe collegato ma muto.
  */
 object PairLink {
     data class Target(val url: String, val key: String) {
@@ -517,7 +518,7 @@ object PairLink {
         }.toMap()
         val url = q["u"]?.trim() ?: return null
         val key = q["k"]?.trim() ?: return null
-        if (url.length > 500 || !(url.startsWith("https://") || url.startsWith("http://")) || "{device}" !in url) return null
+        if (url.length > 500 || !url.startsWith("https://") || "{device}" !in url) return null
         val raw = runCatching { java.util.Base64.getDecoder().decode(key) }.getOrNull() ?: return null
         if (raw.size != 32) return null
         val t = Target(url, key)

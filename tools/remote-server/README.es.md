@@ -48,7 +48,8 @@ conecta después de **«Conectar»**.
 </p>
 
 La página del enlace (`?pair`) es pública, pero solo contiene datos no secretos (dirección y clave
-pública): sin el PIN el teléfono no se conecta. Si la cámara no lee códigos QR, se usa una app lectora de
+pública): sin el PIN el teléfono no se conecta. Hace falta una dirección `https://`: con `http://` el portal
+muestra un aviso en lugar del código QR, porque el teléfono solo se sincroniza por https. Si la cámara no lee códigos QR, se usa una app lectora de
 QR o la conexión a mano.
 
 ### A mano

@@ -1,0 +1,2 @@
+- Verbindung per QR-Code: Portale ohne https werden abgelehnt (vorher wirkte das Handy verbunden, aktualisierte sich aber nie); das Portal weist darauf hin
+- Dokumentation und Datenschutzerklärung in 5 Sprachen

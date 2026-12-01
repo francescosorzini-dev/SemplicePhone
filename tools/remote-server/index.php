@@ -174,6 +174,10 @@ function mfa_verify(array &$admin, string $adminFile, string $code): bool {
     write_atomic($adminFile, json_encode($admin));
     return true;
 }
+/** La pagina è aperta in https (anche dietro un proxy che lo dichiara). */
+function is_https(): bool {
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
 function https_or_local(): bool {
     return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
 }
@@ -1098,8 +1102,12 @@ code{display:block;background:#fff;border:1px solid #d9d3c7;border-radius:12px;p
 </style></head><body>
 <h1><?= htmlspecialchars(t('pair_title')) ?></h1>
 <p><?= htmlspecialchars(t('pair_lead')) ?></p>
+<?php if (is_https()): ?>
 <a class="go" href="<?= htmlspecialchars($link) ?>"><?= htmlspecialchars(t('pair_button')) ?></a>
 <p class="hint"><?= htmlspecialchars(t('pair_after')) ?></p>
+<?php else: ?>
+<p><b><?= htmlspecialchars(t('conn_qr_https')) ?></b></p>
+<?php endif; ?>
 <details><summary class="hint"><?= htmlspecialchars(t('pair_manual')) ?></summary>
 <p class="hint"><?= htmlspecialchars(t('address')) ?></p><code><?= htmlspecialchars($u) ?></code>
 <p class="hint"><?= htmlspecialchars(t('public_key')) ?></p><code><?= htmlspecialchars($k) ?></code>
@@ -1567,8 +1575,12 @@ details summary{cursor:pointer;font-weight:600}
   <h2><?= th('connect_phone') ?></h2>
   <div class="card">
     <div class="row" style="align-items:center;gap:16px">
+      <?php if (is_https()): ?>
       <div style="flex:0 0 auto"><?= qr_svg(base_url() . '?pair', 180) ?></div>
       <div><h3 style="margin-top:0"><?= th('conn_qr') ?></h3><p class="hint"><?= th('conn_qr_hint') ?></p></div>
+      <?php else: ?>
+      <div><h3 style="margin-top:0"><?= th('conn_qr') ?></h3><div class="msg warn"><?= th('conn_qr_https') ?></div></div>
+      <?php endif; ?>
     </div>
     <h3><?= th('conn_manual') ?></h3>
     <ol class="steps">

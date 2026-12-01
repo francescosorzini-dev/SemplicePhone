@@ -1,0 +1,2 @@
+- QR pairing: portals without https are refused (before, the phone looked connected but never updated); the portal says so
+- Documentation and privacy policy in 5 languages

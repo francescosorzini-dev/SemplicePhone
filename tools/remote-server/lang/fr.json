@@ -775,5 +775,6 @@
  "pair_manual": "Connecter à la main",
  "conn_qr": "Avec le code QR",
  "conn_qr_hint": "Scannez le code avec l'appareil photo du téléphone à connecter (ou avec Google Lens), ouvrez le lien et appuyez sur « Connecter à SemplicePhone ». Le téléphone demande le code PIN des réglages et une confirmation.",
- "conn_manual": "Ou à la main"
+ "conn_manual": "Ou à la main",
+ "conn_qr_https": "La connexion par code QR ne fonctionne que si le portail est ouvert depuis une adresse https:// (connexion sécurisée) : le téléphone ne se synchronise pas avec une adresse http://. Activez HTTPS sur le site ou connectez à la main avec l'adresse https."
 }
