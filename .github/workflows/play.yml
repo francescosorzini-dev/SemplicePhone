@@ -71,12 +71,14 @@ jobs:
           done
           find "$M" -maxdepth 2 | sort
 
+      # La scheda non dipende dalla traccia, ma supply cerca comunque una release nella traccia
+      # indicata (predefinita: production, vuota finché l'app non è pubblicata).
       - name: Scheda dello Store
         if: inputs.listing
         run: |
           fastlane run supply \
             json_key:"$RUNNER_TEMP/play.json" package_name:"$PACKAGE" \
-            metadata_path:"$RUNNER_TEMP/meta" \
+            metadata_path:"$RUNNER_TEMP/meta" track:internal \
             skip_upload_apk:true skip_upload_aab:true skip_upload_changelogs:true \
             sync_image_upload:true
 
