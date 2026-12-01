@@ -3,9 +3,16 @@ name: screenshots
 # Screenshot reali dell'app (emulatore Android 14) in tutte le lingue, come artifact.
 on:
   workflow_dispatch:
-  # Anche con un push sul ramo «screenshots-run» (il dispatch parte solo dal ramo principale).
+    inputs:
+      edition:
+        description: Edizione (standard per F-Droid/GitHub, play per Google Play)
+        type: choice
+        options: [standard, play]
+        default: standard
+  # Anche con un push sul ramo «screenshots-run» (standard) o «screenshots-run-play» (play):
+  # il dispatch parte solo dal ramo principale.
   push:
-    branches: [screenshots-run]
+    branches: [screenshots-run, screenshots-run-play]
 
 permissions:
   contents: write
@@ -13,6 +20,8 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
+    env:
+      EDITION: ${{ inputs.edition || (github.ref_name == 'screenshots-run-play' && 'play' || 'standard') }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -24,8 +33,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: APK di debug (edizione standard)
-        run: ./gradlew --no-daemon assembleStandardDebug
+      - name: APK di debug
+        run: |
+          F=$([ "$EDITION" = play ] && echo Play || echo Standard)
+          ./gradlew --no-daemon assemble${F}Debug
 
       - name: KVM
         run: |
@@ -42,14 +53,16 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: tools/screenshots/capture.sh "$PWD/app/build/outputs/apk/standard/debug/app-standard-debug.apk" "$PWD/shots"
+          script: tools/screenshots/capture.sh "$PWD/app/build/outputs/apk/$EDITION/debug/app-$EDITION-debug.apk" "$PWD/shots"
 
-      # Ramo «screenshots» (sovrascritto a ogni esecuzione): le immagini si scaricano con git.
+      # Ramo «screenshots» o «screenshots-play» (sovrascritto a ogni esecuzione): le immagini si
+      # scaricano con git.
       - name: Pubblica sul ramo screenshots
         if: always()
         run: |
           cd shots
-          git init -q -b screenshots
+          B=$([ "$EDITION" = play ] && echo screenshots-play || echo screenshots)
+          git init -q -b "$B"
           git -c user.name=ci -c user.email=ci@example.com add -A
-          git -c user.name=ci -c user.email=ci@example.com commit -qm "screenshot $GITHUB_SHA" || exit 0
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "screenshot $EDITION $GITHUB_SHA" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"

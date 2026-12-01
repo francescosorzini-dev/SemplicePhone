@@ -28,7 +28,8 @@ contact() {
 contact Maria +393331234567
 contact Luca +393477654321
 # Riquadro «Chiamate perse» (una chiamata di Luca) e pulsante «Casa» sopra le altre app
-adb shell pm grant $P android.permission.READ_CALL_LOG
+# L'edizione play non ha READ_CALL_LOG: il riquadro apre il registro del telefono.
+adb shell pm grant $P android.permission.READ_CALL_LOG 2>/dev/null || true
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell content insert --uri content://call_log/calls --bind number:s:3477654321 --bind type:i:3 \
   --bind date:l:$(( ($(adb shell date +%s | tr -d '\r') - 2400) * 1000 )) --bind duration:i:0 --bind new:i:1
