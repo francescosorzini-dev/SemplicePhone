@@ -257,7 +257,7 @@ mises à jour), en silence si elle est Device Owner.
 | | Édition | État | Guide |
 |---|---|---|---|
 | **F-Droid** | complète, le même APK signé par nous (build reproductible vérifié) | en attente : F-Droid accepte les applis d'au moins 3 mois, nouvelle demande à partir de février 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play : comme la standard, mais sans envoi automatique de SMS (le SOS ouvre Messages déjà prêt) et sans accès aux notifications (ni pastilles ni tuile « Messages non lus ») | en préparation (test fermé obligatoire de 14 jours) | [`tools/play`](tools/play) |
+| **Google Play** | play : comme la standard, mais sans envoi automatique de SMS (le SOS ouvre Messages déjà prêt) et sans accès aux notifications (ni pastilles ni tuile « Messages non lus ») | en test interne ; puis test fermé obligatoire de 14 jours | [`tools/play`](tools/play) |
 
 Toutes les éditions ont le même paquet et la même clé : on passe de l'une à l'autre en installant
 par-dessus. Si l'appli vient d'un store, la mise à jour dans l'appli se désactive et c'est le store qui

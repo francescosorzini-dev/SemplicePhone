@@ -231,7 +231,7 @@ is Device Owner.
 | | Edition | Status | Guide |
 |---|---|---|---|
 | **F-Droid** | full, the same APK signed by us (verified reproducible build) | waiting: F-Droid accepts apps at least 3 months old, to be submitted again from February 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: like the standard edition, but without automatic SMS sending (SOS opens Messages ready to send) and without notification access (no badges or "Unread messages" tile) | in preparation (mandatory 14-day closed test) | [`tools/play`](tools/play) |
+| **Google Play** | play: like the standard edition, but without automatic SMS sending (SOS opens Messages ready to send) and without notification access (no badges or "Unread messages" tile) | in internal testing; then mandatory 14-day closed test | [`tools/play`](tools/play) |
 
 All editions share the package name and the signing key: you can switch from one to another by
 installing over it. If the app comes from a store, the in-app update turns off and the store updates it.

@@ -1,0 +1,37 @@
+SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln für Menschen, die ihr Smartphone selten benutzen. Ein Angehöriger richtet alles einmal ein; die ältere Person sieht nur, was sie braucht.
+
+<b>Jede Kachel ist anpassbar</b>
+<ul>
+<li>Direktanruf bei einem Kontakt, mit Foto</li>
+<li>WhatsApp-Videoanruf</li>
+<li>Eine App, eine Webseite oder eine Verknüpfung öffnen</li>
+<li>Vorgefertigte SMS</li>
+<li>Große Uhr mit Datum</li>
+<li>SOS-Taste</li>
+</ul>
+
+<b>SOS</b>: gedrückt halten, abbrechbarer Countdown, dann Anruf bei der ersten Nummer. Direkt danach öffnet eine große Taste „Nachrichten“ mit dem Standort für die Familie: nur noch auf Senden drücken.
+
+<b>Erinnerungen für Medikamente und Tätigkeiten</b>: Duschen, Einkaufen, Arzttermin, Kartenspiel — täglich, an gewählten Tagen oder an einem Datum, mit Symbol und Foto. Wecker im Vollbild auch bei gesperrtem Telefon; wiederholt sich bis zur Bestätigung.
+
+<b>Sicherere Anrufe</b>: unbekannte Nummern blockieren, automatisches Freisprechen, Sprachbestätigung vor dem Anruf, Kachel „Verpasste Anrufe“, die die Anrufliste öffnet, und Kachel „Apps suchen“, um eine App per Eingabe oder Sprache zu finden. Das Telefon sagt, wer anruft, und nimmt Familienanrufe selbst mit Freisprechen an.
+
+<b>Wetter, Fotos, Nachttisch</b>: Wetterkachel, Kachel mit Familienfotos, große Uhr beim Laden.
+
+<b>Nachrichten, Radio, ruhige Nacht</b>: Kachel „Nachrichten“, die die Nachrichten-App öffnet; Radio mit Lieblingssendern und großen Tasten. Nachts klingeln nur SOS-Nummern; abends erinnert es ans Laden. Kacheln öffnen sich auf Wunsch nur durch Halten, gegen versehentliches Tippen; hoher Kontrast oder abends dunkel.
+
+<b>Fertige Vorlagen und Album</b>: beim ersten Mal wählt man die Situation (selbstständig, nur Anrufe, Vergesslichkeit, Sehschwäche, schwerhörig, zitternde Hände). Das Album zeigt auch Fotos und Videos aus Ordnern des Telefons; die Familie kann Videonachrichten im Vollbild senden.
+
+<b>Gegen Betrug</b>: Hinweis bei Installation einer Fernsteuerungs-App (AnyDesk, TeamViewer…), teure und Auslandsanrufe gesperrt, Hinweis bei langen Anrufen mit Unbekannten. Sturzerkennung, Notfallkarte, Lampe und Lupe.
+
+<b>Nicht verloren gehen</b>: eine Schaltfläche „Start“ bleibt in anderen Apps sichtbar; ein Tipp führt zum einfachen Bildschirm zurück.
+
+<b>Schutz</b>: Einstellungen mit PIN, Klingelton stellt sich selbst wieder ein, Hinweis bei schwachem Akku.
+
+<b>Fernverwaltung (optional)</b>: Ein Angehöriger ändert die Kacheln über ein selbst gehostetes PHP-Portal (im Projekt enthalten). Die Konfigurationen sind mit Ed25519 signiert; das Portal empfängt Hinweise zu SOS, verpassten Erinnerungen und Akku, auch per Telegram oder E-Mail.
+
+Das Handy verbindet sich mit dem Portal per QR-Code (dann PIN und Bestätigung); die Anmeldung im Portal kann eine Bestätigung in zwei Schritten verwenden. Wahlweise: nur Großbuchstaben, Empfindlichkeit der Sturzerkennung, Hinweis bei ausgeschaltetem Internet. Funktioniert mit TalkBack.
+
+Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch.
+
+Keine Werbung, kein Tracking, kein Konto. Freie Software (GPL-3.0).

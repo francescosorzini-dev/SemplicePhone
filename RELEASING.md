@@ -35,20 +35,24 @@ Il workflow pubblica e verifica:
 - Stato: richiesta !55463 chiusa per la regola dei 3 mesi; si può riaprire dal 2027-02-01.
 
 ## 5. Google Play
-- [ ] Caricare `SemplicePhone-play-X.Y.Z.aab` nella traccia in uso (test chiuso o produzione).
+- [ ] Caricare `SemplicePhone-play-X.Y.Z.aab` **una volta** (test interno) e promuoverlo alle tracce
+  successive: un `versionCode` non si carica due volte.
 - [ ] Testo «Novità» da `changelogs/<versionCode>.txt`.
 - [ ] Nuovi permessi: controllare `app/src/play/AndroidManifest.xml` e, se serve, le
-  dichiarazioni nella Console (`tools/play/README.md`).
+  dichiarazioni nella Console (`tools/play/README*.md`).
 
 ## 6. Documentazione
 Tutta la documentazione è in 5 lingue (it, en, de, fr, es): ogni modifica va riportata in tutte.
-- [ ] Se è cambiato l'aspetto: rigenerare gli screenshot dell'app
+- [ ] Se è cambiato l'aspetto: rigenerare gli screenshot dell'app, edizione standard per
+  `fastlane/` ed edizione play per `tools/play/listing/`
   ([tools/screenshots](tools/screenshots/README.md)) e, se cambia il portale, quelli in `docs/images/`.
 - [ ] `README.md`, `README.en.md`, `README.de.md`, `README.fr.md`, `README.es.md` (funzioni,
   edizioni, stato degli store; milestone solo in `README.md`).
 - [ ] `PRIVACY.md` e `PRIVACY.<lingua>.md` se cambiano i dati trattati o i permessi
   (`app/src/*/AndroidManifest.xml`). Aggiornare la data in cima.
-- [ ] `tools/remote-server/README*.md` se cambia il portale; `tools/play/README.md` (sicurezza dei
+- [ ] `tools/remote-server/README*.md` se cambia il portale; `tools/play/README*.md` (sicurezza dei
   dati, dichiarazioni) se cambiano permessi o dati inviati.
-- [ ] Descrizioni degli store (`full_description.txt`, 5 lingue) se ci sono funzioni nuove.
+- [ ] Descrizioni degli store (`full_description.txt`, 5 lingue) se ci sono funzioni nuove: in
+  `fastlane/metadata/android/` (F-Droid) e in `tools/play/listing/` (Play, senza le funzioni che
+  l'edizione play non ha). Su Play i testi vanno poi incollati a mano nella Console.
 - [ ] Link all'APK: `https://github.com/francescosorzini-dev/SemplicePhone/releases/latest/download/SemplicePhone.apk`.

@@ -244,7 +244,7 @@ silencio si es Device Owner.
 | | Edición | Estado | Guía |
 |---|---|---|---|
 | **F-Droid** | completa, el mismo APK firmado por nosotros (build reproducible verificado) | en espera: F-Droid acepta apps con al menos 3 meses de vida, se vuelve a solicitar desde febrero de 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: como la estándar, pero sin envío automático de SMS (el SOS abre Mensajes ya preparado) y sin acceso a las notificaciones (sin puntos ni recuadro «Mensajes sin leer») | en preparación (prueba cerrada obligatoria de 14 días) | [`tools/play`](tools/play) |
+| **Google Play** | play: como la estándar, pero sin envío automático de SMS (el SOS abre Mensajes ya preparado) y sin acceso a las notificaciones (sin puntos ni recuadro «Mensajes sin leer») | en pruebas internas; después prueba cerrada obligatoria de 14 días | [`tools/play`](tools/play) |
 
 Todas las ediciones tienen el mismo paquete y la misma clave: se pasa de una a otra instalando encima.
 Si la app llega de una tienda, la actualización dentro de la app se desactiva y actualiza la tienda.

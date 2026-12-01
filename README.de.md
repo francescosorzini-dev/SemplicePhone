@@ -252,7 +252,7 @@ Device Owner ist.
 | | Ausgabe | Stand | Anleitung |
 |---|---|---|---|
 | **F-Droid** | Vollversion, dieselbe von uns signierte APK (geprüfter reproduzierbarer Build) | wartet: F-Droid nimmt Apps ab 3 Monaten Lebensdauer an, neuer Antrag ab Februar 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: wie die Standardausgabe, aber ohne automatisches Senden von SMS (SOS öffnet die fertige Nachricht) und ohne Zugriff auf Benachrichtigungen (keine Punkte und keine Kachel „Ungelesene Nachrichten“) | in Vorbereitung (vorgeschriebener geschlossener Test von 14 Tagen) | [`tools/play`](tools/play) |
+| **Google Play** | play: wie die Standardausgabe, aber ohne automatisches Senden von SMS (SOS öffnet die fertige Nachricht) und ohne Zugriff auf Benachrichtigungen (keine Punkte und keine Kachel „Ungelesene Nachrichten“) | im internen Test; danach vorgeschriebener geschlossener Test von 14 Tagen | [`tools/play`](tools/play) |
 
 Alle Ausgaben haben denselben Paketnamen und denselben Schlüssel: Man wechselt durch Darüberinstallieren.
 Kommt die App aus einem Store, schaltet sich das Update in der App ab und der Store aktualisiert.

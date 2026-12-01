@@ -1,0 +1,37 @@
+SemplicePhone remplace l'écran d'accueil par quelques grandes tuiles claires, pensées pour les personnes qui utilisent peu leur smartphone. Un proche configure tout une fois ; la personne âgée ne voit que ce dont elle a besoin.
+
+<b>Chaque tuile est personnalisable</b>
+<ul>
+<li>Appel direct à un contact, avec sa photo</li>
+<li>Appel vidéo WhatsApp</li>
+<li>Ouvrir une appli, un site ou un raccourci</li>
+<li>SMS prérédigé</li>
+<li>Grande horloge avec la date</li>
+<li>Bouton SOS</li>
+</ul>
+
+<b>SOS</b> : appui long, compte à rebours annulable, puis appel au premier numéro. Juste après, un grand bouton ouvre Messages avec la position prête pour la famille : il suffit d'appuyer sur Envoyer.
+
+<b>Rappels pour médicaments et activités</b> : douche, courses, rendez-vous, cartes — chaque jour, certains jours ou à une date, avec symbole et photo. Alarme plein écran même téléphone verrouillé ; elle se répète jusqu'à confirmation.
+
+<b>Appels plus sûrs</b> : blocage des numéros inconnus, haut-parleur automatique, confirmation vocale avant d'appeler, tuile « Appels manqués » qui ouvre le journal d'appels, et tuile « Rechercher une appli » pour trouver une appli en tapant ou en disant son nom. Le téléphone dit qui appelle et répond seul en haut-parleur à la famille.
+
+<b>Météo, photos, chevet</b> : tuile météo, tuile de photos de famille, grande horloge en charge.
+
+<b>Messages, radio, nuit tranquille</b> : tuile « Messages » qui ouvre l'appli de messagerie ; radio avec les stations préférées et de très gros boutons. La nuit, seuls les numéros SOS sonnent ; le soir, rappel de mettre en charge. Tuiles qui ne s'ouvrent qu'en les maintenant, contre les appuis involontaires ; contraste élevé ou sombre le soir.
+
+<b>Modèles prêts et album</b> : la première fois, on choisit la situation (autonome, appels seulement, mémoire fragile, vue faible, audition faible, mains qui tremblent). L'album montre aussi les photos et vidéos des dossiers du téléphone ; les proches peuvent envoyer des messages vidéo en plein écran.
+
+<b>Contre les arnaques</b> : alerte si une appli de contrôle à distance est installée (AnyDesk, TeamViewer…), appels surtaxés et étrangers bloqués, alerte sur les appels longs avec des inconnus. Détection de chute, fiche de secours, torche et loupe.
+
+<b>Ne pas se perdre</b> : un bouton « Accueil » reste visible dans les autres applis ; un appui ramène à l'écran simple.
+
+<b>Protection</b> : paramètres protégés par code PIN, sonnerie qui revient au volume choisi, alerte batterie faible.
+
+<b>Gestion à distance (facultative)</b> : un proche modifie les tuiles depuis un portail PHP qu'il héberge lui-même (inclus). Les configurations sont signées avec Ed25519 ; le portail reçoit les alertes SOS, rappels manqués et batterie, aussi par Telegram ou e-mail.
+
+Le téléphone se connecte au portail en scannant un code QR (puis PIN et confirmation) ; la connexion au portail peut utiliser la validation en deux étapes. Au choix : tout en majuscules, sensibilité de la détection des chutes, avis internet coupé. Compatible avec TalkBack.
+
+Langues : allemand, anglais, espagnol, français, italien.
+
+Sans publicité, sans pistage, sans compte. Logiciel libre (GPL-3.0).

@@ -13,6 +13,15 @@
    python3 tools/screenshots/frame.py /tmp/shots fastlane/metadata/android
    ```
 
+**Edizione play** (per la scheda di Google Play): scegli «play» in *Run workflow*, oppure fai un
+push sul ramo `screenshots-run-play`. Le immagini grezze finiscono sul ramo `screenshots-play`:
+
+```
+git fetch origin screenshots-play && mkdir -p /tmp/shots-play
+for f in $(git ls-tree --name-only origin/screenshots-play); do git show origin/screenshots-play:$f > /tmp/shots-play/$f; done
+python3 tools/screenshots/frame.py /tmp/shots-play tools/play/listing
+```
+
 Le didascalie stanno in `frame.py`, la configurazione dimostrativa in `demo_config.py`.
 Gli screenshot del portale nel README (`docs/images/portal-*.png`: editor, QR di collegamento,
 pagina «Accesso», pagina aperta dal QR) si fanno con il portale in locale e Playwright, in 5 lingue,

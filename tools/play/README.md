@@ -1,5 +1,7 @@
 # Pubblicare su Google Play
 
+**Italiano** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
+
 Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per quattro punti:
 - **non invia SMS da sola**: la policy di Play riserva il permesso agli SMS predefiniti. Durante
   l'SOS parte la chiamata, poi lo schermo mostra «MANDA LA POSIZIONE», che apre Messaggi già
@@ -7,15 +9,20 @@ Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne c
 - **promemoria con `SCHEDULE_EXACT_ALARM`** invece di `USE_EXACT_ALARM`, che Play riserva a
   sveglie e calendari. Da Android 14 va concesso «Sveglie e promemoria», e l'editor dei
   promemoria lo chiede;
-- **niente accesso alle notifiche e niente registro chiamate**: niente pallini dei non letti né
-  riquadro «Messaggi da leggere»; «Chiamate perse» apre il registro del telefono;
+- **niente accesso alle notifiche e niente registro chiamate**: niente pallini dei non letti,
+  niente messaggi letti ad alta voce né segnalazione dei link sospetti; il riquadro «Messaggi»
+  apre l'app dei messaggi e «Chiamate perse» apre il registro del telefono;
 - **niente aggiornamento in-app**: aggiorna Play.
 
 Stesso nome pacchetto (`app.semplicephone`) e stessa chiave delle altre edizioni: chi ha l'APK
 del sito può passare a Play e viceversa, senza perdere le impostazioni.
 
 Ogni release GitHub contiene `SemplicePhone-play-X.Y.Z.aab`, già firmato con la nostra chiave:
-è il file da caricare.
+è il file da caricare (pagina della release › *Assets*).
+
+Tutto si può fare anche dal telefono: Play Console funziona nel browser e `pepk` gira in
+[Termux](https://f-droid.org/packages/com.termux/) (`pkg install openjdk-21`,
+`termux-setup-storage`).
 
 ## 1. Account sviluppatore
 
@@ -34,39 +41,67 @@ di GitHub. Controlla nella Console che il pacchetto risulti registrato.
 ## 2. Creare l'app e la chiave di firma (una volta)
 
 1. Console › **Crea app**: nome «SemplicePhone», lingua predefinita **Italiano**, tipo «App»,
-   «Senza costi», accetta le dichiarazioni.
-2. **Firma dell'app di Play**
-   ([guida](https://support.google.com/googleplay/android-developer/answer/9842756)): scegli di
-   usare la chiave esistente (*Use existing app signing key → Export and upload a key from Java
-   keystore*):
-   - scarica `pepk.jar` dalla Console;
-   - esegui il comando mostrato sul keystore di SemplicePhone (quello dei secrets
-     `SIGNING_KEYSTORE_B64`) e carica il file cifrato che produce.
+   «Senza costi», accetta le dichiarazioni. Se viene chiesto il **nome del pacchetto**, scrivi
+   esattamente `app.semplicephone`.
 
-   Così Play firma con la stessa chiave degli APK del sito. La chiave di caricamento resta la
-   stessa.
+   > Il nome del pacchetto di un'app su Play non si cambia più: se è sbagliato (per esempio un
+   > `com.qualcosa.myapp` di prova), Play rifiuta l'AAB con «Il pacchetto … deve avere il nome …».
+   > Si elimina l'app mai pubblicata (Impostazioni › Impostazioni avanzate › Elimina app) e se ne
+   > crea una nuova.
+
+2. **Firma dell'app di Play**
+   ([guida](https://support.google.com/googleplay/android-developer/answer/9842756)), **prima di
+   caricare il primo AAB**: Test › Test interno › Crea release › firma dell'app › *Usa una chiave
+   diversa* › **Esporta e carica una chiave da un archivio chiavi Java**.
+   - Scarica `pepk.jar` e la chiave di crittografia (`encryption_public_key.pem`) dalla Console.
+   - Nella stessa cartella del keystore di SemplicePhone esegui:
+
+     ```
+     java -jar pepk.jar --keystore=SemplicePhone-release.jks --alias=semplicephone \
+       --output=semplicephone-key.zip --include-cert --rsa-aes-encryption \
+       --encryption-key-path=encryption_public_key.pem
+     ```
+
+     `pepk` chiede le due password (archivio e chiave) **dal terminale**: va lanciato a mano, non
+     da uno script che gliele passa.
+   - Carica `semplicephone-key.zip`.
+
+   Così Play firma con la stessa chiave degli APK del sito. Prima, per sicurezza, controlla che il
+   keystore sia quello giusto:
+   `keytool -list -v -keystore SemplicePhone-release.jks -alias semplicephone`.
 
 > Se si salta questo passo, Play genera una chiave sua. Gli utenti dovranno disinstallare
 > l'APK del sito per passare a Play, e viceversa, e la registrazione per la verifica sviluppatori
 > non coprirebbe gli APK di GitHub.
 
-## 3. Scheda dello Store (Crescita › Presenza nello Store › Scheda principale)
+## 3. Scheda dello Store (Crescita › Presenza nello Store › Schede dello Store › Scheda principale)
 
-Testi e immagini sono pronti in 5 lingue in `fastlane/metadata/android/<lingua>/` (`it-IT`
-predefinita, poi `en-US`, `de-DE`, `fr-FR`, `es-ES`, da aggiungere con «Gestisci traduzioni»):
+I testi per Play sono in [`listing/<lingua>/`](listing): sono quelli di F-Droid adattati
+all'edizione play (SOS con «MANDA LA POSIZIONE», «Chiamate perse» e «Messaggi» che aprono le app
+del telefono, niente link sospetti segnalati). Lingua predefinita `it-IT`; poi `en-US`, `de-DE`,
+`fr-FR`, `es-ES` con «Gestisci traduzioni».
 
 | Campo | File |
 |---|---|
-| Nome (max 30) | `title.txt` |
-| Breve descrizione (max 80) | `short_description.txt` |
-| Descrizione completa (max 4000) | `full_description.txt` |
-| Icona 512×512 | `images/icon.png` |
-| Grafica in evidenza 1024×500 | `images/featureGraphic.png` |
-| Screenshot telefono (8) | `images/phoneScreenshots/1_home.png` … `8_pair.png` |
+| Nome (max 30) | `listing/<lingua>/title.txt` |
+| Breve descrizione (max 80) | `listing/<lingua>/short_description.txt` |
+| Descrizione completa (max 4000) | `listing/<lingua>/full_description.txt` |
+| Icona 512×512 | `fastlane/metadata/android/<lingua>/images/icon.png` |
+| Grafica in evidenza 1024×500 | `fastlane/metadata/android/<lingua>/images/featureGraphic.png` |
+| Screenshot telefono (8) | `listing/<lingua>/images/phoneScreenshots/1_home.png` … `8_pair.png` |
 
-- Categoria: **Personalizzazione**. Tag: launcher, accessibilità.
-- Email di contatto: obbligatoria e visibile.
-- Norme sulla privacy (un solo indirizzo, quello inglese rimanda alle altre lingue):
+Dal telefono si scaricano dagli indirizzi `raw.githubusercontent.com`, per esempio
+<https://raw.githubusercontent.com/francescosorzini-dev/SemplicePhone/main/tools/play/listing/it-IT/full_description.txt>.
+Le descrizioni usano `<b>`, `<ul>`, `<li>`, che Play accetta.
+
+Gli screenshot di Play sono fatti con l'edizione play (workflow **screenshots** con edizione
+«play», vedi [tools/screenshots](../screenshots/README.md)). Quelli in `fastlane/` sono
+dell'edizione standard: mostrano l'elenco delle chiamate perse e l'SMS automatico dell'SOS, che
+su Play non ci sono.
+
+- **Impostazioni dello Store**: categoria **Personalizzazione**, tag launcher e accessibilità,
+  email di contatto (obbligatoria e visibile).
+- **Norme sulla privacy** (un solo indirizzo, quello inglese rimanda alle altre lingue):
   <https://github.com/francescosorzini-dev/SemplicePhone/blob/main/PRIVACY.en.md>
 
 ## 4. Contenuti dell'app (Policy › Contenuti dell'app)
@@ -110,10 +145,12 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 - Movimento (accelerometro): analizzato solo sul telefono; esce solo l'avviso di caduta, già
   incluso in «Altre azioni».
 - Ricerca a voce: la riconosce il servizio vocale del telefono, non SemplicePhone.
-- Meteo: il riquadro meteo chiede a Open-Meteo solo le coordinate del luogo scelto dal familiare, senza ID; dichiararlo non è necessario (nessun dato utente).
+- Meteo: il riquadro meteo chiede a Open-Meteo solo le coordinate del luogo scelto dal familiare,
+  senza ID; dichiararlo non è necessario (nessun dato utente).
 - Foto di famiglia/pastiglie caricate dal portale, scheda per i soccorsi, calendario: arrivano
   dal portale del familiare al telefono, non dal telefono.
-- Copie di sicurezza: restano sul telefono; l'esportazione la avvia l'utente (selettore file di sistema).
+- Copie di sicurezza: restano sul telefono; l'esportazione la avvia l'utente (selettore file di
+  sistema).
 
 ### Dichiarazioni dei permessi
 
@@ -139,18 +176,33 @@ Guida ufficiale per servizi in primo piano e notifiche a schermo intero:
 
 ## 5. Pubblicazione
 
-1. **Test › Test chiuso**: crea la traccia, carica l'AAB dell'ultima release, aggiungi i tester
-   (elenco di email o un Gruppo Google) e invia per la revisione.
-2. Quando la revisione è passata, manda ai tester il **link di iscrizione** della traccia: ognuno
+1. **Test › Test interno** (fino a 100 tester, nessuna revisione lunga): crea la release,
+   carica l'AAB, nome release = versione (es. `0.20.1`), note di rilascio, **Salva e pubblica**.
+   Nella scheda **Tester** aggiungi un elenco di email e copia il **link per partecipare**: chi
+   lo apre accetta e installa da Play. Se il telefono ha già l'APK di GitHub, Play lo aggiorna
+   senza disinstallare (stessa chiave).
+2. **Test › Test chiuso**: crea la traccia, aggiungi i tester (elenco di email o un Gruppo
+   Google) e invia per la revisione. L'AAB non va ricaricato: nella release premi **Aggiungi
+   dalla raccolta** e scegli quello già caricato, oppure **promuovi** la release del test interno.
+3. Quando la revisione è passata, manda ai tester il **link di iscrizione** della traccia: ognuno
    accetta e installa l'app da Play. Dal giorno in cui sono almeno 12 iscritti partono i 14 giorni.
-3. Dopo 14 giorni consecutivi, **Dashboard › Richiedi accesso alla produzione**: domande sul test
+4. Dopo 14 giorni consecutivi, **Dashboard › Richiedi accesso alla produzione**: domande sul test
    (come hai trovato i tester, cosa hanno segnalato), sull'app e su cosa hai cambiato. Revisione di
    solito entro 7 giorni.
-4. **Produzione**: promuovi la release del test, scegli i Paesi e invia. Prima revisione: da
+5. **Produzione**: promuovi la release del test, scegli i Paesi e invia. Prima revisione: da
    qualche giorno a un paio di settimane.
 
-Aggiornamenti: a ogni release carica il nuovo `.aab` (il `versionCode` è già +10). Testo
-«Novità»: `changelogs/<versionCode>.txt`, in tutte le lingue.
+Messaggi che si possono incontrare:
+- **«Il codice di versione N è già stato utilizzato»**: ogni `versionCode` si carica una sola
+  volta per app, in qualunque traccia. Per usarlo in un'altra traccia: *Aggiungi dalla raccolta*
+  o promozione.
+- **«Questo App Bundle contiene codice nativo e non hai caricato simboli di debug»**: solo un
+  avviso (il codice nativo è delle librerie). Si pubblica lo stesso; i report degli arresti
+  anomali nelle librerie sono meno leggibili.
+
+Aggiornamenti: a ogni release carica il nuovo `.aab` una volta (il `versionCode` è già +10) e
+promuovilo da una traccia all'altra. Testo «Novità»: `changelogs/<versionCode>.txt`, in tutte le
+lingue.
 
 ## Requisiti che cambiano
 
