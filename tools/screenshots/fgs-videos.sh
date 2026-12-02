@@ -62,13 +62,12 @@ radio_button() {  # apre il riquadro Radio (a volte il primo tocco va perso) e p
   done
   dbg radio_screen; return 1
 }
-radio_button '^PLAY$'; sleep 10
-adb shell input keyevent POWER; sleep 4            # schermo spento: la radio continua
-adb shell input keyevent WAKEUP; sleep 2
-adb shell wm dismiss-keyguard || true; sleep 2
-shade 6                                             # notifica di riproduzione
-# Allo schermo spento il launcher torna alla Home (la radio continua): si riapre il riquadro.
-radio_button '^STOP$'; sleep 3
+radio_button '^PLAY$'; sleep 8
+shade 5                                             # notifica di riproduzione
+home; sleep 6                                       # fuori dalla schermata la radio continua
+shade 5
+# Si riapre il riquadro e si ferma (se lo stream di prova è caduto non c'è STOP: si prosegue).
+radio_button '^STOP$' || true; sleep 3
 home
 rec_stop radio
 
