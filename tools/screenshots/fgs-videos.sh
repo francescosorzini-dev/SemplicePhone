@@ -54,16 +54,21 @@ adb shell dumpsys activity services $P | grep -E "FallDetector|RadioService" || 
 
 # ---------------------------------------------------------------- Radio
 rec_start radio
-python3 tap.py Radio; sleep 4
-dbg radio_screen
-python3 tap.py --regex '^(PLAY|STOP)$'; sleep 10
+radio_button() {  # apre il riquadro Radio (a volte il primo tocco va perso) e preme il pulsante
+  for k in 1 2 3; do
+    python3 tap.py Radio; sleep 3
+    python3 tap.py --regex "$1" && return 0
+    adb shell input keyevent BACK; home; sleep 2
+  done
+  dbg radio_screen; return 1
+}
+radio_button '^PLAY$'; sleep 10
 adb shell input keyevent POWER; sleep 4            # schermo spento: la radio continua
 adb shell input keyevent WAKEUP; sleep 2
 adb shell wm dismiss-keyguard || true; sleep 2
 shade 6                                             # notifica di riproduzione
 # Allo schermo spento il launcher torna alla Home (la radio continua): si riapre il riquadro.
-python3 tap.py Radio; sleep 3
-python3 tap.py STOP; sleep 3
+radio_button '^STOP$'; sleep 3
 home
 rec_stop radio
 
