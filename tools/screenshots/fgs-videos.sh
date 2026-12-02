@@ -40,6 +40,9 @@ EOF
 adb push /tmp/c.json /data/local/tmp/c.json >/dev/null
 adb shell am force-stop $P
 adb shell "run-as $P sh -c 'mkdir -p files && cp /data/local/tmp/c.json files/config.json'"
+# In caso di errore salva l'albero di uiautomator e lo schermo per capire cosa c'era.
+dbg() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/debug_$1.xml" || true; adb exec-out screencap -p > "$OUT/debug_$1.png" || true; }
+trap 'dbg error' ERR
 home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
 shade() { adb shell cmd statusbar expand-notifications; sleep "${1:-4}"; adb shell cmd statusbar collapse; }
 # Registrazione dello schermo (massimo 180 s); si ferma con SIGINT e si scarica.
@@ -51,8 +54,9 @@ adb shell dumpsys activity services $P | grep -E "FallDetector|RadioService" || 
 
 # ---------------------------------------------------------------- Radio
 rec_start radio
-python3 tap.py Radio; sleep 3
-python3 tap.py PLAY; sleep 10
+python3 tap.py Radio; sleep 4
+dbg radio_screen
+python3 tap.py --regex '^(PLAY|STOP)$'; sleep 10
 adb shell input keyevent POWER; sleep 4            # schermo spento: la radio continua
 adb shell input keyevent WAKEUP; sleep 2
 adb shell wm dismiss-keyguard || true; sleep 2
