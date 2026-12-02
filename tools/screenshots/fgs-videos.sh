@@ -61,6 +61,8 @@ adb shell input keyevent POWER; sleep 4            # schermo spento: la radio co
 adb shell input keyevent WAKEUP; sleep 2
 adb shell wm dismiss-keyguard || true; sleep 2
 shade 6                                             # notifica di riproduzione
+# Allo schermo spento il launcher torna alla Home (la radio continua): si riapre il riquadro.
+python3 tap.py Radio; sleep 3
 python3 tap.py STOP; sleep 3
 home
 rec_stop radio
