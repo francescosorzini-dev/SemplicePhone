@@ -135,6 +135,7 @@ angeben:
 | Typ | Erhoben | Geteilt | Zweck | Freiwillig |
 |---|---|---|---|---|
 | Standort › Genauer Standort (SOS und „Wo ist es?“ auf Wunsch des Angehörigen, in der Play-Ausgabe nie im Hintergrund) | ja | nein | App-Funktionen | ja |
+| Gesundheit und Fitness › Gesundheitsinformationen (Ergebnisse der Medikamentenerinnerungen, möglicher Sturz) | ja | nein | App-Funktionen | ja |
 | Audio › Sprachaufnahmen (Sprachantworten auf Nachrichten der Familie) | ja | nein | App-Funktionen | ja |
 | Fotos und Videos › Fotos (auf dem Handy gewählte Fotos für Kacheln und Erinnerungen, an das Portal gesendet) | ja | nein | App-Funktionen | ja |
 | App-Informationen und -Leistung › Sonstiges (Akku, Version, fehlende Berechtigungen) | ja | nein | App-Funktionen | ja |
@@ -158,6 +159,10 @@ angeben:
   Systems).
 
 ### Erklärungen zu Berechtigungen
+
+Die Videos für die Dienste im Vordergrund liegen in [`videos/`](videos) (`fgs-radio.mp4`,
+`fgs-fall.mp4`, Play-Ausgabe auf Englisch): als „Nicht gelistet“ auf YouTube hochladen und den Link
+einfügen. Neu erstellt werden sie mit dem Workflow **fgs-videos** (`tools/screenshots/fgs-videos.sh`).
 
 Offizielle Anleitung für Dienste im Vordergrund und Vollbildbenachrichtigungen:
 <https://support.google.com/googleplay/android-developer/answer/13392821>
@@ -230,8 +235,10 @@ Einrichtung, einmalig (besser am Computer):
    per E-Mail oder Chat verschicken.
 5. Play Console › **Nutzer und Berechtigungen** › **Neue Nutzer einladen**: die Adresse aus Schritt
    3; unter **App-Berechtigungen** SemplicePhone mit „In Test-Tracks veröffentlichen“, „Präsenz im
-   Store verwalten“ und, wenn nötig, „In Produktion veröffentlichen“ hinzufügen. **Nutzer
-   einladen**.
+   Store verwalten“, „App-Entwürfe bearbeiten und löschen“ und „In Produktion veröffentlichen…“
+   hinzufügen. **Nutzer einladen**. Ohne die Berechtigung für App-Entwürfe scheitert das Speichern
+   des Eintrags, solange die App nicht in Produktion ist, mit „The caller does not have
+   permission“.
 6. GitHub › Repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
    secret**: Name `PLAY_SERVICE_ACCOUNT_JSON`, Wert = der gesamte Inhalt der `.json`-Datei. Danach
    die Datei vom Computer löschen (oder geschützt aufbewahren).

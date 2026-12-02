@@ -129,6 +129,7 @@ server (not the developer's). To be safe, declare it as collected, optional:
 | Type | Collected | Shared | Purpose | Optional |
 |---|---|---|---|---|
 | Location › Precise location (SOS and "Where is it?" at the family's request, never in the background in the Play edition) | yes | no | App functionality | yes |
+| Health and fitness › Health info (medicine reminder outcomes, possible fall) | yes | no | App functionality | yes |
 | Audio › Voice recordings (voice replies to the family's messages) | yes | no | App functionality | yes |
 | Photos and videos › Photos (photos chosen on the phone for tiles and reminders, sent to the portal) | yes | no | App functionality | yes |
 | App info and performance › Other (battery, version, missing permissions) | yes | no | App functionality | yes |
@@ -151,6 +152,10 @@ server (not the developer's). To be safe, declare it as collected, optional:
 - Backups: they stay on the phone; the user starts the export (system file picker).
 
 ### Permission declarations
+
+The foreground service videos are in [`videos/`](videos) (`fgs-radio.mp4`, `fgs-fall.mp4`, play
+edition in English): upload them to YouTube as "Unlisted" and paste the link. They are recreated
+with the **fgs-videos** workflow (`tools/screenshots/fgs-videos.sh`).
 
 Official guide for foreground services and full-screen notifications:
 <https://support.google.com/googleplay/android-developer/answer/13392821>
@@ -219,8 +224,10 @@ Setup, once (better from a computer):
 4. Open the service account › **Keys** › **Add key** › **Create new key** › JSON: a `.json` file
    is downloaded. It is a credential: do not send it by email or chat.
 5. Play Console › **Users and permissions** › **Invite new users**: the address from step 3; under
-   **App permissions** add SemplicePhone with "Release to testing tracks", "Manage store presence"
-   and, when needed, "Release to production". **Invite user**.
+   **App permissions** add SemplicePhone with "Release apps to testing tracks", "Manage store presence",
+   "Edit and delete draft apps" and "Release to production…". **Invite user**. Without the draft
+   apps permission, until the app is in production, saving the listing fails with "The caller does
+   not have permission".
 6. GitHub › repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
    secret**: name `PLAY_SERVICE_ACCOUNT_JSON`, value = the whole content of the `.json` file. Then
    delete the file from the computer (or keep it somewhere protected).

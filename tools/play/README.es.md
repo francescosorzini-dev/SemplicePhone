@@ -131,6 +131,7 @@ servidor (no el del desarrollador). Por prudencia, declararlos como recogidos, o
 | Tipo | Recogido | Compartido | Finalidad | Opcional |
 |---|---|---|---|---|
 | Ubicación › Ubicación precisa (SOS y «¿Dónde está?» a petición del familiar, nunca en segundo plano en la edición Play) | sí | no | Funciones de la aplicación | sí |
+| Salud y actividad física › Información de salud (resultados de los recordatorios de medicamentos, posible caída) | sí | no | Funciones de la aplicación | sí |
 | Audio › Grabaciones de voz (respuestas de voz a los mensajes de la familia) | sí | no | Funciones de la aplicación | sí |
 | Fotos y vídeos › Fotos (fotos elegidas en el teléfono para mosaicos y recordatorios, enviadas al portal) | sí | no | Funciones de la aplicación | sí |
 | Información y rendimiento de la aplicación › Otros (batería, versión, permisos que faltan) | sí | no | Funciones de la aplicación | sí |
@@ -154,6 +155,10 @@ servidor (no el del desarrollador). Por prudencia, declararlos como recogidos, o
   archivos del sistema).
 
 ### Declaraciones de permisos
+
+Los vídeos de los servicios en primer plano están en [`videos/`](videos) (`fgs-radio.mp4`,
+`fgs-fall.mp4`, edición play en inglés): se suben a YouTube como «No listado» y se pega el enlace.
+Se rehacen con el workflow **fgs-videos** (`tools/screenshots/fgs-videos.sh`).
 
 Guía oficial para servicios en primer plano y notificaciones a pantalla completa:
 <https://support.google.com/googleplay/android-developer/answer/13392821>
@@ -224,8 +229,9 @@ Configuración, una vez (mejor desde un ordenador):
    descarga un archivo `.json`. Es una credencial: no la envíes por correo ni por chat.
 5. Play Console › **Usuarios y permisos** › **Invitar a nuevos usuarios**: la dirección del paso 3;
    en **Permisos de la aplicación** añade SemplicePhone con «Publicar en canales de prueba»,
-   «Gestionar la presencia en Play Store» y, cuando haga falta, «Publicar en producción».
-   **Invitar a usuario**.
+   «Gestionar la presencia en Play Store», «Editar y eliminar aplicaciones en borrador» y «Publicar
+   en producción…». **Invitar a usuario**. Sin el permiso sobre los borradores, mientras la app no
+   está en producción, guardar la ficha falla con «The caller does not have permission».
 6. GitHub › repositorio › **Settings** › **Secrets and variables** › **Actions** › **New repository
    secret**: nombre `PLAY_SERVICE_ACCOUNT_JSON`, valor = todo el contenido del archivo `.json`.
    Después borra el archivo del ordenador (o guárdalo en un lugar protegido).

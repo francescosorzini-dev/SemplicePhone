@@ -136,6 +136,7 @@ facultatives :
 | Type | Collecté | Partagé | Finalité | Facultatif |
 |---|---|---|---|---|
 | Position › Position exacte (SOS et « Où est-il ? » à la demande du proche, jamais en arrière-plan dans l'édition Play) | oui | non | Fonctionnalités de l'application | oui |
+| Santé et remise en forme › Informations de santé (résultats des rappels de médicaments, chute possible) | oui | non | Fonctionnalités de l'application | oui |
 | Audio › Enregistrements vocaux (réponses vocales aux messages de la famille) | oui | non | Fonctionnalités de l'application | oui |
 | Photos et vidéos › Photos (photos choisies sur le téléphone pour les tuiles et les rappels, envoyées au portail) | oui | non | Fonctionnalités de l'application | oui |
 | Infos et performances de l'appli › Autre (batterie, version, autorisations manquantes) | oui | non | Fonctionnalités de l'application | oui |
@@ -159,6 +160,10 @@ facultatives :
   fichiers du système).
 
 ### Déclarations des autorisations
+
+Les vidéos des services de premier plan sont dans [`videos/`](videos) (`fgs-radio.mp4`,
+`fgs-fall.mp4`, édition play en anglais) : envoyez-les sur YouTube en « Non répertoriée » et collez
+le lien. On les refait avec le workflow **fgs-videos** (`tools/screenshots/fgs-videos.sh`).
 
 Guide officiel pour les services de premier plan et les notifications plein écran :
 <https://support.google.com/googleplay/android-developer/answer/13392821>
@@ -231,8 +236,10 @@ Configuration, une fois (de préférence depuis un ordinateur) :
    fichier `.json` est téléchargé. C'est un identifiant : ne l'envoyez ni par e-mail ni en chat.
 5. Play Console › **Utilisateurs et autorisations** › **Inviter de nouveaux utilisateurs** :
    l'adresse de l'étape 3 ; dans **Autorisations des applications**, ajoutez SemplicePhone avec
-   « Publier dans les canaux de test », « Gérer la présence sur le Store » et, le moment venu,
-   « Publier en production ». **Inviter l'utilisateur**.
+   « Publier dans les canaux de test », « Gérer la présence sur le Store », « Modifier et supprimer
+   les applications en brouillon » et « Publier en production… ». **Inviter l'utilisateur**. Sans
+   l'autorisation sur les brouillons, tant que l'appli n'est pas en production, l'enregistrement de
+   la fiche échoue avec « The caller does not have permission ».
 6. GitHub › dépôt › **Settings** › **Secrets and variables** › **Actions** › **New repository
    secret** : nom `PLAY_SERVICE_ACCOUNT_JSON`, valeur = tout le contenu du fichier `.json`. Puis
    supprimez le fichier de l'ordinateur (ou gardez-le dans un endroit protégé).

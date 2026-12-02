@@ -130,6 +130,7 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 | Tipo | Raccolto | Condiviso | Scopo | Facoltativo |
 |---|---|---|---|---|
 | Posizione › Posizione precisa (SOS e «Dov'è?» su richiesta del familiare, mai in background nell'edizione Play) | sì | no | Funzionalità dell'app | sì |
+| Salute e attività fisica › Informazioni sanitarie (esiti dei promemoria dei farmaci, possibile caduta) | sì | no | Funzionalità dell'app | sì |
 | Audio › Registrazioni vocali (risposte vocali ai messaggi della famiglia) | sì | no | Funzionalità dell'app | sì |
 | Foto e video › Foto (foto scelte sul telefono per riquadri e promemoria, inviate al portale) | sì | no | Funzionalità dell'app | sì |
 | Info app e prestazioni › Altro (batteria, versione, permessi mancanti) | sì | no | Funzionalità dell'app | sì |
@@ -153,6 +154,10 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
   sistema).
 
 ### Dichiarazioni dei permessi
+
+I video per i servizi in primo piano sono in [`videos/`](videos) (`fgs-radio.mp4`, `fgs-fall.mp4`,
+edizione play in inglese): si caricano su YouTube come «Non in elenco» e si incolla il link. Si
+rifanno con il workflow **fgs-videos** (`tools/screenshots/fgs-videos.sh`).
 
 Guida ufficiale per servizi in primo piano e notifiche a schermo intero:
 <https://support.google.com/googleplay/android-developer/answer/13392821>
@@ -222,8 +227,10 @@ Configurazione, una volta (meglio da PC):
 4. Apri l'account di servizio › **Chiavi** › **Aggiungi chiave** › **Crea nuova chiave** › JSON:
    si scarica un file `.json`. È una credenziale: non inviarla per email o in chat.
 5. Play Console › **Utenti e autorizzazioni** › **Invita nuovi utenti**: l'indirizzo del punto 3;
-   in **Autorizzazioni app** aggiungi SemplicePhone con «Rilascia nei canali di test», «Gestisci
-   la presenza nello Store» e, quando servirà, «Rilascia in produzione». **Invita utente**.
+   in **Autorizzazioni app** aggiungi SemplicePhone con «Rilascio di app per i canali di test»,
+   «Gestione della presenza nello Store», «Modifica ed eliminazione di app bozza» e «Rilascio per
+   il canale di produzione…». **Invita utente**. Senza il permesso sulle app bozza, finché l'app non
+   è in produzione, il salvataggio della scheda fallisce con «The caller does not have permission».
 6. GitHub › repository › **Settings** › **Secrets and variables** › **Actions** › **New repository
    secret**: nome `PLAY_SERVICE_ACCOUNT_JSON`, valore = tutto il contenuto del file `.json`. Poi
    cancella il file dal computer (o conservalo in un posto protetto).
