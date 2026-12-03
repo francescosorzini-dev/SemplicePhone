@@ -1,0 +1,5 @@
+- Chiamate perse ovunque, anche su Google Play: elenco costruito dal «Filtro chiamate»
+- Pallini e messaggi letti ad alta voce anche su Google Play
+- Se l'app si chiude per un errore o il risparmio batteria la frena, la famiglia lo vede nel portale
+- Portale: percorso del primo telefono e foglio da stampare
+- Edizione «completa» ora «Avanzata», solo su GitHub

@@ -1,0 +1,5 @@
+- Appels manqués partout, Google Play compris : liste construite avec le « Filtrage des appels »
+- Pastilles et messages lus à voix haute aussi sur Google Play
+- Si l'appli se ferme sur une erreur ou si l'économie de batterie la freine, la famille le voit dans le portail
+- Portail : parcours du premier téléphone et feuille à imprimer
+- L'édition complète devient « Avancée », seulement sur GitHub

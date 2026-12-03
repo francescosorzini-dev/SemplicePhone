@@ -1,0 +1,5 @@
+- Verpasste Anrufe überall, auch bei Google Play: Liste über die „Anrufprüfung“
+- Punkte für Ungelesenes und Vorlesen auch bei Google Play
+- Beendet ein Fehler die App oder bremst das Energiesparen sie, sieht die Familie es im Portal
+- Portal: Weg für das erste Telefon und Blatt zum Ausdrucken
+- Vollversion heißt jetzt „Erweitert“, nur auf GitHub

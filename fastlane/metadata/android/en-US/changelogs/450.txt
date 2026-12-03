@@ -1,0 +1,5 @@
+- Missed calls everywhere, Google Play too: list built from "Call screening"
+- Unread badges and messages read aloud on Google Play too
+- If the app closes because of an error or battery saving slows it down, the family sees it in the portal
+- Portal: first-phone path and printable sheet
+- "Full" edition renamed "Advanced", GitHub only

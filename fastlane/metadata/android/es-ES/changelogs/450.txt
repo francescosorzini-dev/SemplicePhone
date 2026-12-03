@@ -1,0 +1,5 @@
+- Llamadas perdidas en todas partes, también en Google Play: lista con el «Filtro de llamadas»
+- Puntos de no leídos y lectura en voz alta también en Google Play
+- Si la app se cierra por un error o el ahorro de batería la frena, la familia lo ve en el portal
+- Portal: recorrido del primer teléfono y hoja para imprimir
+- La edición completa pasa a llamarse «Avanzada», solo en GitHub
