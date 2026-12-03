@@ -260,7 +260,7 @@
     <string name="missed_yesterday">yesterday %1$s</string>
     <string name="missed_times">%1$d times</string>
     <string name="tile_missed_hint">Shows who called in the last 3 days and has not been called back yet. Tap a name to call back; after the call the name disappears by itself.</string>
-    <string name="tile_missed_hint_play">In this edition the tile opens the phone\'s call log.</string>
+    <string name="tile_missed_hint_play">Shows who called in the last 3 days and has not been called back yet. Tap a name to call back. SemplicePhone must be the call screening app (asked when you save); it covers calls received from then on. Without it, the tile opens the phone\'s call log.</string>
     <string name="perm_missed_calls">show missed calls in the tile</string>
     <string name="perm_missed_contacts">show the names of who called</string>
     <string name="perm_block_contacts">recognise contacts in the call filter</string>
@@ -321,7 +321,7 @@
     <string name="messages_spoken_count">Messages to read: %1$d</string>
     <string name="messages_spoken_one">%1$s, on %2$s: %3$s</string>
     <string name="tile_messages_hint">Shows messages received and not read yet (SMS, WhatsApp, Telegram…): one tap opens that conversation, a long press reads it aloud. Notification access is needed.</string>
-    <string name="tile_messages_hint_basic">In the Google Play version the tile opens the Messages app. The list of messages to read is in the Standard and Full editions.</string>
+    <string name="tile_messages_hint_basic">In this version the tile opens the Messages app.</string>
     <string name="tile_own_photo">Family member photo (optional)</string>
     <string name="prot_no_lock">No lock screen</string>
     <string name="prot_no_lock_detail">Turning the screen on goes straight to Home. Works only if the phone has no PIN, pattern or password.</string>
@@ -635,9 +635,9 @@
     <string name="phone_badges_detail">Shows how many missed calls and unread messages there are on app tiles (Phone, Messages, WhatsApp…).</string>
     <string name="phone_sms_command">\"%1$s\" SMS command</string>
     <string name="phone_sms_command_detail">A family member among the SOS numbers can send the SMS \"%1$s\" to apply a configuration published on the portal right away.</string>
-    <string name="phone_full_only">Full edition only</string>
-    <string name="phone_full_only_play">Unread message badges, the \"%1$s\" SMS command and automatic SMS are not in the Google Play version. They are in the full edition (F-Droid or project website).</string>
-    <string name="phone_full_only_standard">The \"%1$s\" SMS command and automatic updates need permissions that Android blocks for apps downloaded from the browser. They are in the full edition, installed with ADB (see the guide on the project website).</string>
+    <string name="phone_full_only">Advanced edition only</string>
+    <string name="phone_full_only_play">The \"%1$s\" SMS command and automatic SMS are not in the Google Play version. They are in SemplicePhone Advanced (project website, installed with ADB).</string>
+    <string name="phone_full_only_standard">The \"%1$s\" SMS command and automatic updates need permissions that Android blocks for apps downloaded from the browser. They are in SemplicePhone Advanced, installed with ADB (see the guide on the project website).</string>
     <string name="sms_keyword">#UPDATE</string>
     <string name="sos_editor_sms">The first number is called. Everyone receives an SMS with the location.</string>
     <string name="sos_editor_compose">The first number is called. Then the screen shows \"SEND LOCATION\", which opens Messages ready for all numbers.</string>
@@ -699,4 +699,7 @@
         <item quantity="one">SMS sent to %1$d person</item>
         <item quantity="other">SMS sent to %1$d people</item>
     </plurals>
+    <string name="missed_open_log">Tap to open the call log</string>
+    <string name="special_screening">Call screening</string>
+    <string name="special_screening_why">Needed for the list of missed calls: choose SemplicePhone as the call screening app. Calls work as usual; SemplicePhone only notes who called.</string>
 </resources>

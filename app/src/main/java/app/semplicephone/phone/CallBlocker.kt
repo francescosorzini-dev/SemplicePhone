@@ -47,6 +47,7 @@ class CallBlocker : CallScreeningService() {
                     .setSkipCallLog(false)
                     .build(),
             )
+            app.semplicephone.data.CallJournal.blocked(applicationContext, number)
             val who: Any = if (number.isBlank()) app.semplicephone.remote.Res("call_hidden_number", R.string.call_hidden_number) else number
             RemoteEvents.enqueue(this, "call_blocked", app.semplicephone.remote.Res("call_blocked_event", R.string.call_blocked_event), who, extra = mapOf("number" to number))
             return
@@ -55,6 +56,8 @@ class CallBlocker : CallScreeningService() {
         val silence = incoming && NightQuiet.silence(cfg, number, java.time.LocalTime.now())
         respondToCall(details, CallResponse.Builder().setSilenceCall(silence).build())
         if (incoming && !silence) IncomingCall.onRinging(applicationContext, cfg, number)
+        // Elenco delle chiamate perse senza il registro di sistema: si segue lo squillo.
+        if (incoming) app.semplicephone.data.CallJournal.ringing(applicationContext, number)
         if (incoming) LongCall.started(applicationContext, cfg, number)
     }
 

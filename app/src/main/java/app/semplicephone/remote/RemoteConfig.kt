@@ -302,10 +302,10 @@ class RemoteClient(private val context: Context) {
         val cfg = app.semplicephone.data.ConfigRepository.readCurrent(context)
         val out = JSONObject()
         if (cfg.phone.homeButton) out.put("overlay", android.provider.Settings.canDrawOverlays(context))
-        if (app.semplicephone.data.MissedCalls.supported() &&
-            cfg.pages.any { p -> p.tiles.any { it.type == app.semplicephone.model.TileType.MISSED_CALLS } }
-        ) out.put("callLog", app.semplicephone.data.MissedCalls.canRead(context))
-        if (cfg.phone.blockUnknown || cfg.phone.autoAnswer || cfg.phone.announceCaller || cfg.phone.nightQuiet) {
+        val missedTile = cfg.pages.any { p -> p.tiles.any { it.type == app.semplicephone.model.TileType.MISSED_CALLS } }
+        // Chiamate perse: registro di sistema (Avanzata) o filtro chiamate (le altre edizioni).
+        if (missedTile) out.put("callLog", app.semplicephone.data.MissedCalls.canRead(context))
+        if (missedTile || cfg.phone.blockUnknown || cfg.phone.autoAnswer || cfg.phone.announceCaller || cfg.phone.nightQuiet) {
             val roles = context.getSystemService(android.app.role.RoleManager::class.java)
             out.put("screening", runCatching { roles.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_SCREENING) }.getOrDefault(false))
             out.put("contacts", app.semplicephone.launch.Permissions.granted(context, android.Manifest.permission.READ_CONTACTS))

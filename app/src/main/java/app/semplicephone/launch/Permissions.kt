@@ -34,8 +34,9 @@ object Permissions {
         if (tiles.any { it.type == TileType.WA_VIDEO || it.type == TileType.TG_VIDEO || it.icon.kind == IconKind.PHOTO ||
                 ((it.type == TileType.CALL || it.type == TileType.SMS) && it.icon.kind == IconKind.AUTO) }
         ) out[Manifest.permission.READ_CONTACTS] = s(R.string.perm_contacts)
-        if (tiles.any { it.type == TileType.MISSED_CALLS } && BuildConfig.CALL_LOG) {
-            out[Manifest.permission.READ_CALL_LOG] = s(R.string.perm_missed_calls)
+        if (tiles.any { it.type == TileType.MISSED_CALLS }) {
+            // Edizione Avanzata: registro di sistema; le altre: filtro chiamate (accesso speciale «screening»).
+            if (BuildConfig.CALL_LOG) out[Manifest.permission.READ_CALL_LOG] = s(R.string.perm_missed_calls)
             out.putIfAbsent(Manifest.permission.READ_CONTACTS, s(R.string.perm_missed_contacts))
             out.putIfAbsent(Manifest.permission.CALL_PHONE, s(R.string.perm_call_tiles))
         }
@@ -95,6 +96,9 @@ object Permissions {
             Special("write_settings", context.getString(R.string.special_write_settings), context.getString(R.string.special_write_settings_why),
                 Settings.ACTION_MANAGE_WRITE_SETTINGS),
         )
+        if (cfg.pages.any { p -> p.tiles.any { it.type == TileType.MISSED_CALLS } } && !BuildConfig.CALL_LOG) add(
+            Special("screening", context.getString(R.string.special_screening), context.getString(R.string.special_screening_why), ""),
+        )
         if (cfg.phone.blockPremium || cfg.phone.blockInternational || cfg.phone.longCallMinutes > 0) add(
             Special("redirect", context.getString(R.string.special_redirect), context.getString(R.string.special_redirect_why), ""),
         )
@@ -110,8 +114,9 @@ object Permissions {
             "dnd" -> !context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted
             "overlay" -> !Settings.canDrawOverlays(context)
             "write_settings" -> !Settings.System.canWrite(context)
-            "redirect" -> context.getSystemService(android.app.role.RoleManager::class.java).let {
-                it.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_REDIRECTION) && !it.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_REDIRECTION)
+            "redirect", "screening" -> context.getSystemService(android.app.role.RoleManager::class.java).let {
+                val role = roleOf(it.key)
+                it.isRoleAvailable(role) && !it.isRoleHeld(role)
             }
             else -> false
         }
@@ -133,13 +138,16 @@ object Permissions {
 
     /** Intent per chiedere il ruolo (va lanciato con startActivityForResult: con startActivity Android lo chiude subito). */
     fun roleIntent(context: Context, s: Special): Intent? =
-        if (s.key != "redirect") null
+        if (s.key != "redirect" && s.key != "screening") null
         else context.getSystemService(android.app.role.RoleManager::class.java)
-            .takeIf { it.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_REDIRECTION) }
-            ?.createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_REDIRECTION)
+            .takeIf { it.isRoleAvailable(roleOf(s.key)) }
+            ?.createRequestRoleIntent(roleOf(s.key))
+
+    private fun roleOf(key: String): String =
+        if (key == "screening") android.app.role.RoleManager.ROLE_CALL_SCREENING else android.app.role.RoleManager.ROLE_CALL_REDIRECTION
 
     fun openSpecial(context: Context, s: Special) {
-        if (s.key == "redirect") return // vedi roleIntent: lo lancia l'Activity con un launcher
+        if (s.key == "redirect" || s.key == "screening") return // vedi roleIntent: lo lancia l'Activity con un launcher
         val intent = Intent(s.settingsAction).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // La pagina della sovrapposizione va aperta direttamente sull'app, non sull'elenco.
         if (s.key == "overlay" || s.key == "write_settings") intent.data = android.net.Uri.parse("package:${context.packageName}")

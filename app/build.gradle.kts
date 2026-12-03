@@ -26,11 +26,14 @@ android {
         buildConfigField("String", "REMOTE_PUBKEY", "\"$remotePubkey\"")
     }
 
-    // standard: installabile dal browser, senza i permessi che Play Protect blocca sugli APK scaricati
-    //           (ricezione SMS, lettura notifiche, installazione di APK).
-    // completo: tutte le funzioni (comando SMS, pallini, aggiornamento silenzioso), via ADB o F-Droid.
-    // play:     per Google Play. Niente invio di SMS (policy SMS di Play: l'SOS apre Messaggi già
-    //           compilato), niente sveglie USE_EXACT_ALARM, aggiornamenti solo dal Play Store.
+    // Dalla 0.21 le funzioni sono le stesse ovunque; restano solo le differenze imposte dal canale.
+    // standard: «SemplicePhone» di GitHub e F-Droid. Chiamate perse dal filtro chiamate (registro
+    //           proprio, niente READ_CALL_LOG), pallini e messaggi letti ad alta voce.
+    // play:     come standard, per Google Play. Niente invio di SMS finché Google non concede
+    //           l'eccezione «emergenze» (l'SOS apre Messaggi già compilato), niente sveglie
+    //           USE_EXACT_ALARM, aggiornamenti solo dal Play Store.
+    // completo: «SemplicePhone Avanzata», solo GitHub, da installare con ADB: in più comando SMS,
+    //           aggiornamento silenzioso, posizione in background e registro chiamate di sistema.
     // Stesso applicationId e stessa chiave: si passa da un'edizione all'altra installando sopra.
     flavorDimensions += "edizione"
     val releases = "https://github.com/francescosorzini-dev/SemplicePhone/releases/latest/download"
@@ -41,7 +44,7 @@ android {
             buildConfigField("boolean", "FULL", "false")
             buildConfigField("boolean", "NOTIFICATIONS", "true")
             buildConfigField("boolean", "SEND_SMS", "true")
-            buildConfigField("boolean", "CALL_LOG", "true")
+            buildConfigField("boolean", "CALL_LOG", "false")
             val u = (project.findProperty("semplice.updateUrl") as String?) ?: "$releases/update.json"
             buildConfigField("String", "UPDATE_URL", "\"$u\"")
         }
@@ -59,8 +62,11 @@ android {
             dimension = "edizione"
             buildConfigField("String", "EDITION", "\"play\"")
             buildConfigField("boolean", "FULL", "false")
-            buildConfigField("boolean", "NOTIFICATIONS", "false")
-            buildConfigField("boolean", "SEND_SMS", "false")
+            buildConfigField("boolean", "NOTIFICATIONS", "true")
+            // SMS automatico dell'SOS: solo quando Google avrà concesso l'eccezione «emergenze»
+            // (-Psemplice.playSms=true; serve anche togliere la rimozione di SEND_SMS da src/play).
+            val playSms = (project.findProperty("semplice.playSms") as String?) == "true"
+            buildConfigField("boolean", "SEND_SMS", playSms.toString())
             buildConfigField("boolean", "CALL_LOG", "false")
             buildConfigField("String", "UPDATE_URL", "\"\"")
         }
@@ -145,6 +151,11 @@ dependencies {
     implementation("androidx.camera:camera-view:1.4.2")
     // Solo la verifica Ed25519 (API di sistema solo da Android 13); R8 toglie il resto.
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
+    // androidx.fragment arriva solo come dipendenza indiretta, in una versione segnalata obsoleta da Play
+    // (1.1.0): si impone una versione recente.
+    constraints {
+        implementation("androidx.fragment:fragment:1.8.6") { because("Play: fragment 1.1.0 obsoleta") }
+    }
 
     testImplementation("junit:junit:4.13.2")
 }

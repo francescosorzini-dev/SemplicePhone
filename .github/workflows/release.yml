@@ -45,13 +45,14 @@ jobs:
           echo "TAG=v$V" >> "$GITHUB_ENV"
 
       # Build riproducibile (requisito di F-Droid per pubblicare con la nostra firma): la stessa
-      # edizione completa, non firmata, compilata da un'altra cartella deve risultare identica.
+      # edizione standard (quella di F-Droid dalla 0.21), non firmata, compilata da un'altra
+      # cartella deve risultare identica.
       - name: Build di controllo per la riproducibilità
         run: |
           git clone --quiet "$GITHUB_WORKSPACE" "$RUNNER_TEMP/repro"
           cd "$RUNNER_TEMP/repro"
-          ./gradlew --no-daemon --max-workers=2 assembleCompletoRelease
-          cp app/build/outputs/apk/completo/release/app-completo-release-unsigned.apk "$RUNNER_TEMP/repro-unsigned.apk"
+          ./gradlew --no-daemon --max-workers=2 assembleStandardRelease
+          cp app/build/outputs/apk/standard/release/app-standard-release-unsigned.apk "$RUNNER_TEMP/repro-unsigned.apk"
 
       - name: Keystore
         env:
@@ -92,10 +93,11 @@ jobs:
           # Il manifest della standard non deve contenere i permessi che Play Protect blocca.
           AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT" dump permissions "SemplicePhone-$VERSION.apk" > perms.txt; cat perms.txt
-          if grep -Eq "RECEIVE_SMS|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION" perms.txt; then echo "::error::permessi bloccati nella standard"; exit 1; fi
+          # Dalla 0.21 anche il registro chiamate è solo nell'Avanzata (chiamate perse dal filtro chiamate).
+          if grep -Eq "RECEIVE_SMS|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|CALL_LOG" perms.txt; then echo "::error::permessi bloccati nella standard"; exit 1; fi
           # Edizione Play: in più niente invio di SMS né USE_EXACT_ALARM (policy di Google Play).
           "$AAPT" dump permissions app/build/outputs/apk/play/release/app-play-release.apk > perms-play.txt; cat perms-play.txt
-          if grep -Eq "SMS|REQUEST_INSTALL_PACKAGES|BIND_NOTIFICATION_LISTENER|USE_EXACT_ALARM|ACCESS_BACKGROUND_LOCATION|CALL_LOG" perms-play.txt; then echo "::error::permessi non ammessi nell'edizione Play"; exit 1; fi
+          if grep -Eq "SMS|REQUEST_INSTALL_PACKAGES|USE_EXACT_ALARM|ACCESS_BACKGROUND_LOCATION|CALL_LOG" perms-play.txt; then echo "::error::permessi non ammessi nell'edizione Play"; exit 1; fi
           cp app/build/outputs/bundle/playRelease/app-play-release.aab "SemplicePhone-play-$VERSION.aab"
 
       - name: Verifica riproducibilità (come F-Droid)
@@ -103,9 +105,9 @@ jobs:
           pip install --quiet --break-system-packages apksigcopier 2>/dev/null || pip install --quiet apksigcopier
           export PATH="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1):$PATH"   # apksigner
           # Copia la firma del nostro APK su quello compilato altrove: se sono identici, la verifica passa.
-          apksigcopier compare --unsigned "SemplicePhone-completo-$VERSION.apk" "$RUNNER_TEMP/repro-unsigned.apk" \
+          apksigcopier compare --unsigned "SemplicePhone-$VERSION.apk" "$RUNNER_TEMP/repro-unsigned.apk" \
             && echo "Riproducibile: F-Droid può pubblicare l'APK con la nostra firma" \
-            || { echo "::error::build non riproducibile"; unzip -l "$RUNNER_TEMP/repro-unsigned.apk" > a.txt; unzip -l "SemplicePhone-completo-$VERSION.apk" > b.txt; diff a.txt b.txt | head -40; exit 1; }
+            || { echo "::error::build non riproducibile"; unzip -l "$RUNNER_TEMP/repro-unsigned.apk" > a.txt; unzip -l "SemplicePhone-$VERSION.apk" > b.txt; diff a.txt b.txt | head -40; exit 1; }
 
       - name: Portale con la versione della release
         run: |

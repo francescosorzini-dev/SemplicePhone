@@ -259,7 +259,7 @@
     <string name="missed_yesterday">ayer %1$s</string>
     <string name="missed_times">%1$d veces</string>
     <string name="tile_missed_hint">Muestra quién llamó en los últimos 3 días y aún no ha sido devuelto. Un toque en el nombre devuelve la llamada; después el nombre desaparece solo.</string>
-    <string name="tile_missed_hint_play">En esta edición el mosaico abre el registro de llamadas del teléfono.</string>
+    <string name="tile_missed_hint_play">Muestra quién llamó en los últimos 3 días y aún no ha sido devuelto. Un toque en el nombre devuelve la llamada. SemplicePhone debe ser la app de filtro de llamadas (se pide al guardar); vale para las llamadas recibidas desde ese momento. Sin ello, el mosaico abre el registro de llamadas del teléfono.</string>
     <string name="perm_missed_calls">mostrar las llamadas perdidas en el mosaico</string>
     <string name="perm_missed_contacts">mostrar el nombre de quien llamó</string>
     <string name="perm_block_contacts">reconocer los contactos en el filtro de llamadas</string>
@@ -320,7 +320,7 @@
     <string name="messages_spoken_count">Mensajes por leer: %1$d</string>
     <string name="messages_spoken_one">%1$s, en %2$s: %3$s</string>
     <string name="tile_messages_hint">Muestra los mensajes recibidos y aún no leídos (SMS, WhatsApp, Telegram…): un toque abre esa conversación, una pulsación larga lo lee en voz alta. Hace falta el acceso a las notificaciones.</string>
-    <string name="tile_messages_hint_basic">En la versión de Google Play el mosaico abre la app Mensajes. La lista de mensajes por leer está en las ediciones Estándar y Completa.</string>
+    <string name="tile_messages_hint_basic">En esta versión el mosaico abre la app Mensajes.</string>
     <string name="tile_own_photo">Foto del familiar (opcional)</string>
     <string name="prot_no_lock">Sin pantalla de bloqueo</string>
     <string name="prot_no_lock_detail">Al encender la pantalla se llega directamente al inicio. Solo funciona si el teléfono no tiene PIN, patrón ni contraseña.</string>
@@ -634,9 +634,9 @@
     <string name="phone_badges_detail">Muestra cuántas llamadas perdidas y mensajes sin leer hay en los mosaicos de las apps (Teléfono, Mensajes, WhatsApp…).</string>
     <string name="phone_sms_command">Comando SMS «%1$s»</string>
     <string name="phone_sms_command_detail">Un familiar entre los números SOS puede enviar el SMS «%1$s» para aplicar al momento una configuración publicada en el portal.</string>
-    <string name="phone_full_only">Solo en la edición completa</string>
-    <string name="phone_full_only_play">Los contadores de mensajes sin leer, el comando SMS «%1$s» y los SMS automáticos no están en la versión de Google Play. Están en la edición completa (F-Droid o web del proyecto).</string>
-    <string name="phone_full_only_standard">El comando SMS «%1$s» y la actualización automática necesitan permisos que Android bloquea en las apps descargadas desde el navegador. Están en la edición completa, que se instala con ADB (ver la guía en la web del proyecto).</string>
+    <string name="phone_full_only">Solo en la edición Avanzada</string>
+    <string name="phone_full_only_play">El comando SMS «%1$s» y los SMS automáticos no están en la versión de Google Play. Están en SemplicePhone Avanzada (web del proyecto, se instala con ADB).</string>
+    <string name="phone_full_only_standard">El comando SMS «%1$s» y la actualización automática necesitan permisos que Android bloquea en las apps descargadas desde el navegador. Están en SemplicePhone Avanzada, que se instala con ADB (ver la guía en la web del proyecto).</string>
     <string name="sms_keyword">#ACTUALIZAR</string>
     <string name="sos_editor_sms">Se llama al primer número. Todos reciben un SMS con la ubicación.</string>
     <string name="sos_editor_compose">Se llama al primer número. Después la pantalla muestra «ENVIAR UBICACIÓN», que abre Mensajes listo para todos los números.</string>
@@ -701,4 +701,7 @@
         <item quantity="other">SMS enviado a %1$d personas</item>
         <item quantity="many">SMS enviado a %1$d personas</item>
     </plurals>
+    <string name="missed_open_log">Toca para abrir el registro de llamadas</string>
+    <string name="special_screening">Filtro de llamadas</string>
+    <string name="special_screening_why">Necesario para la lista de llamadas perdidas: elige SemplicePhone como app de filtro de llamadas. Las llamadas funcionan como siempre; SemplicePhone solo anota quién llamó.</string>
 </resources>

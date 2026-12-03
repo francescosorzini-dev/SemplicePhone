@@ -1,5 +1,6 @@
 package app.semplicephone.phone
 
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.safeDrawing
 import app.semplicephone.ui.Ui
 import app.semplicephone.ui.TextSize
@@ -188,6 +189,8 @@ class FallActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Come le altre schermate: disegno fino ai bordi, gli spazi li gestisce windowInsetsPadding.
+        enableEdgeToEdge()
         setShowWhenLocked(true); setTurnScreenOn(true)
         getSystemService(NotificationManager::class.java).cancel(0x5E12)
         ring = runCatching {

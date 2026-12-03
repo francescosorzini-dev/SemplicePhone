@@ -599,12 +599,18 @@ private fun MissedCallsTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, 
     var rows by remember { mutableStateOf<List<MissedRow>>(emptyList()) }
     var tick by remember { mutableStateOf(0) }
     if (readable) {
-        androidx.compose.runtime.DisposableEffect(Unit) {
-            val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
-                override fun onChange(selfChange: Boolean) { tick++ }
+        if (app.semplicephone.data.MissedCalls.canReadSystem(context)) {
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+                    override fun onChange(selfChange: Boolean) { tick++ }
+                }
+                runCatching { context.contentResolver.registerContentObserver(android.provider.CallLog.Calls.CONTENT_URI, true, observer) }
+                onDispose { runCatching { context.contentResolver.unregisterContentObserver(observer) } }
             }
-            runCatching { context.contentResolver.registerContentObserver(android.provider.CallLog.Calls.CONTENT_URI, true, observer) }
-            onDispose { runCatching { context.contentResolver.unregisterContentObserver(observer) } }
+        } else {
+            // Registro proprio (filtro chiamate): si ricarica a ogni chiamata annotata.
+            val journal by app.semplicephone.data.CallJournal.version.collectAsState()
+            LaunchedEffect(journal) { tick++ }
         }
         LaunchedEffect(tick) {
             rows = withContext(Dispatchers.IO) {
@@ -641,8 +647,12 @@ private fun MissedCallsTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, 
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Symbols.get(if (readable) "check" else "missed"), null, Modifier.size(icon), tint = fg)
                     TileLabel(label, fg, 22.dp.fixedSp(), TextAlign.Center, Modifier.fillMaxWidth())
-                    if (readable && tall) {
-                        Text(stringResource(R.string.missed_none), color = fg, fontSize = 17.dp.fixedSp(), textAlign = TextAlign.Center)
+                    if (tall) {
+                        // Senza elenco (filtro chiamate non attivo) il tocco apre il registro del telefono: lo si dice.
+                        Text(
+                            stringResource(if (readable) R.string.missed_none else R.string.missed_open_log),
+                            color = fg, fontSize = 17.dp.fixedSp(), textAlign = TextAlign.Center, fontWeight = if (readable) null else FontWeight.Bold,
+                        )
                     }
                 }
             }

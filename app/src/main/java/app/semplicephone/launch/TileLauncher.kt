@@ -164,6 +164,8 @@ class TileLauncher(
         val uri = Uri.parse("tel:${Uri.encode(number)}")
         val speaker = app.semplicephone.data.ConfigRepository.get(context).config.value.phone.speakerCalls
         if (Permissions.granted(context, Manifest.permission.CALL_PHONE)) {
+            // Chiamata partita: chiude le chiamate perse dello stesso numero (registro proprio).
+            app.semplicephone.data.CallJournal.outgoing(context, number)
             if (speaker) {
                 // Volume della chiamata al massimo e vivavoce chiesto al sistema (extra ufficiale di Telecom).
                 runCatching {

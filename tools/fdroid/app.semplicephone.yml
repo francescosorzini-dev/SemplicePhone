@@ -13,7 +13,7 @@ AutoName: SemplicePhone
 RepoType: git
 Repo: https://github.com/francescosorzini-dev/SemplicePhone.git
 Binaries: 
-  https://github.com/francescosorzini-dev/SemplicePhone/releases/download/v%v/SemplicePhone-completo-%v.apk
+  https://github.com/francescosorzini-dev/SemplicePhone/releases/download/v%v/SemplicePhone-%v.apk
 
 Builds:
   - versionName: 0.20.1
@@ -21,7 +21,7 @@ Builds:
     commit: c346d6c454231ed31afd0ee9e67aac3aa5d170ef
     subdir: app
     gradle:
-      - completo
+      - standard
 
 AllowedAPKSigningKeys: 3871cf5b478aea297ec9aa665cebc98f7e62d9076fab62a548bac70e10f8819e
 

@@ -16,7 +16,8 @@ data class CallRow(val number: String, val type: Int, val at: Long)
 data class Missed(val number: String, val count: Int, val at: Long)
 
 /**
- * Chiamate perse dal registro di sistema (READ_CALL_LOG; assente nell'edizione Play).
+ * Chiamate perse. Fonte: il registro di sistema (READ_CALL_LOG, solo nell'edizione Avanzata) oppure,
+ * in tutte le edizioni, il registro proprio [CallJournal] alimentato dal filtro chiamate.
  * Una chiamata persa resta in elenco finché non c'è una chiamata più recente con lo stesso
  * numero, in uscita o risposta: richiamare (o essere richiamati) la toglie da sola.
  */
@@ -25,10 +26,14 @@ object MissedCalls {
     /** Oltre questo intervallo le chiamate perse non contano più. */
     const val WINDOW_MS = 3 * 24 * 3_600_000L
 
-    fun supported(): Boolean = BuildConfig.CALL_LOG
+    /** L'edizione può leggere il registro di sistema (solo Avanzata). */
+    fun systemLog(): Boolean = BuildConfig.CALL_LOG
 
-    fun canRead(context: Context): Boolean = supported() &&
+    fun canReadSystem(context: Context): Boolean = systemLog() &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED
+
+    /** L'elenco è disponibile: registro di sistema leggibile oppure filtro chiamate attivo. */
+    fun canRead(context: Context): Boolean = canReadSystem(context) || CallJournal.available(context)
 
     /** Regola pura (testabile). [rows] in qualsiasi ordine; risultato dalla più recente. */
     fun pending(rows: List<CallRow>, now: Long): List<Missed> {
@@ -53,7 +58,9 @@ object MissedCalls {
     }
 
     fun load(context: Context, now: Long = System.currentTimeMillis()): List<Missed> {
-        if (!canRead(context)) return emptyList()
+        if (!canReadSystem(context)) {
+            return if (CallJournal.available(context)) pending(CallJournal.rows(context, now), now) else emptyList()
+        }
         return try {
             val rows = ArrayList<CallRow>()
             context.contentResolver.query(

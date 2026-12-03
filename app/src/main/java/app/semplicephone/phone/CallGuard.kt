@@ -68,6 +68,7 @@ class CallGuard : CallRedirectionService() {
             return
         }
         placeCallUnmodified()
+        app.semplicephone.data.CallJournal.outgoing(applicationContext, number)
         LongCall.started(this, cfg, number)
     }
 }

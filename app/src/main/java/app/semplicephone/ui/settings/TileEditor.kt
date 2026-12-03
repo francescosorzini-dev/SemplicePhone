@@ -253,7 +253,7 @@ fun TileEditor(
                     AlbumFolders(t.folders, onExternalStart, R.string.album_folders, R.string.album_folders_hint) { t = t.copy(folders = it) }
                 }
                 TileType.MISSED_CALLS -> Hint(
-                    stringResource(if (app.semplicephone.data.MissedCalls.supported()) R.string.tile_missed_hint else R.string.tile_missed_hint_play),
+                    stringResource(if (app.semplicephone.data.MissedCalls.systemLog()) R.string.tile_missed_hint else R.string.tile_missed_hint_play),
                 )
                 TileType.SEARCH -> Hint(stringResource(R.string.tile_search_hint))
                 TileType.TORCH -> Hint(stringResource(R.string.tile_torch_hint))

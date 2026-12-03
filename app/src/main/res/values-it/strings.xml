@@ -259,7 +259,7 @@
     <string name="missed_yesterday">ieri %1$s</string>
     <string name="missed_times">%1$d volte</string>
     <string name="tile_missed_hint">Mostra chi ha chiamato negli ultimi 3 giorni e non è ancora stato richiamato. Un tocco sul nome richiama; dopo la chiamata il nome sparisce da solo.</string>
-    <string name="tile_missed_hint_play">In questa edizione il riquadro apre il registro chiamate del telefono.</string>
+    <string name="tile_missed_hint_play">Mostra chi ha chiamato negli ultimi 3 giorni e non è ancora stato richiamato. Un tocco sul nome richiama. Serve SemplicePhone come app per filtrare le chiamate (si chiede al salvataggio); vale per le chiamate arrivate da quel momento. Senza, il riquadro apre il registro chiamate del telefono.</string>
     <string name="perm_missed_calls">mostrare le chiamate perse nel riquadro</string>
     <string name="perm_missed_contacts">mostrare i nomi di chi ha chiamato</string>
     <string name="perm_block_contacts">riconoscere i contatti nel filtro chiamate</string>
@@ -320,7 +320,7 @@
     <string name="messages_spoken_count">Messaggi da leggere: %1$d</string>
     <string name="messages_spoken_one">%1$s, su %2$s: %3$s</string>
     <string name="tile_messages_hint">Mostra i messaggi arrivati e non ancora letti (SMS, WhatsApp, Telegram…): un tocco apre quella conversazione, una pressione lunga lo legge ad alta voce. Serve l\'accesso alle notifiche.</string>
-    <string name="tile_messages_hint_basic">Nella versione di Google Play il riquadro apre l\'app Messaggi. L\'elenco dei messaggi da leggere c\'è nelle edizioni Standard e Completa.</string>
+    <string name="tile_messages_hint_basic">In questa versione il riquadro apre l\'app Messaggi.</string>
     <string name="tile_own_photo">Foto del familiare (facoltativa)</string>
     <string name="prot_no_lock">Nessuna schermata di blocco</string>
     <string name="prot_no_lock_detail">Accendendo lo schermo si arriva subito alla Home. Funziona solo se sul telefono non c\'è PIN, sequenza o password.</string>
@@ -634,9 +634,9 @@
     <string name="phone_badges_detail">Mostra quante chiamate perse e quanti messaggi non letti ci sono sui riquadri delle app (Telefono, Messaggi, WhatsApp…).</string>
     <string name="phone_sms_command">Comando SMS «%1$s»</string>
     <string name="phone_sms_command_detail">Un familiare tra i numeri SOS può mandare l\'SMS «%1$s» per far applicare subito una configurazione pubblicata dal portale.</string>
-    <string name="phone_full_only">Solo nell\'edizione completa</string>
-    <string name="phone_full_only_play">Pallini con messaggi non letti, comando SMS «%1$s» e SMS automatici non sono nella versione di Google Play. Ci sono nell\'edizione completa (F-Droid o sito del progetto).</string>
-    <string name="phone_full_only_standard">Il comando SMS «%1$s» e l\'aggiornamento automatico richiedono permessi che Android blocca sulle app scaricate dal browser. Sono nell\'edizione completa, da installare con ADB (vedi la guida nel sito del progetto).</string>
+    <string name="phone_full_only">Solo nell\'edizione Avanzata</string>
+    <string name="phone_full_only_play">Il comando SMS «%1$s» e gli SMS automatici non sono nella versione di Google Play. Ci sono in SemplicePhone Avanzata (sito del progetto, da installare con ADB).</string>
+    <string name="phone_full_only_standard">Il comando SMS «%1$s» e l\'aggiornamento automatico richiedono permessi che Android blocca sulle app scaricate dal browser. Sono in SemplicePhone Avanzata, da installare con ADB (vedi la guida nel sito del progetto).</string>
     <string name="sms_keyword">#AGGIORNA</string>
     <string name="sos_editor_sms">Il primo numero viene chiamato. Tutti riceveranno un SMS con la posizione.</string>
     <string name="sos_editor_compose">Il primo numero viene chiamato. Poi lo schermo mostra «MANDA LA POSIZIONE», che apre Messaggi già pronto per tutti i numeri.</string>
@@ -701,4 +701,7 @@
         <item quantity="other">SMS inviato a %1$d persone</item>
         <item quantity="many">SMS inviato a %1$d persone</item>
     </plurals>
+    <string name="missed_open_log">Tocca per aprire il registro chiamate</string>
+    <string name="special_screening">Filtro chiamate</string>
+    <string name="special_screening_why">Serve per l\'elenco delle chiamate perse: scegli SemplicePhone come app per filtrare le chiamate. Le chiamate restano normali, SemplicePhone annota solo chi ha chiamato.</string>
 </resources>
