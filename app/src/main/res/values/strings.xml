@@ -702,4 +702,7 @@
     <string name="missed_open_log">Tap to open the call log</string>
     <string name="special_screening">Call screening</string>
     <string name="special_screening_why">Needed for the list of missed calls: choose SemplicePhone as the call screening app. Calls work as usual; SemplicePhone only notes who called.</string>
+    <string name="app_error_event">SemplicePhone closed because of an error (%1$s) and restarted</string>
+    <string name="special_battery">No battery restriction</string>
+    <string name="special_battery_why">Reminders, fall detection and portal updates must work even when the phone is idle: in the list choose SemplicePhone and \"Don\'t optimise\" (on Xiaomi and Samsung also \"Autostart\" / \"Unrestricted\").</string>
 </resources>

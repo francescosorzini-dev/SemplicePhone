@@ -23,6 +23,8 @@ class SempliceApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Errori che chiudono l'app: annotati in ogni processo e segnalati al portale al riavvio.
+        app.semplicephone.safety.CrashLog.install(this)
         // Il processo «:alarm» ospita solo l'allarme dei promemoria: niente receiver, controlli o pulsante Casa.
         if (getProcessName().endsWith(":alarm")) return
 
@@ -51,6 +53,8 @@ class SempliceApp : Application() {
             }
         }
         ContextCompat.registerReceiver(this, installed, IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply { addDataScheme("package") }, ContextCompat.RECEIVER_EXPORTED)
+
+        app.semplicephone.safety.CrashLog.reportPending(this)
 
         // Pulsante «Casa» sopra le altre app: segue le Activity e si aggiorna a ogni cambio di config.
         app.semplicephone.launch.HomeButton.install(this)

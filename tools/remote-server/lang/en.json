@@ -379,8 +379,8 @@
  "home_button_hint": "Inside other apps a \"Home\" button appears that goes back to SemplicePhone. On the phone, \"Display over other apps\" must be allowed.",
  "old_app_warn_0100": "The phone has app {0}: the missed calls tile and the \"Home\" button need version 0.10.0 or later. Update the app first.",
  "acc_overlay": "The phone lacks \"Display over other apps\": the \"Home\" button does not appear.",
- "acc_call_log": "The phone lacks the \"Call log\" permission: the missed calls tile stays empty.",
- "acc_screening": "SemplicePhone is not the call screening app: unknown-caller blocking is not active.",
+ "acc_call_log": "The phone lacks the permission for the missed-calls list (\"Call screening\"; in the Advanced edition \"Call log\"): the tile opens the phone's call log.",
+ "acc_screening": "SemplicePhone is not the call screening app: unknown-caller blocking and the missed-calls list do not work.",
  "acc_contacts": "The phone lacks the \"Contacts\" permission: the call filter blocks nobody until it is granted.",
  "acc_missing": "Permission missing",
  "weekly_title": "📊 Weekly summary",
@@ -776,5 +776,9 @@
  "conn_qr": "With the QR code",
  "conn_qr_hint": "Scan the code with the camera of the phone to connect (or with Google Lens), open the link and press “Connect to SemplicePhone”. The phone asks for the settings PIN and a confirmation.",
  "conn_manual": "Or by hand",
- "conn_qr_https": "QR pairing only works if the portal is opened from an https:// address (secure connection): the phone does not sync with an http:// address. Turn on HTTPS for the site or connect by hand with the https address."
+ "conn_qr_https": "QR pairing only works if the portal is opened from an https:// address (secure connection): the phone does not sync with an http:// address. Turn on HTTPS for the site or connect by hand with the https address.",
+ "ev_app_error": "⚠️ The app closed because of an error",
+ "n_app_error": "The app closed because of an error",
+ "evt_app_error_event": "SemplicePhone closed because of an error ({0}) and restarted",
+ "acc_battery": "On the phone SemplicePhone is subject to battery saving: reminders, falls and updates may arrive late. On the phone: settings › Permissions › \"No battery restriction\"."
 }

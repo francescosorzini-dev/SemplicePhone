@@ -379,8 +379,8 @@
  "home_button_hint": "Dentro de las otras apps aparece un botón «Inicio» que vuelve a SemplicePhone. En el teléfono hay que permitir «Mostrar sobre otras apps».",
  "old_app_warn_0100": "El teléfono tiene la app {0}: el mosaico de llamadas perdidas y el botón «Inicio» necesitan la versión 0.10.0 o posterior. Actualice primero la app.",
  "acc_overlay": "Falta «Mostrar sobre otras apps» en el teléfono: el botón «Inicio» no aparece.",
- "acc_call_log": "Falta el permiso «Registro de llamadas» en el teléfono: el mosaico de llamadas perdidas queda vacío.",
- "acc_screening": "SemplicePhone no es la app de filtrado de llamadas: el bloqueo de desconocidos no está activo.",
+ "acc_call_log": "Falta en el teléfono el permiso para la lista de llamadas perdidas («Filtro de llamadas»; en la edición Avanzada «Registro de llamadas»): el mosaico abre el registro de llamadas del teléfono.",
+ "acc_screening": "SemplicePhone no es la app de filtrado de llamadas: el bloqueo de desconocidos y la lista de llamadas perdidas no funcionan.",
  "acc_contacts": "Falta el permiso «Contactos» en el teléfono: el filtro de llamadas no bloquea a nadie hasta que se conceda.",
  "acc_missing": "Falta un permiso",
  "weekly_title": "📊 Resumen semanal",
@@ -776,5 +776,9 @@
  "conn_qr": "Con el código QR",
  "conn_qr_hint": "Escanea el código con la cámara del teléfono que quieres conectar (o con Google Lens), abre el enlace y pulsa «Conectar a SemplicePhone». El teléfono pide el PIN de los ajustes y una confirmación.",
  "conn_manual": "O a mano",
- "conn_qr_https": "La conexión con código QR solo funciona si el portal se abre desde una dirección https:// (conexión segura): el teléfono no se sincroniza con una dirección http://. Activa HTTPS en el sitio o conecta a mano con la dirección https."
+ "conn_qr_https": "La conexión con código QR solo funciona si el portal se abre desde una dirección https:// (conexión segura): el teléfono no se sincroniza con una dirección http://. Activa HTTPS en el sitio o conecta a mano con la dirección https.",
+ "ev_app_error": "⚠️ La app se cerró por un error",
+ "n_app_error": "La app se cerró por un error",
+ "evt_app_error_event": "SemplicePhone se cerró por un error ({0}) y se reinició",
+ "acc_battery": "En el teléfono SemplicePhone está sujeta al ahorro de batería: recordatorios, caídas y actualizaciones pueden llegar con retraso. En el teléfono: ajustes › Permisos › «Sin restricción de batería»."
 }

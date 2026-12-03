@@ -34,9 +34,11 @@ const MEDIA_MAX = 8 * 1024 * 1024;
 const APP_FEATURES_090 = '0.9.0';
 // Versione che conosce il riquadro chiamate perse e il pulsante «Casa».
 const APP_FEATURES_0100 = '0.10.0';
-const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply'];
+const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply', 'app_error'];
 /** Avvisi della 0.17 (sicurezza, truffe, cadute…) che si possono attivare o spegnere uno per uno. */
 const NOTIFY_0170 = ['remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply'];
+/** Avvisi della 0.21: l'app si è chiusa per un errore. */
+const NOTIFY_0210 = ['app_error'];
 // Versione che riceve messaggi, «Fai squillare» e la risposta automatica.
 const APP_FEATURES_0130 = '0.13.0';
 const MESSAGE_MAX = 300;
@@ -314,7 +316,7 @@ function settings(): array {
         'telegramToken' => '', 'telegramChat' => '', 'emailTo' => '', 'emailFrom' => '', 'panelUrl' => '',
         'notify' => ['sos' => true, 'reminder_missed' => true, 'battery' => true, 'offline' => true, 'call_blocked' => false, 'location' => true, 'ring_done' => true, 'message_read' => true,
             'remote_app' => true, 'scam_message' => true, 'call_out_blocked' => false, 'long_call' => true, 'sim_changed' => true, 'inactive' => true, 'active_again' => true,
-            'fall' => true, 'zone_left' => true, 'zone_back' => true, 'heat' => true, 'pills_low' => true, 'call_me' => true, 'voice_reply' => true],
+            'fall' => true, 'zone_left' => true, 'zone_back' => true, 'heat' => true, 'pills_low' => true, 'call_me' => true, 'voice_reply' => true, 'app_error' => true],
         'offlineHours' => 24,
         // Riepilogo settimanale il lunedì mattina (stessi canali degli avvisi).
         'weeklySummary' => true,
@@ -359,7 +361,7 @@ function sym_svg(string $name, string $cls = 'sym'): string {
 const EV_SYM = ['sos' => 'alert', 'fall' => 'alert', 'reminder_missed' => 'pill', 'pills_low' => 'pill', 'battery' => 'battery', 'offline' => 'web', 'online' => 'check',
     'test' => 'bell', 'call_blocked' => 'phone', 'call_out_blocked' => 'phone', 'long_call' => 'phone', 'sim_changed' => 'phone', 'location' => 'pin', 'zone_left' => 'pin',
     'zone_back' => 'home', 'ring_done' => 'bell', 'message_read' => 'message', 'remote_app' => 'alert', 'scam_message' => 'alert', 'inactive' => 'moon',
-    'active_again' => 'check', 'heat' => 'thermometer', 'call_me' => 'callme', 'voice_reply' => 'mic'];
+    'active_again' => 'check', 'heat' => 'thermometer', 'call_me' => 'callme', 'voice_reply' => 'mic', 'app_error' => 'alert'];
 /** Toglie le emoji in testa a un titolo (per le pagine, dove c'è il simbolo). */
 function no_emoji(string $s): string { return preg_replace('/^[\p{So}\p{Sk}\x{FE0F}\x{200D}\x{2190}-\x{21FF}\x{2300}-\x{23FF}\s]+/u', '', $s) ?? $s; }
 /** Titolo dell'avviso per le pagine: simbolo + testo senza emoji. */
@@ -741,7 +743,7 @@ function config_diff(array $a, array $b): array {
 
 /** Accessi mancanti sul telefono per le funzioni attive (dal report del telefono). */
 function access_warnings(array $meta): array {
-    $keys = ['overlay' => 'acc_overlay', 'callLog' => 'acc_call_log', 'screening' => 'acc_screening', 'contacts' => 'acc_contacts'];
+    $keys = ['overlay' => 'acc_overlay', 'callLog' => 'acc_call_log', 'screening' => 'acc_screening', 'contacts' => 'acc_contacts', 'battery' => 'acc_battery'];
     $out = [];
     foreach ((array)($meta['access'] ?? []) as $k => $ok) if ($ok === false && isset($keys[$k])) $out[] = t($keys[$k]);
     return $out;
@@ -854,7 +856,7 @@ if (isset($_GET['device'])) {
         // Lingua dell'app sul telefono: predefinita per gli avvisi di questo telefono.
         if (isset($r['lang']) && in_array($r['lang'], langs(), true)) $meta['lang'] = $r['lang'];
         $meta['access'] = isset($r['access']) && is_array($r['access'])
-            ? array_map('boolval', array_intersect_key($r['access'], array_flip(['overlay', 'callLog', 'screening', 'contacts']))) : null;
+            ? array_map('boolval', array_intersect_key($r['access'], array_flip(['overlay', 'callLog', 'screening', 'contacts', 'battery']))) : null;
         $meta['appliedSeq'] = $r['seq'] ?? null;
         // Config attuale del telefono (anche quella cambiata dalle sue impostazioni): l'editor web
         // la carica se è più recente dell'ultima pubblicazione.
@@ -1504,7 +1506,7 @@ details summary{cursor:pointer;font-weight:600}
   <p class="lead"><?= th('alerts_lead') ?></p>
   <form method="post" class="card"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="settings">
     <h3><?= th('when_alert') ?></h3>
-    <?php foreach (array_merge(['sos', 'reminder_missed', 'battery', 'offline', 'call_blocked', 'location', 'ring_done', 'message_read'], NOTIFY_0170) as $k): $label = t('n_' . $k); ?>
+    <?php foreach (array_merge(['sos', 'reminder_missed', 'battery', 'offline', 'call_blocked', 'location', 'ring_done', 'message_read'], NOTIFY_0170, NOTIFY_0210) as $k): $label = t('n_' . $k); ?>
       <label style="font-weight:400"><input type="checkbox" name="notify_<?= $k ?>" <?= !empty($s['notify'][$k]) ? 'checked' : '' ?>> <?= h($label) ?></label>
     <?php endforeach; ?>
     <label style="font-weight:400"><input type="checkbox" name="weeklySummary" <?= !empty($s['weeklySummary']) ? 'checked' : '' ?>> <?= th('weekly_enable') ?></label>

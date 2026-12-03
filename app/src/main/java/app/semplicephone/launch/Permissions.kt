@@ -102,6 +102,10 @@ object Permissions {
         if (cfg.phone.blockPremium || cfg.phone.blockInternational || cfg.phone.longCallMinutes > 0) add(
             Special("redirect", context.getString(R.string.special_redirect), context.getString(R.string.special_redirect_why), ""),
         )
+        if (needsBattery(context, cfg)) add(
+            Special("battery", context.getString(R.string.special_battery), context.getString(R.string.special_battery_why),
+                Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+        )
         if (cfg.phone.ringerLock) add(
             Special("dnd", context.getString(R.string.special_dnd), context.getString(R.string.special_dnd_why),
                 Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS),
@@ -114,9 +118,10 @@ object Permissions {
             "dnd" -> !context.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted
             "overlay" -> !Settings.canDrawOverlays(context)
             "write_settings" -> !Settings.System.canWrite(context)
-            "redirect", "screening" -> context.getSystemService(android.app.role.RoleManager::class.java).let {
+            "battery" -> !batteryUnrestricted(context)
+            "redirect", "screening" -> {
                 val role = roleOf(it.key)
-                it.isRoleAvailable(role) && !it.isRoleHeld(role)
+                context.getSystemService(android.app.role.RoleManager::class.java).let { rm -> rm.isRoleAvailable(role) && !rm.isRoleHeld(role) }
             }
             else -> false
         }
@@ -164,6 +169,18 @@ object Permissions {
 
     /** Android 13+ blocca l'accesso alle notifiche delle app installate dal browser finché non lo si sblocca. */
     private fun restricted(): Boolean = android.os.Build.VERSION.SDK_INT >= 33 && BuildConfig.EDITION == "standard"
+
+    /**
+     * Esclusione dal risparmio batteria: serve se qualcosa deve funzionare anche a telefono fermo
+     * (promemoria, rilevamento cadute, gestione da remoto). Alcuni produttori (Xiaomi, Samsung,
+     * Huawei…) addormentano le app e ritardano allarmi e aggiornamenti.
+     */
+    fun needsBattery(context: Context, cfg: LauncherConfig): Boolean =
+        cfg.reminders.isNotEmpty() || cfg.phone.fallDetection || app.semplicephone.remote.RemoteSettings(context).enabled
+
+    fun batteryUnrestricted(context: Context): Boolean = runCatching {
+        context.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
+    }.getOrDefault(true)
 
     fun granted(context: Context, permission: String): Boolean =
         ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED

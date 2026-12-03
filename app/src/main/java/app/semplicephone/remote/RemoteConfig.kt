@@ -302,6 +302,7 @@ class RemoteClient(private val context: Context) {
         val cfg = app.semplicephone.data.ConfigRepository.readCurrent(context)
         val out = JSONObject()
         if (cfg.phone.homeButton) out.put("overlay", android.provider.Settings.canDrawOverlays(context))
+        if (app.semplicephone.launch.Permissions.needsBattery(context, cfg)) out.put("battery", app.semplicephone.launch.Permissions.batteryUnrestricted(context))
         val missedTile = cfg.pages.any { p -> p.tiles.any { it.type == app.semplicephone.model.TileType.MISSED_CALLS } }
         // Chiamate perse: registro di sistema (Avanzata) o filtro chiamate (le altre edizioni).
         if (missedTile) out.put("callLog", app.semplicephone.data.MissedCalls.canRead(context))

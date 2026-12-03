@@ -701,4 +701,7 @@
     <string name="missed_open_log">Tippen, um die Anrufliste zu öffnen</string>
     <string name="special_screening">Anrufprüfung</string>
     <string name="special_screening_why">Nötig für die Liste der verpassten Anrufe: SemplicePhone als App zur Anrufprüfung wählen. Anrufe funktionieren wie gewohnt; SemplicePhone notiert nur, wer angerufen hat.</string>
+    <string name="app_error_event">SemplicePhone wurde wegen eines Fehlers beendet (%1$s) und neu gestartet</string>
+    <string name="special_battery">Keine Akku-Beschränkung</string>
+    <string name="special_battery_why">Erinnerungen, Sturzerkennung und Aktualisierungen aus dem Portal müssen auch bei ruhendem Handy funktionieren: in der Liste SemplicePhone und „Nicht optimieren“ wählen (bei Xiaomi und Samsung auch „Autostart“ / „Nicht eingeschränkt“).</string>
 </resources>

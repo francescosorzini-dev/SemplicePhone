@@ -704,4 +704,7 @@
     <string name="missed_open_log">Toca para abrir el registro de llamadas</string>
     <string name="special_screening">Filtro de llamadas</string>
     <string name="special_screening_why">Necesario para la lista de llamadas perdidas: elige SemplicePhone como app de filtro de llamadas. Las llamadas funcionan como siempre; SemplicePhone solo anota quién llamó.</string>
+    <string name="app_error_event">SemplicePhone se cerró por un error (%1$s) y se reinició</string>
+    <string name="special_battery">Sin restricción de batería</string>
+    <string name="special_battery_why">Recordatorios, detección de caídas y actualizaciones del portal deben funcionar también con el teléfono en reposo: en la lista elige SemplicePhone y «No optimizar» (en Xiaomi y Samsung también «Inicio automático» / «Sin restricciones»).</string>
 </resources>

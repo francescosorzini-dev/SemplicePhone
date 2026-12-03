@@ -704,4 +704,7 @@
     <string name="missed_open_log">Touchez pour ouvrir le journal d\'appels</string>
     <string name="special_screening">Filtrage des appels</string>
     <string name="special_screening_why">Nécessaire pour la liste des appels manqués : choisis SemplicePhone comme appli de filtrage des appels. Les appels fonctionnent normalement ; SemplicePhone note seulement qui a appelé.</string>
+    <string name="app_error_event">SemplicePhone s\'est fermée à cause d\'une erreur (%1$s) et a redémarré</string>
+    <string name="special_battery">Aucune restriction de batterie</string>
+    <string name="special_battery_why">Rappels, détection de chute et mises à jour du portail doivent fonctionner même téléphone au repos : dans la liste, choisis SemplicePhone et « Ne pas optimiser » (sur Xiaomi et Samsung aussi « Démarrage automatique » / « Non restreinte »).</string>
 </resources>

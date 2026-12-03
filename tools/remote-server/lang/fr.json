@@ -379,8 +379,8 @@
  "home_button_hint": "Dans les autres applis apparaît un bouton « Accueil » qui ramène à SemplicePhone. Sur le téléphone, il faut autoriser « Superposition sur d'autres applis ».",
  "old_app_warn_0100": "Le téléphone a l'appli {0} : la tuile des appels manqués et le bouton « Accueil » nécessitent la version 0.10.0 ou ultérieure. Mettez d'abord l'appli à jour.",
  "acc_overlay": "Il manque « Superposition sur d'autres applis » sur le téléphone : le bouton « Accueil » n'apparaît pas.",
- "acc_call_log": "Il manque l'autorisation « Journal d'appels » sur le téléphone : la tuile des appels manqués reste vide.",
- "acc_screening": "SemplicePhone n'est pas l'appli de filtrage des appels : le blocage des inconnus n'est pas actif.",
+ "acc_call_log": "Il manque sur le téléphone l'autorisation pour la liste des appels manqués (« Filtrage des appels » ; dans l'édition Avancée « Journal d'appels ») : la tuile ouvre le journal d'appels du téléphone.",
+ "acc_screening": "SemplicePhone n'est pas l'appli de filtrage des appels : le blocage des inconnus et la liste des appels manqués ne fonctionnent pas.",
  "acc_contacts": "Il manque l'autorisation « Contacts » sur le téléphone : le filtre d'appels ne bloque personne tant qu'elle n'est pas accordée.",
  "acc_missing": "Autorisation manquante",
  "weekly_title": "📊 Résumé hebdomadaire",
@@ -776,5 +776,9 @@
  "conn_qr": "Avec le code QR",
  "conn_qr_hint": "Scannez le code avec l'appareil photo du téléphone à connecter (ou avec Google Lens), ouvrez le lien et appuyez sur « Connecter à SemplicePhone ». Le téléphone demande le code PIN des réglages et une confirmation.",
  "conn_manual": "Ou à la main",
- "conn_qr_https": "La connexion par code QR ne fonctionne que si le portail est ouvert depuis une adresse https:// (connexion sécurisée) : le téléphone ne se synchronise pas avec une adresse http://. Activez HTTPS sur le site ou connectez à la main avec l'adresse https."
+ "conn_qr_https": "La connexion par code QR ne fonctionne que si le portail est ouvert depuis une adresse https:// (connexion sécurisée) : le téléphone ne se synchronise pas avec une adresse http://. Activez HTTPS sur le site ou connectez à la main avec l'adresse https.",
+ "ev_app_error": "⚠️ L'appli s'est fermée à cause d'une erreur",
+ "n_app_error": "L'appli s'est fermée à cause d'une erreur",
+ "evt_app_error_event": "SemplicePhone s'est fermée à cause d'une erreur ({0}) et a redémarré",
+ "acc_battery": "Sur le téléphone, SemplicePhone est soumise à l'économie de batterie : rappels, chutes et mises à jour peuvent arriver en retard. Sur le téléphone : réglages › Autorisations › « Aucune restriction de batterie »."
 }

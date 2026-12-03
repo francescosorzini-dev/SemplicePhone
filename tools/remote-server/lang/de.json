@@ -379,8 +379,8 @@
  "home_button_hint": "In anderen Apps erscheint eine Schaltfläche „Start“, die zu SemplicePhone zurückführt. Auf dem Telefon muss „Über anderen Apps einblenden“ erlaubt werden.",
  "old_app_warn_0100": "Das Telefon hat App {0}: Kachel „Verpasste Anrufe“ und Schaltfläche „Start“ benötigen Version 0.10.0 oder neuer. Zuerst die App aktualisieren.",
  "acc_overlay": "Auf dem Telefon fehlt „Über anderen Apps einblenden“: die Schaltfläche „Start“ erscheint nicht.",
- "acc_call_log": "Auf dem Telefon fehlt die Berechtigung „Anrufliste“: die Kachel „Verpasste Anrufe“ bleibt leer.",
- "acc_screening": "SemplicePhone ist nicht die Anruffilter-App: die Sperre unbekannter Anrufer ist nicht aktiv.",
+ "acc_call_log": "Auf dem Telefon fehlt die Berechtigung für die Liste verpasster Anrufe („Anrufprüfung“; in der Ausgabe „Erweitert“ „Anrufliste“): die Kachel öffnet die Anrufliste des Telefons.",
+ "acc_screening": "SemplicePhone ist nicht die Anruffilter-App: die Sperre unbekannter Anrufer und die Liste verpasster Anrufe funktionieren nicht.",
  "acc_contacts": "Auf dem Telefon fehlt die Berechtigung „Kontakte“: der Anruffilter blockiert niemanden, bis sie erteilt wird.",
  "acc_missing": "Berechtigung fehlt",
  "weekly_title": "📊 Wochenübersicht",
@@ -776,5 +776,9 @@
  "conn_qr": "Mit dem QR-Code",
  "conn_qr_hint": "Scanne den Code mit der Kamera des zu verbindenden Handys (oder mit Google Lens), öffne den Link und drücke „Mit SemplicePhone verbinden“. Das Handy fragt nach der PIN der Einstellungen und einer Bestätigung.",
  "conn_manual": "Oder von Hand",
- "conn_qr_https": "Die Verbindung per QR-Code funktioniert nur, wenn das Portal über eine https://-Adresse (sichere Verbindung) geöffnet ist: Mit einer http://-Adresse synchronisiert sich das Handy nicht. Schalte HTTPS für die Website ein oder verbinde von Hand mit der https-Adresse."
+ "conn_qr_https": "Die Verbindung per QR-Code funktioniert nur, wenn das Portal über eine https://-Adresse (sichere Verbindung) geöffnet ist: Mit einer http://-Adresse synchronisiert sich das Handy nicht. Schalte HTTPS für die Website ein oder verbinde von Hand mit der https-Adresse.",
+ "ev_app_error": "⚠️ Die App wurde wegen eines Fehlers beendet",
+ "n_app_error": "Die App wurde wegen eines Fehlers beendet",
+ "evt_app_error_event": "SemplicePhone wurde wegen eines Fehlers beendet ({0}) und neu gestartet",
+ "acc_battery": "Auf dem Telefon unterliegt SemplicePhone dem Energiesparen: Erinnerungen, Stürze und Aktualisierungen können verspätet ankommen. Auf dem Telefon: Einstellungen › Berechtigungen › „Keine Akku-Beschränkung“."
 }
