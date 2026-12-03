@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Prove automatiche delle schermate critiche sull'emulatore (edizione indicata, in inglese):
+#   1. SOS: tenuto premuto parte il conto alla rovescia; «CANCEL» lo ferma e si torna alla Home.
+#   2. Promemoria: suona all'ora impostata, a schermo intero; «TAKEN» lo chiude.
+#   3. Caduta: dall'accelerometro simulato compare «Are you OK?»; «I'M OK» la chiude.
+#   4. Chiamate perse: il riquadro c'è e, senza filtro chiamate, invita ad aprire il registro.
+# Ogni prova che fallisce lascia uno screenshot e l'albero dell'interfaccia in $OUT e fa fallire
+# il job. Lanciato da .github/workflows/checks.yml.
+set -uo pipefail
+cd "$(dirname "$0")"
+APK=$1; OUT=$2; mkdir -p "$OUT"
+P=app.semplicephone
+FAILS=0
+
+adb root >/dev/null; adb wait-for-device; sleep 2
+adb install -r "$APK"
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+adb shell cmd role add-role-holder android.app.role.HOME $P 0 || true
+for L0 in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $L0 >/dev/null 2>&1 || true; done
+adb shell settings put global hide_error_dialogs 1 || true
+for perm in POST_NOTIFICATIONS CALL_PHONE READ_CONTACTS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION SEND_SMS; do
+  adb shell pm grant $P android.permission.$perm 2>/dev/null || true
+done
+adb shell appops set $P USE_FULL_SCREEN_INTENT allow || true
+adb shell appops set $P SCHEDULE_EXACT_ALARM allow || true
+adb shell cmd locale set-app-locales $P --locales en
+
+# Promemoria tra 2 minuti (ora dell'emulatore).
+WHEN=$(adb shell date -d @$(( $(adb shell date +%s | tr -d '\r') + 120 )) +%H:%M 2>/dev/null | tr -d '\r')
+[ -n "$WHEN" ] || WHEN=$(adb shell "toybox date -D %s -d $(( $(adb shell date +%s | tr -d '\r') + 120 )) +%H:%M" | tr -d '\r')
+echo "promemoria alle $WHEN"
+
+python3 - "$WHEN" > /tmp/c.json <<'EOF'
+import json, sys
+sym = lambda r: {'kind': 'symbol', 'ref': r}
+print(json.dumps({
+    'version': 1,
+    'pages': [{'cols': 2, 'rows': 4, 'tiles': [
+        {'id': 'clock', 'col': 0, 'row': 0, 'w': 2, 'h': 1, 'type': 'clock', 'color': '#FFFFFF'},
+        {'id': 'maria', 'col': 0, 'row': 1, 'type': 'call', 'target': '+15550101', 'label': 'Mary', 'icon': sym('person'), 'color': '#0B6E4F'},
+        {'id': 'missed', 'col': 1, 'row': 1, 'type': 'missed_calls', 'label': 'Missed calls', 'color': '#FFD54F'},
+        {'id': 'sos', 'col': 0, 'row': 3, 'w': 2, 'h': 1, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
+    ]}],
+    'sos': {'numbers': ['+15550101'], 'holdSeconds': 2, 'countdownSeconds': 15, 'message': 'I need help.'},
+    'reminders': [{'id': 'r1', 'time': sys.argv[1], 'days': [], 'title': 'Blood pressure pill', 'detail': '1 tablet',
+                   'snoozeMinutes': 10, 'repeatMinutes': 5, 'maxRepeats': 2, 'enabled': True, 'icon': 'pill'}],
+    'phone': {'ringerLock': False, 'badges': False, 'homeButton': False,
+              'fallDetection': True, 'fallSensitivity': 'high'},
+}))
+EOF
+adb push /tmp/c.json /data/local/tmp/c.json >/dev/null
+adb shell am force-stop $P
+adb shell "run-as $P sh -c 'mkdir -p files && cp /data/local/tmp/c.json files/config.json'"
+home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
+dbg() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" || true; adb exec-out screencap -p > "$OUT/$1.png" || true; }
+activity() { adb shell dumpsys activity activities | grep -q "$1"; }
+wait_for() {  # attende un'Activity per al massimo N secondi
+  for _ in $(seq 1 "$2"); do activity "$1" && return 0; sleep 1; done; return 1
+}
+ok() { echo "✅ $1"; }
+ko() { echo "::error::❌ $1"; dbg "fail_$2"; FAILS=$((FAILS + 1)); }
+
+home; sleep 6
+dbg home
+
+# ---------------------------------------------------------------- 1. SOS
+if python3 tap.py --long 3500 SOS; then
+  sleep 2
+  if python3 tap.py --regex '^CANCEL$'; then
+    sleep 3
+    if activity "SosActivity" && adb shell dumpsys activity activities | grep -q "mResumedActivity.*SosActivity"; then ko "SOS: dopo CANCEL la schermata resta aperta" sos_cancel
+    else ok "SOS: conto alla rovescia e annullamento"; fi
+  else ko "SOS: niente pulsante CANCEL dopo la pressione lunga" sos; fi
+else ko "SOS: riquadro non trovato" sos_tile; fi
+home; sleep 2
+
+# ---------------------------------------------------------------- 4. Chiamate perse
+if python3 tap.py --regex 'Missed calls' >/dev/null 2>&1; then home; ok "Chiamate perse: riquadro presente"
+else ko "Chiamate perse: riquadro non trovato" missed; fi
+home; sleep 2
+
+# ---------------------------------------------------------------- 3. Caduta
+s() { adb emu sensor set acceleration "$1" >/dev/null; }
+s 0:9.81:0; sleep 1; s 0:0:0; sleep 0.5; s 0:35:0; sleep 0.3; s 0:0:9.81
+if wait_for FallActivity 30; then
+  sleep 3
+  if python3 tap.py "I'M OK"; then ok "Caduta: domanda e risposta"; else ko "Caduta: pulsante I'M OK non trovato" fall_button; fi
+else ko "Caduta: «Are you OK?» non comparsa" fall; fi
+home; sleep 2
+
+# ---------------------------------------------------------------- 2. Promemoria
+if wait_for ReminderActivity 200; then
+  sleep 3
+  if python3 tap.py --regex '^TAKEN$'; then
+    sleep 3
+    if adb shell dumpsys activity activities | grep -q "mResumedActivity.*ReminderActivity"; then ko "Promemoria: resta aperto dopo TAKEN" reminder_close
+    else ok "Promemoria: suona e si conferma"; fi
+  else ko "Promemoria: pulsante TAKEN non trovato" reminder_button; fi
+else ko "Promemoria: non è suonato entro 3 minuti" reminder; fi
+
+echo "Prove fallite: $FAILS"
+[ "$FAILS" -eq 0 ]

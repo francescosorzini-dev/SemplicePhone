@@ -1324,6 +1324,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $logged = !empty($_SESSION['ok']);
 $edit = $logged && isset($_GET['edit']) && valid_id(strtolower((string)$_GET['edit'])) ? strtolower((string)$_GET['edit']) : null;
+// Foglio da stampare per chi aiuta la persona (badante, vicino, familiare): come si usa il telefono,
+// chi chiamare, scheda per i soccorsi. Il PIN non c'è (nel portale è solo un'impronta): si scrive a mano.
+if ($edit && isset($_GET['sheet'])) {
+    $cfg = json_decode(is_file(dev_path($edit, 'config.json')) ? (string)file_get_contents(dev_path($edit, 'config.json')) : '{}', true) ?: [];
+    $who = device_name($edit);
+    $calls = [];
+    foreach ((array)($cfg['pages'] ?? []) as $pg) foreach ((array)($pg['tiles'] ?? []) as $tl) {
+        if (in_array($tl['type'] ?? '', ['call', 'wa_video', 'tg_video'], true) && ($tl['target'] ?? '') !== '') $calls[] = [(string)($tl['label'] ?? ''), (string)$tl['target']];
+    }
+    $sos = (array)($cfg['sos'] ?? []);
+    $em = array_filter((array)($cfg['emergency'] ?? []), fn($v) => trim((string)$v) !== '');
+    header('Content-Type: text/html; charset=utf-8');
+    ?><!doctype html><html lang="<?= h($LANG) ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?= th('sheet_title', $who) ?></title>
+<style>
+body{font:17px/1.45 system-ui,sans-serif;color:#111;max-width:780px;margin:24px auto;padding:0 16px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:2px}
+ol,ul{padding-left:22px}li{margin:4px 0}table{border-collapse:collapse;width:100%}td{border:1px solid #999;padding:6px 8px;vertical-align:top}
+td:first-child{width:40%;font-weight:600}.big{font-size:22px;font-weight:700}.line{display:inline-block;min-width:160px;border-bottom:1px solid #111}
+.noprint{margin:12px 0}@media print{.noprint{display:none}body{margin:0}}
+</style></head><body>
+<p class="noprint"><button onclick="print()"><?= th('sheet_print') ?></button> <a href="?edit=<?= h($edit) ?>"><?= th('sheet_back') ?></a></p>
+<h1><?= th('sheet_title', $who) ?></h1>
+<p><?= th('sheet_lead') ?></p>
+<h2><?= th('sheet_howto') ?></h2>
+<ol>
+  <li><?= th('sheet_h_tiles') ?></li>
+  <li><?= th('sheet_h_sos', (int)($sos['holdSeconds'] ?? 3)) ?></li>
+  <li><?= th('sheet_h_reminders') ?></li>
+  <li><?= th('sheet_h_home') ?></li>
+  <li><?= th('sheet_h_settings') ?> <span class="line"></span></li>
+</ol>
+<?php if (!empty($sos['numbers']) || $calls): ?>
+<h2><?= th('sheet_numbers') ?></h2>
+<table>
+<?php foreach ((array)($sos['numbers'] ?? []) as $i => $n): ?><tr><td>SOS <?= $i === 0 ? th('sheet_sos_first') : '' ?></td><td class="big"><?= h($n) ?></td></tr><?php endforeach; ?>
+<?php foreach ($calls as [$l, $n]): ?><tr><td><?= h($l) ?></td><td class="big"><?= h($n) ?></td></tr><?php endforeach; ?>
+</table>
+<?php endif; ?>
+<?php if ($em): ?>
+<h2><?= th('em_title') ?></h2>
+<table><?php foreach ($em as $k => $v): ?><tr><td><?= th('em_' . $k) ?></td><td><?= nl2br(h($v)) ?></td></tr><?php endforeach; ?></table>
+<?php endif; ?>
+<h2><?= th('sheet_problems') ?></h2>
+<ul><li><?= th('sheet_p_restart') ?></li><li><?= th('sheet_p_family') ?></li></ul>
+<p style="margin-top:28px;font-size:13px;color:#555"><?= th('sheet_footer', date('d/m/Y')) ?></p>
+</body></html><?php
+    exit;
+}
 $view = $logged ? ($edit ? 'device' : (isset($_GET['avvisi']) ? 'alerts' : (isset($_GET['accesso']) ? 'access' : 'list'))) : 'login';
 if (!empty($_SESSION['flash'])) { $msg = $_SESSION['flash']; unset($_SESSION['flash']); }
 if ($logged) {
@@ -1633,6 +1682,23 @@ details summary{cursor:pointer;font-weight:600}
     if (!$loaded && ($lastH['source'] ?? '') === 'phone'): ?><p class="hint"><?= sym_svg('phone') ?> <?= th('phone_changed_info', date('d/m/Y H:i', (int)($lastH['at'] ?? 0)), implode('; ', (array)($lastH['changes'] ?? []))) ?></p><?php endif; ?>
   <?php if (isset($meta['badgesAccess']) && !$meta['badgesAccess']): ?><div class="msg warn"><?= th('no_notif_access') ?></div><?php endif; ?>
   <?php foreach (access_warnings($meta) as $w): ?><div class="msg warn"><?= h($w) ?></div><?php endforeach; ?>
+  <?php // Percorso del primo telefono: cosa è fatto e cosa manca, finché non è tutto a posto.
+    $st = settings();
+    $path = [
+        'path_connected' => !empty($meta['lastSeen']),
+        'path_published' => (bool)history($edit),
+        'path_applied' => isset($meta['appliedSeq'], $meta['seq']) && (int)$meta['appliedSeq'] >= (int)$meta['seq'],
+        'path_access' => !access_warnings($meta) && !(isset($meta['badgesAccess']) && !$meta['badgesAccess']),
+        'path_alerts' => ($st['telegramToken'] !== '' && $st['telegramChat'] !== '') || $st['emailTo'] !== '',
+    ];
+    if (in_array(false, $path, true)): ?>
+  <details class="card" open><summary><?= sym_svg('check') ?> <?= th('path_title', count(array_filter($path)), count($path)) ?></summary>
+    <ol class="path"><?php foreach ($path as $k => $done): ?>
+      <li><?= $done ? '✅' : '⬜' ?> <b><?= th($k) ?></b><?php if (!$done): ?><br><span class="hint"><?= th($k . '_hint') ?></span><?php endif; ?></li>
+    <?php endforeach; ?></ol>
+  </details>
+  <?php endif; ?>
+  <p><a class="btn sec" href="?edit=<?= h($edit) ?>&amp;sheet" target="_blank" rel="noopener"><?= sym_svg('edit') ?> <?= th('sheet_link') ?></a></p>
   <div class="pagetabs">
     <button type="button" data-ptab="p-config"><?= sym_svg('edit') ?> <?= th('ptab_config') ?></button>
     <button type="button" data-ptab="p-talk"><?= sym_svg('message') ?> <?= th('ptab_talk') ?></button>
