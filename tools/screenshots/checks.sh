@@ -65,14 +65,13 @@ home; sleep 6
 dbg home
 
 # ---------------------------------------------------------------- 1. SOS
-if python3 tap.py --long 3500 SOS; then
-  sleep 2
-  if python3 tap.py --regex '^CANCEL$'; then
-    sleep 3
-    if activity "SosActivity" && adb shell dumpsys activity activities | grep -q "mResumedActivity.*SosActivity"; then ko "SOS: dopo CANCEL la schermata resta aperta" sos_cancel
-    else ok "SOS: conto alla rovescia e annullamento"; fi
-  else ko "SOS: niente pulsante CANCEL dopo la pressione lunga" sos; fi
-else ko "SOS: riquadro non trovato" sos_tile; fi
+# A volte il primo tocco dopo l'avvio va perso: si riprova una volta la pressione lunga.
+sos_cancel() { python3 tap.py --long 3500 SOS && sleep 2 && python3 tap.py --regex '^CANCEL$'; }
+if sos_cancel || { home; sleep 3; sos_cancel; }; then
+  sleep 3
+  if adb shell dumpsys activity activities | grep -q "mResumedActivity.*SosActivity"; then ko "SOS: dopo CANCEL la schermata resta aperta" sos_cancel
+  else ok "SOS: conto alla rovescia e annullamento"; fi
+else ko "SOS: niente pulsante CANCEL dopo la pressione lunga" sos; fi
 home; sleep 2
 
 # ---------------------------------------------------------------- 4. Chiamate perse
@@ -90,7 +89,11 @@ else ko "Caduta: «Are you OK?» non comparsa" fall; fi
 home; sleep 2
 
 # ---------------------------------------------------------------- 2. Promemoria
+# Con lo schermo acceso e sbloccato Android mostra il promemoria come notifica in alto: l'allarme a
+# schermo intero si apre a telefono bloccato, come succede davvero quando suona. Si spegne lo schermo.
+adb shell input keyevent SLEEP
 if wait_for ReminderActivity 200; then
+  adb shell input keyevent WAKEUP; sleep 2
   sleep 3
   if python3 tap.py --regex '^TAKEN$'; then
     sleep 3
