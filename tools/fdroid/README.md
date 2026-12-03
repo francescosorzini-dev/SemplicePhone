@@ -1,7 +1,8 @@
 # Pubblicare su F-Droid
 
-SemplicePhone va su F-Droid nell'**edizione completa**: chi installa da uno store non incontra i
-blocchi di Play Protect sugli APK scaricati. La build è *riproducibile*. F-Droid compila dal
+SemplicePhone va su F-Droid nell'**edizione standard**, la stessa del sito e (salvo l'SMS dell'SOS) di
+Google Play: dalla 0.21 le funzioni sono uguali ovunque, e l'edizione Avanzata resta solo su GitHub.
+Chi installa da uno store non incontra i blocchi di Play Protect sugli APK scaricati. La build è *riproducibile*. F-Droid compila dal
 sorgente e, se il risultato coincide con il nostro APK, pubblica il nostro, firmato con la chiave
 di SemplicePhone. Chi ha già l'APK del sito può quindi aggiornarlo da F-Droid, e viceversa.
 

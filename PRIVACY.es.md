@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · **Español**
 
-*Última actualización: 1 de diciembre de 2026 (0.20.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
+*Última actualización: 3 de diciembre de 2026 (0.21.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
 
 SemplicePhone es un launcher (pantalla de inicio) para Android, software libre distribuido gratis por
 Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía datos al desarrollador.
@@ -18,15 +18,17 @@ Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía da
 | Nivel de batería, versión de la app | aviso de batería baja | solo si la gestión remota está activa |
 | Números de las llamadas bloqueadas | bloqueo de números desconocidos (si está activado) | solo si la gestión remota está activa, hacia el portal del familiar |
 | Fotos elegidas para recuadros o recordatorios | fotos de familia, foto de la medicina | no (las fotos subidas desde el portal las descarga el teléfono) |
-| Registro de llamadas (número, tipo, hora) | recuadro «Llamadas perdidas» (ediciones fuera de Google Play) | no |
-| Mensajes sin leer (remitente, app, texto, de las notificaciones) | recuadro «Mensajes sin leer» (ediciones estándar y completa) | no: se quedan en la memoria del teléfono, no se guardan ni se envían al portal |
+| Llamadas recibidas y hechas (número, tipo, hora), anotadas por el filtro de llamadas; en la edición Avanzada el registro del sistema | recuadro «Llamadas perdidas» | no: se quedan en el teléfono (últimos 3 días) |
+| Mensajes sin leer (remitente, app, texto, de las notificaciones) | recuadro «Mensajes sin leer» y puntos (todas las ediciones) | no: se quedan en la memoria del teléfono, no se guardan ni se envían al portal |
 | Copias de seguridad de la configuración | volver a una versión anterior, pasar a un teléfono nuevo | no; el archivo exportado va donde lo guarda quien lo exporta |
 | Carpetas del teléfono vinculadas al álbum | mostrar fotos y vídeos en un recuadro | no: el teléfono solo las lee en local, con permiso para cada carpeta |
 | Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra después de «LO HE VISTO» |
 | Ficha para emergencias (medicinas, alergias, notas) | mostrarla después del SOS | sí, si se ha rellenado en el portal; se queda en el teléfono y en el portal |
 | Respuestas de voz a los mensajes | que las escuche la familia | sí, al portal de la familia (las 30 últimas) |
 | Remitente de un mensaje sospechoso (no el texto) | avisar a la familia | sí, si el aviso está activo |
-| Ubicación para la zona segura (edición completa) | aviso de salida/regreso | solo al salir y al regresar, al portal |
+| Ubicación para la zona segura (edición Avanzada) | aviso de salida/regreso | solo al salir y al regresar, al portal |
+| Errores que cierran la app (tipo de error, punto del código, versión) | avisar a la familia de que la app se cerró sola | solo si la gestión remota está activa, al portal del familiar |
+| Si el ahorro de batería se aplica o no a la app | avisar de que recordatorios y avisos pueden llegar tarde | solo si la gestión remota está activa |
 | Movimiento (acelerómetro) para las caídas | reconocer una caída | no: se analiza en el teléfono, solo el aviso va al portal |
 | Imagen de la cámara | recuadro «Lupa» (ampliar y congelar la imagen) | no: no se guarda |
 | Ubicación para «¿Dónde estoy?» | decir en voz alta dónde se está | para encontrar la dirección el teléfono usa el servicio de Android y, si no responde, OpenStreetMap (nominatim.openstreetmap.org); solo las coordenadas |
@@ -71,7 +73,8 @@ del portal.
 
 - Teléfono: para llamar.
 - Contactos: para los recuadros y para reconocer los contactos en el filtro de llamadas.
-- Registro de llamadas: para el recuadro «Llamadas perdidas» (no en la edición de Google Play).
+- Filtro de llamadas (rol elegido por el usuario): para bloquear números desconocidos y para la lista de llamadas perdidas.
+- Registro de llamadas (solo edición Avanzada): para la lista de llamadas perdidas, también de antes de la instalación.
 - Mostrar sobre otras apps: para el botón «INICIO», si está activado.
 - Servicio de reproducción en primer plano: para la radio, que sigue sonando con la pantalla apagada.
 - Conexiones sin cifrar (HTTP): solo para las emisoras de radio que emiten sin HTTPS; la gestión remota
@@ -85,14 +88,15 @@ del portal.
   de caídas, si está activada.
 - Modificar ajustes del sistema: para el texto grande, el tiempo de pantalla y el brillo, si están
   activados.
-- Ubicación en segundo plano (solo edición completa): para la zona segura, si está activada.
-- Instalar apps (solo edición completa): para instalar las actualizaciones de SemplicePhone.
+- Ubicación en segundo plano (solo edición Avanzada): para la zona segura, si está activada.
+- Instalar apps (solo edición Avanzada): para instalar las actualizaciones de SemplicePhone.
 - Notificaciones y alarmas: para los recordatorios.
 - «No molestar»: para quitar el modo silencio.
 - Administrador del dispositivo: solo si un familiar lo activa, para bloquear los cambios accidentales.
 
-Las ediciones distribuidas fuera de Google Play también pueden usar los SMS y la lectura de las
-notificaciones, siempre y solo en el teléfono.
+Todas las ediciones leen las notificaciones (puntos y «Mensajes sin leer»), siempre y solo en el teléfono.
+El envío automático del SMS del SOS está en las ediciones fuera de Google Play; en Google Play solo si
+Google aprueba la excepción para emergencias.
 
 ## Menores
 

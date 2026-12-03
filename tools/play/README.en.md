@@ -2,17 +2,17 @@
 
 [Italiano](README.md) · **English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-Play gets the **play edition** (flavor `play`). It is the same as the standard one except for four
-points:
+Play gets the **play edition** (flavor `play`). It is the same as the standard one except for three
+points (from 0.21 the features are the same):
 - **it does not send SMS by itself**: Play's policy reserves the permission for default SMS apps.
   During SOS the call starts, then the screen shows "SEND LOCATION", which opens Messages already
   filled in;
 - **reminders use `SCHEDULE_EXACT_ALARM`** instead of `USE_EXACT_ALARM`, which Play reserves for
   alarm clocks and calendars. From Android 14 "Alarms & reminders" must be allowed, and the
   reminder editor asks for it;
-- **no notification access and no call log**: no unread dots, no messages read aloud and no
-  flagging of suspicious links; the "Messages" tile opens the messaging app and "Missed calls"
-  opens the phone's call log;
+- **missed calls from "Call screening"**, as in the standard edition from 0.21: the system call
+  log (`READ_CALL_LOG`) is only in the Advanced edition on GitHub. Notification access (unread dots,
+  messages read aloud, suspicious links) is present as in the other editions;
 - **no in-app update**: Play updates the app.
 
 Same package name (`app.semplicephone`) and same key as the other editions: whoever has the APK
@@ -132,7 +132,8 @@ server (not the developer's). To be safe, declare it as collected, optional:
 | Health and fitness › Health info (medicine reminder outcomes, possible fall) | yes | no | App functionality | yes |
 | Audio › Voice recordings (voice replies to the family's messages) | yes | no | App functionality | yes |
 | Photos and videos › Photos (photos chosen on the phone for tiles and reminders, sent to the portal) | yes | no | App functionality | yes |
-| App info and performance › Other (battery, version, missing permissions) | yes | no | App functionality | yes |
+| App info and performance › Other (battery, version, missing permissions, battery saving) | yes | no | App functionality | yes |
+| App info and performance › Crash logs (error that closed the app, from 0.21) | yes | no | App functionality | yes |
 | App activity › Installed apps | yes | no | App functionality | yes |
 | App activity › Other actions (reminder outcomes, possible fall, SIM changed, phone not used, read receipt) | yes | no | App functionality | yes |
 | Device or other IDs (random ID) | yes | no | App functionality | yes |
@@ -168,7 +169,7 @@ Official guide for foreground services and full-screen notifications:
 | "Call screening" role (`CallScreeningService`) | No sensitive permission: the role is granted from the system dialog. In the listing: "blocks calls from numbers not in the contacts, to protect seniors from phone scams". |
 | Display over other apps (`SYSTEM_ALERT_WINDOW`) | No declaration: it is special access the user grants in Settings. In the listing: "Home button over other apps, so a senior can always go back to the simple screen; optional, enabled by the family member". |
 | Answer phone calls (`ANSWER_PHONE_CALLS`) and phone state (`READ_PHONE_STATE`) | "Optional: answers by itself, on speakerphone, calls from the emergency numbers set by the family, for a senior who has fallen or cannot find the phone." |
-| Call log (`READ_CALL_LOG`) | **Not present** in the Play edition (reserved for default phone apps): the "Missed calls" tile opens the phone's call log. The release check blocks the AAB if it appears. |
+| Call log (`READ_CALL_LOG`) | **Not present** (reserved for default phone apps; only in the Advanced edition on GitHub): SemplicePhone builds the missed-calls list from the "Call screening" role and it stays on the phone. The release check blocks the AAB if the permission appears. |
 | "Media playback" foreground service (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`) | Foreground service declaration: type "Media playback". "Radio tile: the senior listens to a streaming radio station, which keeps playing with the screen off; it stops with the STOP button, from the notification or when a call comes in." A short video of the radio playing with its notification is needed. |
 | "Health" foreground service (`FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`) | Foreground service declaration: "Fall detection: the accelerometer recognises a fall and asks the person if they are OK; with no answer it starts SOS. Active only if chosen by the family." Video of the "Are you OK?". |
 | Camera, microphone (`CAMERA`, `RECORD_AUDIO`) | No special declaration: magnifier and voice replies, asked on first use. |

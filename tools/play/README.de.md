@@ -3,16 +3,17 @@
 [Italiano](README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md)
 
 Bei Play erscheint die **Play-Ausgabe** (Flavor `play`). Sie gleicht der Standardausgabe bis auf
-vier Punkte:
+drei Punkte (ab 0.21 sind die Funktionen gleich):
 - **sie sendet keine SMS von selbst**: Die Richtlinie von Play behält die Berechtigung den
   Standard-SMS-Apps vor. Beim SOS startet der Anruf, danach zeigt der Bildschirm „STANDORT
   SENDEN“, das „Nachrichten“ bereits ausgefüllt öffnet;
 - **Erinnerungen mit `SCHEDULE_EXACT_ALARM`** statt `USE_EXACT_ALARM`, das Play Weckern und
   Kalendern vorbehält. Ab Android 14 muss „Wecker und Erinnerungen“ erlaubt werden; der Editor
   der Erinnerungen fragt danach;
-- **kein Zugriff auf Benachrichtigungen und keine Anrufliste**: keine Punkte für Ungelesenes,
-  kein Vorlesen von Nachrichten und keine Markierung verdächtiger Links; die Kachel
-  „Nachrichten“ öffnet die Nachrichten-App, „Verpasste Anrufe“ die Anrufliste des Handys;
+- **verpasste Anrufe über die „Anrufprüfung“**, wie in der Standardausgabe ab 0.21: Die
+  Anrufliste des Systems (`READ_CALL_LOG`) gibt es nur in der Ausgabe „Erweitert“ auf GitHub. Der
+  Zugriff auf Benachrichtigungen (Punkte, Vorlesen, verdächtige Links) ist wie in den anderen
+  Ausgaben vorhanden;
 - **keine Aktualisierung in der App**: Play aktualisiert.
 
 Gleicher Paketname (`app.semplicephone`) und gleicher Schlüssel wie die anderen Ausgaben: Wer das
@@ -138,7 +139,8 @@ angeben:
 | Gesundheit und Fitness › Gesundheitsinformationen (Ergebnisse der Medikamentenerinnerungen, möglicher Sturz) | ja | nein | App-Funktionen | ja |
 | Audio › Sprachaufnahmen (Sprachantworten auf Nachrichten der Familie) | ja | nein | App-Funktionen | ja |
 | Fotos und Videos › Fotos (auf dem Handy gewählte Fotos für Kacheln und Erinnerungen, an das Portal gesendet) | ja | nein | App-Funktionen | ja |
-| App-Informationen und -Leistung › Sonstiges (Akku, Version, fehlende Berechtigungen) | ja | nein | App-Funktionen | ja |
+| App-Informationen und -Leistung › Sonstiges (Akku, Version, fehlende Berechtigungen, Energiesparen) | ja | nein | App-Funktionen | ja |
+| App-Informationen und -Leistung › Absturzprotokolle (Fehler, der die App beendet hat, ab 0.21) | ja | nein | App-Funktionen | ja |
 | App-Aktivitäten › Installierte Apps | ja | nein | App-Funktionen | ja |
 | App-Aktivitäten › Sonstige Aktionen (Ergebnisse der Erinnerungen, möglicher Sturz, SIM gewechselt, Handy nicht benutzt, Lesebestätigung) | ja | nein | App-Funktionen | ja |
 | Geräte- oder andere IDs (zufällige ID) | ja | nein | App-Funktionen | ja |
@@ -175,7 +177,7 @@ Offizielle Anleitung für Dienste im Vordergrund und Vollbildbenachrichtigungen:
 | Rolle „Anrufprüfung“ (`CallScreeningService`) | Keine sensible Berechtigung: Die Rolle wird im Systemdialog erteilt. Im Eintrag: „sperrt Anrufe von Nummern, die nicht im Adressbuch stehen, um ältere Menschen vor Telefonbetrug zu schützen“. |
 | Über anderen Apps einblenden (`SYSTEM_ALERT_WINDOW`) | Keine Erklärung: besonderer Zugriff, den der Nutzer in den Einstellungen erteilt. Im Eintrag: „Start-Taste über anderen Apps, damit ein älterer Mensch immer zum einfachen Bildschirm zurückfindet; freiwillig, vom Angehörigen eingeschaltet“. |
 | Anrufe annehmen (`ANSWER_PHONE_CALLS`) und Telefonstatus (`READ_PHONE_STATE`) | „Freiwillig: nimmt Anrufe der von der Familie festgelegten Notfallnummern selbst mit Freisprechen an, für einen älteren Menschen, der gestürzt ist oder das Handy nicht findet.“ |
-| Anrufliste (`READ_CALL_LOG`) | **Nicht vorhanden** in der Play-Ausgabe (Standard-Telefon-Apps vorbehalten): Die Kachel „Verpasste Anrufe“ öffnet die Anrufliste des Handys. Die Prüfung beim Veröffentlichen stoppt das AAB, falls sie auftaucht. |
+| Anrufliste (`READ_CALL_LOG`) | **Nicht vorhanden** (Standard-Telefon-Apps vorbehalten; nur in der Ausgabe „Erweitert“ auf GitHub): Die Liste der verpassten Anrufe erstellt SemplicePhone über die Rolle „Anrufprüfung“, sie bleibt auf dem Handy. Die Prüfung beim Veröffentlichen stoppt das AAB, falls die Berechtigung auftaucht. |
 | Dienst im Vordergrund „Medienwiedergabe“ (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`) | Erklärung der Dienste im Vordergrund: Typ „Medienwiedergabe“. „Kachel Radio: Der ältere Mensch hört einen Radiosender als Stream, der bei ausgeschaltetem Bildschirm weiterläuft; er stoppt mit der Taste STOPP, über die Benachrichtigung oder bei einem eingehenden Anruf.“ Nötig ist ein kurzes Video des laufenden Radios mit Benachrichtigung. |
 | Dienst im Vordergrund „Gesundheit“ (`FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`) | Erklärung der Dienste im Vordergrund: „Sturzerkennung: Der Beschleunigungssensor erkennt einen Sturz und fragt die Person, ob alles in Ordnung ist; ohne Antwort startet das SOS. Nur aktiv, wenn von der Familie gewählt.“ Video von „Alles in Ordnung?“. |
 | Kamera, Mikrofon (`CAMERA`, `RECORD_AUDIO`) | Keine besondere Erklärung: Lupe und Sprachantworten, beim ersten Gebrauch abgefragt. |

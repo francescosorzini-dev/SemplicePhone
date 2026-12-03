@@ -3,16 +3,17 @@
 [Italiano](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md)
 
 Sur Play, c'est l'**édition play** (flavor `play`). Elle est identique à l'édition standard sauf sur
-quatre points :
+trois points (depuis la 0.21, les fonctions sont les mêmes) :
 - **elle n'envoie pas de SMS toute seule** : la règle de Play réserve l'autorisation aux applis
   SMS par défaut. Pendant le SOS, l'appel part, puis l'écran affiche « ENVOYER LA POSITION », qui
   ouvre Messages déjà rempli ;
 - **rappels avec `SCHEDULE_EXACT_ALARM`** au lieu de `USE_EXACT_ALARM`, que Play réserve aux
   réveils et aux agendas. À partir d'Android 14, il faut autoriser « Alarmes et rappels », et
   l'éditeur des rappels le demande ;
-- **pas d'accès aux notifications ni au journal d'appels** : pas de pastilles de non-lus, pas de
-  lecture à voix haute des messages ni de signalement des liens suspects ; la tuile « Messages »
-  ouvre l'appli de messagerie et « Appels manqués » ouvre le journal d'appels du téléphone ;
+- **appels manqués via le « Filtrage des appels »**, comme dans l'édition standard depuis la 0.21 :
+  le journal d'appels du système (`READ_CALL_LOG`) n'est que dans l'édition Avancée sur GitHub.
+  L'accès aux notifications (pastilles, lecture à voix haute, liens suspects) est présent comme
+  dans les autres éditions ;
 - **pas de mise à jour dans l'appli** : Play s'en charge.
 
 Même nom de paquet (`app.semplicephone`) et même clé que les autres éditions : qui a l'APK du site
@@ -139,7 +140,8 @@ facultatives :
 | Santé et remise en forme › Informations de santé (résultats des rappels de médicaments, chute possible) | oui | non | Fonctionnalités de l'application | oui |
 | Audio › Enregistrements vocaux (réponses vocales aux messages de la famille) | oui | non | Fonctionnalités de l'application | oui |
 | Photos et vidéos › Photos (photos choisies sur le téléphone pour les tuiles et les rappels, envoyées au portail) | oui | non | Fonctionnalités de l'application | oui |
-| Infos et performances de l'appli › Autre (batterie, version, autorisations manquantes) | oui | non | Fonctionnalités de l'application | oui |
+| Infos et performances de l'appli › Autre (batterie, version, autorisations manquantes, économie de batterie) | oui | non | Fonctionnalités de l'application | oui |
+| Infos et performances de l'appli › Journaux de plantage (erreur qui a fermé l'appli, depuis la 0.21) | oui | non | Fonctionnalités de l'application | oui |
 | Activité dans l'appli › Applis installées | oui | non | Fonctionnalités de l'application | oui |
 | Activité dans l'appli › Autres actions (résultats des rappels, chute possible, SIM changée, téléphone non utilisé, accusé de lecture) | oui | non | Fonctionnalités de l'application | oui |
 | ID d'appareil ou autres ID (ID aléatoire) | oui | non | Fonctionnalités de l'application | oui |
@@ -176,7 +178,7 @@ Guide officiel pour les services de premier plan et les notifications plein écr
 | Rôle « Filtrage d'appels » (`CallScreeningService`) | Aucune autorisation sensible : le rôle s'accorde depuis la boîte de dialogue du système. Dans la fiche : « bloque les appels des numéros absents du répertoire, pour protéger les personnes âgées des arnaques téléphoniques ». |
 | Afficher par-dessus d'autres applis (`SYSTEM_ALERT_WINDOW`) | Aucune déclaration : accès spécial que l'utilisateur accorde dans les Paramètres. Dans la fiche : « bouton Accueil par-dessus les autres applis, pour qu'une personne âgée puisse toujours revenir à l'écran simple ; facultatif, activé par le proche ». |
 | Répondre aux appels (`ANSWER_PHONE_CALLS`) et état du téléphone (`READ_PHONE_STATE`) | « Facultatif : répond seul, en haut-parleur, aux appels des numéros d'urgence définis par la famille, pour une personne âgée tombée ou qui ne trouve pas son téléphone. » |
-| Journal d'appels (`READ_CALL_LOG`) | **Absent** de l'édition Play (réservé aux applis téléphone par défaut) : la tuile « Appels manqués » ouvre le journal d'appels du téléphone. Le contrôle à la publication bloque l'AAB s'il apparaît. |
+| Journal d'appels (`READ_CALL_LOG`) | **Absent** (réservé aux applis téléphone par défaut ; seulement dans l'édition Avancée sur GitHub) : SemplicePhone construit la liste des appels manqués avec le rôle « Filtrage des appels », et elle reste sur le téléphone. Le contrôle à la publication bloque l'AAB si l'autorisation apparaît. |
 | Service de premier plan « lecture multimédia » (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`) | Déclaration des services de premier plan : type « Lecture multimédia ». « Tuile Radio : la personne âgée écoute une station de radio en streaming, qui continue écran éteint ; elle s'arrête avec le bouton ARRÊTER, depuis la notification ou à l'arrivée d'un appel. » Il faut une courte vidéo de la radio en lecture avec sa notification. |
 | Service de premier plan « santé » (`FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`) | Déclaration des services de premier plan : « Détection de chute : l'accéléromètre reconnaît une chute et demande à la personne si elle va bien ; sans réponse, il lance le SOS. Actif seulement si la famille l'a choisi. » Vidéo du « Ça va ? ». |
 | Appareil photo, micro (`CAMERA`, `RECORD_AUDIO`) | Pas de déclaration spéciale : loupe et réponses vocales, demandés à la première utilisation. |

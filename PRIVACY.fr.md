@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · **Français** · [Español](PRIVACY.es.md)
 
-*Dernière mise à jour : 1er décembre 2026 (0.20.0). La [version italienne](PRIVACY.md) fait foi.*
+*Dernière mise à jour : 3 décembre 2026 (0.21.0). La [version italienne](PRIVACY.md) fait foi.*
 
 SemplicePhone est un launcher (écran d'accueil) pour Android, logiciel libre distribué gratuitement par
 Francesco Sorzini. Il n'a ni publicité, ni statistiques, ni compte, et n'envoie aucune donnée au
@@ -19,15 +19,17 @@ développeur.
 | Niveau de batterie, version de l'appli | alerte de batterie faible | seulement si la gestion à distance est active |
 | Numéros des appels bloqués | blocage des numéros inconnus (si activé) | seulement si la gestion à distance est active, vers le portail du proche |
 | Photos choisies pour les tuiles ou les rappels | photos de famille, photo du médicament | non (les photos envoyées depuis le portail sont téléchargées par le téléphone) |
-| Journal d'appels (numéro, type, heure) | tuile « Appels manqués » (éditions hors Google Play) | non |
-| Messages non lus (expéditeur, appli, texte, depuis les notifications) | tuile « Messages non lus » (éditions standard et complète) | non : ils restent dans la mémoire du téléphone, ne sont ni enregistrés ni envoyés au portail |
+| Appels reçus et passés (numéro, type, heure), notés par le filtrage des appels ; dans l'édition Avancée le journal d'appels du système | tuile « Appels manqués » | non : ils restent sur le téléphone (3 derniers jours) |
+| Messages non lus (expéditeur, appli, texte, depuis les notifications) | tuile « Messages non lus » et pastilles (toutes les éditions) | non : ils restent dans la mémoire du téléphone, ne sont ni enregistrés ni envoyés au portail |
 | Copies de sauvegarde de la configuration | revenir à une version précédente, passer à un nouveau téléphone | non ; le fichier exporté va là où la personne qui l'exporte l'enregistre |
 | Dossiers du téléphone liés à l'album | montrer photos et vidéos dans une tuile | non : le téléphone les lit seulement en local, avec une autorisation pour chaque dossier |
 | Messages vidéo de la famille | les montrer en plein écran | envoyés par le proche sur son portail ; le téléphone les télécharge et les efface après « J'AI VU » |
 | Fiche pour les secours (médicaments, allergies, notes) | la montrer après le SOS | oui, si elle est remplie dans le portail ; elle reste sur le téléphone et dans le portail |
 | Réponses vocales aux messages | les faire écouter à la famille | oui, au portail de la famille (les 30 dernières) |
 | Expéditeur d'un message suspect (pas le texte) | prévenir la famille | oui, si l'alerte est active |
-| Position pour la zone sûre (édition complète) | alerte de sortie/retour | seulement à la sortie et au retour, au portail |
+| Position pour la zone sûre (édition Avancée) | alerte de sortie/retour | seulement à la sortie et au retour, au portail |
+| Erreurs qui ferment l'appli (type d'erreur, endroit dans le code, version) | prévenir la famille que l'appli s'est fermée toute seule | seulement si la gestion à distance est active, vers le portail du proche |
+| Économie de batterie appliquée ou non à l'appli | prévenir que rappels et alertes peuvent arriver en retard | seulement si la gestion à distance est active |
 | Mouvement (accéléromètre) pour les chutes | reconnaître une chute | non : il est analysé sur le téléphone, seule l'alerte va au portail |
 | Image de l'appareil photo | tuile « Loupe » (agrandir et figer l'image) | non : elle n'est pas enregistrée |
 | Position pour « Où suis-je ? » | dire à voix haute où l'on est | pour trouver l'adresse, le téléphone utilise le service d'Android et, s'il ne répond pas, OpenStreetMap (nominatim.openstreetmap.org) ; seulement les coordonnées |
@@ -73,7 +75,8 @@ déjà envoyées sont effacées du portail.
 
 - Téléphone : pour appeler.
 - Contacts : pour les tuiles et pour reconnaître les contacts dans le filtrage des appels.
-- Journal d'appels : pour la tuile « Appels manqués » (pas dans l'édition Google Play).
+- Filtrage des appels (rôle choisi par l'utilisateur) : pour bloquer les numéros inconnus et pour la liste des appels manqués.
+- Journal d'appels (édition Avancée seulement) : pour la liste des appels manqués, y compris ceux d'avant l'installation.
 - Afficher par-dessus les autres applis : pour le bouton « ACCUEIL », s'il est activé.
 - Service de lecture au premier plan : pour la radio, qui continue écran éteint.
 - Connexions non chiffrées (HTTP) : seulement pour les stations de radio qui diffusent sans HTTPS ; la
@@ -87,16 +90,17 @@ déjà envoyées sont effacées du portail.
   des chutes, si elle est activée.
 - Modification des paramètres système : pour le grand texte, la mise en veille de l'écran et la
   luminosité, si activés.
-- Position en arrière-plan (édition complète seulement) : pour la zone sûre, si elle est activée.
-- Installation d'applis (édition complète seulement) : pour installer les mises à jour de
+- Position en arrière-plan (édition Avancée seulement) : pour la zone sûre, si elle est activée.
+- Installation d'applis (édition Avancée seulement) : pour installer les mises à jour de
   SemplicePhone.
 - Notifications et alarmes : pour les rappels.
 - « Ne pas déranger » : pour enlever le mode silencieux.
 - Administrateur de l'appareil : seulement si un proche l'active, pour bloquer les modifications
   accidentelles.
 
-Les éditions distribuées hors Google Play peuvent aussi utiliser les SMS et la lecture des notifications,
-toujours et uniquement sur le téléphone.
+Toutes les éditions lisent les notifications (pastilles et « Messages non lus »), toujours et uniquement
+sur le téléphone. L'envoi automatique du SMS du SOS existe dans les éditions hors Google Play ; sur Google
+Play seulement si Google approuve l'exception pour les urgences.
 
 ## Mineurs
 

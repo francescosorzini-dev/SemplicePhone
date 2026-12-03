@@ -2,16 +2,16 @@
 
 **Italiano** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per quattro punti:
+Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per tre punti (dalla 0.21 le funzioni sono le stesse):
 - **non invia SMS da sola**: la policy di Play riserva il permesso agli SMS predefiniti. Durante
   l'SOS parte la chiamata, poi lo schermo mostra «MANDA LA POSIZIONE», che apre Messaggi già
   compilato;
 - **promemoria con `SCHEDULE_EXACT_ALARM`** invece di `USE_EXACT_ALARM`, che Play riserva a
   sveglie e calendari. Da Android 14 va concesso «Sveglie e promemoria», e l'editor dei
   promemoria lo chiede;
-- **niente accesso alle notifiche e niente registro chiamate**: niente pallini dei non letti,
-  niente messaggi letti ad alta voce né segnalazione dei link sospetti; il riquadro «Messaggi»
-  apre l'app dei messaggi e «Chiamate perse» apre il registro del telefono;
+- **chiamate perse dal «Filtro chiamate»**, come nell'edizione standard dalla 0.21: il registro
+  chiamate di sistema (`READ_CALL_LOG`) c'è solo nell'edizione Avanzata di GitHub. Accesso alle
+  notifiche (pallini, messaggi letti ad alta voce, link sospetti) presente come nelle altre edizioni;
 - **niente aggiornamento in-app**: aggiorna Play.
 
 Stesso nome pacchetto (`app.semplicephone`) e stessa chiave delle altre edizioni: chi ha l'APK
@@ -133,7 +133,8 @@ server suo (non dello sviluppatore). Per prudenza dichiararli come raccolti, fac
 | Salute e attività fisica › Informazioni sanitarie (esiti dei promemoria dei farmaci, possibile caduta) | sì | no | Funzionalità dell'app | sì |
 | Audio › Registrazioni vocali (risposte vocali ai messaggi della famiglia) | sì | no | Funzionalità dell'app | sì |
 | Foto e video › Foto (foto scelte sul telefono per riquadri e promemoria, inviate al portale) | sì | no | Funzionalità dell'app | sì |
-| Info app e prestazioni › Altro (batteria, versione, permessi mancanti) | sì | no | Funzionalità dell'app | sì |
+| Info app e prestazioni › Altro (batteria, versione, permessi mancanti, risparmio batteria) | sì | no | Funzionalità dell'app | sì |
+| Info app e prestazioni › Log relativi agli arresti anomali (errore che ha chiuso l'app, dalla 0.21) | sì | no | Funzionalità dell'app | sì |
 | Attività nelle app › App installate | sì | no | Funzionalità dell'app | sì |
 | Attività nelle app › Altre azioni (esiti promemoria, possibile caduta, SIM cambiata, telefono non usato, conferma di lettura) | sì | no | Funzionalità dell'app | sì |
 | ID dispositivo o altri ID (ID casuale) | sì | no | Funzionalità dell'app | sì |
@@ -170,7 +171,7 @@ Guida ufficiale per servizi in primo piano e notifiche a schermo intero:
 | Ruolo «Filtro chiamate» (`CallScreeningService`) | Nessun permesso sensibile: il ruolo si concede dal dialogo di sistema. Nella scheda: «blocca le chiamate da numeri non in rubrica, per proteggere gli anziani dalle truffe telefoniche». |
 | Mostra sopra altre app (`SYSTEM_ALERT_WINDOW`) | Nessuna dichiarazione: è un accesso speciale che l'utente concede da Impostazioni. Nella scheda: «pulsante Casa sopra le altre app, perché una persona anziana possa sempre tornare alla schermata semplice; facoltativo, attivato dal familiare». |
 | Rispondere alle chiamate (`ANSWER_PHONE_CALLS`) e stato del telefono (`READ_PHONE_STATE`) | «Facoltativo: risponde da solo, in vivavoce, alle chiamate dei numeri di emergenza impostati dalla famiglia, per una persona anziana caduta o che non trova il telefono.» |
-| Registro chiamate (`READ_CALL_LOG`) | **Non presente** nell'edizione Play (riservato alle app telefono predefinite): il riquadro «Chiamate perse» apre il registro chiamate del telefono. Il controllo nella release blocca l'AAB se compare. |
+| Registro chiamate (`READ_CALL_LOG`) | **Non presente** (riservato alle app telefono predefinite; c'è solo nell'Avanzata di GitHub): l'elenco delle chiamate perse lo costruisce SemplicePhone dal ruolo «Filtro chiamate» e resta sul telefono. Il controllo nella release blocca l'AAB se il permesso compare. |
 | Servizio in primo piano «riproduzione multimediale» (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`) | Dichiarazione dei servizi in primo piano: tipo «Riproduzione di contenuti multimediali». «Riquadro Radio: la persona anziana ascolta una stazione radio in streaming, che continua a schermo spento; si ferma con il pulsante FERMA, dalla notifica o quando arriva una chiamata.» Serve un breve video della radio in riproduzione con la notifica. |
 | Servizio in primo piano «salute» (`FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`) | Dichiarazione dei servizi in primo piano: «Rilevamento cadute: l'accelerometro riconosce una caduta e chiede alla persona se sta bene; senza risposta avvia l'SOS. Attivo solo se scelto dalla famiglia.» Video del «Stai bene?». |
 | Fotocamera, microfono (`CAMERA`, `RECORD_AUDIO`) | Nessuna dichiarazione speciale: lente d'ingrandimento e risposte vocali, chiesti al primo uso. |

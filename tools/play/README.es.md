@@ -2,16 +2,17 @@
 
 [Italiano](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español**
 
-En Play va la **edición play** (flavor `play`). Es igual a la estándar salvo en cuatro puntos:
+En Play va la **edición play** (flavor `play`). Es igual a la estándar salvo en tres puntos (desde la 0.21 las funciones son las mismas):
 - **no envía SMS por sí sola**: la política de Play reserva el permiso a las apps de SMS
   predeterminadas. Durante el SOS sale la llamada y después la pantalla muestra «ENVIAR
   UBICACIÓN», que abre Mensajes ya rellenado;
 - **recordatorios con `SCHEDULE_EXACT_ALARM`** en lugar de `USE_EXACT_ALARM`, que Play reserva a
   despertadores y calendarios. Desde Android 14 hay que permitir «Alarmas y recordatorios», y el
   editor de recordatorios lo pide;
-- **sin acceso a las notificaciones ni al registro de llamadas**: sin puntos de no leídos, sin
-  lectura en voz alta de los mensajes ni aviso de enlaces sospechosos; el mosaico «Mensajes» abre
-  la app de mensajería y «Llamadas perdidas» abre el registro de llamadas del teléfono;
+- **llamadas perdidas con el «Filtro de llamadas»**, como en la edición estándar desde la 0.21: el
+  registro de llamadas del sistema (`READ_CALL_LOG`) solo está en la edición Avanzada de GitHub. El
+  acceso a las notificaciones (puntos, lectura en voz alta, enlaces sospechosos) está como en las
+  demás ediciones;
 - **sin actualización desde la app**: actualiza Play.
 
 Mismo nombre de paquete (`app.semplicephone`) y misma clave que las otras ediciones: quien tiene
@@ -134,7 +135,8 @@ servidor (no el del desarrollador). Por prudencia, declararlos como recogidos, o
 | Salud y actividad física › Información de salud (resultados de los recordatorios de medicamentos, posible caída) | sí | no | Funciones de la aplicación | sí |
 | Audio › Grabaciones de voz (respuestas de voz a los mensajes de la familia) | sí | no | Funciones de la aplicación | sí |
 | Fotos y vídeos › Fotos (fotos elegidas en el teléfono para mosaicos y recordatorios, enviadas al portal) | sí | no | Funciones de la aplicación | sí |
-| Información y rendimiento de la aplicación › Otros (batería, versión, permisos que faltan) | sí | no | Funciones de la aplicación | sí |
+| Información y rendimiento de la aplicación › Otros (batería, versión, permisos que faltan, ahorro de batería) | sí | no | Funciones de la aplicación | sí |
+| Información y rendimiento de la aplicación › Registros de fallos (error que cerró la app, desde la 0.21) | sí | no | Funciones de la aplicación | sí |
 | Actividad en la aplicación › Aplicaciones instaladas | sí | no | Funciones de la aplicación | sí |
 | Actividad en la aplicación › Otras acciones (resultados de recordatorios, posible caída, SIM cambiada, teléfono sin usar, confirmación de lectura) | sí | no | Funciones de la aplicación | sí |
 | ID de dispositivo u otros ID (ID aleatorio) | sí | no | Funciones de la aplicación | sí |
@@ -171,7 +173,7 @@ Guía oficial para servicios en primer plano y notificaciones a pantalla complet
 | Rol «Filtro de llamadas» (`CallScreeningService`) | Sin permiso sensible: el rol se concede desde el diálogo del sistema. En la ficha: «bloquea las llamadas de números que no están en la agenda, para proteger a las personas mayores de las estafas telefónicas». |
 | Mostrar sobre otras apps (`SYSTEM_ALERT_WINDOW`) | Sin declaración: es un acceso especial que el usuario concede en Ajustes. En la ficha: «botón Inicio sobre las otras apps, para que una persona mayor pueda volver siempre a la pantalla sencilla; opcional, activado por el familiar». |
 | Responder llamadas (`ANSWER_PHONE_CALLS`) y estado del teléfono (`READ_PHONE_STATE`) | «Opcional: contesta solo, en altavoz, las llamadas de los números de emergencia fijados por la familia, para una persona mayor que se ha caído o no encuentra el teléfono.» |
-| Registro de llamadas (`READ_CALL_LOG`) | **No está** en la edición Play (reservado a las apps de teléfono predeterminadas): el mosaico «Llamadas perdidas» abre el registro de llamadas del teléfono. El control al publicar bloquea el AAB si aparece. |
+| Registro de llamadas (`READ_CALL_LOG`) | **No está** (reservado a las apps de teléfono predeterminadas; solo en la edición Avanzada de GitHub): la lista de llamadas perdidas la construye SemplicePhone con el rol «Filtro de llamadas» y se queda en el teléfono. El control al publicar bloquea el AAB si aparece el permiso. |
 | Servicio en primer plano «reproducción multimedia» (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`) | Declaración de servicios en primer plano: tipo «Reproducción multimedia». «Mosaico Radio: la persona mayor escucha una emisora de radio en streaming, que sigue con la pantalla apagada; se detiene con el botón PARAR, desde la notificación o cuando entra una llamada.» Hace falta un vídeo corto de la radio sonando con su notificación. |
 | Servicio en primer plano «salud» (`FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`) | Declaración de servicios en primer plano: «Detección de caídas: el acelerómetro reconoce una caída y pregunta a la persona si está bien; sin respuesta inicia el SOS. Activo solo si lo elige la familia.» Vídeo del «¿Estás bien?». |
 | Cámara, micrófono (`CAMERA`, `RECORD_AUDIO`) | Sin declaración especial: lupa y respuestas de voz, pedidos en el primer uso. |

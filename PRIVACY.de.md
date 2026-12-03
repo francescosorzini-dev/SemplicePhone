@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · **Deutsch** · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Letzte Aktualisierung: 1. Dezember 2026 (0.20.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
+*Letzte Aktualisierung: 3. Dezember 2026 (0.21.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
 
 SemplicePhone ist ein Launcher (Startbildschirm) für Android, freie Software, die Francesco Sorzini
 kostenlos verbreitet. Es gibt keine Werbung, keine Statistiken und kein Konto, und es werden keine
@@ -19,15 +19,17 @@ Daten an den Entwickler gesendet.
 | Akkustand, App-Version | Hinweis bei schwachem Akku | nur bei aktiver Fernverwaltung |
 | Nummern gesperrter Anrufe | Sperre unbekannter Nummern (falls eingeschaltet) | nur bei aktiver Fernverwaltung, an das Portal des Angehörigen |
 | Für Kacheln oder Erinnerungen gewählte Fotos | Familienfotos, Foto des Medikaments | nein (im Portal hochgeladene Fotos lädt das Handy herunter) |
-| Anrufliste (Nummer, Art, Uhrzeit) | Kachel „Verpasste Anrufe“ (Ausgaben außerhalb von Google Play) | nein |
-| Ungelesene Nachrichten (Absender, App, Text, aus den Benachrichtigungen) | Kachel „Ungelesene Nachrichten“ (Standard- und Vollversion) | nein: sie bleiben im Speicher des Handys, werden weder gespeichert noch an das Portal gesendet |
+| Empfangene und getätigte Anrufe (Nummer, Art, Uhrzeit), notiert von der Anrufprüfung; in der Ausgabe „Erweitert“ die Anrufliste des Systems | Kachel „Verpasste Anrufe“ | nein: sie bleiben auf dem Handy (letzte 3 Tage) |
+| Ungelesene Nachrichten (Absender, App, Text, aus den Benachrichtigungen) | Kachel „Ungelesene Nachrichten“ und Punkte (alle Ausgaben) | nein: sie bleiben im Speicher des Handys, werden weder gespeichert noch an das Portal gesendet |
 | Sicherungskopien der Konfiguration | zu einer früheren Version zurückkehren, auf ein neues Handy wechseln | nein; die exportierte Datei landet dort, wo sie gespeichert wird |
 | Mit dem Album verbundene Ordner des Handys | Fotos und Videos in einer Kachel zeigen | nein: das Handy liest sie nur lokal, mit Erlaubnis für jeden einzelnen Ordner |
 | Videonachrichten der Familie | im Vollbild zeigen | vom Angehörigen in sein Portal hochgeladen; das Handy lädt sie herunter und löscht sie nach „GESEHEN“ |
 | Notfallkarte (Medikamente, Allergien, Hinweise) | nach dem SOS zeigen | ja, wenn im Portal ausgefüllt; sie bleibt auf dem Handy und im Portal |
 | Sprachantworten auf Nachrichten | der Familie zum Anhören | ja, an das Portal der Familie (die letzten 30) |
 | Absender einer verdächtigen Nachricht (nicht der Text) | die Familie warnen | ja, wenn der Hinweis aktiv ist |
-| Standort für die sichere Zone (Vollversion) | Hinweis beim Verlassen/Zurückkehren | nur beim Verlassen und Zurückkehren, an das Portal |
+| Standort für die sichere Zone (Ausgabe „Erweitert“) | Hinweis beim Verlassen/Zurückkehren | nur beim Verlassen und Zurückkehren, an das Portal |
+| Fehler, die die App beenden (Fehlerart, Stelle im Code, Version) | der Familie melden, dass sich die App von selbst geschlossen hat | nur bei aktiver Fernverwaltung, an das Portal des Angehörigen |
+| Ob das Energiesparen für die App gilt | warnen, dass Erinnerungen und Hinweise verspätet sein können | nur bei aktiver Fernverwaltung |
 | Bewegung (Beschleunigungssensor) für Stürze | einen Sturz erkennen | nein: Auswertung auf dem Handy, nur der Hinweis geht an das Portal |
 | Kamerabild | Kachel „Lupe“ (vergrößern und Bild anhalten) | nein: es wird nicht gespeichert |
 | Standort für „Wo bin ich?“ | vorlesen, wo man ist | für die Adresse nutzt das Handy den Dienst von Android und, wenn er nicht antwortet, OpenStreetMap (nominatim.openstreetmap.org); nur die Koordinaten |
@@ -73,7 +75,8 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
 
 - Telefon: zum Anrufen.
 - Kontakte: für die Kacheln und um Kontakte bei der Anruffilterung zu erkennen.
-- Anrufliste: für die Kachel „Verpasste Anrufe“ (nicht in der Google-Play-Ausgabe).
+- Anrufprüfung (vom Nutzer gewählte Rolle): um unbekannte Nummern zu sperren und für die Liste der verpassten Anrufe.
+- Anrufliste (nur Ausgabe „Erweitert“): für die Liste der verpassten Anrufe, auch von vor der Installation.
 - Über anderen Apps einblenden: für die Taste „START“, falls eingeschaltet.
 - Vordergrunddienst für die Wiedergabe: für das Radio, das bei ausgeschaltetem Bildschirm weiterläuft.
 - Unverschlüsselte Verbindungen (HTTP): nur für Radiosender ohne HTTPS; die Fernverwaltung nutzt immer
@@ -87,15 +90,16 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
   falls eingeschaltet.
 - Systemeinstellungen ändern: für große Schrift, Bildschirm-Timeout und Helligkeit, falls
   eingeschaltet.
-- Standort im Hintergrund (nur Vollversion): für die sichere Zone, falls eingeschaltet.
-- Apps installieren (nur Vollversion): um Updates von SemplicePhone zu installieren.
+- Standort im Hintergrund (nur Ausgabe „Erweitert“): für die sichere Zone, falls eingeschaltet.
+- Apps installieren (nur Ausgabe „Erweitert“): um Updates von SemplicePhone zu installieren.
 - Benachrichtigungen und Wecker: für die Erinnerungen.
 - „Bitte nicht stören“: um den Lautlos-Modus aufzuheben.
 - Geräteadministrator: nur wenn ein Angehöriger es einschaltet, um versehentliche Änderungen zu
   verhindern.
 
-Ausgaben außerhalb von Google Play können auch SMS und das Lesen von Benachrichtigungen nutzen, immer und
-nur auf dem Handy.
+Alle Ausgaben lesen Benachrichtigungen (Punkte und „Ungelesene Nachrichten“), immer und nur auf dem Handy.
+Das automatische Senden der SOS-SMS gibt es in den Ausgaben außerhalb von Google Play; bei Google Play
+nur, wenn Google die Ausnahme für Notfälle genehmigt.
 
 ## Kinder
 

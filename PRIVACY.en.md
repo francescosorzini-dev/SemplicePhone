@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · **English** · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Last updated: 1 December 2026 (0.20.0). The [Italian version](PRIVACY.md) is the reference text.*
+*Last updated: 3 December 2026 (0.21.0). The [Italian version](PRIVACY.md) is the reference text.*
 
 SemplicePhone is a launcher (Home screen) for Android, free software distributed at no cost by
 Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the developer.
@@ -18,15 +18,17 @@ Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the
 | Battery level, app version | low battery alert | only if remote management is on |
 | Numbers of blocked calls | blocking unknown numbers (if turned on) | only if remote management is on, to the family member's portal |
 | Photos chosen for tiles or reminders | family photos, photo of the medicine | no (photos uploaded from the portal are downloaded by the phone) |
-| Call log (number, type, time) | "Missed calls" tile (editions outside Google Play) | no |
-| Unread messages (sender, app, text, from notifications) | "Unread messages" tile (standard and full editions) | no: they stay in the phone's memory, are not saved or sent to the portal |
+| Calls received and made (number, type, time), noted by call screening; in the Advanced edition the system call log | "Missed calls" tile | no: they stay on the phone (last 3 days) |
+| Unread messages (sender, app, text, from notifications) | "Unread messages" tile and badges (all editions) | no: they stay in the phone's memory, are not saved or sent to the portal |
 | Backup copies of the configuration | going back to an earlier version, moving to a new phone | no; the exported file goes wherever the person exporting it saves it |
 | Phone folders linked to the album | showing photos and videos on a tile | no: the phone only reads them locally, with permission given for each folder |
 | Video messages from the family | showing them full screen | uploaded by the family member to their portal; the phone downloads them and deletes them after "SEEN IT" |
 | Rescuers' card (medicines, allergies, notes) | showing it after SOS | yes, if filled in in the portal; it stays on the phone and in the portal |
 | Voice replies to messages | letting the family hear them | yes, to the family's portal (last 30) |
 | Sender of a suspicious message (not the text) | alerting the family | yes, if the alert is on |
-| Location for the safe zone (full edition) | leaving/returning alert | only when leaving and returning, to the portal |
+| Location for the safe zone (Advanced edition) | leaving/returning alert | only when leaving and returning, to the portal |
+| Errors that close the app (error type, place in the code, version) | telling the family the app closed by itself | only if remote management is on, to the family member's portal |
+| Whether battery saving applies to the app | warning that reminders and alerts may be late | only if remote management is on |
 | Movement (accelerometer) for falls | recognising a fall | no: it is analysed on the phone, only the alert goes to the portal |
 | Camera image | "Magnifier" tile (enlarge and freeze the image) | no: it is not saved |
 | Location for "Where am I?" | saying aloud where you are | to find the address the phone uses Android's service and, if it does not answer, OpenStreetMap (nominatim.openstreetmap.org); only the coordinates |
@@ -72,7 +74,8 @@ portal.
 
 - Phone: to make calls.
 - Contacts: for the tiles and to recognise contacts in call screening.
-- Call log: for the "Missed calls" tile (not in the Google Play edition).
+- Call screening (role chosen by the user): to block unknown numbers and for the list of missed calls.
+- Call log (Advanced edition only): for the list of missed calls, including those from before installation.
 - Display over other apps: for the "Home" button, if turned on.
 - Foreground playback service: for the radio, which keeps playing with the screen off.
 - Unencrypted connections (HTTP): only for radio stations that broadcast without HTTPS; remote
@@ -84,14 +87,15 @@ portal.
 - Microphone: for voice replies to family messages.
 - High-rate motion sensors and "health" foreground service: for fall detection, if turned on.
 - Modify system settings: for large text, screen timeout and brightness, if turned on.
-- Background location (full edition only): for the safe zone, if turned on.
-- Install apps (full edition only): to install SemplicePhone updates.
+- Background location (Advanced edition only): for the safe zone, if turned on.
+- Install apps (Advanced edition only): to install SemplicePhone updates.
 - Notifications and alarms: for reminders.
 - "Do not disturb": to turn off silent mode.
 - Device administrator: only if a family member turns it on, to block accidental changes.
 
-Editions distributed outside Google Play can also use SMS and notification reading, always and only on
-the phone.
+All editions read notifications (badges and "Unread messages"), always and only on the phone.
+Automatic sending of the SOS SMS is in the editions outside Google Play; on Google Play only if
+Google approves the exception for emergencies.
 
 ## Children
 

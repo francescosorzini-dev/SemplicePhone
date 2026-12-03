@@ -18,19 +18,19 @@ Si tiene premuto, parte un conto alla rovescia annullabile, poi la chiamata al p
 Medicine, doccia, spesa, visita, partita a carte: ogni giorno, in giorni scelti o in una sola data, con simbolo e foto. Allarme a schermo intero anche a telefono bloccato, con «PRESO»/«FATTO» e rinvio; si ripete finché nessuno conferma.
 
 <b>Chiamate più semplici e sicure</b>
-Blocco dei numeri sconosciuti (passano solo rubrica e familiari), vivavoce automatico, conferma vocale prima di chiamare. Riquadro «Chiamate perse» che apre il registro delle chiamate; riquadro «Cerca app» per trovare e aprire un'app scrivendo o dicendo il nome. Il telefono dice chi chiama e risponde da solo in vivavoce ai familiari.
+Blocco dei numeri sconosciuti (passano solo rubrica e familiari), vivavoce automatico, conferma vocale prima di chiamare. Riquadro con le chiamate perse da richiamare con un tocco; riquadro «Cerca app» per trovare e aprire un'app scrivendo o dicendo il nome. Il telefono dice chi chiama e risponde da solo in vivavoce ai familiari.
 
 <b>Meteo, foto e comodino</b>
 Riquadro meteo, riquadro con le foto di famiglia che scorrono, orologio grande quando il telefono è in carica.
 
 <b>Messaggi, radio e notte tranquilla</b>
-Riquadro «Messaggi» che apre l'app dei messaggi; radio con le stazioni preferite e pulsanti enormi. Di notte squillano solo i numeri SOS; la sera ricorda di mettere in carica. Riquadri che si aprono solo tenendoli premuti, contro i tocchi involontari; alto contrasto o tema scuro la sera.
+Riquadro con i messaggi non letti (SMS, WhatsApp), letti ad alta voce; radio con le stazioni preferite e pulsanti enormi. Di notte squillano solo i numeri SOS; la sera ricorda di mettere in carica. Riquadri che si aprono solo tenendoli premuti, contro i tocchi involontari; alto contrasto o tema scuro la sera.
 
 <b>Modelli pronti e album</b>
 Alla prima apertura si sceglie la situazione (autonomo, solo telefonate, memoria fragile, vista ridotta, udito ridotto, mani che tremano). L'album mostra anche foto e video delle cartelle del telefono; la famiglia può mandare videomessaggi a tutto schermo.
 
 <b>Contro le truffe</b>
-Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…), blocco delle chiamate a pagamento ed estere, avviso sulle chiamate lunghe con sconosciuti. Rilevamento cadute, scheda per i soccorsi, torcia e lente d'ingrandimento.
+Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…), messaggi con link da sconosciuti segnalati, blocco delle chiamate a pagamento ed estere, avviso sulle chiamate lunghe con sconosciuti. Rilevamento cadute, scheda per i soccorsi, torcia e lente d'ingrandimento.
 
 <b>Non ci si perde</b>
 Un pulsante «Casa» resta visibile dentro le altre app: un tocco e si torna alla schermata semplice.

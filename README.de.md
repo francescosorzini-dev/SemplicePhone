@@ -54,7 +54,7 @@ ohne Werbung, freie Software.
   Links von Unbekannten markiert und nicht zu öffnen, Sperre von teuren und ausländischen Nummern,
   Hinweis an die Familie bei langen Anrufen mit Unbekannten.
 - **Sicherheit**: Sturzerkennung mit „Geht es dir gut?“ und einstellbarer Empfindlichkeit, Hinweise bei
-  entfernter SIM-Karte und unbenutztem Handy, große Hitze, sichere Zone (Vollversion), Notfallkarte
+  entfernter SIM-Karte und unbenutztem Handy, große Hitze, sichere Zone (Ausgabe „Erweitert“), Notfallkarte
   für Rettungskräfte auf dem SOS-Bildschirm.
 - **Komfort**: Sprachantworten auf Nachrichten der Familie, Tablettenvorrat, gesprochenes „Guten
   Morgen“, laute Anrufe, große Schrift in allen Apps, Hinweis auf dem Startbildschirm, wenn das
@@ -146,26 +146,38 @@ sollte. Nach 5 falschen Versuchen wartet das Portal 15 Minuten. Einzelheiten in 
 
 ### Welche Ausgabe
 
-| | **Standard** | **Vollversion** |
+| | **SemplicePhone** | **SemplicePhone Erweitert** |
 |---|---|---|
+| Wo | hier (GitHub), F-Droid ³, Google Play ⁴ | nur hier (GitHub) |
 | Download | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) |
-| Installation | über den Browser des Handys ² | mit ADB vom Computer |
+| Installation | über den Browser des Handys ² oder aus einem Store | mit ADB vom Computer |
 | Startbildschirm, SOS, Erinnerungen, Klingelton, Akku, Fernverwaltung | ✅ | ✅ |
-| Punkte für Ungelesenes, Kachel „Ungelesene Nachrichten“ | ✅ ¹ | ✅ |
-| SMS-Befehl „#AKTUALISIEREN“ | — | ✅ |
-| Automatisches Update (still mit Device Owner) | Download über den Browser | ✅ |
+| Verpasste Anrufe, Punkte für Ungelesenes, Kachel „Ungelesene Nachrichten“ | ✅ ¹ | ✅ |
+| Verpasste Anrufe auch von vor der Installation (Anrufliste des Systems) | — ⁵ | ✅ |
+| SMS-Befehl „#AKTUALISIEREN“, sichere Zone (Standort im Hintergrund) | — | ✅ |
+| Automatische Aktualisierung (still mit Device Owner) | über den Browser oder den Store | ✅ |
 
-¹ Ab Android 13 muss der Zugriff auf Benachrichtigungen für eine aus dem Browser geladene App einmal
-freigegeben werden: Einstellungen › Apps › SemplicePhone › Menü ⋮ › „Eingeschränkte Einstellungen
-zulassen“.
+¹ Ab Android 13 muss der Zugriff auf Benachrichtigungen bei einer aus dem Browser geladenen App
+einmal freigegeben werden: Einstellungen › Apps › SemplicePhone › Menü ⋮ › „Eingeschränkte
+Einstellungen zulassen“. Bei Installation aus einem Store nicht nötig.
 
 ² Wo Google den erweiterten Betrugsschutz eingeschaltet hat, kann Play Protect die Installation
 blockieren: siehe [„App zum Schutz deines Geräts blockiert“](#app-zum-schutz-deines-geräts-blockiert).
 
-Die Vollversion nutzt zusätzlich den SMS-Empfang und die Installation von APKs, die Google Play Protect
-bei aus dem Internet geladenen Apps blockiert. Deshalb wird sie mit ADB installiert. Beide Ausgaben
-sind mit demselben Schlüssel signiert: Man wechselt von einer zur anderen, indem man darüber
-installiert, ohne die Einstellungen zu verlieren.
+³ Kommt bald: siehe [Stores](#stores).
+
+⁴ Bei Google Play ruft das SOS an und öffnet danach „Nachrichten“ bereits ausgefüllt (nur noch
+Senden drücken), bis Google die Ausnahme für Notfall-SMS genehmigt; die Wecker der Erinnerungen
+müssen einmal erlaubt werden.
+
+⁵ Die Liste entsteht über die „Anrufprüfung“ (SemplicePhone als App zur Anrufprüfung gewählt): Sie
+enthält die Anrufe ab diesem Zeitpunkt.
+
+Ab 0.21 sind die Funktionen in allen Ausgaben gleich. „Erweitert“ nutzt zusätzlich den SMS-Empfang,
+die Installation von APKs, den Standort im Hintergrund und die Anrufliste, die Google Play Protect
+bei aus dem Internet geladenen Apps blockiert: Deshalb wird sie mit ADB installiert. Alle Ausgaben
+sind mit demselben Schlüssel signiert: Man wechselt, indem man darüber installiert, ohne
+Einstellungen zu verlieren.
 
 ### Standardausgabe, Schritt für Schritt
 
@@ -194,7 +206,7 @@ lesen, **Zugriff auf Benachrichtigungen**, Bedienungshilfen. Das sind die Berech
 Banking-Trojaner nutzen.
 
 SemplicePhone meldet den Zugriff auf Benachrichtigungen auch in der Standardausgabe an (Punkte für
-Ungelesenes und Kachel „Ungelesene Nachrichten“), die Vollversion zusätzlich den SMS-Empfang: Deshalb
+Ungelesenes und Kachel „Ungelesene Nachrichten“), „Erweitert“ zusätzlich den SMS-Empfang: Deshalb
 kann die Sperre erscheinen. Sie bedeutet nicht, dass etwas Schädliches gefunden wurde: Die Prüfung
 schaut auf Berechtigungen und Herkunft der Datei, nicht auf das, was die App tut.
 
@@ -205,7 +217,7 @@ So wird installiert:
 3. **Den Scan sofort wieder einschalten**, im selben Menü.
 
 Alternativ vom Computer mit USB-Debugging: `adb install -r SemplicePhone.apk` (siehe
-[Vollversion](#vollversion-adb)). Spätere Updates mit demselben Schlüssel werden in der Regel nicht
+[Erweiterte Ausgabe](#erweiterte-ausgabe-adb)). Spätere Updates mit demselben Schlüssel werden in der Regel nicht
 blockiert.
 
 Sobald die App auf F-Droid und Google Play ist, entfällt die Sperre bei der Installation von dort.
@@ -234,7 +246,7 @@ Solange die SMS-Berechtigung gesperrt bleibt, funktioniert SOS trotzdem: Der Anr
 Bildschirm zeigt **„STANDORT SENDEN“**, das die Nachrichten-App mit Empfängern, Text und Standort öffnet.
 Die Benachrichtigung an das Portal (Telegram/E-Mail) geht trotzdem über das Internet hinaus.
 
-### Vollversion (ADB)
+### Erweiterte Ausgabe (ADB)
 
 1. Auf dem Handy **Entwickleroptionen → USB-Debugging** einschalten.
 2. Das Handy mit dem Computer verbinden und den Fingerabdruck bestätigen. Dann:
@@ -251,8 +263,8 @@ Device Owner ist.
 
 | | Ausgabe | Stand | Anleitung |
 |---|---|---|---|
-| **F-Droid** | Vollversion, dieselbe von uns signierte APK (geprüfter reproduzierbarer Build) | wartet: F-Droid nimmt Apps ab 3 Monaten Lebensdauer an, neuer Antrag ab Februar 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: wie die Standardausgabe, aber ohne automatisches Senden von SMS (SOS öffnet die fertige Nachricht) und ohne Zugriff auf Benachrichtigungen (keine Punkte und keine Kachel „Ungelesene Nachrichten“) | im internen Test; danach vorgeschriebener geschlossener Test von 14 Tagen | [`tools/play`](tools/play) |
+| **F-Droid** | SemplicePhone, dieselbe von uns signierte APK (geprüfter reproduzierbarer Build) | wartet: F-Droid nimmt Apps ab 3 Monaten Lebensdauer an, neuer Antrag ab Februar 2027 | [`tools/fdroid`](tools/fdroid) |
+| **Google Play** | SemplicePhone (Play-Ausgabe): dieselben Funktionen; bis Google die Ausnahme für Notfall-SMS genehmigt, öffnet das SOS die fertige Nachricht | im internen Test; danach vorgeschriebener geschlossener Test von 14 Tagen | [`tools/play`](tools/play) |
 
 Alle Ausgaben haben denselben Paketnamen und denselben Schlüssel: Man wechselt durch Darüberinstallieren.
 Kommt die App aus einem Store, schaltet sich das Update in der App ab und der Store aktualisiert.
@@ -277,7 +289,7 @@ Damit werden freigeschaltet:
 - **Sperren**: fester Startbildschirm, gesperrte Benachrichtigungsleiste, keine Installationen oder
   Deinstallationen, kein Zurücksetzen auf Werkseinstellungen.
 - **Berechtigungen** automatisch erteilt (nicht der Zugriff auf Benachrichtigungen).
-- **Stille Updates** der App, nur in der Vollversion.
+- **Stille Updates** der App, nur in der Ausgabe „Erweitert“.
 - **Keine Bildschirmsperre**: Es schaltet sich ein und man ist schon auf dem Startbildschirm.
 
 Jede Option lässt sich unter Einstellungen › Schutz wieder entfernen, auch die Rolle Device Owner.

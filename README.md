@@ -51,7 +51,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   messaggi con link da sconosciuti segnalati e non apribili, blocco delle chiamate a pagamento ed estere,
   avviso alla famiglia sulle chiamate lunghe con sconosciuti.
 - **Sicurezza**: rilevamento cadute con «Stai bene?» e sensibilità regolabile, avvisi per SIM tolta e telefono non usato,
-  caldo estremo, zona sicura (edizione completa), scheda per i soccorsi nella schermata SOS.
+  caldo estremo, zona sicura (edizione Avanzata), scheda per i soccorsi nella schermata SOS.
 - **Comodità**: risposte vocali ai messaggi della famiglia, scorta delle pastiglie, buongiorno parlato,
   volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
   attiva la modalità aereo (disattivabile).
@@ -135,25 +135,37 @@ sbagliati il portale aspetta 15 minuti. Dettagli nella [guida del portale](tools
 
 ### Quale edizione
 
-| | **Standard** | **Completa** |
+| | **SemplicePhone** | **SemplicePhone Avanzata** |
 |---|---|---|
+| Dove si trova | qui (GitHub), F-Droid ³, Google Play ⁴ | solo qui (GitHub) |
 | Download | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) |
-| Si installa | dal browser del telefono ² | con ADB da computer |
+| Si installa | dal browser del telefono ² o da uno store | con ADB da computer |
 | Home, SOS, promemoria, suoneria, batteria, remoto | ✅ | ✅ |
-| Pallini dei non letti, riquadro «Messaggi da leggere» | ✅ ¹ | ✅ |
-| Comando SMS «#AGGIORNA» | — | ✅ |
-| Aggiornamento automatico (silenzioso con Device Owner) | scarica dal browser | ✅ |
+| Chiamate perse, pallini dei non letti, riquadro «Messaggi da leggere» | ✅ ¹ | ✅ |
+| Chiamate perse anche di prima dell'installazione (registro di sistema) | — ⁵ | ✅ |
+| Comando SMS «#AGGIORNA», zona sicura (posizione in background) | — | ✅ |
+| Aggiornamento automatico (silenzioso con Device Owner) | dal browser o dallo store | ✅ |
 
 ¹ Su Android 13 e successivi l'accesso alle notifiche di un'app scaricata dal browser va sbloccato
 una volta: Impostazioni › App › SemplicePhone › menu ⋮ › «Consenti impostazioni con restrizioni».
+Installata da uno store non serve.
 
 ² Dove Google ha attivato la protezione avanzata contro le frodi, Play Protect può bloccare
 l'installazione: vedi [«App bloccata per proteggere il tuo dispositivo»](#app-bloccata-per-proteggere-il-tuo-dispositivo).
 
-La Completa usa in più la ricezione SMS e l'installazione di APK, che
-Google Play Protect blocca sulle app scaricate da internet. Per questo si installa con ADB.
-Le due edizioni sono firmate con la stessa chiave: si passa dall'una all'altra installando
-sopra, senza perdere le impostazioni.
+³ In arrivo: vedi [Store](#store).
+
+⁴ Su Google Play, finché Google non approva l'eccezione per gli SMS di emergenza, l'SOS chiama e poi
+apre Messaggi già compilato (basta premere Invia); le sveglie dei promemoria vanno consentite una volta.
+
+⁵ L'elenco si costruisce con il «Filtro chiamate» (SemplicePhone scelta come app per filtrare le
+chiamate): contiene le chiamate arrivate da quel momento.
+
+Dalla 0.21 le funzioni sono le stesse in tutte le edizioni. L'Avanzata usa in più la ricezione SMS,
+l'installazione di APK, la posizione in background e il registro chiamate, che Google Play Protect
+blocca sulle app scaricate da internet: per questo si installa con ADB. Tutte le edizioni sono
+firmate con la stessa chiave: si passa dall'una all'altra installando sopra, senza perdere le
+impostazioni.
 
 ### Edizione standard, passo per passo
 
@@ -179,7 +191,7 @@ sensibili: ricezione o lettura degli SMS, **accesso alle notifiche**, accessibil
 permessi usati dai trojan bancari.
 
 SemplicePhone dichiara l'accesso alle notifiche anche nell'edizione standard (pallini dei non letti
-e riquadro «Messaggi da leggere»), la completa anche la ricezione SMS: per questo può scattare il
+e riquadro «Messaggi da leggere»), l'Avanzata anche la ricezione SMS: per questo può scattare il
 blocco. Non vuol dire che sia stato trovato qualcosa di dannoso: il controllo guarda i permessi e
 la provenienza del file, non il contenuto.
 
@@ -190,7 +202,7 @@ Come installare:
 3. **Riaccendi subito la scansione**, sempre dallo stesso menu.
 
 In alternativa, da computer con il debug USB: `adb install -r SemplicePhone.apk` (vedi
-[Edizione completa](#edizione-completa-adb)). Gli aggiornamenti firmati con la stessa chiave in
+[Edizione Avanzata](#edizione-avanzata-adb)). Gli aggiornamenti firmati con la stessa chiave in
 genere non vengono bloccati.
 
 Quando l'app sarà su F-Droid e Google Play, installandola da lì il blocco non si presenterà.
@@ -219,7 +231,7 @@ Finché il permesso SMS resta bloccato l'SOS funziona lo stesso: parte la chiama
 mostra **«MANDA LA POSIZIONE»**, che apre Messaggi con destinatari, testo e posizione già pronti.
 L'avviso al portale (Telegram/email) parte comunque via internet.
 
-### Edizione completa (ADB)
+### Edizione Avanzata (ADB)
 
 1. Sul telefono attiva **Opzioni sviluppatore → Debug USB**.
 2. Collega il telefono al computer e accetta l'impronta. Poi:
@@ -236,8 +248,8 @@ aggiornamenti), in silenzio se è Device Owner.
 
 | | Edizione | Stato | Guida |
 |---|---|---|---|
-| **F-Droid** | completa, stesso APK firmato da noi (build riproducibile verificata) | in attesa: F-Droid accetta app con almeno 3 mesi di vita, si ripropone da febbraio 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play: come la standard, ma senza invio automatico di SMS (l'SOS apre Messaggi già pronto) e senza accesso alle notifiche (niente pallini né riquadro «Messaggi da leggere») | in test interno; poi test chiuso obbligatorio di 14 giorni | [`tools/play`](tools/play) |
+| **F-Droid** | SemplicePhone, stesso APK firmato da noi (build riproducibile verificata) | in attesa: F-Droid accetta app con almeno 3 mesi di vita, si ripropone da febbraio 2027 | [`tools/fdroid`](tools/fdroid) |
+| **Google Play** | SemplicePhone (edizione play): stesse funzioni; finché Google non approva l'eccezione per gli SMS di emergenza, l'SOS apre Messaggi già pronto | in test interno; poi test chiuso obbligatorio di 14 giorni | [`tools/play`](tools/play) |
 
 Tutte le edizioni hanno lo stesso pacchetto e la stessa chiave: si passa dall'una all'altra
 installando sopra. Se l'app arriva da uno store, l'aggiornamento in-app si spegne e aggiorna lo
@@ -263,7 +275,7 @@ Così si sbloccano:
 - **Blocchi**: Home fissa, tendina bloccata, niente installazioni o disinstallazioni, niente
   ripristino di fabbrica.
 - **Permessi** concessi in automatico (non l'accesso alle notifiche).
-- **Aggiornamenti** dell'app silenziosi, solo nell'edizione completa.
+- **Aggiornamenti** dell'app silenziosi, solo nell'edizione Avanzata.
 - **Niente blocco schermo**: si accende e si è già sulla Home.
 
 Ogni opzione si toglie da Impostazioni › Protezione, compreso il ruolo di Device Owner.
@@ -298,7 +310,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | **Voce** | pressione lunga: il riquadro viene letto ad alta voce; conferma vocale prima di chiamare o aprire («Chiamo Maria») |
 | **Meteo e foto** | riquadro meteo (Open-Meteo, senza account) e riquadro con le foto di famiglia che scorrono, scelte sul telefono o caricate dal portale |
 | **Comodino** | in carica: orologio grande a luminosità bassa dopo un minuto senza tocchi |
-| **Chiamate perse** | riquadro con chi ha chiamato e non è stato richiamato (ultimi 3 giorni), richiamata in un tocco; nell'edizione Play apre il registro chiamate |
+| **Chiamate perse** | riquadro con chi ha chiamato e non è stato richiamato (ultimi 3 giorni), richiamata in un tocco; dal «Filtro chiamate» (nell'Avanzata dal registro di sistema), senza apre il registro chiamate |
 | **Pulsante «Casa»** | sopra le altre app (permesso «Mostra sopra altre app»): un tocco torna alla Home; si sposta trascinandolo, si nasconde durante le chiamate; si può escludere per singoli riquadri (giochi, app a tutto schermo) |
 | **Editor** | protetto da PIN (PBKDF2, blocco dopo 5 errori); bozza applicata solo dopo validazione; riquadri trascinabili; scorciatoie guidate; esporta/importa su file |
 | **Remoto** | busta firmata Ed25519, anti-replay, PIN impostabile, controllo ogni 15 min (ETag), SMS «#AGGIORNA», eventi urgenti, «Dov'è?» (posizione su richiesta, con consenso sul telefono); portale con editor visuale (vede anche le modifiche fatte sul telefono, foto comprese), avvisi Telegram/email, riepilogo settimanale, avviso dei permessi mancanti sul telefono, storico versioni, collegamento col QR (link `semplicephone://pair`, sempre con PIN e conferma), verifica in due passaggi TOTP facoltativa e blocco dei tentativi: [`tools/remote-server`](tools/remote-server) |

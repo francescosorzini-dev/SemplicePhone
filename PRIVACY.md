@@ -2,7 +2,7 @@
 
 **Italiano** · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Ultimo aggiornamento: 1° dicembre 2026 (0.20.0)*
+*Ultimo aggiornamento: 3 dicembre 2026 (0.21.0)*
 
 SemplicePhone è un launcher (schermata Home) per Android, software libero distribuito
 gratuitamente da Francesco Sorzini. Non ha pubblicità, analisi statistiche o account e non
@@ -19,15 +19,17 @@ invia dati allo sviluppatore.
 | Livello della batteria, versione dell'app | avviso di batteria scarica | solo se è attiva la gestione da remoto |
 | Numeri delle chiamate bloccate | blocco dei numeri sconosciuti (se attivato) | solo se è attiva la gestione da remoto, verso il portale del familiare |
 | Foto scelte per i riquadri o i promemoria | foto di famiglia, foto del farmaco | no (le foto caricate dal portale vengono scaricate dal telefono) |
-| Registro chiamate (numero, tipo, ora) | riquadro «Chiamate perse» (edizioni fuori da Google Play) | no |
-| Messaggi non letti (mittente, app, testo, dalle notifiche) | riquadro «Messaggi da leggere» (edizioni standard e completa) | no: restano in memoria sul telefono, non vengono salvati né inviati al portale |
+| Chiamate ricevute e fatte (numero, tipo, ora), annotate dal filtro chiamate; nell'edizione Avanzata il registro di sistema | riquadro «Chiamate perse» | no: restano sul telefono (ultimi 3 giorni) |
+| Messaggi non letti (mittente, app, testo, dalle notifiche) | riquadro «Messaggi da leggere» e pallini (tutte le edizioni) | no: restano in memoria sul telefono, non vengono salvati né inviati al portale |
 | Copie di sicurezza della configurazione | tornare a una versione precedente, passare a un telefono nuovo | no; il file esportato va dove lo salva chi lo esporta |
 | Cartelle del telefono collegate all'album | mostrare foto e video in un riquadro | no: il telefono le legge solo localmente, con il permesso dato sulla singola cartella |
 | Videomessaggi della famiglia | mostrarli a tutto schermo | caricati dal familiare sul suo portale; il telefono li scarica e li cancella dopo «HO VISTO» |
 | Scheda per i soccorsi (farmaci, allergie, note) | mostrarla dopo l'SOS | sì, se compilata nel portale; resta sul telefono e nel portale |
 | Risposte vocali ai messaggi | farle ascoltare alla famiglia | sì, al portale della famiglia (ultime 30) |
 | Mittente di un messaggio sospetto (non il testo) | avvisare la famiglia | sì, se l'avviso è attivo |
-| Posizione per la zona sicura (edizione completa) | avviso di uscita/rientro | solo all'uscita e al rientro, al portale |
+| Posizione per la zona sicura (edizione Avanzata) | avviso di uscita/rientro | solo all'uscita e al rientro, al portale |
+| Errori che chiudono l'app (tipo di errore, punto del codice, versione) | avvisare la famiglia se l'app si è chiusa da sola | solo se è attiva la gestione da remoto, verso il portale del familiare |
+| Risparmio batteria attivo o no per l'app | avvisare che promemoria e avvisi potrebbero ritardare | solo se è attiva la gestione da remoto |
 | Movimento (accelerometro) per le cadute | riconoscere una caduta | no: si analizza sul telefono, solo l'avviso va al portale |
 | Stazioni radio scelte | riquadro «Radio» | sì, il telefono si collega all'indirizzo della stazione per ascoltarla |
 | Immagine della fotocamera | riquadro «Lente» (ingrandire e fermare l'immagine) | no: non viene salvata |
@@ -71,7 +73,8 @@ dati già inviati si cancellano dal portale.
 
 - Telefono: per chiamare.
 - Contatti: per i riquadri e per riconoscere i contatti nel filtro chiamate.
-- Registro chiamate: per il riquadro «Chiamate perse» (non nell'edizione Google Play).
+- Filtro chiamate (ruolo scelto dall'utente): per bloccare i numeri sconosciuti e per l'elenco delle chiamate perse.
+- Registro chiamate (solo edizione Avanzata): per l'elenco delle chiamate perse anche di prima dell'installazione.
 - Mostra sopra altre app: per il pulsante «Casa», se attivato.
 - Servizio in primo piano per la riproduzione: per la radio, che continua a schermo spento.
 - Connessioni non cifrate (HTTP): solo per le stazioni radio che trasmettono senza HTTPS; la
@@ -85,15 +88,16 @@ dati già inviati si cancellano dal portale.
   delle cadute, se attivato.
 - Modifica delle impostazioni di sistema: per testo grande, durata dello schermo e luminosità, se
   attivati.
-- Posizione in background (solo edizione completa): per la zona sicura, se attivata.
-- Installazione di app (solo edizione completa): per installare gli aggiornamenti di SemplicePhone.
+- Posizione in background (solo edizione Avanzata): per la zona sicura, se attivata.
+- Installazione di app (solo edizione Avanzata): per installare gli aggiornamenti di SemplicePhone.
 - Notifiche e sveglie: per i promemoria.
 - «Non disturbare»: per togliere il silenzioso.
 - Amministratore del dispositivo: solo se un familiare la attiva, per bloccare le modifiche
   accidentali.
 
-Le edizioni distribuite fuori da Google Play possono usare anche SMS e lettura delle notifiche,
-sempre e solo sul telefono.
+Tutte le edizioni leggono le notifiche (pallini e «Messaggi da leggere»), sempre e solo sul telefono.
+L'invio automatico dell'SMS dell'SOS c'è nelle edizioni fuori da Google Play; su Google Play solo se
+Google approva l'eccezione per le emergenze.
 
 ## Minori
 

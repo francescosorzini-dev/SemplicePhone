@@ -55,7 +55,7 @@ logiciel libre.
   TeamViewer…), liens d'inconnus signalés et impossibles à ouvrir, blocage des numéros surtaxés et
   étrangers, alerte à la famille en cas d'appels longs avec des inconnus.
 - **Sécurité** : détection des chutes avec « Ça va ? » et sensibilité réglable, alertes pour carte SIM
-  retirée et téléphone inutilisé, forte chaleur, zone sûre (édition complète), fiche pour les secours
+  retirée et téléphone inutilisé, forte chaleur, zone sûre (édition Avancée), fiche pour les secours
   sur l'écran SOS.
 - **Confort** : réponses vocales aux messages de la famille, stock de comprimés, bonjour parlé, volume
   d'appel élevé, grand texte dans toutes les applis, avis sur l'accueil si internet est coupé ou si le
@@ -150,26 +150,38 @@ tentatives erronées, le portail attend 15 minutes. Détails dans le
 
 ### Quelle édition
 
-| | **Standard** | **Complète** |
+| | **SemplicePhone** | **SemplicePhone Avancée** |
 |---|---|---|
+| Où | ici (GitHub), F-Droid ³, Google Play ⁴ | seulement ici (GitHub) |
 | Téléchargement | [SemplicePhone.apk](../../releases/latest/download/SemplicePhone.apk) | [SemplicePhone-completo.apk](../../releases/latest/download/SemplicePhone-completo.apk) |
-| Installation | depuis le navigateur du téléphone ² | avec ADB depuis un ordinateur |
+| Installation | depuis le navigateur du téléphone ² ou depuis un store | avec ADB depuis un ordinateur |
 | Accueil, SOS, rappels, sonnerie, batterie, gestion à distance | ✅ | ✅ |
-| Pastilles des non-lus, tuile « Messages non lus » | ✅ ¹ | ✅ |
-| Commande SMS « #ACTUALISER » | — | ✅ |
-| Mise à jour automatique (silencieuse avec Device Owner) | téléchargement par le navigateur | ✅ |
+| Appels manqués, pastilles des non-lus, tuile « Messages non lus » | ✅ ¹ | ✅ |
+| Appels manqués aussi d'avant l'installation (journal d'appels du système) | — ⁵ | ✅ |
+| Commande SMS « #ACTUALISER », zone sûre (position en arrière-plan) | — | ✅ |
+| Mise à jour automatique (silencieuse avec Device Owner) | depuis le navigateur ou le store | ✅ |
 
-¹ À partir d'Android 13, l'accès aux notifications d'une appli téléchargée par le navigateur doit être
-débloqué une fois : Paramètres › Applications › SemplicePhone › menu ⋮ › « Autoriser les paramètres
-restreints ».
+¹ À partir d'Android 13, l'accès aux notifications d'une appli téléchargée depuis le navigateur doit
+être débloqué une fois : Paramètres › Applis › SemplicePhone › menu ⋮ › « Autoriser les paramètres
+restreints ». Inutile si elle vient d'un store.
 
 ² Là où Google a activé la protection renforcée contre la fraude, Play Protect peut bloquer
 l'installation : voir [« Application bloquée pour protéger votre appareil »](#-application-bloquée-pour-protéger-votre-appareil-).
 
-L'édition complète utilise en plus la réception des SMS et l'installation d'APK, que Google Play Protect
-bloque pour les applis téléchargées sur internet. C'est pourquoi elle s'installe avec ADB. Les deux
-éditions sont signées avec la même clé : on passe de l'une à l'autre en installant par-dessus, sans
-perdre les réglages.
+³ Bientôt : voir [Stores](#stores).
+
+⁴ Sur Google Play, tant que Google n'a pas approuvé l'exception pour les SMS d'urgence, le SOS appelle
+puis ouvre Messages déjà rempli (il suffit d'appuyer sur Envoyer) ; les alarmes des rappels doivent
+être autorisées une fois.
+
+⁵ La liste se construit avec le « Filtrage des appels » (SemplicePhone choisie comme appli de
+filtrage des appels) : elle contient les appels reçus à partir de ce moment.
+
+Depuis la 0.21, les fonctions sont les mêmes dans toutes les éditions. L'Avancée utilise en plus la
+réception des SMS, l'installation d'APK, la position en arrière-plan et le journal d'appels, que
+Google Play Protect bloque sur les applis téléchargées depuis Internet : c'est pourquoi elle
+s'installe avec ADB. Toutes les éditions sont signées avec la même clé : on passe de l'une à l'autre
+en installant par-dessus, sans perdre les réglages.
 
 ### Édition standard, pas à pas
 
@@ -198,7 +210,7 @@ sensibles : réception ou lecture des SMS, **accès aux notifications**, accessi
 autorisations utilisées par les chevaux de Troie bancaires.
 
 SemplicePhone déclare l'accès aux notifications aussi dans l'édition standard (pastilles des non-lus et
-tuile « Messages non lus »), et l'édition complète reçoit aussi les SMS : c'est pourquoi le blocage peut
+tuile « Messages non lus »), et l'édition Avancée reçoit aussi les SMS : c'est pourquoi le blocage peut
 apparaître. Cela ne veut pas dire que quelque chose de dangereux a été trouvé : le contrôle regarde les
 autorisations et la provenance du fichier, pas ce que fait l'appli.
 
@@ -209,7 +221,7 @@ Comment installer :
 3. **Réactivez tout de suite l'analyse**, dans le même menu.
 
 Sinon, depuis un ordinateur avec le débogage USB : `adb install -r SemplicePhone.apk` (voir
-[Édition complète](#édition-complète-adb)). Les mises à jour suivantes signées avec la même clé ne sont
+[Édition Avancée](#édition-avancée-adb)). Les mises à jour suivantes signées avec la même clé ne sont
 en général pas bloquées.
 
 Quand l'appli sera sur F-Droid et Google Play, en l'installant de là le blocage n'apparaîtra plus.
@@ -239,7 +251,7 @@ Tant que l'autorisation SMS reste bloquée, le SOS fonctionne quand même : l'ap
 affiche **« ENVOYER LA POSITION »**, qui ouvre Messages avec destinataires, texte et position déjà
 prêts. L'alerte au portail (Telegram/e-mail) part de toute façon par internet.
 
-### Édition complète (ADB)
+### Édition Avancée (ADB)
 
 1. Sur le téléphone, activez **Options pour les développeurs → Débogage USB**.
 2. Branchez le téléphone à l'ordinateur et acceptez l'empreinte. Puis :
@@ -256,8 +268,8 @@ mises à jour), en silence si elle est Device Owner.
 
 | | Édition | État | Guide |
 |---|---|---|---|
-| **F-Droid** | complète, le même APK signé par nous (build reproductible vérifié) | en attente : F-Droid accepte les applis d'au moins 3 mois, nouvelle demande à partir de février 2027 | [`tools/fdroid`](tools/fdroid) |
-| **Google Play** | play : comme la standard, mais sans envoi automatique de SMS (le SOS ouvre Messages déjà prêt) et sans accès aux notifications (ni pastilles ni tuile « Messages non lus ») | en test interne ; puis test fermé obligatoire de 14 jours | [`tools/play`](tools/play) |
+| **F-Droid** | SemplicePhone, le même APK signé par nous (build reproductible vérifié) | en attente : F-Droid accepte les applis d'au moins 3 mois, nouvelle demande à partir de février 2027 | [`tools/fdroid`](tools/fdroid) |
+| **Google Play** | SemplicePhone (édition play) : mêmes fonctions ; tant que Google n'a pas approuvé l'exception pour les SMS d'urgence, le SOS ouvre Messages déjà prêt | en test interne ; puis test fermé obligatoire de 14 jours | [`tools/play`](tools/play) |
 
 Toutes les éditions ont le même paquet et la même clé : on passe de l'une à l'autre en installant
 par-dessus. Si l'appli vient d'un store, la mise à jour dans l'appli se désactive et c'est le store qui
@@ -283,7 +295,7 @@ Cela débloque :
 - **Verrous** : accueil fixe, volet des notifications bloqué, ni installations ni désinstallations, pas
   de réinitialisation d'usine.
 - **Autorisations** accordées automatiquement (pas l'accès aux notifications).
-- **Mises à jour** silencieuses de l'appli, seulement dans l'édition complète.
+- **Mises à jour** silencieuses de l'appli, seulement dans l'édition Avancée.
 - **Pas de verrouillage de l'écran** : il s'allume et on est déjà sur l'accueil.
 
 Chaque option se retire dans Paramètres › Protection, y compris le rôle de Device Owner.
