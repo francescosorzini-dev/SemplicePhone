@@ -75,6 +75,12 @@ Il telefono compare nel pannello. Aprilo e configura tutto senza toccare codice:
 - **Impostazioni**: versioni precedenti, app installate, calendario di famiglia, lingua degli avvisi,
   telefono reinstallato, copia su un altro telefono o rimozione.
 
+Finché il primo telefono non è pronto, in cima alla pagina c'è il percorso in 5 passi (collegato,
+pubblicato, applicato, permessi, avvisi) con cosa fare per ciascuno. Il pannello segnala anche i
+permessi che mancano sul telefono, compreso il risparmio batteria che può ritardare promemoria e
+avvisi. **Foglio da stampare** prepara una pagina per chi aiuta la persona: come si usa, numeri da
+chiamare, scheda per i soccorsi e uno spazio per scrivere a mano il PIN.
+
 Il pannello segnala cosa manca prima di poter premere **Pubblica sul telefono**. Facoltativo:
 imposta un nuovo PIN.
 
@@ -94,7 +100,8 @@ email, per esempio quando:
 - viene bloccata una chiamata, arriva un messaggio sospetto o viene installata un'app di controllo
   remoto;
 - la SIM viene tolta o cambiata, il telefono non viene usato da ore, si esce dalla zona sicura;
-- la persona chiede di essere richiamata («Mi chiami?») o risponde a voce a un messaggio.
+- la persona chiede di essere richiamata («Mi chiami?») o risponde a voce a un messaggio;
+- l'app si è chiusa per un errore (dalla 0.21: si riavvia da sola, l'avviso dice dove è successo).
 
 C'è il pulsante «Invia un messaggio di prova». Il controllo dei telefoni silenziosi parte da solo a
 ogni richiesta, al massimo ogni 10 minuti. Se l'hosting lo permette conviene aggiungere un cron:

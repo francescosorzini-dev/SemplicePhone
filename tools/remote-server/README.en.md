@@ -72,6 +72,12 @@ The phone appears in the panel. Open it and set everything up without touching c
 - **Settings**: earlier versions, installed apps, family calendar, alert language, reinstalled phone,
   copy to another phone or removal.
 
+Until the first phone is ready, the top of the page shows a 5-step path (connected, published,
+applied, permissions, alerts) with what to do for each. The panel also reports permissions missing
+on the phone, including battery saving that can delay reminders and alerts. **Printable sheet**
+prepares a page for whoever helps the person: how to use it, numbers to call, rescuers' card and a
+space to write the PIN by hand.
+
 The panel shows what is missing before you can press **Publish to phone**. Optional: set a new PIN.
 
 The phone checks every 15 minutes, when online. When there is nothing new the server answers `304` and
@@ -88,7 +94,8 @@ example when:
 - a phone has not been heard from for N hours, and then when it is reachable again;
 - a call is blocked, a suspicious message arrives or a remote-control app is installed;
 - the SIM is removed or changed, the phone has not been used for hours, the safe zone is left;
-- the person asks to be called back ("Call me?") or replies by voice to a message.
+- the person asks to be called back ("Call me?") or replies by voice to a message;
+- the app closed because of an error (from 0.21: it restarts by itself, the alert says where it happened).
 
 There is a "Send a test message" button. The check for silent phones starts by itself on every request,
 at most every 10 minutes. If the hosting allows it, it is worth adding a cron job:

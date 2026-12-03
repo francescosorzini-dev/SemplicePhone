@@ -74,6 +74,13 @@ Le téléphone apparaît dans le portail. Ouvrez-le et réglez tout sans toucher
 - **Réglages** : versions précédentes, applis installées, calendrier familial, langue des alertes,
   téléphone réinstallé, copie sur un autre téléphone ou suppression.
 
+Tant que le premier téléphone n'est pas prêt, le haut de la page montre un parcours en 5 étapes
+(connecté, publié, appliqué, autorisations, alertes) avec ce qu'il faut faire pour chacune. Le
+portail signale aussi les autorisations manquantes sur le téléphone, y compris l'économie de
+batterie qui peut retarder rappels et alertes. **Feuille à imprimer** prépare une page pour qui aide
+la personne : utilisation, numéros à appeler, fiche pour les secours et un espace pour écrire le
+code PIN à la main.
+
 Le portail signale ce qui manque avant de pouvoir appuyer sur **« Publier sur le téléphone »**.
 Facultatif : définir un nouveau code PIN.
 
@@ -94,7 +101,8 @@ e-mail, par exemple quand :
   installée ;
 - la carte SIM est retirée ou changée, le téléphone n'est pas utilisé depuis des heures, on sort de la
   zone sûre ;
-- la personne demande à être rappelée (« Tu m'appelles ? ») ou répond à voix haute à un message.
+- la personne demande à être rappelée (« Tu m'appelles ? ») ou répond à voix haute à un message ;
+- l'appli s'est fermée à cause d'une erreur (depuis la 0.21 : elle redémarre seule, l'alerte dit où c'est arrivé).
 
 Il y a le bouton « Envoyer un message de test ». La vérification des téléphones silencieux démarre toute
 seule à chaque requête, au plus toutes les 10 minutes. Si l'hébergement le permet, il vaut mieux

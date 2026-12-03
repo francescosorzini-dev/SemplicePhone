@@ -77,6 +77,12 @@ Das Handy erscheint im Portal. Öffne es und richte alles ein, ohne Code anzufas
 - **Einstellungen**: frühere Versionen, installierte Apps, Familienkalender, Sprache der Hinweise, neu
   installiertes Handy, Kopie auf ein anderes Handy oder Entfernen.
 
+Solange das erste Telefon nicht fertig ist, zeigt der Kopf der Seite einen Weg in 5 Schritten
+(verbunden, veröffentlicht, übernommen, Berechtigungen, Hinweise) mit dem, was jeweils zu tun ist.
+Das Portal meldet auch fehlende Berechtigungen auf dem Telefon, auch das Energiesparen, das
+Erinnerungen und Hinweise verzögern kann. **Blatt zum Ausdrucken** erstellt eine Seite für Helfer:
+Bedienung, Nummern zum Anrufen, Notfallkarte und Platz, um die PIN von Hand einzutragen.
+
 Das Portal zeigt an, was fehlt, bevor man **„Auf das Telefon übertragen“** drücken kann. Freiwillig:
 eine neue PIN festlegen.
 
@@ -97,7 +103,8 @@ bekommen, zum Beispiel wenn:
   wird;
 - die SIM-Karte entfernt oder gewechselt wird, das Handy seit Stunden nicht benutzt wurde, die sichere
   Zone verlassen wird;
-- die Person um Rückruf bittet („Rufst du mich an?“) oder mit Sprache auf eine Nachricht antwortet.
+- die Person um Rückruf bittet („Rufst du mich an?“) oder mit Sprache auf eine Nachricht antwortet;
+- die App wegen eines Fehlers beendet wurde (ab 0.21: Sie startet von selbst neu, der Hinweis sagt, wo es passiert ist).
 
 Es gibt die Taste „Testnachricht senden“. Die Prüfung stiller Handys startet bei jeder Anfrage von
 selbst, höchstens alle 10 Minuten. Wenn das Hosting es erlaubt, lohnt sich ein Cronjob:

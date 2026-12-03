@@ -75,6 +75,13 @@ El teléfono aparece en el portal. Ábrelo y configúralo todo sin tocar código
 - **Ajustes**: versiones anteriores, apps instaladas, calendario familiar, idioma de los avisos,
   teléfono reinstalado, copia a otro teléfono o eliminación.
 
+Mientras el primer teléfono no está listo, arriba de la página aparece un recorrido en 5 pasos
+(conectado, publicado, aplicado, permisos, avisos) con lo que hay que hacer en cada uno. El portal
+señala también los permisos que faltan en el teléfono, incluido el ahorro de batería que puede
+retrasar recordatorios y avisos. **Hoja para imprimir** prepara una página para quien ayuda a la
+persona: cómo se usa, números para llamar, ficha para emergencias y un espacio para escribir el PIN
+a mano.
+
 El portal indica lo que falta antes de poder pulsar **«Publicar en el teléfono»**. Opcional: poner un
 PIN nuevo.
 
@@ -93,7 +100,8 @@ por ejemplo cuando:
 - un teléfono no da señales desde hace N horas, y después cuando vuelve a estar disponible;
 - se bloquea una llamada, llega un mensaje sospechoso o se instala una app de control remoto;
 - se quita o se cambia la SIM, el teléfono lleva horas sin usarse, se sale de la zona segura;
-- la persona pide que la llamen («¿Me llamas?») o responde con la voz a un mensaje.
+- la persona pide que la llamen («¿Me llamas?») o responde con la voz a un mensaje;
+- la app se cerró por un error (desde la 0.21: se reinicia sola, el aviso dice dónde ocurrió).
 
 Está el botón «Enviar un mensaje de prueba». La comprobación de los teléfonos silenciosos arranca sola
 con cada petición, como mucho cada 10 minutos. Si el alojamiento lo permite, conviene añadir un cron:
