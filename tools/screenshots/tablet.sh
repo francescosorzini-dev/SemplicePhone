@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Prova su tablet: da Android 16 (target 36+) i tablet ignorano il blocco in verticale, quindi la
-# Home deve reggere anche in orizzontale. Screenshot della Home in verticale e in orizzontale,
-# del conto alla rovescia SOS in orizzontale e della Home dopo la rotazione; fallisce se l'app va in
+# Prova su Pixel Tablet (nasce in orizzontale): da Android 16 (target 36+) i tablet ignorano il blocco in verticale, quindi la
+# Home deve reggere anche in orizzontale. Home e conto alla rovescia SOS
+# in orizzontale, in verticale e di nuovo in orizzontale; fallisce se l'app va in
 # crash. Lanciato da .github/workflows/tablet.yml (le immagini finiscono sul ramo «screenshots-tablet»).
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -27,30 +27,33 @@ home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.c
 rotate() { adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation "$1"; sleep 3; }
 shot() { sleep "${2:-2}"; adb exec-out screencap -p > "$OUT/$1.png"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" || true; echo "  $1"; }
 size() { adb shell wm size | tail -1; }
+N=0
 
-rotate 0; home; shot 1_verticale 5
-echo "schermo: $(size)"
-rotate 1; shot 2_orizzontale 3
-home; shot 3_orizzontale_riaperta 3
-# SOS tenuto premuto in orizzontale: le coordinate del riquadro dall'albero dell'interfaccia.
-B=$(python3 - "$OUT/3_orizzontale_riaperta.xml" <<'PY'
+# Il tablet nasce in orizzontale (rotazione 0) e va in verticale con la rotazione 1.
+pos() {  # centro del nodo con quel testo nell'ultimo dump
+  python3 - "$1" "$2" <<'PY'
 import re, sys
 x = open(sys.argv[1], encoding='utf-8', errors='ignore').read()
 for m in re.finditer(r'<node [^>]*>', x):
     n = m.group(0)
-    if re.search(r'(text|content-desc)="SOS', n):
+    if re.search(r'(text|content-desc)="[^"]*' + re.escape(sys.argv[2]), n):
         a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
         print((a + c) // 2, (b + d) // 2); break
 PY
-)
-if [ -n "$B" ]; then
-  adb shell input swipe $B $B 3500; shot 4_sos_orizzontale 1
-  adb shell input keyevent BACK; sleep 1
-
-else
-  echo "::warning::riquadro SOS non trovato in orizzontale"
-fi
-rotate 0; home; shot 5_di_nuovo_verticale 3
+}
+for r in 0 1 0; do
+  rotate $r; home
+  O=$([ "$r" = 0 ] && echo orizzontale || echo verticale)
+  N=$((N+1)); shot "${N}_home_$O" 4
+  B=$(pos "$OUT/${N}_home_$O.xml" SOS)
+  if [ -n "$B" ]; then
+    adb shell input swipe $B $B 3500; shot "${N}_sos_$O" 1
+    A=$(pos "$OUT/${N}_sos_$O.xml" ANNULLA); [ -n "$A" ] && adb shell input tap $A || adb shell input keyevent BACK
+    sleep 2
+  else
+    echo "::warning::riquadro SOS non trovato ($O)"
+  fi
+done
 
 if adb logcat -b crash -d | grep -q "$P"; then
   adb logcat -b crash -d > "$OUT/crash.txt"
