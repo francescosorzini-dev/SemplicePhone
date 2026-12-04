@@ -1,0 +1,56 @@
+name: preflight
+
+# Prova generale prima di una release, senza firmare né pubblicare: tutte le edizioni in release
+# (APK e AAB), test unitari, permessi ammessi per edizione e build riproducibile come F-Droid
+# (l'edizione standard compilata da due cartelle diverse deve uscire identica byte per byte).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['v*', preflight-run]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Tutte le edizioni (release) e test
+        run: |
+          ./gradlew --no-daemon testStandardDebugUnitTest testPlayDebugUnitTest testCompletoDebugUnitTest \
+            assembleStandardRelease assembleCompletoRelease assemblePlayRelease bundlePlayRelease
+
+      - name: Permessi per edizione
+        run: |
+          set -euo pipefail
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          for ED in standard completo play; do
+            "$AAPT" dump permissions app/build/outputs/apk/$ED/release/app-$ED-release-unsigned.apk > perms-$ED.txt
+            echo "== $ED"; cat perms-$ED.txt
+            "$AAPT" dump badging app/build/outputs/apk/$ED/release/app-$ED-release-unsigned.apk | grep -E "^(package|sdkVersion|targetSdkVersion)"
+          done
+          if grep -Eq "RECEIVE_SMS|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|CALL_LOG" perms-standard.txt; then echo "::error::permessi bloccati nella standard"; exit 1; fi
+          if grep -Eq "SMS|REQUEST_INSTALL_PACKAGES|USE_EXACT_ALARM|ACCESS_BACKGROUND_LOCATION|CALL_LOG" perms-play.txt; then echo "::error::permessi non ammessi nell'edizione Play"; exit 1; fi
+          grep -q READ_CALL_LOG perms-completo.txt || { echo "::error::l'Avanzata ha perso READ_CALL_LOG"; exit 1; }
+          ls -l app/build/outputs/bundle/playRelease/app-play-release.aab
+
+      - name: Riproducibilità (come F-Droid)
+        run: |
+          set -euo pipefail
+          git clone --quiet "$GITHUB_WORKSPACE" "$RUNNER_TEMP/repro"
+          cd "$RUNNER_TEMP/repro"
+          ./gradlew --no-daemon --max-workers=2 assembleStandardRelease
+          A="$GITHUB_WORKSPACE/app/build/outputs/apk/standard/release/app-standard-release-unsigned.apk"
+          B=app/build/outputs/apk/standard/release/app-standard-release-unsigned.apk
+          sha256sum "$A" "$B"
+          cmp -s "$A" "$B" && echo "Riproducibile" || { echo "::error::build non riproducibile"; unzip -lv "$A" > a.txt; unzip -lv "$B" > b.txt; diff a.txt b.txt | head -40; exit 1; }

@@ -29,6 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         edition: [standard, play]
+        # Android 10 (il minimo), 14 e 16.
+        api: [29, 34, 36]
     steps:
       - uses: actions/checkout@v5
 
@@ -53,7 +55,7 @@ jobs:
       - name: Emulatore e prove
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -64,6 +66,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: checks-${{ matrix.edition }}
+          name: checks-${{ matrix.edition }}-${{ matrix.api }}
           path: checks-out
           retention-days: 7
