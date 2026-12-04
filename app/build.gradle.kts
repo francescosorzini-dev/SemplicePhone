@@ -6,12 +6,13 @@ plugins {
 
 android {
     namespace = "app.semplicephone"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "app.semplicephone"
         minSdk = 29
-        targetSdk = 36 // obbligatorio su Google Play dal 31/8/2026
+        targetSdk = 36 // Play: almeno 36 dal 31/8/2026. Il 37 (Android 17) cambia l'audio in background
+        // (squillo dalla famiglia, volume durante le chiamate) e la rete locale: va provato a parte.
         // Versione scritta qui (non calcolata in CI): F-Droid la legge da questo file e ricompila
         // lo stesso APK. A ogni release: versionName = tag senza «v», versionCode +10.
         versionCode = 450

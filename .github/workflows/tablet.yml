@@ -1,0 +1,60 @@
+name: tablet
+
+# Home su tablet in verticale e in orizzontale (Android 16 e 17 ignorano il blocco in verticale
+# sugli schermi grandi). Screenshot sul ramo «screenshots-tablet-<api>», da scaricare con git.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['v*', tablet-run]
+
+permissions:
+  contents: write
+
+jobs:
+  tablet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [36, 37]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: APK di debug
+        run: ./gradlew --no-daemon assembleStandardDebug
+
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulatore tablet e prove
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: tools/screenshots/tablet.sh "$PWD/app/build/outputs/apk/standard/debug/app-standard-debug.apk" "$PWD/shots"
+
+      - name: Pubblica sul ramo screenshots-tablet
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          cd shots
+          B=screenshots-tablet-${{ matrix.api }}
+          git init -q -b "$B"
+          git -c user.name=ci -c user.email=ci@example.com add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "tablet API ${{ matrix.api }} $GITHUB_SHA" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
