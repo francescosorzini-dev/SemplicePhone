@@ -1,21 +1,19 @@
 SemplicePhone sostituisce la schermata Home con pochi riquadri grandi e chiari, pensati per chi usa poco lo smartphone. Un familiare prepara tutto una volta; poi la persona anziana vede solo quello che le serve.
 
 <b>Ogni riquadro si personalizza</b>
-<ul>
-<li>Chiamata diretta a un contatto, con la sua foto</li>
-<li>Videochiamata WhatsApp a un contatto</li>
-<li>Apertura di un'app, di un sito o di una scorciatoia</li>
-<li>SMS già scritto</li>
-<li>Orologio e data in grande</li>
-<li>Pulsante SOS</li>
-</ul>
+• Chiamata diretta a un contatto, con la sua foto
+• Videochiamata WhatsApp a un contatto
+• Apertura di un'app, di un sito o di una scorciatoia
+• SMS già scritto
+• Orologio e data in grande
+• Pulsante SOS
 Per ogni riquadro si scelgono testo, icona, colore e dimensione; la griglia può avere più pagine.
 
 <b>SOS</b>
 Si tiene premuto, parte un conto alla rovescia annullabile, poi la chiamata al primo numero. Subito dopo un pulsante grande apre Messaggi con la posizione già pronta per i familiari: basta premere Invia.
 
 <b>Promemoria per farmaci e attività</b>
-Medicine, doccia, spesa, visita, partita a carte: ogni giorno, in giorni scelti o in una sola data, con simbolo e foto. Allarme a schermo intero anche a telefono bloccato, con «PRESO»/«FATTO» e rinvio; si ripete finché nessuno conferma.
+Medicine, doccia, spesa, visita, partita a carte: ogni giorno, in giorni scelti o in una sola data, con simbolo e foto. Allarme a schermo intero anche a telefono bloccato, con «Preso»/«Fatto» e rinvio; si ripete finché nessuno conferma.
 
 <b>Chiamate più semplici e sicure</b>
 Blocco dei numeri sconosciuti (passano solo rubrica e familiari), vivavoce automatico, conferma vocale prima di chiamare. Riquadro con le chiamate perse da richiamare con un tocco; riquadro «Cerca app» per trovare e aprire un'app scrivendo o dicendo il nome. Il telefono dice chi chiama e risponde da solo in vivavoce ai familiari.
@@ -36,11 +34,9 @@ Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…), 
 Un pulsante «Casa» resta visibile dentro le altre app: un tocco e si torna alla schermata semplice.
 
 <b>Telefono protetto</b>
-<ul>
-<li>Impostazioni protette da PIN: si aprono con 5 tocchi rapidi sull'orologio o su uno spazio vuoto della Home</li>
-<li>Suoneria che torna al volume scelto se viene abbassata per errore</li>
-<li>Avviso di batteria scarica</li>
-</ul>
+• Impostazioni protette da PIN: si aprono con 5 tocchi rapidi sull'orologio o su uno spazio vuoto della Home
+• Suoneria che torna al volume scelto se viene abbassata per errore
+• Avviso di batteria scarica
 
 <b>Gestione da remoto (facoltativa)</b>
 Un familiare può cambiare i riquadri da un portale web che installa sul proprio spazio (PHP, codice incluso nel progetto). Le configurazioni sono firmate digitalmente: il telefono accetta solo quelle del suo portale. Il portale riceve avvisi di SOS, promemoria non confermati e batteria scarica, anche su Telegram o via email.

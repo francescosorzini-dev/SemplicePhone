@@ -1,14 +1,12 @@
 SemplicePhone sustituye la pantalla de inicio por unos pocos mosaicos grandes y claros, pensados para quien usa poco el smartphone. Un familiar lo prepara todo una vez; la persona mayor solo ve lo que necesita.
 
 <b>Cada mosaico se personaliza</b>
-<ul>
-<li>Llamada directa a un contacto, con su foto</li>
-<li>Videollamada de WhatsApp</li>
-<li>Abrir una app, una web o un acceso directo</li>
-<li>SMS predefinido</li>
-<li>Reloj grande con la fecha</li>
-<li>Botón SOS</li>
-</ul>
+• Llamada directa a un contacto, con su foto
+• Videollamada de WhatsApp
+• Abrir una app, una web o un acceso directo
+• SMS predefinido
+• Reloj grande con la fecha
+• Botón SOS
 
 <b>SOS</b>: pulsación larga, cuenta atrás cancelable, después llamada al primer número. Justo después, un botón grande abre Mensajes con la ubicación lista para la familia: basta con pulsar Enviar.
 

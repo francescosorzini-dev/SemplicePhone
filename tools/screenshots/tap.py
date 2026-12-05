@@ -27,7 +27,8 @@ def dump():
 
 def match(n):
     vals = [n.get('text') or '', n.get('content-desc') or '']
-    return any(re.search(want, v) for v in vals) if regex else want in vals
+    # Senza distinguere maiuscole: le scritte sono in maiuscolo solo con l'opzione «Scritte maiuscole».
+    return any(re.search(want, v, re.I) for v in vals) if regex else want.casefold() in [v.casefold() for v in vals]
 
 for attempt in range(10):
     hits = [n for n in dump().iter('node') if match(n)]

@@ -45,10 +45,11 @@ import java.time.format.FormatStyle
  * Ripristino e importazione caricano la config nell'editor: si salva come al solito.
  */
 @Composable
-fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onBack: () -> Unit, onExternalStart: () -> Unit) {
+fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onReset: () -> Unit, onBack: () -> Unit, onExternalStart: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var msg by remember { mutableStateOf<String?>(null) }
+    var askReset by remember { mutableStateOf(false) }
     val copies = remember { Backup.list(context) }
     val fmt = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withZone(ZoneId.systemDefault()) }
     val exportOk = stringResource(R.string.backup_exported)
@@ -77,7 +78,7 @@ fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onBa
                 modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
             ) { Text(stringResource(R.string.backup_export), fontSize = TextSize.Body) }
             OutlinedButton(
-                onClick = { onExternalStart(); import.launch(arrayOf("application/zip", "application/octet-stream")) },
+                onClick = { onExternalStart(); import.launch(arrayOf("application/zip", "application/json", "text/plain", "application/octet-stream")) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
             ) { Text(stringResource(R.string.backup_import), fontSize = TextSize.Body) }
             msg?.let { Text(it, fontSize = TextSize.Body, color = Palette.Ink) }
@@ -93,6 +94,17 @@ fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onBa
                     ) { Text(stringResource(R.string.backup_restore)) }
                 }
             }
+
+            SectionLabel(stringResource(R.string.layout_reset))
+            Text(stringResource(R.string.backup_reset_hint), fontSize = TextSize.Small, color = Palette.Ink)
+            OutlinedButton(
+                onClick = { askReset = true },
+                modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
+            ) { Text(stringResource(R.string.layout_reset), fontSize = TextSize.Body) }
         }
     }
+    if (askReset) app.semplicephone.ui.ConfirmDialog(
+        title = stringResource(R.string.layout_reset_confirm), text = null, confirm = stringResource(R.string.action_confirm),
+        onConfirm = { askReset = false; onReset() }, onDismiss = { askReset = false },
+    )
 }

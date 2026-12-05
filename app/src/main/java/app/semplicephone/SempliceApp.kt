@@ -23,6 +23,7 @@ class SempliceApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        app.semplicephone.ui.TextAudit.init(this)
         // Errori che chiudono l'app: annotati in ogni processo e segnalati al portale al riavvio.
         app.semplicephone.safety.CrashLog.install(this)
         // Il processo «:alarm» ospita solo l'allarme dei promemoria: niente receiver, controlli o pulsante Casa.

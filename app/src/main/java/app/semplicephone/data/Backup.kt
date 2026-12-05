@@ -59,7 +59,17 @@ object Backup {
     fun import(context: Context, uri: Uri): LauncherConfig? = runCatching {
         var cfgText: String? = null
         var total = 0L
-        context.contentResolver.openInputStream(uri)?.use { input ->
+        context.contentResolver.openInputStream(uri)?.use { raw ->
+            val input = java.io.BufferedInputStream(raw)
+            input.mark(4)
+            val zipped = input.read() == 'P'.code && input.read() == 'K'.code
+            input.reset()
+            // Le versioni precedenti esportavano solo la configurazione, in un file .json.
+            if (!zipped) {
+                val bytes = input.readNBytes((MAX_IMPORT + 1).toInt())
+                if (bytes.size > MAX_IMPORT) error("file troppo grande")
+                return@runCatching ConfigRepository.parse(bytes.toString(Charsets.UTF_8), "import")
+            }
             ZipInputStream(input).use { zip ->
                 while (true) {
                     val e = zip.nextEntry ?: break

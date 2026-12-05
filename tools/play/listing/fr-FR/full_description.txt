@@ -1,14 +1,12 @@
 SemplicePhone remplace l'écran d'accueil par quelques grandes tuiles claires, pensées pour les personnes qui utilisent peu leur smartphone. Un proche configure tout une fois ; la personne âgée ne voit que ce dont elle a besoin.
 
 <b>Chaque tuile est personnalisable</b>
-<ul>
-<li>Appel direct à un contact, avec sa photo</li>
-<li>Appel vidéo WhatsApp</li>
-<li>Ouvrir une appli, un site ou un raccourci</li>
-<li>SMS prérédigé</li>
-<li>Grande horloge avec la date</li>
-<li>Bouton SOS</li>
-</ul>
+• Appel direct à un contact, avec sa photo
+• Appel vidéo WhatsApp
+• Ouvrir une appli, un site ou un raccourci
+• SMS prérédigé
+• Grande horloge avec la date
+• Bouton SOS
 
 <b>SOS</b> : appui long, compte à rebours annulable, puis appel au premier numéro. Juste après, un grand bouton ouvre Messages avec la position prête pour la famille : il suffit d'appuyer sur Envoyer.
 

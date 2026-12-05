@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.heightIn
 import app.semplicephone.R
 import androidx.compose.ui.res.stringResource
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.ui.draw.alpha
@@ -84,9 +82,6 @@ fun LayoutEditor(
     onDraftChange: (LauncherConfig) -> Unit,
     onEditTile: (pageIndex: Int, tile: Tile) -> Unit,
     onAddTile: (pageIndex: Int, col: Int, row: Int) -> Unit,
-    onEditSos: () -> Unit,
-    onChangePin: () -> Unit,
-    onResetDefaults: () -> Unit,
     onSave: () -> Unit,
     onExit: () -> Unit,
     missingPermissions: List<Permissions.Need> = emptyList(),
@@ -99,29 +94,7 @@ fun LayoutEditor(
 ) {
     val page = draft.pages.getOrNull(pageIndex) ?: return
     val context = LocalContext.current
-    var notice by remember { mutableStateOf<String?>(null) }
     var showAbout by remember { mutableStateOf(false) }
-    val exportDoc = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        notice = runCatching {
-            context.contentResolver.openOutputStream(uri, "wt")!!.use {
-                it.write(ConfigRepository.json.encodeToString(LauncherConfig.serializer(), draft).toByteArray())
-            }
-            context.getString(R.string.layout_exported)
-        }.getOrElse { context.getString(R.string.layout_export_failed, it.message.orEmpty()) }
-    }
-    val importDoc = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        val text = runCatching {
-            context.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
-        }.getOrNull()
-        val cfg = text?.let { ConfigRepository.parse(it, "importata") }
-        notice = if (cfg == null) context.getString(R.string.layout_import_invalid) else {
-            onDraftChange(cfg)
-            onPageIndex(0)
-            context.getString(R.string.layout_imported)
-        }
-    }
     val problems = remember(draft) { ConfigRepository.validate(draft) }
     val noSos = draft.pages.none { p -> p.tiles.any { it.type == TileType.SOS } }
     var confirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
@@ -182,7 +155,6 @@ fun LayoutEditor(
                 stringResource(R.string.layout_hint),
                 fontSize = TextSize.Small, color = Palette.Mute,
             )
-            notice?.let { Text(it, fontSize = TextSize.Body, fontWeight = FontWeight.Bold, color = Palette.Ink) }
 
             if (problems.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -216,23 +188,7 @@ fun LayoutEditor(
             }
 
             SectionLabel(stringResource(R.string.layout_more_settings))
-            OutlinedButton(onClick = onEditSos, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) { Text(stringResource(R.string.layout_sos_numbers)) }
             extraSections()
-            OutlinedButton(onClick = onChangePin, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) { Text(stringResource(R.string.layout_change_pin)) }
-            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    onClick = { onExternalStart(); exportDoc.launch("semplicephone-config.json") },
-                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = Ui.HeightSettings),
-                ) { Text(stringResource(R.string.layout_export)) }
-                OutlinedButton(
-                    onClick = { onExternalStart(); importDoc.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
-                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = Ui.HeightSettings),
-                ) { Text(stringResource(R.string.layout_import)) }
-            }
-            OutlinedButton(
-                onClick = { confirm = context.getString(R.string.layout_reset_confirm) to onResetDefaults },
-                modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
-            ) { Text(stringResource(R.string.layout_reset)) }
             TextButton(onClick = { showAbout = true }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
                 Text(stringResource(R.string.layout_about), color = Palette.Ink)
             }

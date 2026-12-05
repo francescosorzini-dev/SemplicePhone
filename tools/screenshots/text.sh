@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Prova delle scritte: telefono stretto (360 dp) e carattere di sistema grande (130%), nelle 5 lingue,
+# con «Scritte maiuscole» spenta e accesa. Fallisce se:
+#   - una scritta adattata (pulsanti, titoli, riquadri) va a capo a metà parola o viene troncata
+#     (l'app lo annota nel registro con l'etichetta TextAudit quando esiste files/text-audit);
+#   - con le maiuscole spente compare una parola tutta maiuscola che non è una sigla.
+# Schermate: Home, conto alla rovescia SOS, impostazioni (tutte le voci), telefono, copia di sicurezza,
+# configurazione guidata. Lanciato da .github/workflows/checks.yml (job «text»).
+set -uo pipefail
+cd "$(dirname "$0")"
+APK=$1; OUT=$2; mkdir -p "$OUT"
+P=app.semplicephone
+RES=../../app/src/main/res
+FAILS=0
+
+adb root >/dev/null; adb wait-for-device; sleep 2
+adb install -r "$APK"
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+adb shell cmd role add-role-holder android.app.role.HOME $P 0 || true
+for L0 in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $L0 >/dev/null 2>&1 || true; done
+adb shell settings put global hide_error_dialogs 1 || true
+for perm in POST_NOTIFICATIONS CALL_PHONE READ_CONTACTS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION SEND_SMS; do
+  adb shell pm grant $P android.permission.$perm 2>/dev/null || true
+done
+# 1080 px a 480 dpi = 360 dp di larghezza; carattere al 130%.
+adb shell wm size 1080x2400
+adb shell wm density 480
+adb shell settings put system font_scale 1.3
+
+home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
+back() { adb shell input keyevent KEYCODE_BACK; sleep 1; }
+down() { adb shell input swipe 540 1900 540 600 400; sleep 1; }
+str() {  # testo di una stringa dell'app nella lingua $L
+  python3 - "$RES" "$L" "$1" <<'EOF'
+import sys, re, html
+res, lang, name = sys.argv[1:]
+for d in ([f'values-{lang}'] if lang != 'en' else []) + ['values']:
+    try: s = open(f'{res}/{d}/strings.xml', encoding='utf-8').read()
+    except FileNotFoundError: continue
+    m = re.search(r'<string name="%s"[^>]*>(.*?)</string>' % re.escape(name), s, re.S)
+    if m:
+        t = html.unescape(m.group(1)).replace("\\'", "'").replace('\\"', '"')
+        print(re.sub(r'%\d\$[sd]', '.*', t)); break
+EOF
+}
+N=0
+dump() {  # salva albero e schermata
+  N=$((N + 1)); local f="$OUT/$TAG-$(printf %02d $N)-$1"
+  for _ in 1 2 3 4 5; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml > "$f.xml" 2>/dev/null
+    grep -q '<hierarchy' "$f.xml" && break; sleep 1
+  done
+  adb exec-out screencap -p > "$f.png" || true
+}
+tapt() { python3 tap.py --regex "^$(str "$1")\$" >/dev/null 2>&1; }
+
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="skipped" value="true" />\n</map>\n' > /tmp/wizard.xml
+adb push /tmp/wizard.xml /data/local/tmp/wizard.xml >/dev/null
+
+for CAPS in false true; do
+  python3 - "$CAPS" > /tmp/t.json <<'EOF'
+import json, sys
+sym = lambda r: {'kind': 'symbol', 'ref': r}
+print(json.dumps({
+    'version': 1,
+    'pages': [{'cols': 2, 'rows': 5, 'tiles': [
+        {'id': 'clock', 'col': 0, 'row': 0, 'w': 2, 'h': 1, 'type': 'clock', 'color': '#FFFFFF'},
+        {'id': 'anna', 'col': 0, 'row': 1, 'type': 'call', 'target': '+15550101', 'label': 'Anna', 'icon': sym('person'), 'color': '#0B6E4F'},
+        {'id': 'missed', 'col': 1, 'row': 1, 'type': 'missed_calls', 'color': '#FFD54F'},
+        {'id': 'msg', 'col': 0, 'row': 2, 'type': 'messages', 'color': '#1565C0'},
+        {'id': 'torch', 'col': 1, 'row': 2, 'type': 'torch', 'color': '#37474F'},
+        {'id': 'mag', 'col': 0, 'row': 3, 'type': 'magnifier', 'color': '#4E342E'},
+        {'id': 'where', 'col': 1, 'row': 3, 'type': 'where', 'color': '#2E7D32'},
+        {'id': 'sos', 'col': 0, 'row': 4, 'w': 2, 'h': 1, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
+    ]}],
+    'sos': {'numbers': ['+15550101'], 'holdSeconds': 2, 'countdownSeconds': 30, 'message': 'Help'},
+    'reminders': [{'id': 'r1', 'time': '08:00', 'days': [], 'title': 'Pill', 'enabled': True, 'icon': 'pill'}],
+    'phone': {'uppercase': sys.argv[1] == 'true', 'ringerLock': False, 'homeButton': True, 'fallDetection': False},
+}))
+EOF
+  adb push /tmp/t.json /data/local/tmp/t.json >/dev/null
+  for L in en it de fr es; do
+    TAG="$L-caps_$CAPS"; N=0
+    echo "== $TAG"
+    adb shell am force-stop $P
+    adb shell "run-as $P sh -c 'mkdir -p files shared_prefs && cp /data/local/tmp/t.json files/config.json && cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml && rm -f shared_prefs/pin.xml && touch files/text-audit'"
+    adb shell cmd locale set-app-locales $P --locales $L
+    adb shell am force-stop $P
+    adb logcat -c
+    home; sleep 5; dump home
+    # Conto alla rovescia SOS, poi annulla.
+    python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
+    tapt sos_cancel || back; sleep 2; home; sleep 2
+    # Impostazioni: 5 tocchi sull'orologio (senza PIN).
+    python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 2
+    dump settings; down; dump settings2; down; dump settings3; down; dump settings4
+    if tapt layout_phone_settings; then sleep 2; dump phone; down; dump phone2; down; dump phone3; back; fi
+    if python3 tap.py --scroll --regex "^$(str backup_title)\$" >/dev/null 2>&1; then sleep 2; dump backup; down; dump backup2; back; fi
+    if python3 tap.py --scroll --regex "^$(str wiz_rerun)\$" >/dev/null 2>&1; then
+      sleep 2; dump wizard
+      for i in 1 2 3; do tapt wiz_next; sleep 1; dump wizard_$i; done
+    fi
+    adb logcat -d -s TextAudit:W | grep -E 'BROKEN|CUT' | sed "s/^/[$TAG] /" >> "$OUT/textaudit.txt" || true
+    home
+  done
+done
+
+# Esito: scritte spezzate o troncate.
+if [ -s "$OUT/textaudit.txt" ]; then
+  sort -u "$OUT/textaudit.txt" | sed 's/^/::error::/'
+  FAILS=$((FAILS + $(sort -u "$OUT/textaudit.txt" | wc -l)))
+fi
+# Esito: parole tutte maiuscole con l'opzione spenta (sigle ammesse).
+CAPSERR=$(python3 - "$OUT" <<'EOF'
+import sys, glob, re, xml.etree.ElementTree as ET
+OK = {'SOS', 'SIM', 'PIN', 'SMS', 'OK', 'GPS', 'PDF', 'QR', 'USB', 'URL', 'TV', 'AI', 'IA', 'KI', 'WLAN', 'WIFI', 'WI', 'FI',
+      'ZIP', 'JSON', 'HTTPS', 'HTTP', 'RSS', 'SD', 'PC', 'LED', 'ID', 'EU', 'UE', 'UK', 'USA', 'APK', 'NFC', 'PHP', 'DNS', 'IP',
+      'GB', 'MB', 'KB', 'AM', 'PM', 'TTS', 'RAI', 'BBC', 'NHS', 'CET', 'UTC', 'II', 'III', 'IV', 'XL'}
+bad = set()
+for f in sorted(glob.glob(sys.argv[1] + '/*-caps_false-*.xml')):
+    try:
+        x = open(f, encoding='utf-8').read()
+        root = ET.fromstring(x[x.index('<hierarchy'):])
+    except Exception: continue
+    for n in root.iter('node'):
+        if n.get('package') != 'app.semplicephone': continue
+        for v in (n.get('text') or '', n.get('content-desc') or ''):
+            for w in re.findall(r"[^\W\d_]+", v):
+                if len(w) >= 2 and w.isupper() and w not in OK:
+                    bad.add(f"{f.rsplit('/', 1)[1]}: «{w}» in «{v[:80]}»")
+print('\n'.join(sorted(bad)))
+EOF
+)
+if [ -n "$CAPSERR" ]; then
+  echo "$CAPSERR" > "$OUT/caps.txt"
+  echo "$CAPSERR" | sed 's/^/::error::maiuscole senza opzione: /'
+  FAILS=$((FAILS + 1))
+fi
+
+adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0
+if [ "$FAILS" -gt 0 ]; then echo "❌ $FAILS problemi di scritte"; exit 1; fi
+echo "✅ Scritte: nessuna parola spezzata o troncata, maiuscole solo con l'opzione"

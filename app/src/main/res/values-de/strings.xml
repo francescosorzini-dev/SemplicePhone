@@ -106,10 +106,6 @@
     <string name="layout_columns">Spalten</string>
     <string name="layout_rows">Zeilen</string>
     <string name="layout_hint">Tippe auf eine Kachel, um sie zu bearbeiten, oder auf ein leeres Feld, um eine hinzuzufügen. Halte eine Kachel gedrückt und ziehe sie, um sie zu verschieben (auf einer gleich großen Kachel werden sie getauscht).</string>
-    <string name="layout_exported">Konfiguration exportiert.</string>
-    <string name="layout_export_failed">Export fehlgeschlagen: %1$s</string>
-    <string name="layout_import_invalid">Ungültige Datei: nichts geändert.</string>
-    <string name="layout_imported">Konfiguration importiert: prüfen und Speichern drücken.</string>
     <string name="layout_problems">Vor dem Speichern beheben:</string>
     <string name="layout_no_sos">Achtung: keine SOS-Taste auf dem Startbildschirm.</string>
     <string name="layout_sos_no_numbers">Die SOS-Taste hat keine Nummern: lege sie unter „SOS-Nummern“ fest (Familie, nicht der Notruf 112).</string>
@@ -118,15 +114,13 @@
     <string name="layout_grant_permissions">Berechtigungen erteilen</string>
     <string name="layout_special_why">Benötigt für: %1$s. Aktiviere auf der folgenden Seite SemplicePhone.</string>
     <string name="layout_more_settings">Weitere Einstellungen</string>
-    <string name="layout_sos_numbers">SOS-Nummern</string>
+    <string name="layout_sos_numbers">SOS-Nummern und Notfallkarte</string>
     <string name="layout_phone_settings">Klingelton, Akku und Zähler</string>
     <string name="layout_reminders">Erinnerungen (%1$d)</string>
     <string name="layout_remote">Fernverwaltung</string>
     <string name="layout_protection">Schutz des Telefons</string>
     <string name="layout_language">Sprache</string>
     <string name="layout_change_pin">PIN ändern</string>
-    <string name="layout_export">In Datei exportieren</string>
-    <string name="layout_import">Aus Datei importieren</string>
     <string name="layout_reset_confirm">Anordnung durch die Standardanordnung ersetzen? Nicht gespeicherte Änderungen gehen verloren.</string>
     <string name="layout_reset">Standardanordnung wiederherstellen</string>
     <string name="layout_about">Info und Lizenz</string>
@@ -910,4 +904,11 @@
     <string name="album_slideshow_stop">Anhalten</string>
     <string name="tile_album_zoom">Mit zwei Fingern vergrößern</string>
     <string name="tile_album_zoom_desc">Im Vollbild zwei Finger spreizen, um ein Foto zu vergrößern. Doppeltippen stellt es zurück.</string>
+    <string name="group_people">Personen und Notfälle</string>
+    <string name="group_phone">Telefon</string>
+    <string name="group_family">Familie</string>
+    <string name="group_restart">Neu beginnen</string>
+    <string name="group_security">Sicherheit</string>
+    <string name="group_copies">Kopien</string>
+    <string name="backup_reset_hint">Öffnet auch Kopien älterer Versionen (.json-Dateien). Um neu anzufangen, die Schaltfläche unten verwenden: Startseite und Einstellungen werden wie am Anfang.</string>
 </resources>

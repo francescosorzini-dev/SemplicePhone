@@ -87,6 +87,7 @@ fun FitText(
             style = style.copy(fontSize = size),
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (TextAudit.on) TextAudit.check(show, it) },
         )
     }
 }

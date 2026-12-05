@@ -1,14 +1,12 @@
 SemplicePhone replaces the home screen with a few large, clear tiles for people who rarely use a smartphone. A family member sets it up once; the senior only sees what they need.
 
 <b>Every tile is customizable</b>
-<ul>
-<li>Direct call to a contact, with their photo</li>
-<li>WhatsApp video call</li>
-<li>Open an app, a website or a shortcut</li>
-<li>Pre-written SMS</li>
-<li>Large clock and date</li>
-<li>SOS button</li>
-</ul>
+• Direct call to a contact, with their photo
+• WhatsApp video call
+• Open an app, a website or a shortcut
+• Pre-written SMS
+• Large clock and date
+• SOS button
 
 <b>SOS</b>: long press, cancellable countdown, then a call to the first number. Right after, a big button opens Messages with the location ready for the family: just press Send.
 

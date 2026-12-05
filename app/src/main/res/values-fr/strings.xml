@@ -106,10 +106,6 @@
     <string name="layout_columns">Colonnes</string>
     <string name="layout_rows">Lignes</string>
     <string name="layout_hint">Touchez une tuile pour la modifier, une case vide pour en ajouter une. Maintenez une tuile et faites-la glisser pour la déplacer (sur une tuile de même taille, elles sont échangées).</string>
-    <string name="layout_exported">Configuration exportée.</string>
-    <string name="layout_export_failed">Échec de l\'export : %1$s</string>
-    <string name="layout_import_invalid">Fichier non valide : aucune modification.</string>
-    <string name="layout_imported">Configuration importée : vérifiez puis appuyez sur Enregistrer.</string>
     <string name="layout_problems">À corriger avant d\'enregistrer :</string>
     <string name="layout_no_sos">Attention : aucun bouton SOS sur l\'écran d\'accueil.</string>
     <string name="layout_sos_no_numbers">Le bouton SOS n\'a pas de numéros : définissez-les dans « Numéros SOS » (famille, pas le 112).</string>
@@ -118,15 +114,13 @@
     <string name="layout_grant_permissions">Accorder les autorisations</string>
     <string name="layout_special_why">Nécessaire pour : %1$s. Sur la page qui s\'ouvre, activez SemplicePhone.</string>
     <string name="layout_more_settings">Autres paramètres</string>
-    <string name="layout_sos_numbers">Numéros SOS</string>
+    <string name="layout_sos_numbers">Numéros SOS et fiche de secours</string>
     <string name="layout_phone_settings">Sonnerie, batterie et pastilles</string>
     <string name="layout_reminders">Rappels (%1$d)</string>
     <string name="layout_remote">Gestion à distance</string>
     <string name="layout_protection">Protection du téléphone</string>
     <string name="layout_language">Langue</string>
     <string name="layout_change_pin">Changer le code PIN</string>
-    <string name="layout_export">Exporter vers un fichier</string>
-    <string name="layout_import">Importer depuis un fichier</string>
     <string name="layout_reset_confirm">Remplacer la disposition par celle par défaut ? Les modifications non enregistrées seront perdues.</string>
     <string name="layout_reset">Rétablir la disposition par défaut</string>
     <string name="layout_about">À propos et licence</string>
@@ -913,4 +907,11 @@
     <string name="album_slideshow_stop">Arrêter</string>
     <string name="tile_album_zoom">Agrandir avec deux doigts</string>
     <string name="tile_album_zoom_desc">En plein écran, écartez deux doigts pour agrandir une photo. Double appui pour revenir à la normale.</string>
+    <string name="group_people">Personnes et urgences</string>
+    <string name="group_phone">Téléphone</string>
+    <string name="group_family">Famille</string>
+    <string name="group_restart">Recommencer</string>
+    <string name="group_security">Sécurité</string>
+    <string name="group_copies">Copies</string>
+    <string name="backup_reset_hint">Ouvre aussi les copies faites avec les anciennes versions (fichiers .json). Pour repartir de zéro, utilisez le bouton ci-dessous : l\'accueil et les réglages reviennent comme au début.</string>
 </resources>

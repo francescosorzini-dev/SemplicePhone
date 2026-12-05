@@ -106,10 +106,6 @@
     <string name="layout_columns">Colonne</string>
     <string name="layout_rows">Righe</string>
     <string name="layout_hint">Tocca un riquadro per modificarlo, una casella vuota per aggiungerne uno. Tieni premuto un riquadro e trascinalo per spostarlo (sopra un riquadro uguale li scambia).</string>
-    <string name="layout_exported">Configurazione esportata.</string>
-    <string name="layout_export_failed">Esportazione non riuscita: %1$s</string>
-    <string name="layout_import_invalid">File non valido: nessuna modifica.</string>
-    <string name="layout_imported">Configurazione importata: controlla e premi Salva.</string>
     <string name="layout_problems">Da sistemare prima di salvare:</string>
     <string name="layout_no_sos">Attenzione: nessun pulsante SOS nella Home.</string>
     <string name="layout_sos_no_numbers">Il pulsante SOS non ha numeri: impostali in «Numeri SOS» (familiari, non il 112).</string>
@@ -118,15 +114,13 @@
     <string name="layout_grant_permissions">Concedi permessi</string>
     <string name="layout_special_why">Serve per: %1$s. Nella pagina che si apre attiva SemplicePhone.</string>
     <string name="layout_more_settings">Altre impostazioni</string>
-    <string name="layout_sos_numbers">Numeri SOS</string>
+    <string name="layout_sos_numbers">Numeri SOS e scheda soccorsi</string>
     <string name="layout_phone_settings">Suoneria, batteria e pallini</string>
     <string name="layout_reminders">Promemoria (%1$d)</string>
     <string name="layout_remote">Gestione da remoto</string>
     <string name="layout_protection">Protezione del telefono</string>
     <string name="layout_language">Lingua</string>
     <string name="layout_change_pin">Cambia PIN</string>
-    <string name="layout_export">Esporta su file</string>
-    <string name="layout_import">Importa da file</string>
     <string name="layout_reset_confirm">Sostituire la disposizione con quella predefinita? Le modifiche non salvate vanno perse.</string>
     <string name="layout_reset">Ripristina disposizione predefinita</string>
     <string name="layout_about">Informazioni e licenza</string>
@@ -913,4 +907,11 @@
     <string name="album_slideshow_stop">Ferma</string>
     <string name="tile_album_zoom">Ingrandire con due dita</string>
     <string name="tile_album_zoom_desc">A tutto schermo si allargano due dita per ingrandire una foto. Doppio tocco per tornare normale.</string>
+    <string name="group_people">Persone ed emergenze</string>
+    <string name="group_phone">Telefono</string>
+    <string name="group_family">Famiglia</string>
+    <string name="group_restart">Ricominciare</string>
+    <string name="group_security">Sicurezza</string>
+    <string name="group_copies">Copie</string>
+    <string name="backup_reset_hint">Apre anche le copie fatte con le versioni precedenti (file .json). Per ripartire da zero usa il pulsante qui sotto: Home e impostazioni tornano come all\'inizio.</string>
 </resources>

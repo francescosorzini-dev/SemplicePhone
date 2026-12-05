@@ -1,14 +1,12 @@
 SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln für Menschen, die ihr Smartphone selten benutzen. Ein Angehöriger richtet alles einmal ein; die ältere Person sieht nur, was sie braucht.
 
 <b>Jede Kachel ist anpassbar</b>
-<ul>
-<li>Direktanruf bei einem Kontakt, mit Foto</li>
-<li>WhatsApp-Videoanruf</li>
-<li>Eine App, eine Webseite oder eine Verknüpfung öffnen</li>
-<li>Vorgefertigte SMS</li>
-<li>Große Uhr mit Datum</li>
-<li>SOS-Taste</li>
-</ul>
+• Direktanruf bei einem Kontakt, mit Foto
+• WhatsApp-Videoanruf
+• Eine App, eine Webseite oder eine Verknüpfung öffnen
+• Vorgefertigte SMS
+• Große Uhr mit Datum
+• SOS-Taste
 
 <b>SOS</b>: gedrückt halten, abbrechbarer Countdown, dann Anruf bei der ersten Nummer. Direkt danach öffnet eine große Taste „Nachrichten“ mit dem Standort für die Familie: nur noch auf Senden drücken.
 

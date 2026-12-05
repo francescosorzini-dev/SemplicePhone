@@ -35,7 +35,7 @@ has() {  # il testo c'è nell'albero dell'interfaccia (il primo dump dopo l'avvi
   for _ in 1 2 3 4 5; do
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     X=$(adb shell cat /sdcard/ui.xml 2>/dev/null)
-    case "$X" in *"<hierarchy"*) echo "$X" | grep -q "$1"; return;; esac
+    case "$X" in *"<hierarchy"*) echo "$X" | grep -qi "$1"; return;; esac
     sleep 2
   done; return 1
 }

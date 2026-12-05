@@ -106,10 +106,6 @@
     <string name="layout_columns">Columnas</string>
     <string name="layout_rows">Filas</string>
     <string name="layout_hint">Toca un mosaico para editarlo, una casilla vacía para añadir uno. Mantén pulsado un mosaico y arrástralo para moverlo (sobre un mosaico del mismo tamaño se intercambian).</string>
-    <string name="layout_exported">Configuración exportada.</string>
-    <string name="layout_export_failed">Error al exportar: %1$s</string>
-    <string name="layout_import_invalid">Archivo no válido: no se ha cambiado nada.</string>
-    <string name="layout_imported">Configuración importada: revísala y pulsa Guardar.</string>
     <string name="layout_problems">Corrige antes de guardar:</string>
     <string name="layout_no_sos">Atención: no hay botón SOS en la pantalla de inicio.</string>
     <string name="layout_sos_no_numbers">El botón SOS no tiene números: configúralos en «Números SOS» (familia, no el 112).</string>
@@ -118,15 +114,13 @@
     <string name="layout_grant_permissions">Conceder permisos</string>
     <string name="layout_special_why">Sirve para: %1$s. En la página que se abre, activa SemplicePhone.</string>
     <string name="layout_more_settings">Más ajustes</string>
-    <string name="layout_sos_numbers">Números SOS</string>
+    <string name="layout_sos_numbers">Números SOS y ficha de emergencia</string>
     <string name="layout_phone_settings">Tono, batería y contadores</string>
     <string name="layout_reminders">Recordatorios (%1$d)</string>
     <string name="layout_remote">Gestión remota</string>
     <string name="layout_protection">Protección del teléfono</string>
     <string name="layout_language">Idioma</string>
     <string name="layout_change_pin">Cambiar PIN</string>
-    <string name="layout_export">Exportar a archivo</string>
-    <string name="layout_import">Importar de archivo</string>
     <string name="layout_reset_confirm">¿Sustituir el diseño por el predeterminado? Se perderán los cambios no guardados.</string>
     <string name="layout_reset">Restaurar diseño predeterminado</string>
     <string name="layout_about">Información y licencia</string>
@@ -913,4 +907,11 @@
     <string name="album_slideshow_stop">Parar</string>
     <string name="tile_album_zoom">Ampliar con dos dedos</string>
     <string name="tile_album_zoom_desc">A pantalla completa, separe dos dedos para ampliar una foto. Doble toque para volver a la normalidad.</string>
+    <string name="group_people">Personas y emergencias</string>
+    <string name="group_phone">Teléfono</string>
+    <string name="group_family">Familia</string>
+    <string name="group_restart">Empezar de nuevo</string>
+    <string name="group_security">Seguridad</string>
+    <string name="group_copies">Copias</string>
+    <string name="backup_reset_hint">También abre las copias hechas con versiones anteriores (archivos .json). Para empezar de cero, use el botón de abajo: el inicio y los ajustes vuelven a como estaban al principio.</string>
 </resources>

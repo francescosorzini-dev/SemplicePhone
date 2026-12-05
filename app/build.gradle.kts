@@ -99,6 +99,8 @@ android {
             isShrinkResources = true
             signingConfigs.findByName("release")?.let { signingConfig = it }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Simboli delle librerie native nell'AAB: Play mostra arresti anomali leggibili.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
     }
 

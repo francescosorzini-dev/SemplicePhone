@@ -107,10 +107,6 @@
     <string name="layout_columns">Columns</string>
     <string name="layout_rows">Rows</string>
     <string name="layout_hint">Tap a tile to edit it, an empty cell to add one. Press and hold a tile and drag it to move it (dropping it on a tile of the same size swaps them).</string>
-    <string name="layout_exported">Configuration exported.</string>
-    <string name="layout_export_failed">Export failed: %1$s</string>
-    <string name="layout_import_invalid">Invalid file: nothing changed.</string>
-    <string name="layout_imported">Configuration imported: check it and press Save.</string>
     <string name="layout_problems">Fix before saving:</string>
     <string name="layout_no_sos">Warning: no SOS button on the Home screen.</string>
     <string name="layout_sos_no_numbers">The SOS button has no numbers: set them in \"SOS numbers\" (family, not emergency services).</string>
@@ -119,15 +115,13 @@
     <string name="layout_grant_permissions">Grant permissions</string>
     <string name="layout_special_why">Needed for: %1$s. On the page that opens, turn on SemplicePhone.</string>
     <string name="layout_more_settings">More settings</string>
-    <string name="layout_sos_numbers">SOS numbers</string>
+    <string name="layout_sos_numbers">SOS numbers and emergency card</string>
     <string name="layout_phone_settings">Ringer, battery and badges</string>
     <string name="layout_reminders">Reminders (%1$d)</string>
     <string name="layout_remote">Remote management</string>
     <string name="layout_protection">Phone protection</string>
     <string name="layout_language">Language</string>
     <string name="layout_change_pin">Change PIN</string>
-    <string name="layout_export">Export to file</string>
-    <string name="layout_import">Import from file</string>
     <string name="layout_reset_confirm">Replace the layout with the default one? Unsaved changes will be lost.</string>
     <string name="layout_reset">Restore default layout</string>
     <string name="layout_about">About and license</string>
@@ -912,4 +906,11 @@
     <string name="album_slideshow_stop">Stop</string>
     <string name="tile_album_zoom">Zoom with two fingers</string>
     <string name="tile_album_zoom_desc">In full screen, spread two fingers to enlarge a photo. Double tap to return to normal.</string>
+    <string name="group_people">People and emergencies</string>
+    <string name="group_phone">Phone</string>
+    <string name="group_family">Family</string>
+    <string name="group_restart">Start again</string>
+    <string name="group_security">Security</string>
+    <string name="group_copies">Copies</string>
+    <string name="backup_reset_hint">Also opens copies made with older versions (.json files). To start from scratch, use the button below: the Home and settings go back to how they were at first.</string>
 </resources>

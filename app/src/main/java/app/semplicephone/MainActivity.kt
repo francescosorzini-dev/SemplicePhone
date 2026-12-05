@@ -4,6 +4,8 @@ import app.semplicephone.ui.Ui
 import app.semplicephone.ui.TextSize
 import app.semplicephone.ui.Palette
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import android.app.role.RoleManager
 import android.content.Intent
@@ -215,9 +217,6 @@ class MainActivity : ComponentActivity() {
                             onDraftChange = { draft = it },
                             onEditTile = { p, t -> screen = Screen.EditTile(p, t, isNew = false) },
                             onAddTile = { p, c, r -> screen = Screen.EditTile(p, newTile(c, r), isNew = true) },
-                            onEditSos = { screen = Screen.Sos },
-                            onChangePin = { screen = Screen.Pin(PinMode.CREATE, then = Screen.Layout) },
-                            onResetDefaults = { lifecycleScope.launch { draft = repo.defaultConfig(); editPage = 0 } },
                             onSave = ::saveDraft,
                             onExit = ::closeSettings,
                             missingPermissions = remember(d, permissionsTick) { Permissions.missing(this@MainActivity, d) },
@@ -234,45 +233,39 @@ class MainActivity : ComponentActivity() {
                                         Permissions.missingSpecial(this@MainActivity, d).any { it.key == "badges" })
                             },
                             extraSections = {
+                                val row = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)
+                                @Composable fun Item(label: String, onClick: () -> Unit) = OutlinedButton(onClick = onClick, modifier = row) { Text(label) }
+                                @Composable fun Group(title: Int) = Text(stringResource(title), fontSize = TextSize.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = Palette.Ink, modifier = Modifier.padding(top = 8.dp))
                                 if (wizard.skipped && !wizard.done) app.semplicephone.ui.BigButton(
                                     stringResource(R.string.wiz_complete), app.semplicephone.ui.Tone.Accent, height = Ui.HeightRow, textSize = TextSize.Label,
                                 ) { screen = Screen.Wizard(rerun = false) }
-                                OutlinedButton(onClick = { wizard.step = null; screen = Screen.Wizard(rerun = true) }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.wiz_rerun))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Templates(false) }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.tpl_title))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Phone }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.layout_phone_settings))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Reminders }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.layout_reminders, d.reminders.size))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Remote }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.layout_remote))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Protection }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.layout_protection))
-                                }
-                                OutlinedButton(onClick = { screen = Screen.Backup }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
-                                    Text(stringResource(R.string.backup_title))
-                                }
+                                Group(R.string.group_people)
+                                Item(stringResource(R.string.layout_sos_numbers)) { screen = Screen.Sos }
+                                Item(stringResource(R.string.layout_reminders, d.reminders.size)) { screen = Screen.Reminders }
+                                Group(R.string.group_phone)
+                                Item(stringResource(R.string.layout_phone_settings)) { screen = Screen.Phone }
                                 if (android.os.Build.VERSION.SDK_INT >= 33) {
                                     // Lingua solo per SemplicePhone (pagina di sistema «Lingua dell'app»).
-                                    OutlinedButton(
-                                        onClick = {
-                                            externalActivity = true
-                                            runCatching {
-                                                startActivity(
-                                                    android.content.Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, android.net.Uri.parse("package:$packageName")),
-                                                )
-                                            }
-                                        },
-                                        modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
-                                    ) { Text(stringResource(R.string.layout_language)) }
+                                    Item(stringResource(R.string.layout_language)) {
+                                        externalActivity = true
+                                        runCatching {
+                                            startActivity(
+                                                android.content.Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, android.net.Uri.parse("package:$packageName")),
+                                            )
+                                        }
+                                    }
                                     Text(stringResource(R.string.language_hint), fontSize = TextSize.Small, color = Palette.Mute)
                                 }
+                                Group(R.string.group_family)
+                                Item(stringResource(R.string.layout_remote)) { screen = Screen.Remote }
+                                Group(R.string.group_restart)
+                                Item(stringResource(R.string.wiz_rerun)) { wizard.step = null; screen = Screen.Wizard(rerun = true) }
+                                Item(stringResource(R.string.tpl_title)) { screen = Screen.Templates(false) }
+                                Group(R.string.group_security)
+                                Item(stringResource(R.string.layout_change_pin)) { screen = Screen.Pin(PinMode.CREATE, then = Screen.Layout) }
+                                Item(stringResource(R.string.layout_protection)) { screen = Screen.Protection }
+                                Group(R.string.group_copies)
+                                Item(stringResource(R.string.backup_title)) { screen = Screen.Backup }
                             },
                         )
                     }
@@ -379,6 +372,7 @@ class MainActivity : ComponentActivity() {
                         app.semplicephone.ui.settings.BackupScreen(
                             current = d,
                             onLoad = { draft = it; screen = Screen.Layout },
+                            onReset = { lifecycleScope.launch { draft = repo.defaultConfig(); editPage = 0; screen = Screen.Layout } },
                             onBack = { screen = Screen.Layout },
                             onExternalStart = { externalActivity = true },
                         )
