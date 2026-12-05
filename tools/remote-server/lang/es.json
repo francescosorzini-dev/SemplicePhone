@@ -808,5 +808,14 @@
  "path_access": "Permisos en orden",
  "path_access_hint": "En el teléfono abre ajustes › Permisos y concede los indicados arriba.",
  "path_alerts": "Avisos inmediatos activos",
- "path_alerts_hint": "En la página «Avisos» conecta Telegram o el correo y después «Enviar un mensaje de prueba»."
+ "path_alerts_hint": "En la página «Avisos» conecta Telegram o el correo y después «Enviar un mensaje de prueba».",
+ "ev_replaced": "📱 Teléfono sustituido",
+ "replaced_text": "Este teléfono ha ocupado el lugar de «{0}»: configuración, historial y avisos han pasado aquí.",
+ "replace_title": "¿Teléfono nuevo o restablecido? Ocupa el lugar de otro",
+ "replace_text": "Si este teléfono sustituye a uno ya configurado (nuevo, restablecido o reinstalado), elige cuál: configuración, nombre, ajustes, historial, avisos y respuestas de voz pasan aquí y el antiguo desaparece de la lista.",
+ "replace_select": "Sustituye al teléfono",
+ "replace_button": "Sustituir",
+ "replace_confirm": "El teléfono elegido se quitará de la lista y todo pasará a este. ¿Continuar?",
+ "m_replaced": "Hecho: el teléfono ha ocupado el lugar del antiguo. La configuración llegará en su próxima actualización.",
+ "e_replace": "No se puede sustituir: el teléfono nuevo debe haberse conectado ya y el antiguo debe tener una configuración."
 }

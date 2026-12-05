@@ -808,5 +808,14 @@
  "path_access": "Autorisations en place",
  "path_access_hint": "Sur le téléphone, ouvrez réglages › Autorisations et accordez celles signalées ci-dessus.",
  "path_alerts": "Alertes immédiates actives",
- "path_alerts_hint": "Sur la page « Alertes », connectez Telegram ou l'e-mail, puis « Envoyer un message de test »."
+ "path_alerts_hint": "Sur la page « Alertes », connectez Telegram ou l'e-mail, puis « Envoyer un message de test ».",
+ "ev_replaced": "📱 Téléphone remplacé",
+ "replaced_text": "Ce téléphone a pris la place de « {0} » : configuration, historique et alertes sont passés ici.",
+ "replace_title": "Téléphone neuf ou réinitialisé ? Il prend la place d'un autre",
+ "replace_text": "Si ce téléphone remplace un téléphone déjà configuré (neuf, réinitialisé ou réinstallé), choisissez lequel : configuration, nom, réglages, historique, alertes et réponses vocales passent ici et l'ancien disparaît de la liste.",
+ "replace_select": "Remplace le téléphone",
+ "replace_button": "Remplacer",
+ "replace_confirm": "Le téléphone choisi sera retiré de la liste et tout passera à celui-ci. Continuer ?",
+ "m_replaced": "C'est fait : le téléphone a pris la place de l'ancien. La configuration arrivera à sa prochaine mise à jour.",
+ "e_replace": "Remplacement impossible : le nouveau téléphone doit déjà s'être connecté et l'ancien doit avoir une configuration."
 }

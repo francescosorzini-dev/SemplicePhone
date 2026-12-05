@@ -808,5 +808,14 @@
  "path_access": "Berechtigungen in Ordnung",
  "path_access_hint": "Auf dem Telefon Einstellungen › Berechtigungen öffnen und die oben genannten erteilen.",
  "path_alerts": "Sofortige Hinweise aktiv",
- "path_alerts_hint": "Auf der Seite „Hinweise“ Telegram oder E-Mail verbinden, dann „Testnachricht senden“."
+ "path_alerts_hint": "Auf der Seite „Hinweise“ Telegram oder E-Mail verbinden, dann „Testnachricht senden“.",
+ "ev_replaced": "📱 Telefon ersetzt",
+ "replaced_text": "Dieses Telefon hat „{0}“ ersetzt: Konfiguration, Verlauf und Meldungen wurden übernommen.",
+ "replace_title": "Neues oder zurückgesetztes Telefon? Es ersetzt ein anderes",
+ "replace_text": "Ersetzt dieses Telefon ein bereits eingerichtetes (neu, zurückgesetzt oder neu installiert), wähle welches: Konfiguration, Name, Einstellungen, Verlauf, Meldungen und Sprachantworten gehen hierher über, das alte verschwindet aus der Liste.",
+ "replace_select": "Ersetzt das Telefon",
+ "replace_button": "Ersetzen",
+ "replace_confirm": "Das gewählte Telefon wird aus der Liste entfernt und alles geht auf dieses über. Fortfahren?",
+ "m_replaced": "Erledigt: Das Telefon hat das alte ersetzt. Die Konfiguration kommt bei der nächsten Aktualisierung an.",
+ "e_replace": "Ersetzen nicht möglich: Das neue Telefon muss sich schon verbunden haben und das alte muss eine Konfiguration haben."
 }

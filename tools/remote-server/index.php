@@ -34,7 +34,7 @@ const MEDIA_MAX = 8 * 1024 * 1024;
 const APP_FEATURES_090 = '0.9.0';
 // Versione che conosce il riquadro chiamate perse e il pulsante «Casa».
 const APP_FEATURES_0100 = '0.10.0';
-const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply', 'app_error'];
+const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply', 'app_error', 'replaced'];
 /** Avvisi della 0.17 (sicurezza, truffe, cadute…) che si possono attivare o spegnere uno per uno. */
 const NOTIFY_0170 = ['remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply'];
 /** Avvisi della 0.21: l'app si è chiusa per un errore. */
@@ -358,7 +358,7 @@ function sym_svg(string $name, string $cls = 'sym'): string {
     return '<svg class="' . h($cls) . '" viewBox="0 0 24 24" aria-hidden="true">' . implode('', array_map(fn($d) => '<path d="' . h($d) . '"/>', $paths)) . '</svg>';
 }
 /** Simbolo di ogni tipo di avviso, per le pagine del portale (email e Telegram restano con le emoji). */
-const EV_SYM = ['sos' => 'alert', 'fall' => 'alert', 'reminder_missed' => 'pill', 'pills_low' => 'pill', 'battery' => 'battery', 'offline' => 'web', 'online' => 'check',
+const EV_SYM = ['replaced' => 'phone', 'sos' => 'alert', 'fall' => 'alert', 'reminder_missed' => 'pill', 'pills_low' => 'pill', 'battery' => 'battery', 'offline' => 'web', 'online' => 'check',
     'test' => 'bell', 'call_blocked' => 'phone', 'call_out_blocked' => 'phone', 'long_call' => 'phone', 'sim_changed' => 'phone', 'location' => 'pin', 'zone_left' => 'pin',
     'zone_back' => 'home', 'ring_done' => 'bell', 'message_read' => 'message', 'remote_app' => 'alert', 'scam_message' => 'alert', 'inactive' => 'moon',
     'active_again' => 'check', 'heat' => 'thermometer', 'call_me' => 'callme', 'voice_reply' => 'mic', 'app_error' => 'alert'];
@@ -1245,6 +1245,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $meta['name'] = trim((string)($_POST['name'] ?? ''));
             write_atomic(dev_path($id, 'meta.json'), json_encode($meta));
             header('Location: ?edit=' . urlencode($id)); exit;
+        } elseif ($act === 'replace') {
+            // Telefono nuovo (o resettato: nuovo codice) che prende il posto di uno già configurato:
+            // configurazione, nome, impostazioni, storico, avvisi e risposte vocali passano al nuovo,
+            // la busta viene rifirmata per il nuovo codice (col PIN, se l'ultima lo portava) e il vecchio sparisce.
+            $from = strtolower(trim((string)($_POST['from'] ?? '')));
+            if (!valid_id($from) || $from === $id || !is_file(dev_path($from, 'config.json')) || !is_file(dev_path($id, 'secret'))) $err[] = t('e_replace');
+            else {
+                $old = read_json(dev_path($from, 'meta.json'), []);
+                $new = read_json(dev_path($id, 'meta.json'), []);
+                $meta = $old;
+                foreach (['lastSeen', 'lastIp', 'battery', 'charging', 'appVersion', 'lastResult', 'badgesAccess', 'edition', 'lang', 'access', 'appliedSeq', 'stock', 'eventKeys'] as $k) {
+                    if (array_key_exists($k, $new)) $meta[$k] = $new[$k]; else unset($meta[$k]);
+                }
+                foreach (['offlineAlerted', 'locateRequest', 'ringRequest', 'message'] as $k) unset($meta[$k]);
+                $meta['replaced'] = ['from' => $from, 'at' => time()];
+                write_atomic(dev_path($id, 'config.json'), (string)file_get_contents(dev_path($from, 'config.json')));
+                write_atomic(dev_path($id, 'meta.json'), json_encode($meta));
+                // Storico: le versioni del vecchio telefono (stesso nome file = stessa seq) prima di quelle del nuovo.
+                $hd = DATA . "/history/$id"; if (!is_dir($hd)) mkdir($hd, 0700, true);
+                foreach (glob(DATA . "/history/$from/*.json") ?: [] as $f) { $t = "$hd/" . basename($f); if (!is_file($t)) rename($f, $t); else @unlink($f); }
+                @rmdir(DATA . "/history/$from");
+                foreach (['reports', 'events'] as $kind) {
+                    $of = DATA . "/$kind/$from.jsonl"; $nf = DATA . "/$kind/$id.jsonl";
+                    if (is_file($of)) { write_atomic($nf, (string)file_get_contents($of) . (is_file($nf) ? (string)file_get_contents($nf) : '')); @unlink($of); }
+                }
+                $vo = DATA . "/voice/$from"; $vn = DATA . "/voice/$id";
+                if (is_dir($vo)) { if (!is_dir($vn)) rename($vo, $vn); else { foreach (glob("$vo/*") ?: [] as $f) rename($f, "$vn/" . basename($f)); @rmdir($vo); } }
+                // Busta per il nuovo codice: stessa configurazione, seq più alta, PIN dell'ultima busta se c'era.
+                $env = read_json(dev_path($from, 'envelope.json'), []);
+                $pl = json_decode((string)base64_decode((string)($env['payload'] ?? '')), true) ?: [];
+                $cfg = json_decode((string)file_get_contents(dev_path($id, 'config.json')));
+                $seq = publish($id, $cfg, null, ['source' => 'replace', 'from' => $from]);
+                if (!empty($pl['pinHash'])) {
+                    $e2 = read_json(dev_path($id, 'envelope.json'), []);
+                    $p2 = json_decode((string)base64_decode((string)$e2['payload']), true);
+                    $p2['pinHash'] = $pl['pinHash'];
+                    $bytes = json_encode($p2, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                    write_atomic(dev_path($id, 'envelope.json'), json_encode(['v' => 1, 'payload' => base64_encode($bytes), 'sig' => base64_encode(sodium_crypto_sign_detached($bytes, sodium_crypto_sign_secretkey(keypair())))]));
+                }
+                $oldName = (string)($old['name'] ?? $from);
+                append_jsonl(DATA . "/events/$id.jsonl", ['type' => 'replaced', 'at' => time() * 1000, 'text' => t('replaced_text', $oldName), 'pkey' => 'replaced_text', 'args' => [$oldName], 'receivedAt' => time(), 'server' => true]);
+                foreach (glob(DATA . "/devices/$from.*") ?: [] as $f) @unlink($f);
+                header('Location: ?edit=' . urlencode($id) . '&replaced=' . $seq); exit;
+            }
         } elseif ($act === 'forget') {
             @unlink(dev_path($id, 'secret'));
             $msg = t('m_forgot');
@@ -1696,6 +1740,18 @@ details summary{cursor:pointer;font-weight:600}
     <ol class="path"><?php foreach ($path as $k => $done): ?>
       <li><?= $done ? '✅' : '⬜' ?> <b><?= th($k) ?></b><?php if (!$done): ?><br><span class="hint"><?= th($k . '_hint') ?></span><?php endif; ?></li>
     <?php endforeach; ?></ol>
+  </details>
+  <?php endif; ?>
+  <?php // Telefono nuovo senza configurazione: può prendere il posto di uno già configurato.
+    $others = array_values(array_filter(device_ids(), fn($o) => $o !== $edit && is_file(dev_path($o, 'config.json'))));
+    if (isset($_GET['replaced'])): ?><div class="msg ok"><?= th('m_replaced') ?></div><?php endif;
+    if (!is_file(dev_path($edit, 'config.json')) && is_file(dev_path($edit, 'secret')) && $others): ?>
+  <details class="card" open id="replace"><summary><?= sym_svg('phone') ?> <?= th('replace_title') ?></summary>
+    <p><?= th('replace_text') ?></p>
+    <form method="post" onsubmit="return confirm(<?= h(json_encode(t('replace_confirm'))) ?>)"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="replace"><input type="hidden" name="id" value="<?= h($edit) ?>">
+      <div class="row"><div><label for="replacefrom"><?= th('replace_select') ?></label><select id="replacefrom" name="from">
+        <?php foreach ($others as $o): $om = read_json(dev_path($o, 'meta.json'), []); ?><option value="<?= h($o) ?>"><?= h(device_name($o)) ?> · <?= h(ago(isset($om['lastSeen']) ? (int)$om['lastSeen'] : null)) ?></option><?php endforeach; ?></select></div></div>
+      <p><button><?= th('replace_button') ?></button></p></form>
   </details>
   <?php endif; ?>
   <p><a class="btn sec" href="?edit=<?= h($edit) ?>&amp;sheet" target="_blank" rel="noopener"><?= sym_svg('edit') ?> <?= th('sheet_link') ?></a></p>

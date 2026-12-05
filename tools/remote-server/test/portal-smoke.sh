@@ -42,7 +42,7 @@ step "pubblicazione dal pannello"
 C=$(curl -s -c "$J" -b "$J" "$U?edit=$DEV" | csrf); [ -n "$C" ] || fail "editor senza csrf"
 CFG='{"version":1,"pages":[{"cols":2,"rows":4,"tiles":[{"id":"clock","col":0,"row":0,"w":2,"h":1,"type":"clock","color":"#FFFFFF"},{"id":"sos","col":0,"row":3,"w":2,"h":1,"type":"sos","label":"SOS","color":"#B71C1C"}]}],"sos":{"numbers":["+393331234567"],"holdSeconds":2,"countdownSeconds":10,"message":"Aiuto"}}'
 curl -s -c "$J" -b "$J" -o "$W/pub.html" --data-urlencode "csrf=$C" --data "act=publish" --data "id=$DEV" \
-  --data-urlencode "config=$CFG" --data-urlencode "name=Nonna" --data "pin=" "$U?edit=$DEV"
+  --data-urlencode "config=$CFG" --data-urlencode "name=Nonna" --data "pin=1234" "$U?edit=$DEV"
 grep -q 'class="err' "$W/pub.html" && fail "pubblicazione rifiutata: $(grep -oP 'class="err[^>]*>\K[^<]+' "$W/pub.html" | head -1)"
 
 step "il telefono scarica la busta e verifica la firma"
@@ -82,5 +82,31 @@ curl -s -c "$J" -b "$J" "$U?edit=$DEV&sheet" > "$W/sheet.html"
 grep -q "+393331234567" "$W/sheet.html" || fail "foglio senza i numeri SOS"
 grep -q "Nonna" "$W/sheet.html" || fail "foglio senza il nome"
 grep -q 'class="path"' "$W/edit.html" || fail "percorso del primo telefono assente"
+
+step "telefono nuovo che sostituisce il vecchio"
+NEW=fed654cba321
+SECRET2=$(head -c 24 /dev/urandom | base64 | tr -d '+/=' )$(head -c 24 /dev/urandom | base64 | tr -d '+/=')
+H2=(-H "X-Device-Secret: $SECRET2")
+curl -s -o /dev/null "${H2[@]}" "$U?device=$NEW"
+curl -s -c "$J" -b "$J" "$U?edit=$NEW" > "$W/new.html"
+grep -q 'name="act" value="replace"' "$W/new.html" || fail "proposta di sostituzione assente sul telefono nuovo"
+C=$(csrf < "$W/new.html")
+code=$(curl -s -c "$J" -b "$J" -o /dev/null -w '%{http_code}' --data-urlencode "csrf=$C" --data "act=replace" --data "id=$NEW" --data "from=$DEV" "$U?edit=$NEW")
+[ "$code" = 302 ] || fail "sostituzione: HTTP $code"
+curl -s "${H2[@]}" "$U?device=$NEW" > "$W/env2.json"
+php -r '
+$e = json_decode(file_get_contents($argv[1]), true) ?: exit("busta non JSON\n");
+$p = base64_decode($e["payload"] ?? ""); $s = base64_decode($e["sig"] ?? "");
+if (!sodium_crypto_sign_verify_detached($s, $p, base64_decode($argv[2]))) { fwrite(STDERR, "firma NON valida\n"); exit(1); }
+$d = json_decode($p, true);
+if (($d["device"] ?? "") !== $argv[3] || ($d["config"]["sos"]["numbers"][0] ?? "") !== "+393331234567" || $d["seq"] <= (int)$argv[4] || empty($d["pinHash"])) { fwrite(STDERR, "contenuto inatteso\n"); exit(1); }
+echo "  busta del nuovo telefono valida, seq ", $d["seq"], "\n";
+' "$W/env2.json" "$PUB" "$NEW" "$(php -r 'echo json_decode(base64_decode(json_decode(file_get_contents($argv[1]),true)["payload"]),true)["seq"];' "$W/env.json")" || fail "busta del telefono nuovo non valida"
+[ -z "$(ls "$W/data/devices/$DEV".* 2>/dev/null)" ] || fail "il vecchio telefono è ancora nell'elenco"
+grep -q "IllegalStateException" "$W/data/events/$NEW.jsonl" || fail "storico avvisi non passato al nuovo"
+grep -q '"replaced"' "$W/data/events/$NEW.jsonl" || fail "evento di sostituzione assente"
+grep -q '"name":"Nonna"' "$W/data/devices/$NEW.meta.json" || fail "nome non passato al nuovo"
+code=$(curl -s -o /dev/null -w '%{http_code}' "${H[@]}" "$U?device=$DEV")
+[[ "$code" =~ ^(200|204|404)$ ]] || fail "vecchio telefono: HTTP $code"
 
 echo "✅ portale: tutte le prove passate"

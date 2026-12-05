@@ -123,6 +123,9 @@ at most every 10 minutes. If the hosting allows it, it is worth adding a cron jo
   sent.
 - If a phone is reinstalled or replaced, open "Was the phone reinstalled or replaced?" in its
   **Settings** tab: the next phone that connects with that code is accepted.
+- New or reset phone with a new code: open it in the panel, in "New or reset phone?" choose the one it
+  replaces and press **Replace**. Configuration (with the PIN), name, settings, history, alerts and voice
+  replies move to the new phone; the old one disappears from the list.
 - If you lose `data/signing.key` you have to enter the new public key on every phone again. Keep a safe
   copy.
 - After 5 wrong sign-in attempts (password or code) from the same address, the panel waits 15 minutes

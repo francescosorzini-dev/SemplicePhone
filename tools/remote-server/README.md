@@ -129,6 +129,9 @@ ogni richiesta, al massimo ogni 10 minuti. Se l'hosting lo permette conviene agg
   segreto non si scarica la configurazione, che contiene numeri di telefono, e non si inviano report.
 - Se un telefono viene reinstallato o sostituito, nella sua scheda **Impostazioni** apri «Il telefono è
   stato reinstallato o sostituito?»: il prossimo telefono che si collega con quel codice viene accettato.
+- Telefono nuovo o resettato con un codice nuovo: aprilo nel pannello, nel riquadro «Telefono nuovo o
+  resettato?» scegli quello che sostituisce e premi **Sostituisci**. Configurazione (col PIN), nome,
+  impostazioni, storico, avvisi e risposte vocali passano al nuovo; il vecchio sparisce dall'elenco.
 - Se perdi `data/signing.key` devi reinserire la nuova chiave pubblica su ogni telefono. Fanne una
   copia sicura.
 - Dopo 5 tentativi di accesso sbagliati (password o codice) dallo stesso indirizzo il pannello

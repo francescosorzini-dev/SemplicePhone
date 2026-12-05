@@ -808,5 +808,14 @@
  "path_access": "Permissions in place",
  "path_access_hint": "On the phone open settings › Permissions and grant the ones listed above.",
  "path_alerts": "Immediate alerts on",
- "path_alerts_hint": "On the \"Alerts\" page connect Telegram or email, then \"Send a test message\"."
+ "path_alerts_hint": "On the \"Alerts\" page connect Telegram or email, then \"Send a test message\".",
+ "ev_replaced": "📱 Phone replaced",
+ "replaced_text": "This phone took the place of “{0}”: configuration, history and alerts moved here.",
+ "replace_title": "New or reset phone? It takes the place of another",
+ "replace_text": "If this phone replaces one already set up (new, reset or reinstalled), choose which: configuration, name, settings, history, alerts and voice replies move here and the old one disappears from the list.",
+ "replace_select": "Replaces the phone",
+ "replace_button": "Replace",
+ "replace_confirm": "The chosen phone will be removed from the list and everything will move to this one. Continue?",
+ "m_replaced": "Done: the phone took the place of the old one. The configuration arrives at its next update.",
+ "e_replace": "Replacement not possible: the new phone must have connected already and the old one must have a configuration."
 }

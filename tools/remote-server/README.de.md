@@ -134,6 +134,9 @@ selbst, höchstens alle 10 Minuten. Wenn das Hosting es erlaubt, lohnt sich ein 
 - Wird ein Handy neu installiert oder ersetzt, im Reiter **Einstellungen** „Wurde das Telefon neu
   installiert oder ersetzt?“ öffnen: Das nächste Handy, das sich mit diesem Code verbindet, wird
   angenommen.
+- Neues oder zurückgesetztes Handy mit neuem Code: im Panel öffnen, unter „Neues oder zurückgesetztes
+  Telefon?“ das ersetzte wählen und **Ersetzen** drücken. Konfiguration (mit PIN), Name, Einstellungen,
+  Verlauf, Meldungen und Sprachantworten gehen auf das neue über; das alte verschwindet aus der Liste.
 - Geht `data/signing.key` verloren, muss der neue öffentliche Schlüssel auf jedem Handy neu eingegeben
   werden. Bewahre eine sichere Kopie auf.
 - Nach 5 falschen Anmeldeversuchen (Passwort oder Code) von derselben Adresse wartet das Portal 15

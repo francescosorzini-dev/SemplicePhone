@@ -132,6 +132,9 @@ ajouter une tâche cron :
   de rapports.
 - Si un téléphone est réinstallé ou remplacé, ouvrez « Le téléphone a été réinstallé ou remplacé ? »
   dans son onglet **Réglages** : le prochain téléphone qui se connecte avec ce code est accepté.
+- Téléphone neuf ou réinitialisé avec un nouveau code : ouvrez-le dans le panneau, dans « Téléphone neuf
+  ou réinitialisé ? » choisissez celui qu'il remplace et appuyez sur **Remplacer**. Configuration (avec le
+  PIN), nom, réglages, historique, alertes et réponses vocales passent au nouveau ; l'ancien disparaît.
 - Si vous perdez `data/signing.key`, il faut saisir à nouveau la nouvelle clé publique sur chaque
   téléphone. Gardez-en une copie sûre.
 - Après 5 tentatives d'accès erronées (mot de passe ou code) depuis la même adresse, le portail attend

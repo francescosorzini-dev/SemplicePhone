@@ -129,6 +129,9 @@ con cada petición, como mucho cada 10 minutos. Si el alojamiento lo permite, co
   secreto no se puede descargar la configuración, que contiene números de teléfono, ni enviar informes.
 - Si un teléfono se reinstala o se sustituye, abre «¿Se ha reinstalado o sustituido el teléfono?» en su
   pestaña **Ajustes**: se acepta el próximo teléfono que se conecte con ese código.
+- Teléfono nuevo o restablecido con un código nuevo: ábrelo en el panel, en «¿Teléfono nuevo o
+  restablecido?» elige al que sustituye y pulsa **Sustituir**. Configuración (con el PIN), nombre, ajustes,
+  historial, avisos y respuestas de voz pasan al nuevo; el antiguo desaparece de la lista.
 - Si pierdes `data/signing.key` hay que volver a introducir la nueva clave pública en cada teléfono.
   Guarda una copia segura.
 - Tras 5 intentos de acceso fallidos (contraseña o código) desde la misma dirección, el portal espera 15
