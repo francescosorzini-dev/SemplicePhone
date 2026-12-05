@@ -31,6 +31,7 @@ adb shell settings put system font_scale 1.3
 home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 1; }
 down() { adb shell input swipe 540 1900 540 600 400; sleep 1; }
+up() { for _ in 1 2 3 4 5; do adb shell input swipe 540 600 540 1900 200; done; sleep 1; }
 str() {  # testo di una stringa dell'app nella lingua $L
   python3 - "$RES" "$L" "$1" <<'EOF'
 import sys, re, html
@@ -55,6 +56,11 @@ dump() {  # salva albero e schermata
   adb exec-out screencap -p > "$f.png" || true
 }
 tapt() { python3 tap.py --regex "^$(str "$1")\$" >/dev/null 2>&1; }
+taps() { up; python3 tap.py --scroll --regex "^$(str "$1")\$" >/dev/null 2>&1; }  # dall'alto, scorrendo
+pin() {  # nessun PIN: si sceglie 1234 (due volte)
+  dump pin
+  for _ in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null 2>&1; done; tapt action_confirm; sleep 1; done
+}
 
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="skipped" value="true" />\n</map>\n' > /tmp/wizard.xml
 adb push /tmp/wizard.xml /data/local/tmp/wizard.xml >/dev/null
@@ -95,13 +101,18 @@ EOF
     tapt sos_cancel || back; sleep 2; home; sleep 2
     # Impostazioni: 5 tocchi sull'orologio (senza PIN).
     python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 2
+    pin; sleep 2
     dump settings; down; dump settings2; down; dump settings3; down; dump settings4
-    if tapt layout_phone_settings; then sleep 2; dump phone; down; dump phone2; down; dump phone3; back; fi
-    if python3 tap.py --scroll --regex "^$(str backup_title)\$" >/dev/null 2>&1; then sleep 2; dump backup; down; dump backup2; back; fi
-    if python3 tap.py --scroll --regex "^$(str wiz_rerun)\$" >/dev/null 2>&1; then
+    if taps layout_phone_settings; then sleep 2; dump phone; down; dump phone2; down; dump phone3; back; fi
+    if taps backup_title; then sleep 2; dump backup; down; dump backup2; back; fi
+    if taps wiz_rerun; then
       sleep 2; dump wizard
       for i in 1 2 3; do tapt wiz_next; sleep 1; dump wizard_$i; done
     fi
+    # La prova vale solo se ha davvero visto le schermate.
+    for x in settings phone backup wizard; do
+      ls "$OUT/$TAG"-*-"$x".xml >/dev/null 2>&1 || { echo "::error::[$TAG] schermata $x non raggiunta"; FAILS=$((FAILS + 1)); }
+    done
     adb logcat -d -s TextAudit:W | grep -E 'BROKEN|CUT' | sed "s/^/[$TAG] /" >> "$OUT/textaudit.txt" || true
     home
   done
