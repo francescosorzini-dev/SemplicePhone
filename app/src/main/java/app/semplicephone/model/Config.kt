@@ -195,6 +195,8 @@ data class Tile(
     val photos: List<String> = emptyList(),
     /** Solo per PHOTOS (Album): cartelle del telefono scelte col selettore di Android (URI dell'albero). */
     val folders: List<String> = emptyList(),
+    /** Solo per PHOTOS: a tutto schermo la foto si ingrandisce con due dita (spento: niente zoom per sbaglio). */
+    val zoom: Boolean = false,
     /** Solo per RADIO: stazioni (nome e indirizzo dello stream). */
     val stations: List<Station> = emptyList(),
     /**

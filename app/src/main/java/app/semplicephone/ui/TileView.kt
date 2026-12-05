@@ -507,7 +507,7 @@ private fun WeatherTile(tile: Tile, launcher: TileLauncher, modifier: Modifier) 
 
 /**
  * Album: foto caricate e foto/video delle cartelle del telefono, che scorrono ogni 8 secondi.
- * Un tocco su una foto passa alla successiva; su un video (simbolo ▶) lo apre a tutto schermo.
+ * Un tocco apre l'album a tutto schermo ([app.semplicephone.ui.AlbumViewer]) dalla foto che si vede.
  */
 @Composable
 private fun PhotosTile(tile: Tile, launcher: TileLauncher, modifier: Modifier) {
@@ -534,12 +534,8 @@ private fun PhotosTile(tile: Tile, launcher: TileLauncher, modifier: Modifier) {
             .background(bg)
             .combinedClickable(
                 onLongClick = { launcher.speakLabel(tile) },
-                onClick = {
-                    when {
-                        current?.video == true -> launcher.openVideo(current.ref)
-                        items.isNotEmpty() -> index = (index + 1) % items.size
-                    }
-                },
+                // Un tocco apre l'album a tutto schermo dalla foto che si vede (i video si guardano lì).
+                onClick = { if (items.isNotEmpty()) launcher.openAlbum(tile, index % items.size) },
             ),
         contentAlignment = Alignment.Center,
     ) {

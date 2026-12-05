@@ -817,5 +817,7 @@
  "replace_button": "Ersetzen",
  "replace_confirm": "Das gewählte Telefon wird aus der Liste entfernt und alles geht auf dieses über. Fortfahren?",
  "m_replaced": "Erledigt: Das Telefon hat das alte ersetzt. Die Konfiguration kommt bei der nächsten Aktualisierung an.",
- "e_replace": "Ersetzen nicht möglich: Das neue Telefon muss sich schon verbunden haben und das alte muss eine Konfiguration haben."
+ "e_replace": "Ersetzen nicht möglich: Das neue Telefon muss sich schon verbunden haben und das alte muss eine Konfiguration haben.",
+ "album_zoom": "Mit zwei Fingern vergrößern (Vollbild)",
+ "album_zoom_hint": "Im Vollbild vergrößert sich das Foto mit zwei Fingern; ein Doppeltipp setzt es zurück. Aus: kein versehentliches Vergrößern."
 }

@@ -80,6 +80,7 @@ sealed interface Screen {
     /** Radio del riquadro [tile]. */
     data class Radio(val tile: Tile) : Screen
     data class Video(val uri: String) : Screen
+    data class Album(val tile: app.semplicephone.model.Tile, val index: Int) : Screen
     /** Lente, «dove sono», «mi chiami?», musica, notizie. */
     data class Tool(val tile: Tile) : Screen
     /** Scheda per i soccorritori (dalla schermata SOS). */
@@ -159,7 +160,7 @@ class MainActivity : ComponentActivity() {
         wizard = app.semplicephone.wizard.WizardStore(applicationContext)
         wizLang = wizard.wizardLang
         phoneLang = wizard.phoneLang
-        launcher = TileLauncher(this, contacts, onSos = ::onSosRequested, onSearch = ::openSearch, onRadio = { screen = Screen.Radio(it) }, onVideo = { screen = Screen.Video(it) }, onTool = { screen = Screen.Tool(it) })
+        launcher = TileLauncher(this, contacts, onSos = ::onSosRequested, onSearch = ::openSearch, onRadio = { screen = Screen.Radio(it) }, onVideo = { screen = Screen.Video(it) }, onAlbum = { t, i -> screen = Screen.Album(t, i) }, onTool = { screen = Screen.Tool(it) })
         pins = PinStore(applicationContext)
         catalog = AppCatalog(applicationContext)
         apps = catalog.roles()
@@ -183,7 +184,7 @@ class MainActivity : ComponentActivity() {
                 app.semplicephone.data.LocalizedDefaults.apply(this@MainActivity, stored)
             }
             // Maiuscole solo dove arriva chi usa il telefono, non nelle impostazioni della famiglia.
-            val senior = screen.let { it is Screen.Home || it is Screen.SosCountdown || it is Screen.Search || it is Screen.Radio || it is Screen.Video || it is Screen.Tool || it is Screen.Emergency }
+            val senior = screen.let { it is Screen.Home || it is Screen.SosCountdown || it is Screen.Search || it is Screen.Radio || it is Screen.Video || it is Screen.Album || it is Screen.Tool || it is Screen.Emergency }
             SempliceTheme(caps = config.phone.uppercase && senior) {
                 when (val s = screen) {
                     Screen.Home -> HomeScreen(
@@ -393,6 +394,7 @@ class MainActivity : ComponentActivity() {
                     }
                     Screen.Protection -> ProtectionScreen(protection, onBack = { screen = Screen.Layout })
                     is Screen.Radio -> app.semplicephone.radio.RadioScreen(s.tile, onClose = { screen = Screen.Home })
+                    is Screen.Album -> app.semplicephone.ui.AlbumViewer(s.tile, s.index, onClose = { screen = Screen.Home })
                     is Screen.Video -> app.semplicephone.ui.VideoPlayer(android.net.Uri.parse(s.uri), stringResource(R.string.video_close), onClose = { screen = Screen.Home })
                     is Screen.Tool -> when (s.tile.type) {
                         TileType.MAGNIFIER -> app.semplicephone.tools.MagnifierScreen(onClose = { screen = Screen.Home })
@@ -599,7 +601,7 @@ class MainActivity : ComponentActivity() {
             is Screen.Pair -> { closeSettings(); Screen.Home }
             is Screen.Wizard -> if ((screen as Screen.Wizard).rerun) Screen.Layout else { closeSettings(); Screen.Home }
             Screen.WizardFinish -> { closeSettings(); Screen.Home }
-            Screen.SosCountdown, Screen.Search, is Screen.Radio, is Screen.Video, is Screen.Tool, Screen.Emergency -> Screen.Home
+            Screen.SosCountdown, Screen.Search, is Screen.Radio, is Screen.Video, is Screen.Album, is Screen.Tool, Screen.Emergency -> Screen.Home
         }
     }
 

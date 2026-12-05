@@ -817,5 +817,7 @@
  "replace_button": "Sustituir",
  "replace_confirm": "El teléfono elegido se quitará de la lista y todo pasará a este. ¿Continuar?",
  "m_replaced": "Hecho: el teléfono ha ocupado el lugar del antiguo. La configuración llegará en su próxima actualización.",
- "e_replace": "No se puede sustituir: el teléfono nuevo debe haberse conectado ya y el antiguo debe tener una configuración."
+ "e_replace": "No se puede sustituir: el teléfono nuevo debe haberse conectado ya y el antiguo debe tener una configuración.",
+ "album_zoom": "Ampliar con dos dedos (pantalla completa)",
+ "album_zoom_hint": "A pantalla completa la foto se amplía separando dos dedos; un doble toque la devuelve a normal. Apagado: sin ampliaciones por error."
 }

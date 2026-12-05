@@ -2346,7 +2346,10 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       if ((t.folders || []).length) parts.push(el('p', {class: 'msg'}, T('album_phone_folders', t.folders.length)));
       parts.push(el('label', {}, T('photos_label')), el('p', {class: 'hint'}, T('photos_hint')),
         el('div', {}, t.photos.map(ref => thumb(ref, () => { t.photos = t.photos.filter(x => x !== ref); changed(); render(); }))),
-        field(T('upload_photos'), fileInput(true, refs => { t.photos = [...new Set(t.photos.concat(refs))]; changed(); render(); })));
+        field(T('upload_photos'), fileInput(true, refs => { t.photos = [...new Set(t.photos.concat(refs))]; changed(); render(); })),
+        el('label', {style: 'font-weight:400'}, el('input', {type: 'checkbox', checked: !!t.zoom,
+          onchange: e => { if (e.target.checked) t.zoom = true; else delete t.zoom; changed(); }}), ' ' + T('album_zoom')),
+        el('p', {class: 'hint'}, T('album_zoom_hint')));
     }
     if (t.type === 'search') parts.push(el('p', {class: 'hint'}, T('search_hint')));
     if (['torch', 'magnifier', 'where'].includes(t.type)) parts.push(el('p', {class: 'hint'}, T(t.type + '_hint')));

@@ -903,4 +903,11 @@
     <string name="wiz_fin_done">Fertig: zur Startseite</string>
     <string name="time_pick_exact">Tippen, um eine beliebige Minute zu wählen</string>
     <string name="wiz_meds_time_n">Medikament %1$d</string>
+    <string name="album_position">%1$d von %2$d</string>
+    <string name="album_previous">‹ Zurück</string>
+    <string name="album_next">Weiter ›</string>
+    <string name="album_slideshow">Diashow</string>
+    <string name="album_slideshow_stop">Anhalten</string>
+    <string name="tile_album_zoom">Mit zwei Fingern vergrößern</string>
+    <string name="tile_album_zoom_desc">Im Vollbild zwei Finger spreizen, um ein Foto zu vergrößern. Doppeltippen stellt es zurück.</string>
 </resources>

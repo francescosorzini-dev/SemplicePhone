@@ -251,6 +251,7 @@ fun TileEditor(
                     }
                     MediaPickButtons(onPicked = { ref -> if (ref !in t.photos) t = t.copy(photos = t.photos + ref) }, onExternalStart = onExternalStart, multiple = true)
                     AlbumFolders(t.folders, onExternalStart, R.string.album_folders, R.string.album_folders_hint) { t = t.copy(folders = it) }
+                    Toggle(stringResource(R.string.tile_album_zoom), stringResource(R.string.tile_album_zoom_desc), t.zoom) { t = t.copy(zoom = it) }
                 }
                 TileType.MISSED_CALLS -> Hint(
                     stringResource(if (app.semplicephone.data.MissedCalls.systemLog()) R.string.tile_missed_hint else R.string.tile_missed_hint_play),

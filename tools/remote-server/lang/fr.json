@@ -817,5 +817,7 @@
  "replace_button": "Remplacer",
  "replace_confirm": "Le téléphone choisi sera retiré de la liste et tout passera à celui-ci. Continuer ?",
  "m_replaced": "C'est fait : le téléphone a pris la place de l'ancien. La configuration arrivera à sa prochaine mise à jour.",
- "e_replace": "Remplacement impossible : le nouveau téléphone doit déjà s'être connecté et l'ancien doit avoir une configuration."
+ "e_replace": "Remplacement impossible : le nouveau téléphone doit déjà s'être connecté et l'ancien doit avoir une configuration.",
+ "album_zoom": "Agrandir avec deux doigts (plein écran)",
+ "album_zoom_hint": "En plein écran, la photo s'agrandit en écartant deux doigts ; un double toucher la remet normale. Désactivé : pas d'agrandissement par erreur."
 }

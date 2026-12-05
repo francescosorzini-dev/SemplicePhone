@@ -906,4 +906,11 @@
     <string name="wiz_fin_done">Hecho: ir al inicio</string>
     <string name="time_pick_exact">Toca para elegir cualquier minuto</string>
     <string name="wiz_meds_time_n">Medicina %1$d</string>
+    <string name="album_position">%1$d de %2$d</string>
+    <string name="album_previous">‹ Atrás</string>
+    <string name="album_next">Siguiente ›</string>
+    <string name="album_slideshow">Presentación</string>
+    <string name="album_slideshow_stop">Parar</string>
+    <string name="tile_album_zoom">Ampliar con dos dedos</string>
+    <string name="tile_album_zoom_desc">A pantalla completa, separe dos dedos para ampliar una foto. Doble toque para volver a la normalidad.</string>
 </resources>

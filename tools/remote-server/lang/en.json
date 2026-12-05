@@ -817,5 +817,7 @@
  "replace_button": "Replace",
  "replace_confirm": "The chosen phone will be removed from the list and everything will move to this one. Continue?",
  "m_replaced": "Done: the phone took the place of the old one. The configuration arrives at its next update.",
- "e_replace": "Replacement not possible: the new phone must have connected already and the old one must have a configuration."
+ "e_replace": "Replacement not possible: the new phone must have connected already and the old one must have a configuration.",
+ "album_zoom": "Zoom with two fingers (full screen)",
+ "album_zoom_hint": "In full screen the photo zooms in by spreading two fingers; a double tap brings it back. Off: no accidental zooming."
 }

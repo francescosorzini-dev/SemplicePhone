@@ -33,6 +33,8 @@ class TileLauncher(
     private val onVideo: (String) -> Unit = {},
     /** Schermate interne: lente, «dove sono», «mi chiami?», musica, notizie. */
     private val onTool: (Tile) -> Unit = {},
+    /** Album a tutto schermo, dalla foto [Int] del riquadro [Tile]. */
+    private val onAlbum: (Tile, Int) -> Unit = { _, _ -> },
 ) {
 
     private val pm: PackageManager = context.packageManager
@@ -41,6 +43,7 @@ class TileLauncher(
 
     /** Video dell'album a tutto schermo. */
     fun openVideo(ref: String) = onVideo(ref)
+    fun openAlbum(tile: Tile, index: Int) = onAlbum(tile, index)
     private var lastLaunch = 0L
 
     fun launch(tile: Tile, sos: SosConfig) {
