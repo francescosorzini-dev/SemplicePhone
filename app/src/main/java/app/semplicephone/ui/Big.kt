@@ -8,6 +8,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -22,7 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -66,17 +72,51 @@ enum class Tone(val bg: Color) {
 @Composable
 fun FitText(
     text: String, color: Color, max: TextUnit, modifier: Modifier = Modifier, min: TextUnit = 14.sp,
-    bold: Boolean = true, align: TextAlign = TextAlign.Center, maxLines: Int = 2,
+    bold: Boolean = true, align: TextAlign = TextAlign.Center, maxLines: Int = 2, fill: Boolean = true,
 ) {
     val show = shown(text)
-    BasicText(
-        show,
-        // Voce e TalkBack leggono il testo normale: alcune voci compitano le parole in maiuscolo come sigle.
-        if (show != text) modifier.clearAndSetSemantics { contentDescription = text } else modifier,
-        style = TextStyle(color = color, fontFamily = Atkinson, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, textAlign = align, lineHeight = 1.15.em),
-        maxLines = maxLines,
-        autoSize = TextAutoSize.StepBased(minFontSize = min, maxFontSize = max, stepSize = 1.sp),
+    val style = TextStyle(color = color, fontFamily = Atkinson, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, textAlign = align, lineHeight = 1.15.em)
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val size = remember(show, constraints, max, min, maxLines, bold) { fitSize(measurer, show, style, constraints, max, min, maxLines) }
+        BasicText(
+            show,
+            // Voce e TalkBack leggono il testo normale: alcune voci compitano le parole in maiuscolo come sigle.
+            (if (show != text) Modifier.clearAndSetSemantics { contentDescription = text } else Modifier)
+                .then(if (fill && constraints.hasBoundedWidth) Modifier.fillMaxWidth() else Modifier),
+            style = style.copy(fontSize = size),
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/**
+ * Carattere più grande (tra [min] e [max]) con cui il testo sta in [maxLines] righe e nello spazio dato
+ * SENZA spezzare parole: Android a capo spezza una parola più larga della riga («CHIUD/I»), e il
+ * ridimensionamento automatico di Compose lo considera «entrato». Qui ogni parola deve stare intera.
+ */
+internal fun fitSize(measurer: TextMeasurer, text: String, style: TextStyle, constraints: Constraints, max: TextUnit, min: TextUnit, maxLines: Int): TextUnit {
+    if (!constraints.hasBoundedWidth || text.isBlank()) return max
+    val words = text.split(Regex("\\s+")).filter { it.isNotEmpty() }
+    var s = max.value
+    while (s > min.value) {
+        val st = style.copy(fontSize = s.sp)
+        if (fitsWhole(measurer, text, words, st, constraints, maxLines)) return s.sp
+        s -= 1f
+    }
+    return min
+}
+
+/** Il testo sta nello spazio con ogni parola intera su una riga. */
+internal fun fitsWhole(measurer: TextMeasurer, text: String, words: List<String>, style: TextStyle, constraints: Constraints, maxLines: Int): Boolean {
+    val w = constraints.maxWidth
+    if (words.any { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width > w }) return false
+    val r = measurer.measure(
+        text, style, maxLines = maxLines,
+        constraints = Constraints(maxWidth = w, maxHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else Constraints.Infinity),
     )
+    return !r.hasVisualOverflow
 }
 
 /** Pulsante principale delle schermate grandi: colore con significato, simbolo facoltativo, testo che non esce. */
@@ -90,12 +130,34 @@ fun BigButton(
         colors = ButtonDefaults.buttonColors(containerColor = tone.bg, contentColor = tone.fg),
         shape = Ui.ShapeBig, modifier = modifier.heightIn(min = height),
         border = if (tone == Tone.Light) androidx.compose.foundation.BorderStroke(2.dp, Palette.Ink) else null,
-    ) {
-        if (symbol != null) {
-            Icon(Symbols.get(symbol), null, Modifier.size(36.dp), tint = tone.fg)
-            Spacer(Modifier.width(10.dp))
+    ) { IconAndText(text, tone.fg, textSize, symbol, 36.dp, 10.dp) }
+}
+
+/**
+ * Simbolo + testo di un pulsante: se con il simbolo una parola non entra intera nemmeno al carattere
+ * minimo (pulsanti affiancati, lingue con parole lunghe, testo di sistema grande), il simbolo sparisce.
+ */
+@Composable
+private fun IconAndText(text: String, color: Color, textSize: TextUnit, symbol: String?, iconSize: Dp, gap: Dp) {
+    val show = shown(text)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(contentAlignment = Alignment.Center) {
+        val withIcon = symbol != null && remember(show, constraints, iconSize) {
+            if (!constraints.hasBoundedWidth) return@remember true
+            val room = constraints.maxWidth - with(density) { (iconSize + gap).roundToPx() }
+            val words = show.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            val st = TextStyle(fontFamily = Atkinson, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            room > 0 && words.all { measurer.measure(it, st, softWrap = false, maxLines = 1).size.width <= room }
         }
-        FitText(text, tone.fg, textSize)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            if (withIcon && symbol != null) {
+                Icon(Symbols.get(symbol), null, Modifier.size(iconSize), tint = color)
+                Spacer(Modifier.width(gap))
+            }
+            // fill = false: simbolo e testo restano centrati insieme nel pulsante.
+            FitText(text, color, textSize, Modifier.weight(1f, fill = false), fill = false)
+        }
     }
 }
 
@@ -105,13 +167,7 @@ fun BigOutlined(text: String, modifier: Modifier = Modifier.fillMaxWidth(), symb
     OutlinedButton(
         onClick = onClick, shape = Ui.ShapeBig, modifier = modifier.heightIn(min = height),
         border = androidx.compose.foundation.BorderStroke(2.dp, Palette.Ink),
-    ) {
-        if (symbol != null) {
-            Icon(Symbols.get(symbol), null, Modifier.size(30.dp), tint = Palette.Ink)
-            Spacer(Modifier.width(8.dp))
-        }
-        FitText(text, Palette.Ink, TextSize.Label)
-    }
+    ) { IconAndText(text, Palette.Ink, TextSize.Label, symbol, 30.dp, 8.dp) }
 }
 
 /** «CHIUDI»: sempre in basso, sempre uguale. Su sfondi scuri ([onDark]) è bianco. */

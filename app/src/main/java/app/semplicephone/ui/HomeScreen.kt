@@ -316,7 +316,7 @@ private fun ConnectivityBanner() {
         // «SISTEMA ›» sotto il testo, non accanto: con il testo grande la frase finiva in una colonna stretta.
         Column(Modifier.weight(1f)) {
             Text(text, color = Palette.Ink, fontSize = TextSize.Label, fontWeight = FontWeight.Bold)
-            Text(androidx.compose.ui.res.stringResource(R.string.conn_fix), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
+            Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.End))
         }
     }

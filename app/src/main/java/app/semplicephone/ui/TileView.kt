@@ -233,18 +233,8 @@ private fun Badge(count: Int, modifier: Modifier) {
 @Composable
 private fun TileLabel(text: String, color: Color, size: TextUnit, align: TextAlign, modifier: Modifier) {
     if (text.isBlank()) return
-    val show = app.semplicephone.ui.shown(text)
-    Text(
-        show,
-        modifier = if (show != text) modifier.clearAndSetSemantics { contentDescription = text } else modifier,
-        color = color,
-        fontSize = size,
-        lineHeight = size * 1.1f,
-        fontWeight = FontWeight.Bold,
-        textAlign = align,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-    )
+    // Stessa regola dei pulsanti: una parola non si spezza mai, si rimpicciolisce il nome (fino al 60%).
+    app.semplicephone.ui.FitText(text, color, size, modifier, min = size * 0.6f, align = align, maxLines = 2)
 }
 
 /**

@@ -98,7 +98,7 @@ object HomeButton {
             val enabled = ConfigRepository.get(app).config.value.phone.homeButton
             val show = shouldShow(enabled, Settings.canDrawOverlays(app), started > 0 || alarmVisible, inCall(app), suppressed)
             val phone = ConfigRepository.get(app).config.value.phone
-            if (view != null && styleKey != "${phone.homeButtonColor}|${phone.homeButtonLabel}|${phone.homeButtonSide}") detach()
+            if (view != null && styleKey != "${phone.homeButtonColor}|${phone.homeButtonLabel}|${phone.homeButtonSide}|${phone.uppercase}") detach()
             if (show) attach() else detach()
         }
     }
@@ -148,7 +148,7 @@ object HomeButton {
                 layoutParams = LinearLayout.LayoutParams(dp(icon), dp(icon)).apply { gravity = Gravity.CENTER }
             })
             if (phone.homeButtonLabel) addView(TextView(app).apply {
-                text = app.getString(R.string.home_button_label)
+                text = app.getString(R.string.home_button_label).let { if (phone.uppercase) it.uppercase(app.resources.configuration.locales[0]) else it }
                 setTextColor(fg)
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 gravity = Gravity.CENTER
@@ -209,7 +209,7 @@ object HomeButton {
             }
             true
         }
-        styleKey = "${phone.homeButtonColor}|${phone.homeButtonLabel}|$cfgSide"
+        styleKey = "${phone.homeButtonColor}|${phone.homeButtonLabel}|$cfgSide|${phone.uppercase}"
         runCatching { wm.addView(pill, lp) }.onSuccess { view = pill }.onFailure { android.util.Log.w("HomeButton", "pulsante non mostrato", it) }
     }
 

@@ -113,7 +113,7 @@ fun SosScreen(
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.sos_title), color = Color.White, fontSize = TextSize.Big, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(app.semplicephone.ui.shown(stringResource(R.string.sos_title)), color = Color.White, fontSize = TextSize.Big, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         // Dopo l'invio, chi arriva ad aiutare trova qui farmaci, allergie e contatti.
         if (status != null && !emergency.isEmpty) app.semplicephone.ui.BigButton(
             stringResource(R.string.emergency_open), app.semplicephone.ui.Tone.Light, symbol = "heart", height = app.semplicephone.ui.Ui.HeightRow,

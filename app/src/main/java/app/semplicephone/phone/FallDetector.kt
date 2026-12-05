@@ -205,12 +205,13 @@ class FallActivity : ComponentActivity() {
             override fun onTick(ms: Long) { left = (ms / 1000).toInt() + 1 }
             override fun onFinish() { help(auto = true) }
         }.start()
-        setContent {
+        val caps = runCatching { app.semplicephone.data.ConfigRepository.readCurrent(this).phone.uppercase }.getOrDefault(false)
+        setContent { app.semplicephone.ui.SempliceTheme(caps = caps) {
             Column(
                 Modifier.fillMaxSize().background(app.semplicephone.ui.Palette.Sos).windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing).padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
             ) {
-                Text(stringResource(R.string.fall_question), color = Color.White, fontSize = TextSize.Huge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(app.semplicephone.ui.shown(stringResource(R.string.fall_question)), color = Color.White, fontSize = TextSize.Huge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 // Il perché della domanda: senza, sembra un avviso qualsiasi.
                 Text(stringResource(R.string.fall_reason), color = Color.White, fontSize = TextSize.Title, lineHeight = 32.sp, textAlign = TextAlign.Center)
                 Text(stringResource(R.string.fall_countdown, left), color = Color.White, fontSize = TextSize.Label, textAlign = TextAlign.Center)
@@ -222,7 +223,7 @@ class FallActivity : ComponentActivity() {
                     stringResource(R.string.fall_help), app.semplicephone.ui.Tone.Light, symbol = "alert", textSize = app.semplicephone.ui.TextSize.Title,
                 ) { help(auto = false) }
             }
-        }
+        } }
     }
 
     private fun stopAlarm() {
