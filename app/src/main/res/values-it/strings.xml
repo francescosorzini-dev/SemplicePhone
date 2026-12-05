@@ -562,7 +562,7 @@
     <string name="phone_conn_banner">Avviso internet spento</string>
     <string name="phone_conn_banner_detail">In Home, un riquadro avvisa quando internet è spento o c\'è la modalità aereo (e lo dice a voce). Spegnilo se il telefono resta spesso senza internet apposta.</string>
     <string name="phone_uppercase">Scritte tutte maiuscole</string>
-    <string name="phone_uppercase_detail">Nomi dei riquadri, titoli e pulsanti grandi in STAMPATELLO. I testi lunghi (messaggi, notizie) restano normali; la voce legge come sempre.</string>
+    <string name="phone_uppercase_detail">Nomi dei riquadri, titoli e pulsanti grandi in stampatello. I testi lunghi (messaggi, notizie) restano normali; la voce legge come sempre.</string>
     <string name="pair_title">Collegare al portale?</string>
     <string name="pair_text">Il telefono sarà gestito da questo sito: chi lo amministra potrà cambiare la Home e i promemoria, mandare messaggi e ricevere gli avvisi. Collega solo il portale della tua famiglia.</string>
     <string name="pair_replace">Ora il telefono è collegato a %1$s: verrà sostituito.</string>

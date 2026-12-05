@@ -53,13 +53,14 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Comfort**: voice replies to family messages, pill stock, spoken good morning, loud calls, large text
   in all apps, a Home banner when internet is off or airplane mode is on (can be turned off).
 - **Album.** Uploaded photos plus the phone's folders (Camera, WhatsApp) change by themselves; a tap on a
-  video opens it full screen, loud, with a single button to close.
-- **Radio.** A tile with favourite stations: huge PLAY/STOP buttons, next station, volume.
+  tap opens the photo full screen with «‹ Back» and «Next ›», an automatic slideshow (photo fills the
+  screen until touched), videos in the same viewer; two-finger zoom if enabled on the tile.
+- **Radio.** A tile with favourite stations: huge «Play»/«Stop» buttons, next station, volume.
 - **Quiet night.** At night the phone does not ring, except for SOS numbers. In the evening, if the
   battery is low, it reminds aloud to put it on charge.
 - **Against accidental touches**: tiles can be set to open only when held. High-contrast theme, or
   dark in the evening.
-- **One way to use everything.** Every large screen has its title with symbol at the top and CLOSE
+- **One way to use everything.** Every large screen has its title with symbol at the top and «Close»
   at the bottom; colours have a meaning (red only for SOS, green for "yes", orange for "careful");
   purpose-drawn symbols instead of emoji, the same on the phone and in the portal. Optionally,
   single-colour app icons in the tile colour and all capital letters.

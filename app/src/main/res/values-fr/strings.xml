@@ -562,7 +562,7 @@
     <string name="phone_conn_banner">Alerte internet coupé</string>
     <string name="phone_conn_banner_detail">Sur l\'accueil, un cadre prévient quand internet est coupé ou que le mode avion est activé (et le dit à voix haute). Désactivez-le si le téléphone reste souvent sans internet exprès.</string>
     <string name="phone_uppercase">Tout en majuscules</string>
-    <string name="phone_uppercase_detail">Noms des tuiles, titres et grands boutons en MAJUSCULES. Les textes longs (messages, actualités) restent normaux ; la voix lit comme d\'habitude.</string>
+    <string name="phone_uppercase_detail">Noms des tuiles, titres et grands boutons en majuscules. Les textes longs (messages, actualités) restent normaux ; la voix lit comme d\'habitude.</string>
     <string name="pair_title">Connecter au portail ?</string>
     <string name="pair_text">Le téléphone sera géré par ce site : la personne qui l\'administre pourra modifier l\'accueil et les rappels, envoyer des messages et recevoir les alertes. Ne connectez que le portail de votre famille.</string>
     <string name="pair_replace">Le téléphone est actuellement connecté à %1$s : il sera remplacé.</string>

@@ -58,15 +58,16 @@ publicidad, software libre.
   hablado, volumen de llamada alto, texto grande en todas las apps, aviso en el inicio si internet está
   apagado o el modo avión activado (se puede desactivar).
 - **Álbum.** Las fotos subidas y las de las carpetas del teléfono (Cámara, WhatsApp) pasan solas; un
-  toque en un vídeo lo abre a pantalla completa, con volumen alto y un solo botón para cerrar.
-- **Radio.** Un recuadro con las emisoras favoritas: botones enormes ESCUCHAR/PARAR, emisora siguiente,
+  toque abre la foto a pantalla completa con «‹ Atrás» y «Siguiente ›», presentación automática (la foto
+  ocupa toda la pantalla hasta que se toca), vídeos en el mismo visor; zoom con dos dedos si se activa en el recuadro.
+- **Radio.** Un recuadro con las emisoras favoritas: botones enormes «Escuchar»/«Parar», emisora siguiente,
   volumen.
 - **Noche tranquila.** De noche el teléfono no suena, salvo para los números SOS. Por la tarde, si la
   batería está baja, recuerda en voz alta que hay que cargarlo.
 - **Contra los toques involuntarios**: los recuadros se pueden abrir solo manteniéndolos pulsados.
   Tema de alto contraste u oscuro por la noche.
 - **Una sola forma de usarlo todo.** Cada pantalla grande tiene arriba el título con su símbolo y abajo
-  CERRAR; los colores tienen un significado (rojo solo para el SOS, verde para «sí», naranja para
+  «Cerrar»; los colores tienen un significado (rojo solo para el SOS, verde para «sí», naranja para
   «atención»); símbolos dibujados a propósito en lugar de emojis, iguales en el teléfono y en el portal.
   Si se quiere, iconos de las apps de un solo color, el del recuadro, y texto todo en mayúsculas.
 - **Copia de seguridad** de los ajustes en el teléfono, para exportarla a un archivo e importarla en un

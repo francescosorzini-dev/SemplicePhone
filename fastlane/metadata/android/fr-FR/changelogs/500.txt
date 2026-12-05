@@ -1,0 +1,4 @@
+- Album : un appui ouvre la photo en plein écran, avec Retour/Suivant, diaporama automatique et vidéos dans la même visionneuse ; zoom à deux doigts activable par tuile
+- Les textes ne se coupent plus au milieu d'un mot
+- Majuscules seulement avec l'option « Tout en majuscules »
+- Réglages regroupés ; une seule copie de sauvegarde (ouvre aussi les anciens fichiers .json) avec la réinitialisation

@@ -1,0 +1,4 @@
+- Album: a tap opens the photo full screen, with Back/Next, automatic slideshow and videos in the same viewer; two-finger zoom can be enabled per tile
+- Text no longer wraps in the middle of a word
+- Capitals only with the «All capital letters» option
+- Settings grouped; a single Backup copy (also opens old .json files) including the factory reset

@@ -61,16 +61,17 @@ logiciel libre.
   d'appel élevé, grand texte dans toutes les applis, avis sur l'accueil si internet est coupé ou si le
   mode avion est activé (désactivable).
 - **Album.** Les photos envoyées et celles des dossiers du téléphone (Appareil photo, WhatsApp)
-  défilent toutes seules ; un appui sur une vidéo l'ouvre en plein écran, volume fort, un seul bouton
-  pour fermer.
-- **Radio.** Une tuile avec les stations préférées : énormes boutons ÉCOUTER/ARRÊTER, station
+  défilent toutes seules ; un appui ouvre la photo en plein écran avec « ‹ Retour » et « Suivant › »,
+  diaporama automatique (photo en plein écran tant qu'on ne touche pas), vidéos dans la même
+  visionneuse ; zoom à deux doigts si activé dans la tuile.
+- **Radio.** Une tuile avec les stations préférées : énormes boutons « Écouter »/« Arrêter », station
   suivante, volume.
 - **Nuit tranquille.** La nuit le téléphone ne sonne pas, sauf pour les numéros SOS. Le soir, si la
   batterie est faible, il rappelle à voix haute de le mettre en charge.
 - **Contre les appuis involontaires** : les tuiles peuvent ne s'ouvrir qu'en restant appuyé. Thème à
   contraste élevé ou sombre le soir.
 - **Une seule façon de tout utiliser.** Chaque grand écran a son titre avec son symbole en haut et
-  FERMER en bas ; les couleurs ont un sens (rouge seulement pour le SOS, vert pour « oui », orange pour
+  « Fermer » en bas ; les couleurs ont un sens (rouge seulement pour le SOS, vert pour « oui », orange pour
   « attention ») ; des symboles dessinés exprès à la place des emoji, identiques sur le téléphone et
   dans le portail. Au choix, icônes d'applis unies de la couleur de la tuile et texte tout en
   majuscules.

@@ -56,14 +56,16 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
   attiva la modalità aereo (disattivabile).
 - **Album.** Le foto caricate e quelle delle cartelle del telefono (Fotocamera, WhatsApp) scorrono da sole;
-  un tocco su un video lo apre a tutto schermo, volume alto, un solo pulsante per chiudere.
-- **Radio.** Un riquadro con le stazioni preferite: ASCOLTA/FERMA enormi, stazione dopo, volume.
+  un tocco apre la foto a tutto schermo con «‹ Indietro» e «Avanti ›», presentazione automatica
+  (foto a schermo pieno finché non si tocca), video nello stesso visore; ingrandimento con due dita
+  se attivato nel riquadro.
+- **Radio.** Un riquadro con le stazioni preferite: «Ascolta»/«Ferma» enormi, stazione dopo, volume.
 - **Notte tranquilla.** Di notte il telefono non squilla, tranne per i numeri SOS. La sera, se la
   batteria è bassa, ricorda a voce di metterlo in carica.
 - **Contro i tocchi involontari**: i riquadri si possono aprire solo tenendoli premuti. Temi ad
   alto contrasto o scuro la sera.
 - **Un solo modo di usare tutto.** Ogni schermata grande ha il titolo con il suo simbolo in alto e
-  CHIUDI in basso; i colori hanno un significato (rosso solo per l'SOS, verde per «sì», arancio per
+  «Chiudi» in basso; i colori hanno un significato (rosso solo per l'SOS, verde per «sì», arancio per
   «attenzione»); simboli disegnati apposta al posto delle emoji, uguali sul telefono e nel portale.
   A scelta, icone delle app a tinta unita nel colore del riquadro e scritte tutte maiuscole.
 - **Copia di sicurezza** delle impostazioni sul telefono, da esportare in un file e reimportare
@@ -379,6 +381,8 @@ validazione.
 | M17 – Telegram, strumenti, anti-truffa, cadute, sicurezza, risposte vocali | ✅ |
 | M18 – stile unico (simboli, colori, misure, schermate grandi, conferme) su telefono e portale | ✅ |
 | M19 – verso la 1.0: cadute regolabili, scritte maiuscole, verifica in due passaggi nel portale | ✅ |
+| M20 – configurazione guidata, sostituzione del telefono, orari con i minuti | ✅ |
+| M21 – album a tutto schermo con presentazione, scritte che non si spezzano mai, menu a gruppi | ✅ |
 
 ### Limiti noti
 

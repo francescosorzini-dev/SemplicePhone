@@ -1,0 +1,4 @@
+- Album: ein Tipp öffnet das Foto im Vollbild, mit Zurück/Weiter, automatischer Diashow und Videos im selben Betrachter; Zoom mit zwei Fingern pro Kachel einschaltbar
+- Texte brechen nicht mehr mitten im Wort um
+- Großbuchstaben nur mit der Option „Nur Großbuchstaben“
+- Einstellungen in Gruppen; eine einzige Sicherungskopie (öffnet auch alte .json-Dateien) mit dem Zurücksetzen

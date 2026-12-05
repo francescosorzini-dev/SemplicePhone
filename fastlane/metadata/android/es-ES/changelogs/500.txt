@@ -1,0 +1,4 @@
+- Álbum: un toque abre la foto a pantalla completa, con Atrás/Siguiente, presentación automática y vídeos en el mismo visor; zoom con dos dedos activable por recuadro
+- Los textos ya no se cortan a mitad de palabra
+- Mayúsculas solo con la opción «Todo en mayúsculas»
+- Ajustes agrupados; una sola copia de seguridad (abre también los archivos .json antiguos) con el restablecimiento inicial

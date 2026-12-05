@@ -1,0 +1,4 @@
+- Album: un tocco apre la foto a tutto schermo, con Indietro/Avanti, presentazione automatica e video nello stesso visore; zoom con due dita attivabile per riquadro
+- Le scritte non vanno più a capo a metà parola
+- Maiuscole solo con l'opzione «Scritte tutte maiuscole»
+- Impostazioni riordinate a gruppi; Copia di sicurezza unica (apre anche i vecchi file .json) con il ripristino iniziale

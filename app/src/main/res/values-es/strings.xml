@@ -562,7 +562,7 @@
     <string name="phone_conn_banner">Aviso de internet apagado</string>
     <string name="phone_conn_banner_detail">En el inicio, un recuadro avisa cuando internet está apagado o el modo avión está activado (y lo dice en voz alta). Apágalo si el teléfono está a menudo sin internet a propósito.</string>
     <string name="phone_uppercase">Todo en mayúsculas</string>
-    <string name="phone_uppercase_detail">Nombres de los recuadros, títulos y botones grandes en MAYÚSCULAS. Los textos largos (mensajes, noticias) siguen normales; la voz lee como siempre.</string>
+    <string name="phone_uppercase_detail">Nombres de los recuadros, títulos y botones grandes en mayúsculas. Los textos largos (mensajes, noticias) siguen normales; la voz lee como siempre.</string>
     <string name="pair_title">¿Conectar al portal?</string>
     <string name="pair_text">El teléfono será gestionado por este sitio: quien lo administra podrá cambiar la pantalla de inicio y los recordatorios, enviar mensajes y recibir los avisos. Conecta solo el portal de tu familia.</string>
     <string name="pair_replace">El teléfono está conectado ahora a %1$s: se sustituirá.</string>

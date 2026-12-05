@@ -60,15 +60,16 @@ ohne Werbung, freie Software.
   Morgen“, laute Anrufe, große Schrift in allen Apps, Hinweis auf dem Startbildschirm, wenn das
   Internet aus oder der Flugmodus an ist (abschaltbar).
 - **Album.** Hochgeladene Fotos und die Ordner des Handys (Kamera, WhatsApp) wechseln von selbst; ein
-  Tipp auf ein Video öffnet es im Vollbild, laut, mit einer einzigen Taste zum Schließen.
-- **Radio.** Eine Kachel mit den Lieblingssendern: riesige Tasten HÖREN/STOPP, nächster Sender,
+  Tipp öffnet das Foto im Vollbild mit «‹ Zurück» und «Weiter ›», automatische Diashow (Foto füllt den
+  Bildschirm, bis man tippt), Videos im selben Betrachter; Zoom mit zwei Fingern, wenn in der Kachel aktiviert.
+- **Radio.** Eine Kachel mit den Lieblingssendern: riesige Tasten «Hören»/«Stopp», nächster Sender,
   Lautstärke.
 - **Ruhige Nacht.** Nachts klingelt das Handy nicht, außer bei SOS-Nummern. Abends erinnert es bei
   schwachem Akku mit Sprache daran, es aufzuladen.
 - **Gegen versehentliches Tippen**: Kacheln lassen sich so einstellen, dass sie sich nur durch
   Gedrückthalten öffnen. Design mit hohem Kontrast oder abends dunkel.
 - **Alles funktioniert gleich.** Jeder große Bildschirm hat oben den Titel mit seinem Symbol und unten
-  SCHLIESSEN; Farben haben eine Bedeutung (Rot nur für SOS, Grün für „ja“, Orange für „Achtung“);
+  «Schließen»; Farben haben eine Bedeutung (Rot nur für SOS, Grün für „ja“, Orange für „Achtung“);
   eigens gezeichnete Symbole statt Emojis, gleich auf dem Handy und im Portal. Wahlweise einfarbige
   App-Symbole in der Farbe der Kachel und nur Großbuchstaben.
 - **Sicherungskopie** der Einstellungen auf dem Handy, als Datei exportierbar und auf einem neuen Handy
