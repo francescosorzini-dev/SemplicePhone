@@ -1,0 +1,1 @@
+- Correction du plantage au démarrage des versions 0.22.0 à 0.23.1 (build de publication)

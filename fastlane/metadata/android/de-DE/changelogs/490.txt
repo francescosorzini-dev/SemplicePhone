@@ -1,0 +1,1 @@
+- Absturz beim Start der Versionen 0.22.0–0.23.1 behoben (Release-Build)
