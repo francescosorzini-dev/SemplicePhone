@@ -254,9 +254,11 @@ adb shell "run-as $P sh -c 'mkdir -p files/video && cp /data/local/tmp/v2.webm f
 adb shell am start -W -n $P/.remote.MessageActivity >/dev/null; shot v15_5_webm 4
 python3 tap.py "DI NUOVO" >/dev/null || true; shot v15_6_webm_again 3
 python3 tap.py "HO VISTO" >/dev/null || true; sleep 1
-# Prima apertura: nessun PIN e nessuna config salvata → modelli pronti
+# Prima apertura: nessun PIN e nessuna config salvata → modelli pronti (wizard di primo avvio saltato)
 adb shell am force-stop $P
-adb shell "run-as $P sh -c 'rm -f files/config.json shared_prefs/pin.xml'"
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="skipped" value="true" />\n</map>\n' > /tmp/wizard.xml
+adb push /tmp/wizard.xml /data/local/tmp/wizard.xml >/dev/null
+adb shell "run-as $P sh -c 'rm -f files/config.json shared_prefs/pin.xml; mkdir -p shared_prefs; cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml'"
 home; sleep 4
 python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
 for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py Conferma >/dev/null; sleep 1; done
