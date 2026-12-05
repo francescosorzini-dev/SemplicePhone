@@ -88,6 +88,10 @@ sealed interface Screen {
     data class Templates(val firstTime: Boolean) : Screen
     /** Conferma del collegamento a un portale arrivato dal QR (dopo il PIN). */
     data class Pair(val target: app.semplicephone.remote.PairLink.Target) : Screen
+    /** Wizard di primo avvio; [rerun] = «Rifai il wizard» dalle impostazioni (dietro al PIN). */
+    data class Wizard(val rerun: Boolean) : Screen
+    /** Ultima schermata del wizard: permessi, PIN, portale, prove. */
+    data object WizardFinish : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -104,6 +108,11 @@ class MainActivity : ComponentActivity() {
     private lateinit var contacts: Contacts
     private lateinit var protection: DeviceProtection
     private lateinit var scheduler: ReminderScheduler
+    private lateinit var wizard: app.semplicephone.wizard.WizardStore
+    private var wizLang by mutableStateOf("")
+    private var phoneLang by mutableStateOf("")
+    /** Dove torna «Gestione da remoto»: l'editor o la fine del wizard. */
+    private var remoteBack by mutableStateOf<Screen>(Screen.Layout)
 
     /** Picker contatti o dialog permessi aperti dall'editor: non richiudere le impostazioni in onStop. */
     /**
@@ -147,6 +156,9 @@ class MainActivity : ComponentActivity() {
         contacts = Contacts(applicationContext)
         protection = DeviceProtection(applicationContext)
         scheduler = ReminderScheduler(applicationContext)
+        wizard = app.semplicephone.wizard.WizardStore(applicationContext)
+        wizLang = wizard.wizardLang
+        phoneLang = wizard.phoneLang
         launcher = TileLauncher(this, contacts, onSos = ::onSosRequested, onSearch = ::openSearch, onRadio = { screen = Screen.Radio(it) }, onVideo = { screen = Screen.Video(it) }, onTool = { screen = Screen.Tool(it) })
         pins = PinStore(applicationContext)
         catalog = AppCatalog(applicationContext)
@@ -154,6 +166,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handlePairLink(intent)
         lifecycleScope.launch {
             repo.load()
+            maybeStartWizard()
             // Riallinea gli allarmi a ogni avvio (es. dopo un aggiornamento o un restore).
             scheduler.scheduleAll(repo.config.value)
             RemoteClient.schedule(applicationContext)
@@ -190,7 +203,7 @@ class MainActivity : ComponentActivity() {
                         mode = s.mode,
                         onSuccess = { navigate(s.then) },
                         // draft esiste solo dopo un PIN corretto: annullare un cambio PIN torna all'editor.
-                        onCancel = { if (draft != null) screen = Screen.Layout else closeSettings() },
+                        onCancel = { if (s.then == Screen.WizardFinish) screen = Screen.WizardFinish else if (draft != null) screen = Screen.Layout else closeSettings() },
                     )
                     Screen.Layout -> draft?.let { d ->
                         LayoutEditor(
@@ -220,6 +233,12 @@ class MainActivity : ComponentActivity() {
                                         Permissions.missingSpecial(this@MainActivity, d).any { it.key == "badges" })
                             },
                             extraSections = {
+                                if (wizard.skipped && !wizard.done) app.semplicephone.ui.BigButton(
+                                    stringResource(R.string.wiz_complete), app.semplicephone.ui.Tone.Accent, height = Ui.HeightRow, textSize = TextSize.Label,
+                                ) { screen = Screen.Wizard(rerun = false) }
+                                OutlinedButton(onClick = { wizard.step = null; screen = Screen.Wizard(rerun = true) }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
+                                    Text(stringResource(R.string.wiz_rerun))
+                                }
                                 OutlinedButton(onClick = { screen = Screen.Templates(false) }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
                                     Text(stringResource(R.string.tpl_title))
                                 }
@@ -288,7 +307,60 @@ class MainActivity : ComponentActivity() {
                             onExternalStart = { externalActivity = true },
                         )
                     }
-                    Screen.Remote -> RemoteScreen(onBack = { screen = Screen.Layout })
+                    Screen.Remote -> RemoteScreen(onBack = { screen = remoteBack; remoteBack = Screen.Layout })
+                    is Screen.Wizard -> draft?.let { d ->
+                        val stored = wizard.answers
+                        app.semplicephone.wizard.WizardScreen(
+                            base = d,
+                            initial = stored ?: if (s.rerun) app.semplicephone.wizard.WizardEngine.fromConfig(d) else app.semplicephone.wizard.WizardAnswers(),
+                            startStep = if (s.rerun) app.semplicephone.wizard.Step.SECTIONS
+                                else wizard.step?.let { st -> runCatching { app.semplicephone.wizard.Step.valueOf(st) }.getOrNull() } ?: app.semplicephone.wizard.Step.LANG,
+                            rerun = s.rerun,
+                            wizardLang = wizLang,
+                            phoneLang = phoneLang,
+                            contacts = contacts,
+                            hasModel = wizard.hasModel(),
+                            onLang = { w, p -> wizard.wizardLang = w; wizard.phoneLang = p; wizLang = w; phoneLang = p },
+                            onProgress = { a, st -> wizard.answers = a; wizard.step = st.name },
+                            onSkip = { wizard.skipped = true; closeSettings() },
+                            onExit = { if (s.rerun) screen = Screen.Layout else closeSettings() },
+                            onRestorePortal = { wizard.done = true; remoteBack = Screen.Layout; screen = Screen.Remote },
+                            onRestoreFile = { wizard.done = true; screen = Screen.Backup },
+                            onUseModel = { wizard.model() },
+                            onExternalStart = { externalActivity = true },
+                            onFinish = { cfg, a -> wizard.answers = a; saveWizard(cfg) },
+                        )
+                    }
+                    Screen.WizardFinish -> draft?.let { d ->
+                        val a = wizard.answers ?: app.semplicephone.wizard.WizardAnswers()
+                        app.semplicephone.wizard.WizardFinish(
+                            cfg = d,
+                            answers = a,
+                            wizardLang = wizLang,
+                            pinSet = pins.isSet(),
+                            missingPermissions = remember(d, permissionsTick) { Permissions.missing(this@MainActivity, d) },
+                            missingSpecial = remember(d, permissionsTick) { Permissions.missingSpecial(this@MainActivity, d) },
+                            names = { contacts.displayName(it) },
+                            onPermissions = { askPermissions(d) },
+                            onSpecial = { sp ->
+                                externalActivity = true
+                                val role = Permissions.roleIntent(this@MainActivity, sp)
+                                if (role != null) runCatching { requestRole.launch(role) } else Permissions.openSpecial(this@MainActivity, sp)
+                            },
+                            onPin = { screen = Screen.Pin(PinMode.CREATE, then = Screen.WizardFinish) },
+                            onPortal = { remoteBack = Screen.WizardFinish; screen = Screen.Remote },
+                            onInvite = {
+                                externalActivity = true
+                                val text = app.semplicephone.wizard.localized(this@MainActivity, wizLang).getString(R.string.wiz_invite_text, a.name.ifBlank { "" }, getString(R.string.wiz_invite_url))
+                                runCatching { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)) }
+                            },
+                            onTestCall = d.pages.flatMap { it.tiles }.firstOrNull { it.type == TileType.CALL }?.let { t ->
+                                { externalActivity = true; launcher.launch(t, d.sos) }
+                            },
+                            onSaveModel = { wizard.saveModel(a) },
+                            onDone = ::finishWizard,
+                        )
+                    }
                     is Screen.Templates -> draft?.let { d ->
                         app.semplicephone.ui.settings.TemplatesScreen(
                             firstTime = s.firstTime,
@@ -408,6 +480,7 @@ class MainActivity : ComponentActivity() {
         leftAt = 0
         permissionsTick++
         refreshHomeRole()
+        if (::wizard.isInitialized) maybeStartWizard()
         lifecycleScope.launch(Dispatchers.IO) { runCatching { PhoneGuard.checkAll(applicationContext) } }
     }
 
@@ -454,6 +527,47 @@ class MainActivity : ComponentActivity() {
         return true
     }
 
+    /** Primo avvio (niente PIN, niente configurazione salvata, wizard mai finito né saltato): parte il wizard. */
+    private fun maybeStartWizard() {
+        val first = !wizard.done && !wizard.skipped && !pins.isSet() && !java.io.File(filesDir, "config.json").exists()
+        if (first && screen == Screen.Home) navigate(Screen.Wizard(rerun = false))
+    }
+
+    /** Salva la configurazione del wizard (come «Salva» nell'editor) e passa alla schermata finale. */
+    private fun saveWizard(cfg: LauncherConfig) {
+        draft = cfg
+        lifecycleScope.launch {
+            runCatching { repo.save(cfg) }
+                .onSuccess {
+                    scheduler.scheduleAll(cfg)
+                    withContext(Dispatchers.IO) {
+                        ShortcutPins.sync(applicationContext, cfg)
+                        PhoneGuard.checkAll(applicationContext)
+                    }
+                    val remote = app.semplicephone.remote.RemoteSettings(applicationContext)
+                    remote.configLocalAt = System.currentTimeMillis()
+                    if (remote.enabled) app.semplicephone.remote.RemoteClient.syncNow(applicationContext)
+                    wizard.done = true
+                    wizard.skipped = false
+                    wizard.step = null
+                    screen = Screen.WizardFinish
+                }
+                .onFailure { app.semplicephone.ui.Hint.show(this@MainActivity, it.message ?: it.javaClass.simpleName) }
+        }
+    }
+
+    /** Fine del wizard: la lingua scelta per il telefono si applica adesso (Android ricrea la schermata). */
+    private fun finishWizard() {
+        closeSettings()
+        val tag = phoneLang
+        if (tag.isNotBlank() && android.os.Build.VERSION.SDK_INT >= 33) {
+            val lm = getSystemService(android.app.LocaleManager::class.java)
+            if (lm.applicationLocales.toLanguageTags() != tag && resources.configuration.locales[0].language != tag) {
+                lm.applicationLocales = android.os.LocaleList.forLanguageTags(tag)
+            }
+        }
+    }
+
     private fun openSettings() {
         // Prima volta (nessun PIN, nessuna configurazione salvata): si parte dai modelli pronti.
         val first = !pins.isSet() && !java.io.File(filesDir, "config.json").exists()
@@ -461,7 +575,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun navigate(target: Screen) {
-        if ((target == Screen.Layout || target is Screen.Templates) && draft == null) {
+        if ((target == Screen.Layout || target is Screen.Templates || target is Screen.Wizard || target == Screen.WizardFinish) && draft == null) {
             draft = app.semplicephone.ui.settings.migrateColors(app.semplicephone.data.LocalizedDefaults.apply(this, repo.config.value))
             editPage = 0
             saveError = null
@@ -483,6 +597,8 @@ class MainActivity : ComponentActivity() {
             Screen.Layout -> { closeSettings(); Screen.Home }
             is Screen.EditTile, Screen.Sos, Screen.Protection, Screen.Reminders, Screen.Remote, Screen.Phone, Screen.Backup, is Screen.Templates -> Screen.Layout
             is Screen.Pair -> { closeSettings(); Screen.Home }
+            is Screen.Wizard -> if ((screen as Screen.Wizard).rerun) Screen.Layout else { closeSettings(); Screen.Home }
+            Screen.WizardFinish -> { closeSettings(); Screen.Home }
             Screen.SosCountdown, Screen.Search, is Screen.Radio, is Screen.Video, is Screen.Tool, Screen.Emergency -> Screen.Home
         }
     }
