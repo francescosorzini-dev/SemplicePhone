@@ -54,12 +54,19 @@ home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.c
 dbg() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" || true; adb exec-out screencap -p > "$OUT/$1.png" || true; }
 ok() { echo "✅ $1"; }
 ko() { echo "::error::❌ $1"; dbg "fail_$2"; FAILS=$((FAILS + 1)); }
-has() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "$1"; }
+has() {  # il testo c'è nell'albero dell'interfaccia (il primo dump dopo l'avvio a volte non riesce)
+  for _ in 1 2 3 4 5; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    X=$(adb shell cat /sdcard/ui.xml 2>/dev/null)
+    case "$X" in *"<hierarchy"*) echo "$X" | grep -q "$1"; return;; esac
+    sleep 2
+  done; return 1
+}
 
 # ---------------------------------------------------------------- 0. Wizard di primo avvio
 # Telefono appena installato, senza configurazione: parte il wizard. Percorso del familiare con vista
 # ridotta, persona che vive da sola (avviso cadute accettato), medicine due volte al giorno.
-home; sleep 6
+home; sleep 8
 wiz() { python3 tap.py "$@" >/dev/null; }
 if has 'text="Languages"'; then
   wiz Next && wiz "A family member" && wiz Next && wiz Next \

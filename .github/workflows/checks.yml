@@ -8,7 +8,7 @@ on:
     branches: ['v*']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   portal:
@@ -69,3 +69,15 @@ jobs:
           name: checks-${{ matrix.edition }}-${{ matrix.api }}
           path: checks-out
           retention-days: 7
+
+      # Gli artifact non sono sempre scaricabili: le schermate delle prove fallite vanno anche su un ramo.
+      - name: Schermate sul ramo checks-out
+        if: failure()
+        run: |
+          [ -d checks-out ] || exit 0
+          cd checks-out
+          B=checks-out-${{ matrix.edition }}-${{ matrix.api }}
+          git init -q -b "$B"
+          git -c user.name=ci -c user.email=ci@example.com add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "checks $GITHUB_SHA" || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
