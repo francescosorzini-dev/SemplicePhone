@@ -1,0 +1,3 @@
+- Configuration guidée au premier démarrage : questions simples pour un proche, la personne elle-même (tests à voix haute), une aide à domicile ou une reprise ; à refaire depuis les réglages
+- Récapitulatif avec conseils, autorisations une à une, code et SOS d'essai
+- Portail : un téléphone neuf ou réinitialisé remplace l'ancien

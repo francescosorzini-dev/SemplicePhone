@@ -88,8 +88,13 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Family photos** on call tiles, uploaded from the portal.
 - **Video messages**: a short video from the portal appears full screen and starts by itself until "SEEN IT"
   is tapped. If the file is too big for the hosting, the browser shrinks it before sending.
+- **Guided setup at first start**: simple questions (in the language of whoever sets it up) for a family
+  member, the person themselves (with reading, touch and hearing tests, questions read aloud), a carer, or
+  restore from portal, backup or template. Answers combine (poor eyesight + fragile memory…), the summary
+  states conflicts with the advice, then permissions one at a time, PIN and a test SOS. It can be run
+  again from the settings, also for one part only.
 - **Ready-made layouts by situation** (independent, calls only, memory difficulties, poor eyesight, hard of
-  hearing, shaky hands), on the phone the first time and in the guided setup.
+  hearing, shaky hands), from the settings and in the portal's guided setup.
 - **Family calendar**: appointments from a Google, Outlook or iCloud calendar (iCal address) become
   reminders on the phone, also the evening before.
 - **Guided setup**: a few questions (who they call, what they need, which medicines) and the screen is ready.

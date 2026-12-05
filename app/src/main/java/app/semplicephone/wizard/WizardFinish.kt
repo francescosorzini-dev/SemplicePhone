@@ -84,7 +84,7 @@ fun WizardFinish(
         Column(Modifier.fillMaxSize().background(Palette.Ground).windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 20.dp, vertical = 12.dp)) {
             FitText(stringResource(R.string.wiz_t_finish), Palette.Ink, TextSize.Title, Modifier.fillMaxWidth().padding(vertical = 8.dp), align = androidx.compose.ui.text.style.TextAlign.Start)
             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Section(1, R.string.wiz_fin_perm, missingPermissions.isEmpty() && missingSpecial.isEmpty()) {
+                Section(R.string.wiz_fin_perm, missingPermissions.isEmpty() && missingSpecial.isEmpty()) {
                     if (missingPermissions.isNotEmpty()) {
                         missingPermissions.distinctBy { it.why }.forEach { Text("• ${it.why}", fontSize = TextSize.Small, color = Palette.Mute) }
                         BigButton(stringResource(R.string.wiz_fin_perm_ask), Tone.Accent, height = Ui.HeightRow, textSize = TextSize.Label, onClick = onPermissions)
@@ -95,11 +95,11 @@ fun WizardFinish(
                         BigOutlined(stringResource(R.string.wiz_fin_special_open, missingSpecial.size)) { onSpecial(sp) }
                     }
                 }
-                Section(2, R.string.wiz_fin_pin, pinSet) {
+                Section(R.string.wiz_fin_pin, pinSet) {
                     Text(stringResource(R.string.wiz_fin_pin_hint), fontSize = TextSize.Small, color = Palette.Mute)
                     if (!pinSet) BigButton(stringResource(R.string.wiz_fin_pin_set), Tone.Accent, height = Ui.HeightRow, textSize = TextSize.Label, onClick = onPin)
                 }
-                if (answers.remote == Remote.NOW || answers.remote == Remote.INVITE) Section(3, R.string.wiz_fin_portal, false) {
+                if (answers.remote == Remote.NOW || answers.remote == Remote.INVITE) Section(R.string.wiz_fin_portal, false) {
                     if (answers.remote == Remote.NOW) {
                         Text(stringResource(R.string.wiz_fin_portal_hint), fontSize = TextSize.Small, color = Palette.Mute)
                         BigOutlined(stringResource(R.string.wiz_fin_portal_open), symbol = "web", onClick = onPortal)
@@ -108,11 +108,11 @@ fun WizardFinish(
                         BigOutlined(stringResource(R.string.wiz_fin_invite), symbol = "message", onClick = onInvite)
                     }
                 }
-                Section(4, R.string.wiz_fin_test, false) {
+                Section(R.string.wiz_fin_test, false) {
                     SosTest(cfg, names)
                     if (onTestCall != null) BigOutlined(stringResource(R.string.wiz_fin_test_call), symbol = "phone", onClick = onTestCall)
                 }
-                if (answers.who == Who.CARER) Section(5, R.string.wiz_fin_model, modelSaved) {
+                if (answers.who == Who.CARER) Section(R.string.wiz_fin_model, modelSaved) {
                     Text(stringResource(R.string.wiz_fin_model_hint), fontSize = TextSize.Small, color = Palette.Mute)
                     if (!modelSaved) BigOutlined(stringResource(R.string.wiz_fin_model_save), symbol = "history") { onSaveModel(); modelSaved = true }
                 }
@@ -123,12 +123,12 @@ fun WizardFinish(
 }
 
 @Composable
-private fun Section(n: Int, title: Int, done: Boolean, content: @Composable () -> Unit) {
+private fun Section(title: Int, done: Boolean, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().background(Color.White, Ui.ShapeSmall).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Symbols.get(if (done) "check" else "chevron"), null, Modifier.size(28.dp), tint = if (done) Palette.Ok else Palette.Ink)
             Spacer(Modifier.width(8.dp))
-            Text("$n. " + stringResource(title), fontSize = TextSize.Label, fontWeight = FontWeight.Bold, color = Palette.Ink)
+            Text(stringResource(title), fontSize = TextSize.Label, fontWeight = FontWeight.Bold, color = Palette.Ink)
         }
         content()
     }

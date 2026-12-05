@@ -1,0 +1,3 @@
+- Configuración guiada al primer inicio: preguntas sencillas para familiares, la propia persona (con pruebas en voz alta), cuidadores o recuperación; se repite desde los ajustes
+- Resumen con consejos, permisos de uno en uno, PIN y SOS de prueba
+- Portal: un teléfono nuevo o restablecido ocupa el lugar del antiguo

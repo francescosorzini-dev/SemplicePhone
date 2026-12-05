@@ -75,8 +75,8 @@ if has 'text="Languages"'; then
   sleep 2; dbg wizard_summary
   if has 'High contrast' && has '08:00, 20:00'; then
     wiz Save; sleep 4; dbg wizard_finish
-    CFG=$(adb shell "run-as $P cat files/config.json" 2>/dev/null)
-    if has 'Almost done' && echo "$CFG" | grep -q '"contrast"' && echo "$CFG" | grep -q 'wiz-med1' && echo "$CFG" | grep -q '"fallDetection":true'; then
+    CFG=$(adb shell "run-as $P cat files/config.json" 2>/dev/null); echo "$CFG" > "$OUT/wizard_config.json"
+    if has 'Almost done' && echo "$CFG" | grep -q '"contrast"' && echo "$CFG" | grep -q 'wiz-med1' && echo "$CFG" | grep -Eq '"fallDetection": *true'; then
       python3 tap.py --long 4000 "SOS (TEST)" >/dev/null; sleep 1
       if has 'It works'; then ok "Wizard: percorso del familiare, configurazione salvata, SOS di prova"; else ko "Wizard: SOS di prova senza esito" wizard_sos; fi
       wiz "Done: go to the Home"; sleep 2

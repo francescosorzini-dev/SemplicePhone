@@ -1,0 +1,3 @@
+- Geführte Einrichtung beim ersten Start: einfache Fragen für Angehörige, die Person selbst (mit gesprochenen Tests), Pflegekräfte oder Wiederherstellung; in den Einstellungen wiederholbar
+- Übersicht mit Empfehlungen, Berechtigungen einzeln, PIN und Test-SOS
+- Portal: ein neues oder zurückgesetztes Telefon ersetzt das alte

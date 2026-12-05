@@ -20,7 +20,7 @@ SemplicePhone remplace l'écran d'accueil par quelques grandes tuiles claires, p
 
 <b>Messages, radio, nuit tranquille</b> : tuile des messages non lus (SMS, WhatsApp) lus à voix haute ; radio avec les stations préférées et de très gros boutons. La nuit, seuls les numéros SOS sonnent ; le soir, rappel de mettre en charge. Tuiles qui ne s'ouvrent qu'en les maintenant, contre les appuis involontaires ; contraste élevé ou sombre le soir.
 
-<b>Modèles prêts et album</b> : la première fois, on choisit la situation (autonome, appels seulement, mémoire fragile, vue faible, audition faible, mains qui tremblent). L'album montre aussi les photos et vidéos des dossiers du téléphone ; les proches peuvent envoyer des messages vidéo en plein écran.
+<b>Modèles prêts et album</b> : au premier démarrage, une configuration guidée avec des questions simples (aussi pour la personne elle-même, lues à voix haute) prépare tuiles, SOS, rappels et autorisations ; sinon des modèles prêts selon la situation. L'album montre aussi les photos et vidéos des dossiers du téléphone ; les proches peuvent envoyer des messages vidéo en plein écran.
 
 <b>Contre les arnaques</b> : alerte si une appli de contrôle à distance est installée (AnyDesk, TeamViewer…), liens d'inconnus signalés, appels surtaxés et étrangers bloqués, alerte sur les appels longs avec des inconnus. Détection de chute, fiche de secours, torche et loupe.
 

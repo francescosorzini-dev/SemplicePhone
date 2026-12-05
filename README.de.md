@@ -97,9 +97,14 @@ auf dem Handy. Die Änderungen sind signiert: Das Handy nimmt nur die seines eig
 - **Videonachrichten**: Ein kurzes Video aus dem Portal erscheint im Vollbild und startet von selbst,
   bis „GESEHEN“ getippt wird. Ist die Datei zu groß für das Hosting, verkleinert der Browser sie vor
   dem Senden.
+- **Geführte Einrichtung beim ersten Start**: einfache Fragen (in der Sprache der einrichtenden Person)
+  für Angehörige, die Person selbst (mit Lese-, Tipp- und Hörtest, Fragen vorgelesen), Pflegekräfte oder
+  Wiederherstellung aus Portal, Kopie oder Vorlage. Antworten lassen sich kombinieren, die Übersicht nennt
+  Abweichungen von den Empfehlungen, dann Berechtigungen einzeln, PIN und Test-SOS. In den Einstellungen
+  wiederholbar, auch nur teilweise.
 - **Fertige Vorlagen je nach Situation** (selbstständig, nur Telefonieren, schwaches Gedächtnis,
-  schlechtes Sehen, schlechtes Hören, zitternde Hände), auf dem Handy beim ersten Start und in der
-  geführten Einrichtung.
+  schlechtes Sehen, schlechtes Hören, zitternde Hände), in den Einstellungen und in der geführten
+  Einrichtung des Portals.
 - **Familienkalender**: Termine aus einem Google-, Outlook- oder iCloud-Kalender (iCal-Adresse) werden
   zu Erinnerungen auf dem Handy, auch am Vorabend.
 - **Geführte Einrichtung**: ein paar Fragen (wen man anruft, was gebraucht wird, welche Medikamente),

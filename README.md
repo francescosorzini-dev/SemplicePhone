@@ -91,8 +91,13 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
 - **Foto dei familiari** sui riquadri di chiamata, caricate dal portale.
 - **Videomessaggi**: un breve video dal portale compare a tutto schermo e parte da solo, finché non si
   tocca «HO VISTO». Se il file è troppo pesante per l'hosting, il browser lo rimpicciolisce prima di inviarlo.
+- **Configurazione guidata al primo avvio**: domande semplici (nella lingua di chi configura) per
+  familiare, persona stessa (con prove di lettura, tocco e ascolto, domande lette a voce), badante o
+  ripristino da portale, copia o modello. Le risposte si combinano (vista ridotta + memoria fragile…),
+  il riepilogo dice i conflitti con i consigli, poi permessi uno alla volta, PIN, SOS di prova. Si rifà
+  dalle impostazioni, anche una parte sola.
 - **Modelli pronti per situazione** (autonomo, solo telefonate, memoria fragile, vista ridotta, udito
-  ridotto, mani che tremano), sul telefono alla prima apertura e nella configurazione guidata.
+  ridotto, mani che tremano), dalle impostazioni e nella configurazione guidata del portale.
 - **Calendario di famiglia**: gli appuntamenti di un calendario Google, Outlook o iCloud (indirizzo
   iCal) diventano promemoria sul telefono, anche la sera prima.
 - **Configurazione guidata**: poche domande (chi chiama, cosa serve, quali medicine) e la schermata è pronta.

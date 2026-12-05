@@ -95,8 +95,13 @@ el teléfono. Los cambios van firmados: el teléfono solo acepta los de su propi
 - **Videomensajes**: un vídeo corto desde el portal aparece a pantalla completa y empieza solo, hasta
   que se toca «LO HE VISTO». Si el archivo es demasiado pesado para el alojamiento, el navegador lo
   reduce antes de enviarlo.
+- **Configuración guiada al primer inicio**: preguntas sencillas (en el idioma de quien configura) para
+  un familiar, la propia persona (con pruebas de lectura, toque y oído, preguntas en voz alta), un
+  cuidador, o recuperación desde portal, copia o plantilla. Las respuestas se combinan, el resumen indica
+  los conflictos con los consejos y luego permisos de uno en uno, PIN y SOS de prueba. Se repite desde los
+  ajustes, también solo una parte.
 - **Plantillas según la situación** (autónomo, solo llamadas, memoria frágil, poca vista, poco oído,
-  manos que tiemblan), en el teléfono la primera vez y en la configuración guiada.
+  manos que tiemblan), desde los ajustes y en la configuración guiada del portal.
 - **Calendario familiar**: las citas de un calendario de Google, Outlook o iCloud (dirección iCal) se
   convierten en recordatorios en el teléfono, también la tarde anterior.
 - **Configuración guiada**: unas pocas preguntas (a quién llama, qué necesita, qué medicinas) y la

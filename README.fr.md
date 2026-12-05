@@ -100,9 +100,13 @@ téléphone. Les modifications sont signées : le téléphone n'accepte que cell
 - **Messages vidéo** : une courte vidéo du portail apparaît en plein écran et démarre toute seule,
   jusqu'à ce qu'on touche « J'AI VU ». Si le fichier est trop lourd pour l'hébergement, le navigateur le
   réduit avant l'envoi.
+- **Configuration guidée au premier démarrage** : questions simples (dans la langue de qui configure)
+  pour un proche, la personne elle-même (tests de lecture, de toucher et d'écoute, questions lues à voix
+  haute), une aide à domicile, ou reprise depuis portail, copie ou modèle. Les réponses se combinent, le
+  récapitulatif signale les écarts avec les conseils, puis autorisations une à une, code et SOS d'essai.
+  Elle se refait depuis les réglages, même en partie.
 - **Modèles prêts selon la situation** (autonome, appels seulement, mémoire fragile, vue basse, audition
-  réduite, mains qui tremblent), sur le téléphone à la première ouverture et dans la configuration
-  guidée.
+  réduite, mains qui tremblent), depuis les réglages et dans la configuration guidée du portail.
 - **Calendrier familial** : les rendez-vous d'un calendrier Google, Outlook ou iCloud (adresse iCal)
   deviennent des rappels sur le téléphone, y compris la veille au soir.
 - **Configuration guidée** : quelques questions (qui appeler, de quoi on a besoin, quels médicaments)

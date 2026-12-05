@@ -1,0 +1,3 @@
+- Configurazione guidata al primo avvio: domande semplici per familiare, persona stessa (con prove a voce), badante o ripristino; si rifà dalle impostazioni
+- Riepilogo con i consigli, permessi uno alla volta, PIN e SOS di prova
+- Portale: un telefono nuovo o resettato prende il posto di quello vecchio
