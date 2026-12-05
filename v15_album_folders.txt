@@ -1,0 +1,22 @@
+                    "folders": [],
+                    "stations": [],
+                    "open": "default",
+                    "homeButton": true
+--
+                    "folders": [],
+                    "stations": [],
+                    "open": "default",
+                    "homeButton": true
+--
+                    "folders": [
+                        "content://com.android.externalstorage.documents/tree/primary%3ARicordi"
+                    ],
+                    "stations": [],
+--
+                    "folders": [],
+                    "stations": [],
+                    "open": "default",
+                    "homeButton": true
+--------- beginning of main
+12-05 11:22:37.644 10888 10927 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4
+12-05 11:22:49.111 10888 10928 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4

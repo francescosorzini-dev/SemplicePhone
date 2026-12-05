@@ -1,0 +1,60 @@
+12-05 11:17:37.283  1492  1501 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'CursorWindow.close' not called
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at android.database.CursorWindow.<init>(CursorWindow.java:150)
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at android.database.CursorWindow.<init>(CursorWindow.java:122)
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at android.database.AbstractWindowedCursor.clearOrCreateWindow(AbstractWindowedCursor.java:203)
+12-05 11:17:37.283  1492  1501 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:139)
+--
+12-05 11:17:37.286  1492  1501 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at android.database.AbstractWindowedCursor.<init>(AbstractWindowedCursor.java:39)
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at android.database.sqlite.SQLiteCursor.<init>(SQLiteCursor.java:98)
+12-05 11:17:37.286  1492  1501 D StrictMode: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:52)
+--
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: Caused by: tek: Firebase Installations Service is unavailable. Please try again later.
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: 	at tew.b(PG:1)
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: 	at teg.run(PG:11)
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-05 11:17:37.496  2932  9342 E FirebaseInstanceId: 	... 1 more
+12-05 11:17:37.497  2932  3081 I DialerInCallLoggingImpl: com.android.dialer.incall.logging.impl.InCallLoggingImpl.addImpressionInternal:61 InCall-Impression: STATUS_BAR_NOTIFICATION_MODEL_PRODUCED, CallId: DialerCall_1
+--
+12-05 11:17:37.528  2932  3081 I DialerPrivate: Caused by: csb: NOT_RECEIVED
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	at cll.a(PG:127)
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	at svt.a(PG:3)
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	... 9 more
+12-05 11:17:37.528  2932  3081 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceVerificationResponse:147 failed to produce standalone pull response
+12-05 11:17:37.528  2932  3081 I DialerPrivate: java.util.concurrent.ExecutionException: crm: UNSPECIFIED
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	at uzf.a(Unknown Source:4)
+--
+12-05 11:17:37.528  2932  3081 I DialerPrivate: Caused by: crm: UNSPECIFIED
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	at crn.a(PG:48)
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	at svt.a(PG:3)
+12-05 11:17:37.528  2932  3081 I DialerPrivate: 	... 9 more
+12-05 11:17:37.529  2932  3081 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceBusinessLogo:92 Business logo url is not accessible
+12-05 11:17:37.529  2932  3076 I DialerCallAnnouncerInternalProducerModule: com.android.dialer.callannouncer.impl.service.CallAnnouncerInternalProducerModule.lambda$produceDisplayNameAfterLookups$0:290 full phone lookup and call verification info lookup finished
+12-05 11:17:37.532  2932  2932 I DialerInCallUpdatePropagatorImpl: com.android.dialer.incall.core.dataservice.impl.InCallUpdatePropagatorImpl$1.onSuccess:77 IN_CALL_UPDATE_MONITORING: fire update in the ui thread
+--
+12-05 11:17:52.724  2932  3081 I DialerPrivate: Caused by: csb: NOT_RECEIVED
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	at cll.a(PG:127)
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	at svt.a(PG:3)
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	... 9 more
+12-05 11:17:52.724  2932  3081 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceVerificationResponse:147 failed to produce standalone pull response
+12-05 11:17:52.724  2932  3081 I DialerPrivate: java.util.concurrent.ExecutionException: crm: UNSPECIFIED
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	at uzf.a(Unknown Source:4)
+--
+12-05 11:17:52.724  2932  3081 I DialerPrivate: Caused by: crm: UNSPECIFIED
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	at crn.a(PG:48)
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	at svt.a(PG:3)
+12-05 11:17:52.724  2932  3081 I DialerPrivate: 	... 9 more
+12-05 11:17:52.724  2932  3081 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceBusinessLogo:92 Business logo url is not accessible
+12-05 11:17:52.724   521   521 W Telecom : Call: maybeOnInCallServiceTrackingChanged() request on a call without a connection service.: CSW.rC->CM.pR->ICC.oCR(cap)@AvQ🔒
+12-05 11:17:52.724   521   521 I Telecom : InCallController: onDisconnected from ComponentInfo{com.google.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}: CSW.rC->CM.pR->ICC.oCR(cap)@AvQ🔒
+--
+12-05 11:18:05.846  6571  6636 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-05 11:18:05.846  6571  6636 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-05 11:18:05.846  6571  6636 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-05 11:18:05.846  6571  6636 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)

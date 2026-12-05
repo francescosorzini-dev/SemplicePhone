@@ -1,0 +1,1 @@
+  mCurrentFocus=Window{1daba71 u0 app.semplicephone/app.semplicephone.MainActivity}

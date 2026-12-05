@@ -1,0 +1,1 @@
+12-05 11:14:43.464   521   535 W WindowManager: Exception thrown during dispatchAppVisibility Window{f7671a9 u0 app.semplicephone/app.semplicephone.MainActivity EXITING}

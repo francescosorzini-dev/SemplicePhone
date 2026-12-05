@@ -1,0 +1,60 @@
+12-05 11:17:48.353  9430  9430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-05 11:17:48.357  9430  9430 I AndroidRuntime: Using default boot image
+12-05 11:17:48.357  9430  9430 I AndroidRuntime: Leaving lock profiling enabled
+12-05 11:17:48.359  9430  9430 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 11:17:48.360  9430  9430 I app_process: Using CollectorTypeCC GC.
+12-05 11:17:48.446   341  9410 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-05 11:17:48.460  9430  9430 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 11:17:48.471  9430  9430 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 11:17:48.471  9430  9430 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-05 11:17:48.477  9430  9430 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 11:17:48.477  9430  9430 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+--
+12-05 11:17:48.515  9430  9430 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 11:17:48.519  9430  9430 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 11:17:48.519  9430  9430 I UiAutomation: Initialized for user 0 on display 0
+12-05 11:17:48.519  9430  9430 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 11:17:48.521   521   911 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 11:17:48.521   521   911 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-05 11:17:48.527  3587  3587 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-05 11:17:48.529   521   911 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 11:17:48.531  9430  9443 V UiAutomation: Init UiAutomation@8907553[id=59, displayId=0, flags=0]
+--
+12-05 11:17:49.735  9430  9430 D AndroidRuntime: Shutting down VM
+12-05 11:17:49.743   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 11:17:49.751   397   500 D AudioFlinger: mixer(0x749b963e6930) throttle end: throttle time(8)
+12-05 11:17:49.752   397  9405 D AF::PatchTrack: releaseBuffer(75) Not enough data, wait for buffer to fill
+12-05 11:17:49.892   341  9410 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-05 11:17:50.025   341  9410 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-05 11:17:50.067  3587  3791 D EGL_emulation: app_time_stats: avg=279.84ms min=199.63ms max=599.73ms count=5
+12-05 11:17:50.069  6592  6592 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.people.contactssync.service.START pkg=com.google.android.gms }
+12-05 11:17:50.095   397  9405 D AF::PatchTrack: releaseBuffer(75) Not enough data, wait for buffer to fill
+--
+12-05 11:17:58.257  9480  9480 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-05 11:17:58.263  9480  9480 I AndroidRuntime: Using default boot image
+12-05 11:17:58.263  9480  9480 I AndroidRuntime: Leaving lock profiling enabled
+12-05 11:17:58.265  9480  9480 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 11:17:58.265  9480  9480 I app_process: Using CollectorTypeCC GC.
+12-05 11:17:58.333  9480  9480 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 11:17:58.343  9480  9480 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 11:17:58.343  9480  9480 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-05 11:17:58.349  9480  9480 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 11:17:58.349  9480  9480 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-05 11:17:58.350  9480  9480 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+--
+12-05 11:17:58.365  9480  9480 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 11:17:58.367  9480  9480 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 11:17:58.367  9480  9480 I UiAutomation: Initialized for user 0 on display 0
+12-05 11:17:58.367  9480  9480 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 11:17:58.368   521  2312 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 11:17:58.368   521  2312 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-05 11:17:58.370   521  2312 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 11:17:58.371  1676  1709 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 11:17:58.371  9480  9494 V UiAutomation: Init UiAutomation@2ea7d6d[id=60, displayId=0, flags=0]
+--
+12-05 11:17:59.451  9480  9480 D AndroidRuntime: Shutting down VM
+12-05 11:17:59.451   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 11:18:00.021  3587  3791 D EGL_emulation: app_time_stats: avg=2299.00ms min=105.57ms max=6645.74ms count=3
+12-05 11:18:00.022  1676  1947 I AiAiEcho: Predicting[0]: 
+12-05 11:18:00.022  1676  1947 I AiAiEcho: EchoTargets: 
+12-05 11:18:00.022  1676  1947 I AiAiEcho: Filtered by AiAi flag check: 
