@@ -824,7 +824,7 @@
     <string name="wiz_meds_facility">L\'établissement s\'en occupe</string>
     <string name="wiz_meds_times">Rappels à heures fixes</string>
     <string name="wiz_meds_times_desc">Avec « PRIS » et alerte sans confirmation</string>
-    <string name="wiz_meds_times_hint">Combien de fois par jour ? Heures et noms se changent ensuite.</string>
+    <string name="wiz_meds_times_hint">Combien de fois par jour ? Puis réglez heures et minutes de chacun.</string>
     <string name="wiz_t_protect">Protection contre arnaques et dérangements</string>
     <string name="wiz_pr_unknown">Bloquer les inconnus</string>
     <string name="wiz_pr_unknown_desc">Seuls les contacts passent</string>
@@ -859,7 +859,7 @@
     <string name="wiz_sum_inactivity">Alerte après %1$d heures sans utilisation</string>
     <string name="wiz_sum_meds">Rappels médicaments : %1$s</string>
     <string name="wiz_sum_unknown">Inconnus bloqués</string>
-    <string name="wiz_sum_night">Nuit tranquille 22–7</string>
+    <string name="wiz_sum_night">Nuit tranquille %1$s–%2$s</string>
     <string name="wiz_sum_premium">Numéros surtaxés et étrangers bloqués</string>
     <string name="wiz_sum_need_portal">Certaines alertes choisies n\'arrivent à la famille qu\'avec le portail : il peut être connecté plus tard depuis les réglages.</string>
     <string name="wiz_sum_changes">Ce qui change</string>
@@ -904,4 +904,6 @@
     <string name="wiz_fin_model_hint">La prochaine fois, seuls le nom, les photos et les numéros sont demandés.</string>
     <string name="wiz_fin_model_save">Enregistrer comme mon modèle</string>
     <string name="wiz_fin_done">Terminé : aller à l\'accueil</string>
+    <string name="time_pick_exact">Touchez pour choisir n\'importe quelle minute</string>
+    <string name="wiz_meds_time_n">Médicament %1$d</string>
 </resources>

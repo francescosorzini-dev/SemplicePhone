@@ -821,7 +821,7 @@
     <string name="wiz_meds_facility">Die Einrichtung kümmert sich</string>
     <string name="wiz_meds_times">Erinnerungen zu festen Zeiten</string>
     <string name="wiz_meds_times_desc">Mit „GENOMMEN“ und Meldung, wenn nicht bestätigt</string>
-    <string name="wiz_meds_times_hint">Wie oft am Tag? Zeiten und Namen lassen sich später ändern.</string>
+    <string name="wiz_meds_times_hint">Wie oft am Tag? Dann Stunden und Minuten für jedes einstellen.</string>
     <string name="wiz_t_protect">Schutz vor Betrug und Störungen</string>
     <string name="wiz_pr_unknown">Unbekannte blockieren</string>
     <string name="wiz_pr_unknown_desc">Nur Kontakte kommen durch</string>
@@ -856,7 +856,7 @@
     <string name="wiz_sum_inactivity">Meldung nach %1$d Stunden ohne Nutzung</string>
     <string name="wiz_sum_meds">Medikamenten-Erinnerungen: %1$s</string>
     <string name="wiz_sum_unknown">Unbekannte blockiert</string>
-    <string name="wiz_sum_night">Ruhige Nacht 22–7</string>
+    <string name="wiz_sum_night">Ruhige Nacht %1$s–%2$s</string>
     <string name="wiz_sum_premium">Kostenpflichtige und ausländische Nummern gesperrt</string>
     <string name="wiz_sum_need_portal">Einige gewählte Meldungen erreichen die Familie nur über das Portal: Es lässt sich auch später in den Einstellungen verbinden.</string>
     <string name="wiz_sum_changes">Was sich ändert</string>
@@ -901,4 +901,6 @@
     <string name="wiz_fin_model_hint">Beim nächsten Mal werden nur Name, Fotos und Nummern gefragt.</string>
     <string name="wiz_fin_model_save">Als meine Vorlage speichern</string>
     <string name="wiz_fin_done">Fertig: zur Startseite</string>
+    <string name="time_pick_exact">Tippen, um eine beliebige Minute zu wählen</string>
+    <string name="wiz_meds_time_n">Medikament %1$d</string>
 </resources>

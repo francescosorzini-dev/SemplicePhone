@@ -1,0 +1,2 @@
+- Uhrzeiten mit Stunden und Minuten überall: ruhige Nacht, „Telefon laden“, gesprochener Morgengruß, Medikamente im Assistenten (auch im Portal)
+- Auf die Uhrzeit tippen, um jede Minute zu wählen

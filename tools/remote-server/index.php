@@ -2145,6 +2145,11 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     kids.flat().forEach(c => n.append(c instanceof Node ? c : document.createTextNode(c)));
     return n;
   }
+  // Orario con ore e minuti ("HH:MM"); valori vecchi senza zero iniziale ("7:00") restano validi.
+  function timeIn(value, onchange) {
+    const v = /^\d:\d\d$/.test(value) ? '0' + value : value;
+    return el('input', {type: 'time', value: v, onchange: e => { if (/^([01]\d|2[0-3]):[0-5]\d$/.test(e.target.value)) onchange(e.target.value); }});
+  }
   function select(opts, value, onchange, id) {
     return el('select', {id, onchange: e => onchange(e.target.value)},
       Object.entries(opts).map(([v, t]) => el('option', {value: v, selected: v === value}, t)));
@@ -2537,8 +2542,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       check('announceCaller', T('announce_caller'), T('announce_caller_hint')),
       check('nightQuiet', T('night_quiet'), T('night_quiet_hint')),
       p.nightQuiet ? el('div', {class: 'row', style: 'margin:0 0 12px 24px'},
-        field(T('night_from'), select(Object.fromEntries([18, 19, 20, 21, 22, 23].map(h => [`${h}:00`, `${h}:00`])), p.nightFrom || '22:00', v => set('nightFrom', v))),
-        field(T('night_to'), select(Object.fromEntries([5, 6, 7, 8, 9, 10].map(h => [`${String(h).padStart(2, '0')}:00`, `${h}:00`])), p.nightTo || '07:00', v => set('nightTo', v)))) : '',
+        field(T('night_from'), timeIn(p.nightFrom || '22:00', v => set('nightFrom', v))),
+        field(T('night_to'), timeIn(p.nightTo || '07:00', v => set('nightTo', v)))) : '',
       ),
       group('grp_aids',
       check('speakTiles', T('speak_tiles'), T('speak_tiles_hint')),
@@ -2563,7 +2568,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       group('grp_battery',
       check('chargeReminder', T('charge_reminder'), T('charge_reminder_hint')),
       p.chargeReminder ? el('div', {class: 'row', style: 'margin:0 0 12px 24px'},
-        field(T('charge_time'), select(Object.fromEntries([17, 18, 19, 20, 21, 22, 23].map(h => [`${h}:00`, `${h}:00`])), p.chargeTime || '20:00', v => set('chargeTime', v))),
+        field(T('charge_time'), timeIn(p.chargeTime || '20:00', v => set('chargeTime', v))),
         field(T('charge_below'), select(Object.fromEntries([20, 30, 40, 50, 60].map(n => [n, n + '%'])), String(p.chargeBelow || 40), v => set('chargeBelow', +v)))) : '',
       check('ringerLock', T('ringer_lock'), T('ringer_lock_hint')),
       p.ringerLock ? field(T('min_volume'), select({30: '30%', 50: '50%', 70: '70%', 80: '80%', 90: '90%', 100: '100%'}, String(p.ringVolumePercent), v => set('ringVolumePercent', +v))) : '',
@@ -2602,7 +2607,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
           field(T('brightness'), select({0: T('unchanged'), 50: '50%', 70: '70%', 90: '90%', 100: '100%'}, String(p.brightnessPercent || 0), v => set('brightnessPercent', +v)))),
         check('connectivityBanner', T('conn_banner'), T('conn_banner_hint')),
         check('morningBrief', T('morning'), T('morning_hint')),
-        p.morningBrief ? field(T('morning_time'), select(Object.fromEntries([6, 7, 8, 9, 10, 11].map(h => [`${String(h).padStart(2, '0')}:00`, `${h}:00`])), p.morningTime || '09:00', v => set('morningTime', v))) : ''
+        p.morningBrief ? field(T('morning_time'), timeIn(p.morningTime || '09:00', v => set('morningTime', v))) : ''
       ),
       group('grp_remote',
       ...(['standard', 'play'].includes(document.getElementById('pubform').dataset.edition)

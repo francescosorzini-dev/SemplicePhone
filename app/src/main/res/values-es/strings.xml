@@ -824,7 +824,7 @@
     <string name="wiz_meds_facility">Las gestiona la residencia</string>
     <string name="wiz_meds_times">Recordatorios a horas fijas</string>
     <string name="wiz_meds_times_desc">Con «TOMADA» y aviso si no confirma</string>
-    <string name="wiz_meds_times_hint">¿Cuántas veces al día? Horas y nombres se cambian después.</string>
+    <string name="wiz_meds_times_hint">¿Cuántas veces al día? Luego ajusta horas y minutos de cada una.</string>
     <string name="wiz_t_protect">Protección contra estafas y molestias</string>
     <string name="wiz_pr_unknown">Bloquear desconocidos</string>
     <string name="wiz_pr_unknown_desc">Solo pasan los contactos</string>
@@ -859,7 +859,7 @@
     <string name="wiz_sum_inactivity">Aviso tras %1$d horas sin uso</string>
     <string name="wiz_sum_meds">Recordatorios de medicinas: %1$s</string>
     <string name="wiz_sum_unknown">Desconocidos bloqueados</string>
-    <string name="wiz_sum_night">Noche tranquila 22–7</string>
+    <string name="wiz_sum_night">Noche tranquila %1$s–%2$s</string>
     <string name="wiz_sum_premium">Números de pago y extranjeros bloqueados</string>
     <string name="wiz_sum_need_portal">Algunos avisos elegidos solo llegan a la familia con el portal: se puede conectar después desde los ajustes.</string>
     <string name="wiz_sum_changes">Qué cambia</string>
@@ -904,4 +904,6 @@
     <string name="wiz_fin_model_hint">La próxima vez solo se piden nombre, fotos y números.</string>
     <string name="wiz_fin_model_save">Guardar como mi plantilla</string>
     <string name="wiz_fin_done">Hecho: ir al inicio</string>
+    <string name="time_pick_exact">Toca para elegir cualquier minuto</string>
+    <string name="wiz_meds_time_n">Medicina %1$d</string>
 </resources>

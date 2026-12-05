@@ -161,11 +161,7 @@ private fun ReminderForm(
                     }
                 }
             }
-            Text(r.time, fontSize = 56.sp, fontWeight = FontWeight.Bold, color = Palette.Ink)
-            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                Stepper(stringResource(R.string.reminder_hour), t.hour, 0..23, { setTime(it, t.minute) }, format = { "%02d".format(it) })
-                Stepper(stringResource(R.string.reminder_minutes), t.minute / 5, 0..11, { setTime(t.hour, it * 5) }, format = { "%02d".format(it * 5) })
-            }
+            TimeSetting(null, r.time, { v -> ReminderTime.parse(v)?.let { setTime(it.hour, it.minute) } }, big = true)
             Toggle(
                 stringResource(R.string.reminder_one_day), stringResource(R.string.reminder_one_day_detail), r.date.isNotBlank(),
             ) { on ->

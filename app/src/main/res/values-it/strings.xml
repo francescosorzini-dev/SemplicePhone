@@ -824,7 +824,7 @@
     <string name="wiz_meds_facility">Le gestisce la struttura</string>
     <string name="wiz_meds_times">Promemoria a orari fissi</string>
     <string name="wiz_meds_times_desc">Con «PRESO» e avviso se non conferma</string>
-    <string name="wiz_meds_times_hint">Quante volte al giorno? Orari e nomi si cambiano dopo.</string>
+    <string name="wiz_meds_times_hint">Quante volte al giorno? Poi imposta ore e minuti di ognuna.</string>
     <string name="wiz_t_protect">Protezione da truffe e disturbi</string>
     <string name="wiz_pr_unknown">Blocca gli sconosciuti</string>
     <string name="wiz_pr_unknown_desc">Passano solo i contatti</string>
@@ -859,7 +859,7 @@
     <string name="wiz_sum_inactivity">Avviso dopo %1$d ore senza uso</string>
     <string name="wiz_sum_meds">Promemoria medicine: %1$s</string>
     <string name="wiz_sum_unknown">Sconosciuti bloccati</string>
-    <string name="wiz_sum_night">Notte tranquilla 22–7</string>
+    <string name="wiz_sum_night">Notte tranquilla %1$s–%2$s</string>
     <string name="wiz_sum_premium">Numeri a pagamento ed esteri bloccati</string>
     <string name="wiz_sum_need_portal">Alcuni avvisi scelti arrivano alla famiglia solo con il portale: si può collegare anche dopo, dalle impostazioni.</string>
     <string name="wiz_sum_changes">Cosa cambia</string>
@@ -904,4 +904,6 @@
     <string name="wiz_fin_model_hint">La prossima volta si chiedono solo nome, foto e numeri.</string>
     <string name="wiz_fin_model_save">Salva come mio modello</string>
     <string name="wiz_fin_done">Fatto: vai alla Home</string>
+    <string name="time_pick_exact">Tocca per scegliere un minuto qualsiasi</string>
+    <string name="wiz_meds_time_n">Medicina %1$d</string>
 </resources>

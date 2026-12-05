@@ -1,0 +1,2 @@
+- Horas con horas y minutos en todas partes: noche tranquila, «pon a cargar», buenos días hablado, medicinas del asistente (también desde el portal)
+- Toca la hora para elegir cualquier minuto

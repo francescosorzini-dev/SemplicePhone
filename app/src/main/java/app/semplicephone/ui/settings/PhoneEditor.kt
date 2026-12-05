@@ -132,10 +132,8 @@ fun PhoneEditor(
                 if (it) requestScreening()
             }
             if (p.nightQuiet) {
-                val fromH = p.nightFrom.take(2).toIntOrNull() ?: 22
-                val toH = p.nightTo.take(2).toIntOrNull() ?: 7
-                Stepper(stringResource(R.string.phone_night_from), fromH, 18..23, { p = p.copy(nightFrom = "%02d:00".format(it)) }, format = { "$it:00" })
-                Stepper(stringResource(R.string.phone_night_to), toH, 5..10, { p = p.copy(nightTo = "%02d:00".format(it)) }, format = { "$it:00" })
+                TimeSetting(stringResource(R.string.phone_night_from), p.nightFrom, { p = p.copy(nightFrom = it) })
+                TimeSetting(stringResource(R.string.phone_night_to), p.nightTo, { p = p.copy(nightTo = it) })
             }
             Toggle(stringResource(R.string.phone_announce), stringResource(R.string.phone_announce_detail), p.announceCaller) {
                 p = p.copy(announceCaller = it)
@@ -148,7 +146,7 @@ fun PhoneEditor(
             Toggle(stringResource(R.string.phone_bedside), stringResource(R.string.phone_bedside_detail), p.bedsideClock) { p = p.copy(bedsideClock = it) }
             Toggle(stringResource(R.string.phone_charge), stringResource(R.string.phone_charge_detail), p.chargeReminder) { p = p.copy(chargeReminder = it) }
             if (p.chargeReminder) {
-                Stepper(stringResource(R.string.phone_charge_time), p.chargeTime.take(2).toIntOrNull() ?: 20, 17..23, { p = p.copy(chargeTime = "%02d:00".format(it)) }, format = { "$it:00" })
+                TimeSetting(stringResource(R.string.phone_charge_time), p.chargeTime, { p = p.copy(chargeTime = it) })
                 Stepper(stringResource(R.string.phone_charge_below), p.chargeBelow / 10, 2..8, { p = p.copy(chargeBelow = it * 10) }, format = { "${it * 10}%" })
             }
             Toggle(stringResource(R.string.phone_hold), stringResource(R.string.phone_hold_detail), p.holdToOpen) { p = p.copy(holdToOpen = it) }
@@ -230,8 +228,7 @@ fun PhoneEditor(
                 format = { if (it == 0) context.getString(R.string.phone_unchanged) else "${it * 10}%" })
             Toggle(stringResource(R.string.phone_conn_banner), stringResource(R.string.phone_conn_banner_detail), p.connectivityBanner) { p = p.copy(connectivityBanner = it) }
             Toggle(stringResource(R.string.phone_morning), stringResource(R.string.phone_morning_detail), p.morningBrief) { p = p.copy(morningBrief = it) }
-            if (p.morningBrief) Stepper(stringResource(R.string.phone_morning_time), p.morningTime.take(2).toIntOrNull() ?: 9, 6..12,
-                { p = p.copy(morningTime = "%02d:00".format(it)) }, format = { "$it:00" })
+            if (p.morningBrief) TimeSetting(stringResource(R.string.phone_morning_time), p.morningTime, { p = p.copy(morningTime = it) })
 
             SectionLabel(stringResource(R.string.phone_battery))
             Stepper(

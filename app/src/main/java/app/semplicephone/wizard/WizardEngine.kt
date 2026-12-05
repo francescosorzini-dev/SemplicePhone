@@ -80,6 +80,8 @@ data class WizardAnswers(
     val call112: Boolean = false,
     val meds: String = Meds.NONE,
     val medTimes: Int = 1,
+    /** Orari delle medicine ("HH:mm"), uno per volta al giorno; vuoto = orari proposti ([WizardEngine.defaultMedTimes]). */
+    val medAt: List<String> = emptyList(),
     val blockUnknown: Boolean = false,
     val scamGuard: Boolean = true,
     val blockPremium: Boolean = false,
@@ -182,7 +184,8 @@ object WizardEngine {
         }.distinctBy { it.filter(Char::isDigit).takeLast(9) }
 
         val reminders = if (a.meds != Meds.TIMES) base.reminders.filterNot { it.id.startsWith("wiz-med") } else {
-            val times = when (a.medTimes.coerceIn(1, 4)) { 1 -> listOf("08:00"); 2 -> listOf("08:00", "20:00"); 3 -> listOf("08:00", "13:00", "20:00"); else -> listOf("08:00", "12:00", "16:00", "20:00") }
+            val n = a.medTimes.coerceIn(1, 4)
+            val times = a.medAt.takeIf { it.size == n && it.all { t -> Regex("^([01]\\d|2[0-3]):[0-5]\\d$").matches(t) } } ?: defaultMedTimes(n)
             base.reminders.filterNot { it.id.startsWith("wiz-med") } + times.mapIndexed { i, t -> Reminder(id = "wiz-med$i", time = t, title = labels.get("med_title"), icon = "pill") }
         }
 
@@ -208,6 +211,11 @@ object WizardEngine {
             if (a.fall) add("fall")
         }
         return WizardResult(cfg, notes, needPortal)
+    }
+
+    /** Orari proposti per [n] medicine al giorno (si cambiano ora e minuti nel wizard). */
+    fun defaultMedTimes(n: Int): List<String> = when (n.coerceIn(1, 4)) {
+        1 -> listOf("08:00"); 2 -> listOf("08:00", "20:00"); 3 -> listOf("08:00", "13:00", "20:00"); else -> listOf("08:00", "12:00", "16:00", "20:00")
     }
 
     /**
@@ -243,6 +251,7 @@ object WizardEngine {
             call112 = "112" in cfg.sos.numbers,
             meds = if (cfg.reminders.any { it.icon == "pill" }) Meds.TIMES else Meds.NONE,
             medTimes = cfg.reminders.count { it.icon == "pill" }.coerceIn(1, 4),
+            medAt = cfg.reminders.filter { it.id.startsWith("wiz-med") }.map { it.time },
             blockUnknown = p.blockUnknown,
             scamGuard = p.scamGuard,
             blockPremium = p.blockPremium,

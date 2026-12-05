@@ -271,3 +271,34 @@ fun ShortcutPickerDialog(launcher: TileLauncher, onDismiss: () -> Unit, onPick: 
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
+
+/**
+ * Orario con ore e minuti: ora grande (toccandola si apre l'orologio di Android per il minuto esatto),
+ * sotto ore e minuti con − e + (i minuti a passi di 5). Valore "HH:mm".
+ */
+@Composable
+fun TimeSetting(label: String?, value: String, onChange: (String) -> Unit, big: Boolean = false) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val t = app.semplicephone.reminders.ReminderTime.parse(value) ?: java.time.LocalTime.of(8, 0)
+    fun set(h: Int, m: Int) = onChange("%02d:%02d".format(h.coerceIn(0, 23), m.coerceIn(0, 59)))
+    val text = "%02d:%02d".format(t.hour, t.minute)
+    val pickHint = stringResource(R.string.time_pick_exact)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (label != null) SectionLabel(label)
+        OutlinedButton(
+            onClick = {
+                android.app.TimePickerDialog(context, { _, h, m -> set(h, m) }, t.hour, t.minute, android.text.format.DateFormat.is24HourFormat(context)).show()
+            },
+            modifier = Modifier.heightIn(min = Ui.HeightSettings).semantics { contentDescription = "$text. $pickHint" },
+            shape = Ui.ShapeSmall,
+        ) { Text(text, fontSize = if (big) 56.sp else TextSize.Title, fontWeight = FontWeight.Bold, color = Palette.Ink) }
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Stepper(stringResource(R.string.reminder_hour), t.hour, 0..23, { set(it, t.minute) }, format = { "%02d".format(it) })
+            // Minuti a passi di 5 con − e +; un minuto qualsiasi (es. 07) si sceglie toccando l'ora.
+            Stepper(stringResource(R.string.reminder_minutes), t.minute, 0..59, { v ->
+                val m = if (v > t.minute) (t.minute / 5 + 1) * 5 else ((t.minute + 4) / 5 - 1) * 5
+                set(t.hour, m.coerceIn(0, 55))
+            }, format = { "%02d".format(it) })
+        }
+    }
+}

@@ -312,10 +312,18 @@ fun WizardScreen(
                         Choice(R.string.wiz_meds_times, R.string.wiz_meds_times_desc, a.meds == Meds.TIMES) { a = a.copy(meds = Meds.TIMES) }
                         if (a.meds == Meds.TIMES) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             (1..4).forEach { n ->
-                                BigButton("$n", if (a.medTimes == n) Tone.Accent else Tone.Light, Modifier.weight(1f), height = Ui.HeightRow, textSize = TextSize.Title) { a = a.copy(medTimes = n) }
+                                BigButton("$n", if (a.medTimes == n) Tone.Accent else Tone.Light, Modifier.weight(1f), height = Ui.HeightRow, textSize = TextSize.Title) { a = a.copy(medTimes = n, medAt = WizardEngine.defaultMedTimes(n)) }
                             }
                         }
-                        if (a.meds == Meds.TIMES) Hint(R.string.wiz_meds_times_hint)
+                        if (a.meds == Meds.TIMES) {
+                            Hint(R.string.wiz_meds_times_hint)
+                            val times = a.medAt.takeIf { it.size == a.medTimes } ?: WizardEngine.defaultMedTimes(a.medTimes)
+                            times.forEachIndexed { i, t ->
+                                app.semplicephone.ui.settings.TimeSetting(stringResource(R.string.wiz_meds_time_n, i + 1), t, { v ->
+                                    a = a.copy(medAt = times.toMutableList().also { it[i] = v })
+                                })
+                            }
+                        }
                     }
                     Step.PROTECT -> {
                         Toggle(R.string.wiz_pr_unknown, R.string.wiz_pr_unknown_desc, a.blockUnknown) { a = a.copy(blockUnknown = it) }
@@ -511,7 +519,7 @@ private fun ColumnScope.Summary(base: LauncherConfig, a: WizardAnswers, phoneLan
         val meds = c.reminders.filter { it.id.startsWith("wiz-med") }
         if (meds.isNotEmpty()) add(s(R.string.wiz_sum_meds, meds.joinToString(", ") { it.time }))
         if (p.blockUnknown) add(s(R.string.wiz_sum_unknown))
-        if (p.nightQuiet) add(s(R.string.wiz_sum_night))
+        if (p.nightQuiet) add(s(R.string.wiz_sum_night, p.nightFrom, p.nightTo))
         if (p.blockPremium) add(s(R.string.wiz_sum_premium))
     }
     lines.forEach { Text("• $it", fontSize = TextSize.Body, color = Palette.Ink) }

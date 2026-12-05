@@ -822,7 +822,7 @@
     <string name="wiz_meds_facility">The facility handles them</string>
     <string name="wiz_meds_times">Reminders at set times</string>
     <string name="wiz_meds_times_desc">With «TAKEN» and an alert if not confirmed</string>
-    <string name="wiz_meds_times_hint">How many times a day? Times and names can be changed later.</string>
+    <string name="wiz_meds_times_hint">How many times a day? Then set hours and minutes of each one.</string>
     <string name="wiz_t_protect">Protection from scams and disturbance</string>
     <string name="wiz_pr_unknown">Block unknown callers</string>
     <string name="wiz_pr_unknown_desc">Only contacts can call</string>
@@ -857,7 +857,7 @@
     <string name="wiz_sum_inactivity">Alert after %1$d hours without use</string>
     <string name="wiz_sum_meds">Medicine reminders: %1$s</string>
     <string name="wiz_sum_unknown">Unknown callers blocked</string>
-    <string name="wiz_sum_night">Quiet night 22–7</string>
+    <string name="wiz_sum_night">Quiet night %1$s–%2$s</string>
     <string name="wiz_sum_premium">Premium and foreign numbers blocked</string>
     <string name="wiz_sum_need_portal">Some chosen alerts reach the family only with the portal: you can connect it later from the settings.</string>
     <string name="wiz_sum_changes">What changes</string>
@@ -903,4 +903,6 @@
     <string name="wiz_fin_model_save">Save as my template</string>
     <string name="wiz_fin_done">Done: go to the Home</string>
     <string name="wiz_invite_url" translatable="false">https://github.com/francescosorzini-dev/SemplicePhone/blob/main/tools/remote-server/README.md</string>
+    <string name="time_pick_exact">Tap to choose any minute</string>
+    <string name="wiz_meds_time_n">Medicine %1$d</string>
 </resources>

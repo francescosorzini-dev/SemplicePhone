@@ -113,6 +113,15 @@ class WizardEngineTest {
         assertEquals(listOf("wiz_diff_night"), diff.map { it.key })
     }
 
+    @Test fun medicineTimesWithMinutes() {
+        val r = WizardEngine.build(base, WizardAnswers(meds = Meds.TIMES, medTimes = 2, medAt = listOf("07:45", "19:30")), labels).config
+        assertEquals(listOf("07:45", "19:30"), r.reminders.map { it.time })
+        assertEquals(listOf("07:45", "19:30"), WizardEngine.fromConfig(r).medAt)
+        // Orari non validi o in numero sbagliato: si usano quelli proposti.
+        val bad = WizardEngine.build(base, WizardAnswers(meds = Meds.TIMES, medTimes = 2, medAt = listOf("7:5", "25:00")), labels).config
+        assertEquals(listOf("08:00", "20:00"), bad.reminders.map { it.time })
+    }
+
     @Test fun medicinesRemovedWhenNoLongerAsked() {
         val withMeds = WizardEngine.build(base, WizardAnswers(meds = Meds.TIMES, medTimes = 2), labels).config
         assertEquals(2, withMeds.reminders.size)
