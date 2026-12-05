@@ -1,0 +1,3 @@
+- Entwicklungswerkzeuge aktualisiert (Android-17-SDK, Gradle 9): an der Bedienung ändert sich nichts
+- Systemleisten so, wie es Android 15 und neuer verlangt
+- Auf Tablets und Faltgeräten getestet, auch im Querformat

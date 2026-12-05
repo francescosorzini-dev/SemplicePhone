@@ -1,0 +1,3 @@
+- Strumenti di sviluppo aggiornati (Android 17 SDK, Gradle 9): nessun cambiamento nell'uso
+- Barre di sistema gestite come chiede Android 15 e successivi
+- Provata su tablet e pieghevoli, anche in orizzontale

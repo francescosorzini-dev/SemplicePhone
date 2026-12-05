@@ -10,7 +10,7 @@ Da seguire a **ogni** versione, su tutti i livelli di pubblicazione.
   la build se ne manca uno).
 - [ ] Testi nuovi del portale in tutti i `tools/remote-server/lang/*.json` (`embed-langs.php`
   blocca la release se ne manca uno).
-- [ ] Sul ramo della versione (`vX.Y`) il workflow **checks** deve essere verde: prove sull'emulatore
+- [ ] Sul ramo della versione (`vX.Y`) devono essere verdi anche **preflight** (edizioni, permessi, riproducibilità) e **tablet**; il workflow **checks** deve essere verde: prove sull'emulatore
   (SOS, promemoria, caduta, chiamate perse, edizioni standard e play) e prova completa del portale
   (`tools/remote-server/test/portal-smoke.sh`, si lancia anche in locale).
 - [ ] Commit e push su `main`. La CI di build deve essere verde.

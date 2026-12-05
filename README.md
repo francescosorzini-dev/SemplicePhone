@@ -328,7 +328,8 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 
   La GitHub Release conterrà gli APK firmati, l'AAB per Play, gli `update.json` e `index.php`.
   Il workflow verifica anche che la build sia riproducibile.
-- In locale: `./gradlew assembleStandardDebug testStandardDebugUnitTest` (JDK 21, Android SDK 36).
+- In locale: `./gradlew assembleStandardDebug testStandardDebugUnitTest` (JDK 21, Android SDK 37; target 36).
+- Prove automatiche: **checks** (emulatore Android 10, 14 e 16, edizioni standard e play, più il portale), **tablet** (Home e SOS in orizzontale e in verticale, Android 16 e 17) e **preflight** (tutte le edizioni in release, permessi per edizione, build riproducibile); partono da sole sui rami `vX.Y`.
 
 Valori di default sovrascrivibili con `-P` o in `gradle.properties`: `semplice.remoteUrl`,
 `semplice.remotePubkey`, `semplice.updateUrl`.

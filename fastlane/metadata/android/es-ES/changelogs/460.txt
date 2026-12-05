@@ -1,0 +1,3 @@
+- Herramientas de desarrollo actualizadas (SDK de Android 17, Gradle 9): nada cambia al usarla
+- Barras del sistema gestionadas como piden Android 15 y posteriores
+- Probada en tabletas y plegables, también en horizontal
