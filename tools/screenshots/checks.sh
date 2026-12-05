@@ -27,6 +27,42 @@ adb shell appops set $P USE_FULL_SCREEN_INTENT allow || true
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow || true
 adb shell cmd locale set-app-locales $P --locales en
 
+home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
+dbg() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" || true; adb exec-out screencap -p > "$OUT/$1.png" || true; }
+ok() { echo "✅ $1"; }
+ko() { echo "::error::❌ $1"; dbg "fail_$2"; FAILS=$((FAILS + 1)); }
+has() {  # il testo c'è nell'albero dell'interfaccia (il primo dump dopo l'avvio a volte non riesce)
+  for _ in 1 2 3 4 5; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    X=$(adb shell cat /sdcard/ui.xml 2>/dev/null)
+    case "$X" in *"<hierarchy"*) echo "$X" | grep -q "$1"; return;; esac
+    sleep 2
+  done; return 1
+}
+
+# ---------------------------------------------------------------- 0. Wizard di primo avvio
+# Telefono appena installato, senza configurazione: parte il wizard. Percorso del familiare con vista
+# ridotta, persona che vive da sola (avviso cadute accettato), medicine due volte al giorno.
+home; sleep 8
+wiz() { python3 tap.py "$@" >/dev/null; }
+if has 'text="Languages"'; then
+  # Il primo tocco dopo l'avvio a volte va perso: si riprova «Next» se la domanda non è cambiata.
+  wiz Next; has 'A family member' || wiz Next
+  wiz "A family member" && wiz Next && wiz Next \
+    && wiz "Poor sight" && wiz Next && wiz Next && wiz Alone && wiz Next && wiz Next && wiz Next && wiz Next \
+    && wiz "Yes, turn it on" && wiz Next && wiz "Reminders at set times" && wiz 2 && wiz Next && wiz Next && wiz Next
+  sleep 2; dbg wizard_summary
+  if has 'High contrast' && has '08:00, 20:00'; then
+    wiz Save; sleep 4; dbg wizard_finish
+    CFG=$(adb shell "run-as $P cat files/config.json" 2>/dev/null); echo "$CFG" > "$OUT/wizard_config.json"
+    if has 'Almost done' && echo "$CFG" | grep -q '"contrast"' && echo "$CFG" | grep -q 'wiz-med1' && echo "$CFG" | grep -Eq '"fallDetection": *true'; then
+      python3 tap.py --long 4000 "SOS (TEST)" >/dev/null; sleep 1
+      if has 'It works'; then ok "Wizard: percorso del familiare, configurazione salvata, SOS di prova"; else ko "Wizard: SOS di prova senza esito" wizard_sos; fi
+      wiz "Done: go to the Home"; sleep 2
+    else ko "Wizard: configurazione non salvata o schermata finale assente" wizard_save; fi
+  else ko "Wizard: riepilogo senza le scelte fatte" wizard_summary; fi
+else ko "Wizard: non parte al primo avvio" wizard_start; fi
+
 # Promemoria tra 2 minuti (ora dell'emulatore).
 WHEN=$(adb shell date -d @$(( $(adb shell date +%s | tr -d '\r') + 120 )) +%H:%M 2>/dev/null | tr -d '\r')
 [ -n "$WHEN" ] || WHEN=$(adb shell "toybox date -D %s -d $(( $(adb shell date +%s | tr -d '\r') + 120 )) +%H:%M" | tr -d '\r')
@@ -50,40 +86,6 @@ print(json.dumps({
               'fallDetection': True, 'fallSensitivity': 'high'},
 }))
 EOF
-home() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null; }
-dbg() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" || true; adb exec-out screencap -p > "$OUT/$1.png" || true; }
-ok() { echo "✅ $1"; }
-ko() { echo "::error::❌ $1"; dbg "fail_$2"; FAILS=$((FAILS + 1)); }
-has() {  # il testo c'è nell'albero dell'interfaccia (il primo dump dopo l'avvio a volte non riesce)
-  for _ in 1 2 3 4 5; do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-    X=$(adb shell cat /sdcard/ui.xml 2>/dev/null)
-    case "$X" in *"<hierarchy"*) echo "$X" | grep -q "$1"; return;; esac
-    sleep 2
-  done; return 1
-}
-
-# ---------------------------------------------------------------- 0. Wizard di primo avvio
-# Telefono appena installato, senza configurazione: parte il wizard. Percorso del familiare con vista
-# ridotta, persona che vive da sola (avviso cadute accettato), medicine due volte al giorno.
-home; sleep 8
-wiz() { python3 tap.py "$@" >/dev/null; }
-if has 'text="Languages"'; then
-  wiz Next && wiz "A family member" && wiz Next && wiz Next \
-    && wiz "Poor sight" && wiz Next && wiz Next && wiz Alone && wiz Next && wiz Next && wiz Next && wiz Next \
-    && wiz "Yes, turn it on" && wiz Next && wiz "Reminders at set times" && wiz 2 && wiz Next && wiz Next && wiz Next
-  sleep 2; dbg wizard_summary
-  if has 'High contrast' && has '08:00, 20:00'; then
-    wiz Save; sleep 4; dbg wizard_finish
-    CFG=$(adb shell "run-as $P cat files/config.json" 2>/dev/null); echo "$CFG" > "$OUT/wizard_config.json"
-    if has 'Almost done' && echo "$CFG" | grep -q '"contrast"' && echo "$CFG" | grep -q 'wiz-med1' && echo "$CFG" | grep -Eq '"fallDetection": *true'; then
-      python3 tap.py --long 4000 "SOS (TEST)" >/dev/null; sleep 1
-      if has 'It works'; then ok "Wizard: percorso del familiare, configurazione salvata, SOS di prova"; else ko "Wizard: SOS di prova senza esito" wizard_sos; fi
-      wiz "Done: go to the Home"; sleep 2
-    else ko "Wizard: configurazione non salvata o schermata finale assente" wizard_save; fi
-  else ko "Wizard: riepilogo senza le scelte fatte" wizard_summary; fi
-else ko "Wizard: non parte al primo avvio" wizard_start; fi
-
 adb push /tmp/c.json /data/local/tmp/c.json >/dev/null
 adb shell am force-stop $P
 adb shell "run-as $P sh -c 'mkdir -p files && cp /data/local/tmp/c.json files/config.json'"
