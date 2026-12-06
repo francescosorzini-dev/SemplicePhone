@@ -45,12 +45,20 @@ has() {  # il testo c'è nell'albero dell'interfaccia (il primo dump dopo l'avvi
 # ridotta, persona che vive da sola (avviso cadute accettato), medicine due volte al giorno.
 home; sleep 8
 wiz() { python3 tap.py "$@" >/dev/null; }
+step_now() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o 'Step [0-9]* of [0-9]*' | head -1; }
+nxt() {  # «Next» e verifica che il passo sia cambiato (sull'emulatore un tocco ogni tanto va perso)
+  local before; before=$(step_now)
+  for _ in 1 2 3; do
+    wiz Next; sleep 1
+    [ "$(step_now)" != "$before" ] && return 0
+  done; return 1
+}
 if has 'text="Languages"'; then
   # Il primo tocco dopo l'avvio a volte va perso: si riprova «Next» se la domanda non è cambiata.
   wiz Next; has 'A family member' || wiz Next
-  wiz "A family member" && wiz Next && wiz Next \
-    && wiz "Poor sight" && wiz Next && wiz Next && wiz Alone && wiz Next && wiz Next && wiz Next && wiz Next \
-    && wiz "Yes, turn it on" && wiz Next && wiz "Reminders at set times" && wiz 2 && wiz Next && wiz Next && wiz Next
+  wiz "A family member" && nxt && nxt \
+    && wiz "Poor sight" && nxt && nxt && wiz Alone && nxt && nxt && nxt && nxt \
+    && wiz "Yes, turn it on" && nxt && wiz "Reminders at set times" && wiz 2 && nxt && nxt && nxt
   sleep 2; dbg wizard_summary
   if has 'High contrast' && has '08:00, 20:00'; then
     wiz Save; sleep 4; dbg wizard_finish
