@@ -85,7 +85,8 @@ object Permissions {
         val messagesTile = cfg.pages.any { p -> p.tiles.any { it.type == TileType.MESSAGES } }
         if ((cfg.phone.badges || messagesTile) && BuildConfig.NOTIFICATIONS) add(
             Special("badges", context.getString(R.string.special_badges),
-                context.getString(R.string.special_badges_why) + (if (restricted()) " " + context.getString(R.string.special_badges_restricted) else ""),
+                // Chi mostra il motivo aggiunge il punto finale: la frase in più non deve averne uno suo («..»).
+                context.getString(R.string.special_badges_why) + (if (restricted()) ". " + context.getString(R.string.special_badges_restricted).trimEnd('.', '。') else ""),
                 Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
         )
         if (cfg.phone.homeButton) add(
