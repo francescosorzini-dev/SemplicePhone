@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -78,7 +80,10 @@ fun FitText(
     val style = TextStyle(color = color, fontFamily = Atkinson, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, textAlign = align, lineHeight = 1.15.em)
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val size = remember(show, constraints, max, min, maxLines, bold) { fitSize(measurer, show, style, constraints, max, min, maxLines) }
+        // Tetto che scende se il disegno vero va comunque a capo a metà parola (misura e disegno
+        // possono differire di qualche pixel): si riprova 1 sp più piccolo, fino a [min].
+        var cap by remember(show, constraints, max, min, maxLines, bold) { mutableStateOf(max) }
+        val size = remember(show, constraints, cap, min, maxLines, bold) { fitSize(measurer, show, style, constraints, cap, min, maxLines) }
         BasicText(
             show,
             // Voce e TalkBack leggono il testo normale: alcune voci compitano le parole in maiuscolo come sigle.
@@ -87,7 +92,12 @@ fun FitText(
             style = style.copy(fontSize = size),
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
-            onTextLayout = { if (TextAudit.on) TextAudit.check(show, it) },
+            onTextLayout = {
+                if (size > min && TextAudit.brokenOrCut(it)) {
+                    if (TextAudit.on) TextAudit.note(show, size, constraints.maxWidth, it)
+                    cap = (size.value - 1f).sp
+                } else if (TextAudit.on) TextAudit.check(show, it)
+            },
         )
     }
 }

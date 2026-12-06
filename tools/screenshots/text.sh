@@ -59,7 +59,7 @@ tapt() { python3 tap.py --regex "^$(str "$1")\$" >/dev/null 2>&1; }
 taps() { up; python3 tap.py --scroll --regex "^$(str "$1")\$" >/dev/null 2>&1; }  # dall'alto, scorrendo
 pin() {  # nessun PIN: si sceglie 1234 (due volte)
   dump pin
-  for _ in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null 2>&1; done; tapt action_confirm; sleep 1; done
+  for _ in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null 2>&1; done; python3 tap.py --scroll --regex "^$(str action_confirm)\$" >/dev/null 2>&1 || echo "::error::[$TAG] PIN: «$(str action_confirm)» non raggiungibile"; up; sleep 1; done
 }
 
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="skipped" value="true" />\n</map>\n' > /tmp/wizard.xml
@@ -113,6 +113,7 @@ EOF
     for x in settings phone backup wizard; do
       ls "$OUT/$TAG"-*-"$x".xml >/dev/null 2>&1 || { echo "::error::[$TAG] schermata $x non raggiunta"; FAILS=$((FAILS + 1)); }
     done
+    adb logcat -d -s TextAudit:I | grep RETRY | sed "s/^/[$TAG] /" >> "$OUT/retry.txt" || true
     adb logcat -d -s TextAudit:W | grep -E 'BROKEN|CUT' | sed "s/^/[$TAG] /" >> "$OUT/textaudit.txt" || true
     home
   done

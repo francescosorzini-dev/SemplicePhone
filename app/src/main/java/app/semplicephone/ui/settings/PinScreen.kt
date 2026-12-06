@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -122,6 +123,8 @@ fun PinScreen(store: PinStore, mode: PinMode, onSuccess: () -> Unit, onCancel: (
             .fillMaxSize()
             .background(Palette.Ground)
             .windowInsetsPadding(WindowInsets.safeDrawing)
+            // Su telefoni stretti con carattere grande la tastiera non sta tutta: si scorre.
+            .verticalScroll(androidx.compose.foundation.rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -184,7 +187,6 @@ fun PinScreen(store: PinStore, mode: PinMode, onSuccess: () -> Unit, onCancel: (
             modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightRow),
         ) { Text(stringResource(R.string.action_confirm), fontSize = TextSize.Label, fontWeight = FontWeight.Bold) }
 
-        Spacer(Modifier.weight(1f))
         TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = Ui.HeightSettings)) {
             Text(stringResource(R.string.pin_exit), fontSize = TextSize.Label, color = Palette.Ink)
         }
