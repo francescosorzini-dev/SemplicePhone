@@ -910,5 +910,6 @@
     <string name="group_restart">Neu beginnen</string>
     <string name="group_security">Sicherheit</string>
     <string name="group_copies">Kopien</string>
-    <string name="backup_reset_hint">Öffnet auch Kopien älterer Versionen (.json-Dateien). Um neu anzufangen, die Schaltfläche unten verwenden: Startseite und Einstellungen werden wie am Anfang.</string>
+    <string name="backup_json_hint">Öffnet auch Kopien älterer Versionen (.json-Dateien).</string>
+    <string name="backup_reset_hint">Startbildschirm und Einstellungen werden wie am Anfang.</string>
 </resources>

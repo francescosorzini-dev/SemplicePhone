@@ -912,5 +912,6 @@
     <string name="group_restart">Start again</string>
     <string name="group_security">Security</string>
     <string name="group_copies">Copies</string>
-    <string name="backup_reset_hint">Also opens copies made with older versions (.json files). To start from scratch, use the button below: the Home and settings go back to how they were at first.</string>
+    <string name="backup_json_hint">Also opens copies made with older versions (.json files).</string>
+    <string name="backup_reset_hint">The Home and the settings go back to how they were at first.</string>
 </resources>

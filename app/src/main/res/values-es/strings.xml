@@ -913,5 +913,6 @@
     <string name="group_restart">Empezar de nuevo</string>
     <string name="group_security">Seguridad</string>
     <string name="group_copies">Copias</string>
-    <string name="backup_reset_hint">También abre las copias hechas con versiones anteriores (archivos .json). Para empezar de cero, use el botón de abajo: el inicio y los ajustes vuelven a como estaban al principio.</string>
+    <string name="backup_json_hint">También abre las copias hechas con versiones anteriores (archivos .json).</string>
+    <string name="backup_reset_hint">El inicio y los ajustes vuelven a como estaban al principio.</string>
 </resources>

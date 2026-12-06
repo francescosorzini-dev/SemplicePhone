@@ -6,6 +6,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,7 +69,7 @@ fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onRe
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(Palette.Soft).windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing)) {
         EditorHeader(stringResource(R.string.backup_title), onBack, onAction = onBack)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -81,6 +84,7 @@ fun BackupScreen(current: LauncherConfig, onLoad: (LauncherConfig) -> Unit, onRe
                 onClick = { onExternalStart(); import.launch(arrayOf("application/zip", "application/json", "text/plain", "application/octet-stream")) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
             ) { Text(stringResource(R.string.backup_import), fontSize = TextSize.Body) }
+            Text(stringResource(R.string.backup_json_hint), fontSize = TextSize.Small, color = Palette.Ink)
             msg?.let { Text(it, fontSize = TextSize.Body, color = Palette.Ink) }
 
             SectionLabel(stringResource(R.string.backup_saved))

@@ -52,6 +52,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.BoxWithConstraints
 import app.semplicephone.data.AppEntry
 import app.semplicephone.data.ConfigRepository
 import app.semplicephone.data.TileConflict
@@ -462,16 +466,21 @@ fun defaultLabel(context: Context, type: TileType): String = when (type) {
  * Intestazione di tutte le pagine delle impostazioni: «‹ Indietro» (non salva) a sinistra, titolo,
  * «Fatto» (conferma) a destra. Solo la pagina principale usa «Salva», che scrive davvero sul telefono.
  */
+/**
+ * Intestazione delle impostazioni: «‹ Indietro», titolo, pulsante d'azione. Se il titolo non sta tra i due
+ * pulsanti senza spezzare una parola (telefono stretto, carattere grande, tedesco), va su una riga sua sotto.
+ */
 @Composable
 fun EditorHeader(title: String, onBack: () -> Unit, action: String = stringResource(R.string.action_done), enabled: Boolean = true, onAction: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = androidx.compose.ui.text.TextStyle(fontFamily = app.semplicephone.ui.Atkinson, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 1.15.em)
+    val backLabel = stringResource(R.string.action_back)
+    val back: @Composable () -> Unit = {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = app.semplicephone.ui.Ui.HeightSettings)) {
             Text(stringResource(R.string.action_back), fontSize = app.semplicephone.ui.TextSize.Body, color = Palette.Ink)
         }
-        app.semplicephone.ui.FitText(title, Palette.Ink, app.semplicephone.ui.TextSize.Label, Modifier.weight(1f).padding(start = 4.dp), align = androidx.compose.ui.text.style.TextAlign.Start)
+    }
+    val act: @Composable () -> Unit = {
         Button(
             onClick = onAction,
             enabled = enabled,
@@ -479,6 +488,35 @@ fun EditorHeader(title: String, onBack: () -> Unit, action: String = stringResou
             shape = app.semplicephone.ui.Ui.ShapeSmall,
             modifier = Modifier.heightIn(min = app.semplicephone.ui.Ui.HeightSettings),
         ) { Text(action, fontSize = app.semplicephone.ui.TextSize.Body, fontWeight = FontWeight.Bold) }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        // Spazio dei due pulsanti misurato col testo vero (+ imbottiture dei pulsanti Material).
+        val buttons = remember(action, backLabel, density) {
+            with(density) {
+                val body = style.copy(fontWeight = FontWeight.Normal, fontSize = app.semplicephone.ui.TextSize.Body)
+                val backW = measurer.measure(backLabel, body).size.width + (12 * 2).dp.roundToPx()
+                val actW = measurer.measure(action, body.copy(fontWeight = FontWeight.Bold)).size.width + (24 * 2).dp.roundToPx()
+                backW + actW + 8.dp.roundToPx()
+            }
+        }
+        val inline = remember(title, buttons, constraints) {
+            val w = constraints.maxWidth - buttons
+            val words = title.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            w > 0 && app.semplicephone.ui.fitsWhole(measurer, title, words, style, Constraints(maxWidth = w), 2)
+        }
+        if (inline) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            back()
+            app.semplicephone.ui.FitText(title, Palette.Ink, app.semplicephone.ui.TextSize.Label, Modifier.weight(1f).padding(start = 4.dp), align = androidx.compose.ui.text.style.TextAlign.Start)
+            act()
+        } else Column(Modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                back()
+                Spacer(Modifier.weight(1f))
+                act()
+            }
+            app.semplicephone.ui.FitText(title, Palette.Ink, app.semplicephone.ui.TextSize.Label, Modifier.fillMaxWidth().padding(start = 12.dp, top = 4.dp), align = androidx.compose.ui.text.style.TextAlign.Start)
+        }
     }
 }
 

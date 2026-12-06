@@ -913,5 +913,6 @@
     <string name="group_restart">Ricominciare</string>
     <string name="group_security">Sicurezza</string>
     <string name="group_copies">Copie</string>
-    <string name="backup_reset_hint">Apre anche le copie fatte con le versioni precedenti (file .json). Per ripartire da zero usa il pulsante qui sotto: Home e impostazioni tornano come all\'inizio.</string>
+    <string name="backup_json_hint">Apre anche le copie fatte con le versioni precedenti (file .json).</string>
+    <string name="backup_reset_hint">Home e impostazioni tornano come all\'inizio.</string>
 </resources>
