@@ -18,6 +18,8 @@ adb root >/dev/null; adb wait-for-device; sleep 2
 adb install -r "$APK"
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+# Subito dopo l'avvio l'emulatore può avere lo schermo spento o il blocco schermo: i tocchi andrebbero persi.
+adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2
 adb shell cmd role add-role-holder android.app.role.HOME $P 0 || true
 for L0 in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $L0 >/dev/null 2>&1 || true; done
 adb shell settings put global hide_error_dialogs 1 || true
@@ -49,8 +51,9 @@ wiz() { python3 tap.py "$@" >/dev/null; }
 step_now() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o 'Step [0-9]* of [0-9]*' | head -1; }
 nxt() {  # «Next» e verifica che il passo sia cambiato (sull'emulatore un tocco ogni tanto va perso)
   local before; before=$(step_now)
-  for _ in 1 2 3; do
-    wiz Next; sleep 1
+  for _ in 1 2 3 4 5; do
+    adb shell input keyevent WAKEUP
+    wiz Next; sleep 2
     [ "$(step_now)" != "$before" ] && return 0
   done; return 1
 }
