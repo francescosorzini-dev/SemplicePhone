@@ -1,0 +1,2 @@
+- S'il manque une autorisation (par exemple celle d'appeler, et le SOS ouvrirait seulement le clavier), l'accueil l'indique dans un cadre : un appui la demande ou ouvre la bonne page
+- La famille reçoit une alerte du portail quand des autorisations manquent et quand tout est rentré dans l'ordre

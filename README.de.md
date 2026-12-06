@@ -58,7 +58,7 @@ ohne Werbung, freie Software.
   für Rettungskräfte auf dem SOS-Bildschirm.
 - **Komfort**: Sprachantworten auf Nachrichten der Familie, Tablettenvorrat, gesprochenes „Guten
   Morgen“, laute Anrufe, große Schrift in allen Apps, Hinweis auf dem Startbildschirm, wenn das
-  Internet aus oder der Flugmodus an ist (abschaltbar).
+  Internet aus oder der Flugmodus an ist (abschaltbar); ein Feld, wenn eine Berechtigung fehlt (z. B. SOS würde nur die Wähltastatur öffnen), mit Hinweis an die Familie.
 - **Album.** Hochgeladene Fotos und die Ordner des Handys (Kamera, WhatsApp) wechseln von selbst; ein
   Tipp öffnet das Foto im Vollbild mit «‹ Zurück» und «Weiter ›», automatische Diashow (Foto füllt den
   Bildschirm, bis man tippt), Videos im selben Betrachter; Zoom mit zwei Fingern, wenn in der Kachel aktiviert.

@@ -5,6 +5,7 @@
 #   3. Caduta: dall'accelerometro simulato compare «Are you OK?»; «I'M OK» la chiude.
 #   0. Wizard di primo avvio: percorso del familiare fino alla configurazione salvata e all'SOS di prova.
 #   4. Chiamate perse: il riquadro c'è e, senza filtro chiamate, invita ad aprire il registro.
+#   5. Permesso mancante: senza CALL_PHONE la Home avvisa; un tocco chiede il permesso e l'avviso sparisce.
 # Ogni prova che fallisce lascia uno screenshot e l'albero dell'interfaccia in $OUT e fa fallire
 # il job. Lanciato da .github/workflows/checks.yml.
 set -uo pipefail
@@ -142,6 +143,22 @@ if wait_for ReminderActivity 200; then
     else ok "Promemoria: suona e si conferma"; fi
   else ko "Promemoria: pulsante TAKEN non trovato" reminder_button; fi
 else ko "Promemoria: non è suonato entro 3 minuti" reminder; fi
+
+# ---------------------------------------------------------------- 5. Permesso mancante
+# Senza «Telefono» l'SOS aprirebbe solo il tastierino: la Home lo dice, un tocco chiede il permesso.
+adb shell pm revoke $P android.permission.CALL_PHONE 2>/dev/null
+home; sleep 4
+if has "cannot:"; then
+  python3 tap.py --regex 'cannot:' >/dev/null 2>&1; sleep 3
+  # Richiesta di Android oppure, se Android non la mostra più, la pagina «Informazioni app».
+  if python3 tap.py --regex '(?i)^(allow|while using the app)$' >/dev/null 2>&1 || \
+     { has "App info" && adb shell pm grant $P android.permission.CALL_PHONE; }; then
+    sleep 2; home; sleep 3
+    if has "cannot:"; then ko "Permessi: avviso ancora presente dopo «Allow»" perm_after
+    else ok "Permessi: avviso in Home, richiesta e avviso sparito"; fi
+  else ko "Permessi: toccando l'avviso non compare la richiesta di Android" perm_dialog; fi
+else ko "Permessi: senza CALL_PHONE nessun avviso in Home" perm_banner; fi
+adb shell pm grant $P android.permission.CALL_PHONE 2>/dev/null
 
 echo "Prove fallite: $FAILS"
 [ "$FAILS" -eq 0 ]

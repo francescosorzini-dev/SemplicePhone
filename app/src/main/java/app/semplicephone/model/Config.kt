@@ -44,6 +44,8 @@ data class PhoneConfig(
     val batteryAlertPercent: Int = 15,
     /** Avviso in Home quando internet è spento o c'è la modalità aereo (si può togliere). */
     val connectivityBanner: Boolean = true,
+    /** In Home un riquadro avvisa se manca un permesso (chiamata SOS diretta, SMS, posizione…). */
+    val permissionBanner: Boolean = true,
     /** Pallino con chiamate perse e messaggi non letti sui riquadri delle app. */
     val badges: Boolean = true,
     /** Un SMS «#AGGIORNA» da un numero SOS fa scaricare subito la configurazione remota. */

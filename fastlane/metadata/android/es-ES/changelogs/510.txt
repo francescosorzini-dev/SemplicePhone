@@ -1,0 +1,2 @@
+- Si falta un permiso (por ejemplo el de llamar, y el SOS solo abriría el teclado), el inicio lo indica en un recuadro: un toque lo pide o abre la página correcta
+- La familia recibe un aviso del portal cuando faltan permisos y cuando todo vuelve a estar bien

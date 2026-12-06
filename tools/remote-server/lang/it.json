@@ -819,5 +819,11 @@
  "m_replaced": "Fatto: il telefono ha preso il posto del vecchio. La configurazione arriverà al prossimo aggiornamento.",
  "e_replace": "Sostituzione non possibile: il telefono nuovo deve essersi già collegato e quello vecchio deve avere una configurazione.",
  "album_zoom": "Ingrandire con due dita (a tutto schermo)",
- "album_zoom_hint": "A tutto schermo la foto si ingrandisce allargando due dita; un doppio tocco la riporta normale. Spento: niente ingrandimenti per sbaglio."
+ "album_zoom_hint": "A tutto schermo la foto si ingrandisce allargando due dita; un doppio tocco la riporta normale. Spento: niente ingrandimenti per sbaglio.",
+ "ev_permissions": "⚠️ Permessi mancanti sul telefono",
+ "n_permissions": "Permessi mancanti sul telefono",
+ "evt_perm_event_missing": "Mancano dei permessi sul telefono, non funziona: {0}",
+ "evt_perm_event_ok": "Ora il telefono ha tutti i permessi che servono",
+ "perm_banner": "Avviso permessi mancanti",
+ "perm_banner_hint": "In Home, un riquadro avvisa quando manca un permesso (per esempio l'SOS aprirebbe solo il tastierino invece di chiamare)."
 }

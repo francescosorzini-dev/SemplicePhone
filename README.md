@@ -54,7 +54,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   caldo estremo, zona sicura (edizione Avanzata), scheda per i soccorsi nella schermata SOS.
 - **Comodità**: risposte vocali ai messaggi della famiglia, scorta delle pastiglie, buongiorno parlato,
   volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
-  attiva la modalità aereo (disattivabile).
+  attiva la modalità aereo (disattivabile); un riquadro quando manca un permesso (es. l’SOS aprirebbe solo il tastierino), con avviso alla famiglia.
 - **Album.** Le foto caricate e quelle delle cartelle del telefono (Fotocamera, WhatsApp) scorrono da sole;
   un tocco apre la foto a tutto schermo con «‹ Indietro» e «Avanti ›», presentazione automatica
   (foto a schermo pieno finché non si tocca), video nello stesso visore; ingrandimento con due dita
@@ -383,6 +383,7 @@ validazione.
 | M19 – verso la 1.0: cadute regolabili, scritte maiuscole, verifica in due passaggi nel portale | ✅ |
 | M20 – configurazione guidata, sostituzione del telefono, orari con i minuti | ✅ |
 | M21 – album a tutto schermo con presentazione, scritte che non si spezzano mai, menu a gruppi | ✅ |
+| M22 – avviso in Home e al portale quando manca un permesso | ✅ |
 
 ### Limiti noti
 

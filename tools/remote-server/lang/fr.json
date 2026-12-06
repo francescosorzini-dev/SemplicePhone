@@ -819,5 +819,11 @@
  "m_replaced": "C'est fait : le téléphone a pris la place de l'ancien. La configuration arrivera à sa prochaine mise à jour.",
  "e_replace": "Remplacement impossible : le nouveau téléphone doit déjà s'être connecté et l'ancien doit avoir une configuration.",
  "album_zoom": "Agrandir avec deux doigts (plein écran)",
- "album_zoom_hint": "En plein écran, la photo s'agrandit en écartant deux doigts ; un double toucher la remet normale. Désactivé : pas d'agrandissement par erreur."
+ "album_zoom_hint": "En plein écran, la photo s'agrandit en écartant deux doigts ; un double toucher la remet normale. Désactivé : pas d'agrandissement par erreur.",
+ "ev_permissions": "⚠️ Autorisations manquantes sur le téléphone",
+ "n_permissions": "Autorisations manquantes sur le téléphone",
+ "evt_perm_event_missing": "Des autorisations manquent sur le téléphone, ceci ne fonctionne pas : {0}",
+ "evt_perm_event_ok": "Le téléphone a maintenant toutes les autorisations nécessaires",
+ "perm_banner": "Avertissement autorisations manquantes",
+ "perm_banner_hint": "Sur l'accueil, un cadre avertit quand une autorisation manque (par exemple le SOS ouvrirait seulement le clavier au lieu d'appeler)."
 }

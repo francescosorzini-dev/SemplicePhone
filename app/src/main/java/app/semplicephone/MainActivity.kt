@@ -197,6 +197,10 @@ class MainActivity : ComponentActivity() {
                         onSetHome = ::askHomeRole,
                         onOpenSettings = ::openSettings,
                         message = familyMessage,
+                        permissionProblems = remember(config, permissionsTick) {
+                            if (config.phone.permissionBanner) Permissions.problems(this@MainActivity, config) else emptyList()
+                        },
+                        onFixPermissions = { fixPermissions(config) },
                         onOpenMessage = {
                             runCatching { startActivity(Intent(this@MainActivity, app.semplicephone.remote.MessageActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         },
@@ -621,11 +625,37 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Dal riquadro in Home: chiede il primo permesso che manca (la chiamata SOS per prima). Se Android
+     * non mostra più la richiesta (rifiutato due volte), apre le «Informazioni app» di SemplicePhone,
+     * dove si va su Autorizzazioni. Se mancano solo accessi speciali, apre la loro pagina.
+     */
+    private fun fixPermissions(cfg: LauncherConfig) {
+        val perm = Permissions.firstMissing(this, cfg)
+        if (perm != null) {
+            val asked = getSharedPreferences("permissions", MODE_PRIVATE)
+            val askedBefore = asked.getBoolean(perm, false)
+            if (askedBefore && !shouldShowRequestPermissionRationale(perm)) {
+                Permissions.openSystemPage(this, Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName")))
+            } else {
+                asked.edit().putBoolean(perm, true).apply()
+                // Con la richiesta si chiedono insieme anche gli altri che mancano.
+                val all = (listOf(perm) + Permissions.missing(this, cfg).map { it.permission }).distinct()
+                runCatching { requestPermissions.launch(all.toTypedArray()) }
+            }
+            return
+        }
+        val sp = Permissions.missingSpecial(this, cfg).firstOrNull() ?: return
+        val role = Permissions.roleIntent(this, sp)
+        if (role != null) runCatching { requestRole.launch(role) } else Permissions.openSpecial(this, sp)
+    }
+
     private fun askPermissions(cfg: LauncherConfig) {
         protection.grantRuntimePermissions(Permissions.required(this, cfg).map { it.permission })
         val missing = Permissions.missing(this, cfg).map { it.permission }.distinct()
         if (missing.isNotEmpty()) {
             externalActivity = true
+            getSharedPreferences("permissions", MODE_PRIVATE).edit().apply { missing.forEach { putBoolean(it, true) } }.apply()
             requestPermissions.launch(missing.toTypedArray())
         }
     }

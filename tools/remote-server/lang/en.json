@@ -819,5 +819,11 @@
  "m_replaced": "Done: the phone took the place of the old one. The configuration arrives at its next update.",
  "e_replace": "Replacement not possible: the new phone must have connected already and the old one must have a configuration.",
  "album_zoom": "Zoom with two fingers (full screen)",
- "album_zoom_hint": "In full screen the photo zooms in by spreading two fingers; a double tap brings it back. Off: no accidental zooming."
+ "album_zoom_hint": "In full screen the photo zooms in by spreading two fingers; a double tap brings it back. Off: no accidental zooming.",
+ "ev_permissions": "⚠️ Permissions missing on the phone",
+ "n_permissions": "Permissions missing on the phone",
+ "evt_perm_event_missing": "Permissions missing on the phone, these do not work: {0}",
+ "evt_perm_event_ok": "The phone now has all the permissions it needs",
+ "perm_banner": "Missing permissions warning",
+ "perm_banner_hint": "On the Home screen, a box warns when a permission is missing (for example SOS would only open the dialer instead of calling)."
 }

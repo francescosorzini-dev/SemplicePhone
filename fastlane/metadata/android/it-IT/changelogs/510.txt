@@ -1,0 +1,2 @@
+- Se manca un permesso (per esempio quello per chiamare, e l'SOS aprirebbe solo il tastierino), la Home lo dice con un riquadro: un tocco lo chiede o apre la pagina giusta
+- La famiglia riceve un avviso dal portale quando mancano permessi e quando tutto torna a posto

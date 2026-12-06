@@ -914,4 +914,9 @@
     <string name="group_copies">Copies</string>
     <string name="backup_json_hint">Also opens copies made with older versions (.json files).</string>
     <string name="backup_reset_hint">The Home and the settings go back to how they were at first.</string>
+    <string name="perm_banner">SemplicePhone cannot: %1$s</string>
+    <string name="phone_perm_banner">Missing permissions warning</string>
+    <string name="phone_perm_banner_detail">On the Home screen, a box warns when a permission is missing (for example SOS would only open the dialer instead of calling). A tap asks for it or opens the right page.</string>
+    <string name="perm_event_missing">Permissions missing on the phone, these do not work: %1$s</string>
+    <string name="perm_event_ok">The phone now has all the permissions it needs</string>
 </resources>

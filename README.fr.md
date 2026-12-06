@@ -59,7 +59,7 @@ logiciel libre.
   sur l'écran SOS.
 - **Confort** : réponses vocales aux messages de la famille, stock de comprimés, bonjour parlé, volume
   d'appel élevé, grand texte dans toutes les applis, avis sur l'accueil si internet est coupé ou si le
-  mode avion est activé (désactivable).
+  mode avion est activé (désactivable) ; un cadre quand une autorisation manque (ex. le SOS ouvrirait seulement le clavier), avec alerte à la famille.
 - **Album.** Les photos envoyées et celles des dossiers du téléphone (Appareil photo, WhatsApp)
   défilent toutes seules ; un appui ouvre la photo en plein écran avec « ‹ Retour » et « Suivant › »,
   diaporama automatique (photo en plein écran tant qu'on ne touche pas), vidéos dans la même

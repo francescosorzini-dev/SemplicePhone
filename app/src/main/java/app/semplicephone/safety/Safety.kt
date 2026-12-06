@@ -40,7 +40,7 @@ object Safety {
 
     fun checkAll(context: Context, cfg: LauncherConfig = ConfigRepository.readCurrent(context)) {
         listOf<(Context, LauncherConfig) -> Unit>(
-            ::remoteApps, ::sim, ::inactivity, ::callVolume, ::systemSettings, ::heat, ::safeZone, ::morning,
+            ::remoteApps, ::sim, ::inactivity, ::callVolume, ::systemSettings, ::heat, ::safeZone, ::morning, ::permissions,
         ).forEach { step -> runCatching { step(context, cfg) }.onFailure { Log.w(TAG, "controllo non riuscito", it) } }
     }
 
@@ -100,6 +100,24 @@ object Safety {
         p.edit().putString("sim", now).apply()
         if (before == null || before == now || now.isBlank()) return
         RemoteEvents.enqueue(context, "sim_changed", if (absent) Res("safety_sim_removed", R.string.safety_sim_removed) else Res("safety_sim_changed", R.string.safety_sim_changed))
+    }
+
+    // ------------------------------------------------------------ 5b. permessi mancanti
+
+    /**
+     * Avviso alla famiglia quando manca un permesso (es. la chiamata SOS apre solo il tastierino) e
+     * quando torna tutto a posto. Solo ai cambiamenti, non a ogni controllo.
+     */
+    private fun permissions(context: Context, cfg: LauncherConfig) {
+        if (!app.semplicephone.remote.RemoteSettings(context).enabled) return
+        val problems = app.semplicephone.launch.Permissions.problems(context, cfg)
+        val now = problems.joinToString(", ")
+        val p = prefs(context)
+        val before = p.getString("permissions", null)
+        if (before == now) return
+        p.edit().putString("permissions", now).apply()
+        if (now.isNotEmpty()) RemoteEvents.enqueue(context, "permissions", Res("perm_event_missing", R.string.perm_event_missing), now)
+        else if (!before.isNullOrEmpty()) RemoteEvents.enqueue(context, "permissions", Res("perm_event_ok", R.string.perm_event_ok))
     }
 
     // ------------------------------------------------------------ 6. telefono non usato

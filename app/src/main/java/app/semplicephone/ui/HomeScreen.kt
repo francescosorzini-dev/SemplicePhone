@@ -59,6 +59,9 @@ fun HomeScreen(
     /** Messaggio della famiglia non ancora letto: riquadro in alto finché non si tocca «Ho letto». */
     message: app.semplicephone.remote.FamilyMessage? = null,
     onOpenMessage: () -> Unit = {},
+    /** Cosa non funziona per permessi mancanti (vuoto: tutto a posto) e come sistemarlo. */
+    permissionProblems: List<String> = emptyList(),
+    onFixPermissions: () -> Unit = {},
 ) {
     val pages = config.pages
     val counts by Badges.counts.collectAsState()
@@ -116,6 +119,7 @@ fun HomeScreen(
         message?.let { MessageBanner(it, onOpenMessage) }
         val threshold = config.phone.batteryAlertPercent.takeIf { it > 0 } ?: 15
         battery?.let { b -> if (!b.charging && b.level in 0..threshold) BatteryBanner(b.level) }
+        if (config.phone.permissionBanner && permissionProblems.isNotEmpty()) PermissionBanner(permissionProblems, onFixPermissions)
         if (config.phone.connectivityBanner) ConnectivityBanner()
 
         HorizontalPager(
@@ -286,6 +290,30 @@ private fun SetHomeBanner(onClick: () -> Unit) {
  * Modalità aereo accesa o internet spento per errore: si vede in Home, si sente una volta,
  * e un pulsante grande apre la pagina giusta per sistemare.
  */
+/**
+ * Manca un permesso: «SemplicePhone non può: chiamata SOS, …». Un tocco chiede il permesso (o apre la
+ * pagina di sistema giusta se Android non lo chiede più). Senza voce: chi sistema è di solito un familiare.
+ */
+@Composable
+private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
+    val text = androidx.compose.ui.res.stringResource(R.string.perm_banner, problems.joinToString(", "))
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(Ui.ShapeSmall).background(Palette.WarnSoft)
+            .border(3.dp, Palette.Warn, Ui.ShapeSmall)
+            .clickable(onClick = onFix)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.Icon(Symbols.get("alert"), null, Modifier.size(32.dp).padding(end = 8.dp), tint = Palette.Warn)
+        Column(Modifier.weight(1f)) {
+            Text(shown(text), color = Palette.Ink, fontSize = TextSize.Label, fontWeight = FontWeight.Bold, maxLines = 4,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.End))
+        }
+    }
+}
+
 @Composable
 private fun ConnectivityBanner() {
     val context = androidx.compose.ui.platform.LocalContext.current

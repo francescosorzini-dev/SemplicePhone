@@ -56,7 +56,7 @@ publicidad, software libre.
   de emergencia en la pantalla SOS.
 - **Comodidad**: respuestas de voz a los mensajes de la familia, existencias de pastillas, buenos días
   hablado, volumen de llamada alto, texto grande en todas las apps, aviso en el inicio si internet está
-  apagado o el modo avión activado (se puede desactivar).
+  apagado o el modo avión activado (se puede desactivar); un recuadro cuando falta un permiso (p. ej. el SOS solo abriría el teclado), con aviso a la familia.
 - **Álbum.** Las fotos subidas y las de las carpetas del teléfono (Cámara, WhatsApp) pasan solas; un
   toque abre la foto a pantalla completa con «‹ Atrás» y «Siguiente ›», presentación automática (la foto
   ocupa toda la pantalla hasta que se toca), vídeos en el mismo visor; zoom con dos dedos si se activa en el recuadro.

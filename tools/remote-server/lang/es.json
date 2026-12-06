@@ -819,5 +819,11 @@
  "m_replaced": "Hecho: el teléfono ha ocupado el lugar del antiguo. La configuración llegará en su próxima actualización.",
  "e_replace": "No se puede sustituir: el teléfono nuevo debe haberse conectado ya y el antiguo debe tener una configuración.",
  "album_zoom": "Ampliar con dos dedos (pantalla completa)",
- "album_zoom_hint": "A pantalla completa la foto se amplía separando dos dedos; un doble toque la devuelve a normal. Apagado: sin ampliaciones por error."
+ "album_zoom_hint": "A pantalla completa la foto se amplía separando dos dedos; un doble toque la devuelve a normal. Apagado: sin ampliaciones por error.",
+ "ev_permissions": "⚠️ Faltan permisos en el teléfono",
+ "n_permissions": "Faltan permisos en el teléfono",
+ "evt_perm_event_missing": "Faltan permisos en el teléfono, no funciona: {0}",
+ "evt_perm_event_ok": "El teléfono ya tiene todos los permisos necesarios",
+ "perm_banner": "Aviso de permisos que faltan",
+ "perm_banner_hint": "En el inicio, un recuadro avisa cuando falta un permiso (por ejemplo el SOS solo abriría el teclado en lugar de llamar)."
 }

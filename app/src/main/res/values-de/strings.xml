@@ -912,4 +912,9 @@
     <string name="group_copies">Kopien</string>
     <string name="backup_json_hint">Öffnet auch Kopien älterer Versionen (.json-Dateien).</string>
     <string name="backup_reset_hint">Startbildschirm und Einstellungen werden wie am Anfang.</string>
+    <string name="perm_banner">SemplicePhone kann nicht: %1$s</string>
+    <string name="phone_perm_banner">Hinweis auf fehlende Berechtigungen</string>
+    <string name="phone_perm_banner_detail">Auf dem Startbildschirm warnt ein Feld, wenn eine Berechtigung fehlt (zum Beispiel würde SOS nur die Wähltastatur öffnen statt anzurufen). Ein Tipp fragt danach oder öffnet die richtige Seite.</string>
+    <string name="perm_event_missing">Auf dem Telefon fehlen Berechtigungen, das funktioniert nicht: %1$s</string>
+    <string name="perm_event_ok">Das Telefon hat jetzt alle nötigen Berechtigungen</string>
 </resources>

@@ -15,8 +15,8 @@ android {
         // (squillo dalla famiglia, volume durante le chiamate) e la rete locale: va provato a parte.
         // Versione scritta qui (non calcolata in CI): F-Droid la legge da questo file e ricompila
         // lo stesso APK. A ogni release: versionName = tag senza «v», versionCode +10.
-        versionCode = 500
-        versionName = "0.24.0"
+        versionCode = 510
+        versionName = "0.25.0"
 
         // Valori predefiniti per la config remota (vuoti = da inserire nel telefono),
         // sovrascrivibili da gradle.properties o -P per build dedicate.

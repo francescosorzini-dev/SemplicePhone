@@ -1,0 +1,2 @@
+- If a permission is missing (for example the one for calling, so SOS would only open the dialer), the Home screen says so in a box: a tap asks for it or opens the right page
+- The family gets an alert from the portal when permissions are missing and when everything is fine again

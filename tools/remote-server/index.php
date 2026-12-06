@@ -34,11 +34,13 @@ const MEDIA_MAX = 8 * 1024 * 1024;
 const APP_FEATURES_090 = '0.9.0';
 // Versione che conosce il riquadro chiamate perse e il pulsante «Casa».
 const APP_FEATURES_0100 = '0.10.0';
-const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply', 'app_error', 'replaced'];
+const EVENT_TYPES = ['sos', 'reminder_missed', 'battery', 'offline', 'online', 'test', 'call_blocked', 'location', 'ring_done', 'message_read', 'remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply', 'app_error', 'replaced', 'permissions'];
 /** Avvisi della 0.17 (sicurezza, truffe, cadute…) che si possono attivare o spegnere uno per uno. */
 const NOTIFY_0170 = ['remote_app', 'scam_message', 'call_out_blocked', 'long_call', 'sim_changed', 'inactive', 'active_again', 'fall', 'zone_left', 'zone_back', 'heat', 'pills_low', 'call_me', 'voice_reply'];
 /** Avvisi della 0.21: l'app si è chiusa per un errore. */
 const NOTIFY_0210 = ['app_error'];
+/** Avvisi della 0.25: permessi mancanti sul telefono (es. SOS che apre solo il tastierino). */
+const NOTIFY_0250 = ['permissions'];
 // Versione che riceve messaggi, «Fai squillare» e la risposta automatica.
 const APP_FEATURES_0130 = '0.13.0';
 const MESSAGE_MAX = 300;
@@ -316,7 +318,7 @@ function settings(): array {
         'telegramToken' => '', 'telegramChat' => '', 'emailTo' => '', 'emailFrom' => '', 'panelUrl' => '',
         'notify' => ['sos' => true, 'reminder_missed' => true, 'battery' => true, 'offline' => true, 'call_blocked' => false, 'location' => true, 'ring_done' => true, 'message_read' => true,
             'remote_app' => true, 'scam_message' => true, 'call_out_blocked' => false, 'long_call' => true, 'sim_changed' => true, 'inactive' => true, 'active_again' => true,
-            'fall' => true, 'zone_left' => true, 'zone_back' => true, 'heat' => true, 'pills_low' => true, 'call_me' => true, 'voice_reply' => true, 'app_error' => true],
+            'fall' => true, 'zone_left' => true, 'zone_back' => true, 'heat' => true, 'pills_low' => true, 'call_me' => true, 'voice_reply' => true, 'app_error' => true, 'permissions' => true],
         'offlineHours' => 24,
         // Riepilogo settimanale il lunedì mattina (stessi canali degli avvisi).
         'weeklySummary' => true,
@@ -361,7 +363,7 @@ function sym_svg(string $name, string $cls = 'sym'): string {
 const EV_SYM = ['replaced' => 'phone', 'sos' => 'alert', 'fall' => 'alert', 'reminder_missed' => 'pill', 'pills_low' => 'pill', 'battery' => 'battery', 'offline' => 'web', 'online' => 'check',
     'test' => 'bell', 'call_blocked' => 'phone', 'call_out_blocked' => 'phone', 'long_call' => 'phone', 'sim_changed' => 'phone', 'location' => 'pin', 'zone_left' => 'pin',
     'zone_back' => 'home', 'ring_done' => 'bell', 'message_read' => 'message', 'remote_app' => 'alert', 'scam_message' => 'alert', 'inactive' => 'moon',
-    'active_again' => 'check', 'heat' => 'thermometer', 'call_me' => 'callme', 'voice_reply' => 'mic', 'app_error' => 'alert'];
+    'active_again' => 'check', 'heat' => 'thermometer', 'call_me' => 'callme', 'voice_reply' => 'mic', 'app_error' => 'alert', 'permissions' => 'alert'];
 /** Toglie le emoji in testa a un titolo (per le pagine, dove c'è il simbolo). */
 function no_emoji(string $s): string { return preg_replace('/^[\p{So}\p{Sk}\x{FE0F}\x{200D}\x{2190}-\x{21FF}\x{2300}-\x{23FF}\s]+/u', '', $s) ?? $s; }
 /** Titolo dell'avviso per le pagine: simbolo + testo senza emoji. */
@@ -1599,7 +1601,7 @@ details summary{cursor:pointer;font-weight:600}
   <p class="lead"><?= th('alerts_lead') ?></p>
   <form method="post" class="card"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="settings">
     <h3><?= th('when_alert') ?></h3>
-    <?php foreach (array_merge(['sos', 'reminder_missed', 'battery', 'offline', 'call_blocked', 'location', 'ring_done', 'message_read'], NOTIFY_0170, NOTIFY_0210) as $k): $label = t('n_' . $k); ?>
+    <?php foreach (array_merge(['sos', 'reminder_missed', 'battery', 'offline', 'call_blocked', 'location', 'ring_done', 'message_read'], NOTIFY_0170, NOTIFY_0210, NOTIFY_0250) as $k): $label = t('n_' . $k); ?>
       <label style="font-weight:400"><input type="checkbox" name="notify_<?= $k ?>" <?= !empty($s['notify'][$k]) ? 'checked' : '' ?>> <?= h($label) ?></label>
     <?php endforeach; ?>
     <label style="font-weight:400"><input type="checkbox" name="weeklySummary" <?= !empty($s['weeklySummary']) ? 'checked' : '' ?>> <?= th('weekly_enable') ?></label>
@@ -2125,7 +2127,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   cfg.pages = cfg.pages || [{cols: 2, rows: 5, tiles: []}];
   cfg.sos = cfg.sos || {numbers: [], holdSeconds: 3, countdownSeconds: 5, message: T('def_sos_message')};
   cfg.reminders = cfg.reminders || [];
-  cfg.phone = Object.assign({ringerLock: false, ringVolumePercent: 100, batteryAlertPercent: 15, badges: true, smsUpdateCommand: false, freshStart: true, remoteAppAlert: true, scamGuard: true, connectivityBanner: true}, cfg.phone || {});
+  cfg.phone = Object.assign({ringerLock: false, ringVolumePercent: 100, batteryAlertPercent: 15, badges: true, smsUpdateCommand: false, freshStart: true, remoteAppAlert: true, scamGuard: true, connectivityBanner: true, permissionBanner: true}, cfg.phone || {});
   // Colori predefiniti delle versioni vecchie → quelli nuovi più vicini (una volta, poi si pubblica).
   let recolored = 0;
   cfg.pages.forEach(pg => (pg.tiles || []).forEach(t => { const n = OLD_COLORS[(t.color || '').toUpperCase()]; if (n) { t.color = n; recolored++; } }));
@@ -2609,6 +2611,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
           field(T('screen_timeout'), select({0: T('unchanged'), 60: '1 min', 120: '2 min', 300: '5 min', 600: '10 min', 1800: '30 min'}, String(p.screenTimeoutSeconds || 0), v => set('screenTimeoutSeconds', +v))),
           field(T('brightness'), select({0: T('unchanged'), 50: '50%', 70: '70%', 90: '90%', 100: '100%'}, String(p.brightnessPercent || 0), v => set('brightnessPercent', +v)))),
         check('connectivityBanner', T('conn_banner'), T('conn_banner_hint')),
+        check('permissionBanner', T('perm_banner'), T('perm_banner_hint')),
         check('morningBrief', T('morning'), T('morning_hint')),
         p.morningBrief ? field(T('morning_time'), timeIn(p.morningTime || '09:00', v => set('morningTime', v))) : ''
       ),

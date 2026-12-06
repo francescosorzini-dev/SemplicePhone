@@ -1,0 +1,2 @@
+- Fehlt eine Berechtigung (zum Beispiel zum Anrufen, sodass SOS nur die Wähltastatur öffnen würde), zeigt der Startbildschirm ein Feld: ein Tipp fragt danach oder öffnet die richtige Seite
+- Die Familie erhält über das Portal einen Hinweis, wenn Berechtigungen fehlen und wenn wieder alles in Ordnung ist

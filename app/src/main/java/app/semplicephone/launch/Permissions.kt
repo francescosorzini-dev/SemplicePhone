@@ -183,6 +183,26 @@ object Permissions {
         context.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
     }.getOrDefault(true)
 
+    /**
+     * Cosa non funziona per un permesso mancante, in parole semplici (Home e portale): prima la chiamata
+     * SOS, poi il resto; per gli accessi speciali il loro nome.
+     */
+    fun problems(context: Context, cfg: LauncherConfig): List<String> {
+        val runtime = missing(context, cfg)
+        val sos = cfg.pages.any { p -> p.tiles.any { it.type == TileType.SOS } }
+        return buildList {
+            if (sos && runtime.any { it.permission == Manifest.permission.CALL_PHONE }) add(context.getString(R.string.perm_sos_call))
+            runtime.forEach { add(it.why) }
+            missingSpecial(context, cfg).forEach { add(it.label) }
+        }.distinct()
+    }
+
+    /** Il permesso da sistemare per primo (quello della chiamata SOS, se manca), o null. */
+    fun firstMissing(context: Context, cfg: LauncherConfig): String? {
+        val m = missing(context, cfg).map { it.permission }
+        return m.firstOrNull { it == Manifest.permission.CALL_PHONE } ?: m.firstOrNull()
+    }
+
     fun granted(context: Context, permission: String): Boolean =
         ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 }
