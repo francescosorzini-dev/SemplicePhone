@@ -147,7 +147,12 @@ fun AlbumViewer(tile: Tile, start: Int, onClose: () -> Unit) {
         if (current != null) {
             if (current.video) {
                 androidx.compose.runtime.key(current.ref) {
-                    AlbumVideo(Uri.parse(current.ref), Modifier.fillMaxSize()) { videoEnded++ }
+                    AlbumVideo(
+                        Uri.parse(current.ref), Modifier.fillMaxSize(),
+                        // Durante la presentazione o a pulsanti nascosti un tocco li fa tornare (e ferma lo
+                        // scorrimento); altrimenti mette in pausa o riprende il video.
+                        onTap = { if (slideshow || !controls) { slideshow = false; controls = true; true } else false },
+                    ) { videoEnded++ }
                 }
             } else {
                 AlbumPhoto(
@@ -231,12 +236,13 @@ private fun AlbumPhoto(
     }
 }
 
-/** Video dell'album: parte da solo; un tocco lo ferma o lo riprende; [onEnd] a fine video. */
+/** Video dell'album: parte da solo; un tocco va prima a [onTap], se non lo usa ferma o riprende il video; [onEnd] a fine video. */
 @Composable
-private fun AlbumVideo(uri: Uri, modifier: Modifier, onEnd: () -> Unit) {
+private fun AlbumVideo(uri: Uri, modifier: Modifier, onTap: () -> Boolean, onEnd: () -> Unit) {
+    val tap by androidx.compose.runtime.rememberUpdatedState(onTap)
     var player by remember { mutableStateOf<VideoView?>(null) }
     DisposableEffect(uri) { onDispose { player?.stopPlayback() } }
-    Box(modifier, contentAlignment = Alignment.Center) {
+    Box(modifier.pointerInput(Unit) { detectTapGestures { tap() } }, contentAlignment = Alignment.Center) {
         AndroidView(
             factory = { ctx ->
                 VideoView(ctx).apply {
@@ -244,7 +250,7 @@ private fun AlbumVideo(uri: Uri, modifier: Modifier, onEnd: () -> Unit) {
                     setOnPreparedListener { start() }
                     setOnCompletionListener { onEnd() }
                     setOnErrorListener { _, _, _ -> onEnd(); true }
-                    setOnClickListener { if (isPlaying) pause() else start() }
+                    setOnClickListener { if (!tap()) { if (isPlaying) pause() else start() } }
                     player = this
                 }
             },
