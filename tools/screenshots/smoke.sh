@@ -291,6 +291,12 @@ adb shell dumpsys activity provider com.android.externalstorage 2>/dev/null | he
 python3 tap.py --regex "^(Fatto|OK|Salva)$" >/dev/null || true; sleep 1
 python3 tap.py "Salva" >/dev/null || true; sleep 2
 home; sleep 6; shot v15_10_home_album 1
+# 0.24: tocco sull'album → foto a tutto schermo, Avanti, presentazione (pulsanti nascosti), tocco li fa tornare
+python3 tap.py --regex "(?i)^album$" >/dev/null || true; sleep 3; shot v24_1_viewer 1
+python3 tap.py "Avanti ›" >/dev/null || true; shot v24_2_next 2
+python3 tap.py "Presentazione" >/dev/null || true; sleep 6; shot v24_3_slideshow 1
+adb shell input tap 540 1000; sleep 2; shot v24_4_after_tap 1
+python3 tap.py "Chiudi" >/dev/null || true; sleep 2; shot v24_5_closed 1
 adb shell "run-as $P cat files/config.json" | grep -A3 '"folders"' > "$OUT/v15_album_folders.txt" || true
 adb logcat -d -s Album:* | tail -20 >> "$OUT/v15_album_folders.txt" || true
 adb logcat -d | grep -E "AndroidRuntime|FATAL" -A8 | head -60 > "$OUT/v15_errors.txt" || true
