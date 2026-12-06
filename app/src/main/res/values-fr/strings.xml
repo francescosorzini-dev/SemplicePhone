@@ -915,9 +915,16 @@
     <string name="group_copies">Copies</string>
     <string name="backup_json_hint">Ouvre aussi les copies faites avec les anciennes versions (fichiers .json).</string>
     <string name="backup_reset_hint">L\'accueil et les réglages reviennent comme au début.</string>
-    <string name="perm_banner">SemplicePhone ne peut pas : %1$s</string>
+    <string name="perm_banner">Autorisation manquante pour : %1$s</string>
     <string name="phone_perm_banner">Avertissement autorisations manquantes</string>
     <string name="phone_perm_banner_detail">Sur l\'accueil, un cadre avertit quand une autorisation manque (par exemple le SOS ouvrirait seulement le clavier au lieu d\'appeler). Un appui la demande ou ouvre la bonne page.</string>
     <string name="perm_event_missing">Des autorisations manquent sur le téléphone, ceci ne fonctionne pas : %1$s</string>
     <string name="perm_event_ok">Le téléphone a maintenant toutes les autorisations nécessaires</string>
+    <string name="special_badges_short">pastilles de notification et messages</string>
+    <string name="special_overlay_short">bouton Accueil par-dessus les autres apps</string>
+    <string name="special_write_settings_short">grand texte et luminosité</string>
+    <string name="special_screening_short">appels manqués dans la tuile</string>
+    <string name="special_redirect_short">blocage des appels surtaxés ou étrangers</string>
+    <string name="special_battery_short">rappels et alertes à l\'heure</string>
+    <string name="special_dnd_short">sonnerie toujours active</string>
 </resources>

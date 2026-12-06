@@ -148,16 +148,17 @@ else ko "Promemoria: non è suonato entro 3 minuti" reminder; fi
 # Senza «Telefono» l'SOS aprirebbe solo il tastierino: la Home lo dice, un tocco chiede il permesso.
 adb shell pm revoke $P android.permission.CALL_PHONE 2>/dev/null
 home; sleep 4
-if has "cannot:"; then
-  python3 tap.py --regex 'cannot:' >/dev/null 2>&1; sleep 3
+# Sull'emulatore mancano anche accessi speciali (filtro chiamate, batteria): conta la voce «SOS call».
+if has "missing for:.*SOS call"; then
+  python3 tap.py --regex 'missing for:' >/dev/null 2>&1; sleep 3
   # Richiesta di Android oppure, se Android non la mostra più, la pagina «Informazioni app».
   if python3 tap.py --regex '(?i)^(allow|while using the app)$' >/dev/null 2>&1 || \
      { has "App info" && adb shell pm grant $P android.permission.CALL_PHONE; }; then
     sleep 2; home; sleep 3
-    if has "cannot:"; then ko "Permessi: avviso ancora presente dopo «Allow»" perm_after
+    if has "missing for:.*SOS call"; then ko "Permessi: chiamata SOS ancora nell'avviso dopo «Allow»" perm_after
     else ok "Permessi: avviso in Home, richiesta e avviso sparito"; fi
   else ko "Permessi: toccando l'avviso non compare la richiesta di Android" perm_dialog; fi
-else ko "Permessi: senza CALL_PHONE nessun avviso in Home" perm_banner; fi
+else ko "Permessi: senza CALL_PHONE l'avviso in Home non nomina la chiamata SOS" perm_banner; fi
 adb shell pm grant $P android.permission.CALL_PHONE 2>/dev/null
 
 echo "Prove fallite: $FAILS"

@@ -193,9 +193,21 @@ object Permissions {
         return buildList {
             if (sos && runtime.any { it.permission == Manifest.permission.CALL_PHONE }) add(context.getString(R.string.perm_sos_call))
             runtime.forEach { add(it.why) }
-            missingSpecial(context, cfg).forEach { add(it.label) }
+            missingSpecial(context, cfg).forEach { add(shortWhy(context, it.key) ?: it.label) }
         }.distinct()
     }
+
+    /** Cosa fa un accesso speciale, in poche parole (il suo nome di sistema non dice niente a chi usa la Home). */
+    private fun shortWhy(context: Context, key: String): String? = when (key) {
+        "badges" -> R.string.special_badges_short
+        "overlay" -> R.string.special_overlay_short
+        "write_settings" -> R.string.special_write_settings_short
+        "screening" -> R.string.special_screening_short
+        "redirect" -> R.string.special_redirect_short
+        "battery" -> R.string.special_battery_short
+        "dnd" -> R.string.special_dnd_short
+        else -> null
+    }?.let { context.getString(it) }
 
     /** Il permesso da sistemare per primo (quello della chiamata SOS, se manca), o null. */
     fun firstMissing(context: Context, cfg: LauncherConfig): String? {
