@@ -825,5 +825,6 @@
  "evt_perm_event_missing": "Mancano dei permessi sul telefono, non funziona: {0}",
  "evt_perm_event_ok": "Ora il telefono ha tutti i permessi che servono",
  "perm_banner": "Avviso permessi mancanti",
- "perm_banner_hint": "In Home, un riquadro avvisa quando manca un permesso (per esempio l'SOS aprirebbe solo il tastierino invece di chiamare)."
+ "perm_banner_hint": "In Home, un riquadro avvisa quando manca un permesso (per esempio l'SOS aprirebbe solo il tastierino invece di chiamare).",
+ "replace_wait": "Questo telefono può prendere il posto di un altro, ma prima deve ricollegarsi: sul telefono apri Gestione da remoto e premi «Aggiorna ora», poi ricarica questa pagina."
 }

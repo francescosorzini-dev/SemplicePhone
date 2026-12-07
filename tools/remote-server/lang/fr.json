@@ -825,5 +825,6 @@
  "evt_perm_event_missing": "Des autorisations manquent sur le téléphone, ceci ne fonctionne pas : {0}",
  "evt_perm_event_ok": "Le téléphone a maintenant toutes les autorisations nécessaires",
  "perm_banner": "Avertissement autorisations manquantes",
- "perm_banner_hint": "Sur l'accueil, un cadre avertit quand une autorisation manque (par exemple le SOS ouvrirait seulement le clavier au lieu d'appeler)."
+ "perm_banner_hint": "Sur l'accueil, un cadre avertit quand une autorisation manque (par exemple le SOS ouvrirait seulement le clavier au lieu d'appeler).",
+ "replace_wait": "Ce téléphone peut prendre la place d'un autre, mais il doit d'abord se reconnecter : sur le téléphone ouvrez Gestion à distance et appuyez sur « Mettre à jour », puis rechargez cette page."
 }

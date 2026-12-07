@@ -88,6 +88,11 @@ NEW=fed654cba321
 SECRET2=$(head -c 24 /dev/urandom | base64 | tr -d '+/=' )$(head -c 24 /dev/urandom | base64 | tr -d '+/=')
 H2=(-H "X-Device-Secret: $SECRET2")
 curl -s -o /dev/null "${H2[@]}" "$U?device=$NEW"
+# Dalla 0.23 il telefono appena installato manda subito la sua configurazione (wizard): la sostituzione
+# deve restare possibile finché il portale non l'ha mai configurato.
+curl -s -o /dev/null "${H2[@]}" -H 'Content-Type: application/json' \
+  --data '{"battery":80,"appVersion":"0.25.0","lang":"it","configSource":"local","configAt":1,"config":{"version":1,"pages":[{"cols":2,"rows":4,"tiles":[]}]}}' "$U?device=$NEW&report"
+[ -f "$W/data/devices/$NEW.config.json" ] || fail "configurazione mandata dal telefono nuovo non salvata"
 curl -s -c "$J" -b "$J" "$U?edit=$NEW" > "$W/new.html"
 grep -q 'name="act" value="replace"' "$W/new.html" || fail "proposta di sostituzione assente sul telefono nuovo"
 C=$(csrf < "$W/new.html")

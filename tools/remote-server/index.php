@@ -1004,6 +1004,18 @@ function publish(string $id, $cfg, ?string $pin, array $note = []): int {
     return $seq;
 }
 
+/**
+ * Telefono mai configurato dal portale: nessuna configurazione, oppure solo quella mandata dal telefono
+ * stesso (dalla 0.23 il telefono appena installato invia subito la sua). Può prendere il posto di un altro.
+ */
+function only_from_phone(string $id): bool {
+    if (!is_file(dev_path($id, 'config.json'))) return true;
+    foreach (glob(DATA . "/history/$id/*.json") ?: [] as $f) {
+        if ((read_json($f, [])['source'] ?? '') !== 'phone') return false;
+    }
+    return true;
+}
+
 function history(string $id): array {
     $all = glob(DATA . "/history/$id/*.json") ?: [];
     rsort($all, SORT_NATURAL);
@@ -1252,7 +1264,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // configurazione, nome, impostazioni, storico, avvisi e risposte vocali passano al nuovo,
             // la busta viene rifirmata per il nuovo codice (col PIN, se l'ultima lo portava) e il vecchio sparisce.
             $from = strtolower(trim((string)($_POST['from'] ?? '')));
-            if (!valid_id($from) || $from === $id || !is_file(dev_path($from, 'config.json')) || !is_file(dev_path($id, 'secret'))) $err[] = t('e_replace');
+            if (!valid_id($from) || $from === $id || !is_file(dev_path($from, 'config.json')) || !is_file(dev_path($id, 'secret')) || !only_from_phone($id)) $err[] = t('e_replace');
             else {
                 $old = read_json(dev_path($from, 'meta.json'), []);
                 $new = read_json(dev_path($id, 'meta.json'), []);
@@ -1744,10 +1756,13 @@ details summary{cursor:pointer;font-weight:600}
     <?php endforeach; ?></ol>
   </details>
   <?php endif; ?>
-  <?php // Telefono nuovo senza configurazione: può prendere il posto di uno già configurato.
+  <?php // Telefono nuovo (mai configurato dal portale): può prendere il posto di uno già configurato.
     $others = array_values(array_filter(device_ids(), fn($o) => $o !== $edit && is_file(dev_path($o, 'config.json'))));
     if (isset($_GET['replaced'])): ?><div class="msg ok"><?= th('m_replaced') ?></div><?php endif;
-    if (!is_file(dev_path($edit, 'config.json')) && is_file(dev_path($edit, 'secret')) && $others): ?>
+    if (only_from_phone($edit) && $others && !is_file(dev_path($edit, 'secret'))): ?>
+  <div class="msg warn"><?= th('replace_wait') ?></div>
+  <?php endif;
+    if (only_from_phone($edit) && is_file(dev_path($edit, 'secret')) && $others): ?>
   <details class="card" open id="replace"><summary><?= sym_svg('phone') ?> <?= th('replace_title') ?></summary>
     <p><?= th('replace_text') ?></p>
     <form method="post" onsubmit="return confirm(<?= h(json_encode(t('replace_confirm'))) ?>)"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="replace"><input type="hidden" name="id" value="<?= h($edit) ?>">

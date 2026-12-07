@@ -825,5 +825,6 @@
  "evt_perm_event_missing": "Auf dem Telefon fehlen Berechtigungen, das funktioniert nicht: {0}",
  "evt_perm_event_ok": "Das Telefon hat jetzt alle nötigen Berechtigungen",
  "perm_banner": "Hinweis auf fehlende Berechtigungen",
- "perm_banner_hint": "Auf dem Startbildschirm warnt ein Feld, wenn eine Berechtigung fehlt (zum Beispiel würde SOS nur die Wähltastatur öffnen statt anzurufen)."
+ "perm_banner_hint": "Auf dem Startbildschirm warnt ein Feld, wenn eine Berechtigung fehlt (zum Beispiel würde SOS nur die Wähltastatur öffnen statt anzurufen).",
+ "replace_wait": "Dieses Telefon kann ein anderes ersetzen, muss sich aber zuerst neu verbinden: auf dem Telefon Fernverwaltung öffnen und «Jetzt aktualisieren» drücken, dann diese Seite neu laden."
 }

@@ -825,5 +825,6 @@
  "evt_perm_event_missing": "Faltan permisos en el teléfono, no funciona: {0}",
  "evt_perm_event_ok": "El teléfono ya tiene todos los permisos necesarios",
  "perm_banner": "Aviso de permisos que faltan",
- "perm_banner_hint": "En el inicio, un recuadro avisa cuando falta un permiso (por ejemplo el SOS solo abriría el teclado en lugar de llamar)."
+ "perm_banner_hint": "En el inicio, un recuadro avisa cuando falta un permiso (por ejemplo el SOS solo abriría el teclado en lugar de llamar).",
+ "replace_wait": "Este teléfono puede ocupar el lugar de otro, pero antes debe volver a conectarse: en el teléfono abra Gestión remota y pulse «Actualizar ahora», luego recargue esta página."
 }
