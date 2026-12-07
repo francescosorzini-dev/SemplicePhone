@@ -6,6 +6,7 @@
 #   0. Wizard di primo avvio: percorso del familiare fino alla configurazione salvata e all'SOS di prova.
 #   4. Chiamate perse: il riquadro c'è e, senza filtro chiamate, invita ad aprire il registro.
 #   5. Permesso mancante: senza CALL_PHONE la Home avvisa; un tocco chiede il permesso e l'avviso sparisce.
+#   6. SOS a cascata: se la chiamata al primo numero finisce subito, parte la chiamata al secondo.
 # Ogni prova che fallisce lascia uno screenshot e l'albero dell'interfaccia in $OUT e fa fallire
 # il job. Lanciato da .github/workflows/checks.yml.
 set -uo pipefail
@@ -23,7 +24,7 @@ adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2
 adb shell cmd role add-role-holder android.app.role.HOME $P 0 || true
 for L0 in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $L0 >/dev/null 2>&1 || true; done
 adb shell settings put global hide_error_dialogs 1 || true
-for perm in POST_NOTIFICATIONS CALL_PHONE READ_CONTACTS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION SEND_SMS; do
+for perm in POST_NOTIFICATIONS CALL_PHONE READ_CONTACTS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION SEND_SMS READ_PHONE_STATE; do
   adb shell pm grant $P android.permission.$perm 2>/dev/null || true
 done
 adb shell appops set $P USE_FULL_SCREEN_INTENT allow || true
@@ -163,6 +164,30 @@ if has "missing for:.*SOS call"; then
   else ko "Permessi: toccando l'avviso non compare la richiesta di Android" perm_dialog; fi
 else ko "Permessi: senza CALL_PHONE l'avviso in Home non nomina la chiamata SOS" perm_banner; fi
 adb shell pm grant $P android.permission.CALL_PHONE 2>/dev/null
+
+# ---------------------------------------------------------------- 6. SOS a cascata
+# Due numeri: il primo «chiude» subito (gsm cancel = nessuno risponde) → deve partire il secondo.
+python3 - <<'PY'
+import json
+c = json.load(open('/tmp/c.json'))
+c['sos']['numbers'] = ['+15550101', '+15550102']
+c['sos']['countdownSeconds'] = 3
+c['phone']['fallDetection'] = False
+json.dump(c, open('/tmp/c6.json', 'w'))
+PY
+adb push /tmp/c6.json /data/local/tmp/c6.json >/dev/null
+adb shell am force-stop $P
+adb shell "run-as $P sh -c 'cp /data/local/tmp/c6.json files/config.json'"
+home; sleep 4
+python3 tap.py --long 3500 SOS >/dev/null; sleep 12
+calls() { adb emu gsm list 2>/dev/null | tr -d '\r'; }
+if calls | grep -q 15550101; then
+  adb emu gsm cancel 15550101 >/dev/null; sleep 10
+  if calls | grep -q 15550102; then ok "SOS a cascata: il primo non risponde, parte il secondo"
+  else ko "SOS a cascata: dopo il primo numero non è partito il secondo ($(calls | tr '\n' ' '))" sos_cascade; fi
+  adb emu gsm cancel 15550102 >/dev/null 2>&1
+else ko "SOS a cascata: il primo numero non è stato chiamato ($(calls | tr '\n' ' '))" sos_cascade_first; fi
+sleep 3; home
 
 echo "Prove fallite: $FAILS"
 [ "$FAILS" -eq 0 ]
