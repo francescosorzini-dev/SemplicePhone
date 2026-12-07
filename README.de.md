@@ -26,7 +26,7 @@ ohne Werbung, freie Software.
   öffnen, eine SMS senden, eine Webseite öffnen. Große Schrift, kräftige Farben und eine sehr gut
   lesbare Schriftart.
 - **SOS.** Einfach gedrückt halten: Ein abbrechbarer Countdown startet, dann ein Anruf beim ersten
-  Angehörigen und eine SMS mit dem Standort an alle.
+  Angehörigen (hebt niemand ab, beim nächsten) und eine SMS mit dem Standort an alle.
 - **Erinnerungen für Medikamente und Tätigkeiten** (Tablette, Duschen, Einkaufen, Arzttermin,
   Kartenspiel…): Alarm im Vollbild auch bei gesperrtem Handy, mit Foto der Tablette. Er klingelt, bis
   jemand „Genommen“ oder „Erledigt“ drückt.

@@ -8,7 +8,7 @@ SemplicePhone remplace l'écran d'accueil par quelques grandes tuiles claires, p
 • Grande horloge avec la date
 • Bouton SOS
 
-<b>SOS</b> : appui long, compte à rebours annulable, puis appel au premier numéro. Juste après, un grand bouton ouvre Messages avec la position prête pour la famille : il suffit d'appuyer sur Envoyer.
+<b>SOS</b> : appui long, compte à rebours annulable, puis appel au premier numéro (s'il ne répond pas, au suivant). Juste après, un grand bouton ouvre Messages avec la position prête pour la famille : il suffit d'appuyer sur Envoyer.
 
 <b>Rappels pour médicaments et activités</b> : douche, courses, rendez-vous, cartes — chaque jour, certains jours ou à une date, avec symbole et photo. Alarme plein écran même téléphone verrouillé ; elle se répète jusqu'à confirmation.
 

@@ -8,7 +8,7 @@ SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln fü
 • Große Uhr mit Datum
 • SOS-Taste
 
-<b>SOS</b>: gedrückt halten, abbrechbarer Countdown, dann Anruf bei der ersten Nummer. Direkt danach öffnet eine große Taste „Nachrichten“ mit dem Standort für die Familie: nur noch auf Senden drücken.
+<b>SOS</b>: gedrückt halten, abbrechbarer Countdown, dann Anruf bei der ersten Nummer (hebt niemand ab, bei der nächsten). Direkt danach öffnet eine große Taste „Nachrichten“ mit dem Standort für die Familie: nur noch auf Senden drücken.
 
 <b>Erinnerungen für Medikamente und Tätigkeiten</b>: Duschen, Einkaufen, Arzttermin, Kartenspiel — täglich, an gewählten Tagen oder an einem Datum, mit Symbol und Foto. Wecker im Vollbild auch bei gesperrtem Telefon; wiederholt sich bis zur Bestätigung.
 

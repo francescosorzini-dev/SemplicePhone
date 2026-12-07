@@ -24,7 +24,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Pochi riquadri grandi e chiari.** Ogni riquadro fa una cosa sola: chiama Maria, apre WhatsApp,
   manda un SMS, apre un sito. Scritte grandi, colori forti e un carattere molto leggibile.
 - **SOS.** Basta tenerlo premuto: parte un conto alla rovescia annullabile, poi la chiamata al
-  primo familiare e un SMS con la posizione a tutti.
+  primo familiare (se non risponde, il successivo) e un SMS con la posizione a tutti.
 - **Promemoria per farmaci e attività** (medicina, doccia, spesa, visita, partita a carte…):
   allarme a tutto schermo anche a telefono bloccato, con foto della pastiglia. Suona finché
   qualcuno non preme «Preso» o «Fatto».
@@ -384,6 +384,7 @@ validazione.
 | M20 – configurazione guidata, sostituzione del telefono, orari con i minuti | ✅ |
 | M21 – album a tutto schermo con presentazione, scritte che non si spezzano mai, menu a gruppi | ✅ |
 | M22 – avviso in Home e al portale quando manca un permesso | ✅ |
+| M23 – SOS a cascata, schermo intero e sveglie segnalati, revisione completa dei testi | ✅ |
 
 ### Limiti noti
 

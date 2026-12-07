@@ -24,7 +24,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **A few big, clear tiles.** Each tile does one thing: call Maria, open WhatsApp, send an SMS,
   open a website. Large text, strong colours and a highly legible font.
 - **SOS.** Just hold it: a cancellable countdown starts, then a call to the first family member
-  and an SMS with the location to everyone.
+  (if there is no answer, the next one) and an SMS with the location to everyone.
 - **Reminders for medicines and activities** (medicine, shower, shopping, appointments, card
   games…): full-screen alarm even on the lock screen, with a photo of the pill. It rings until
   someone presses "Taken" or "Done".

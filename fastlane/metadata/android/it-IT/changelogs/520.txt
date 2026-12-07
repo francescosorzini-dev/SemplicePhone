@@ -1,0 +1,4 @@
+- SOS a cascata: se il primo numero non risponde, chiama il successivo; nella schermata SOS «Chiama …» per passare subito al prossimo
+- Segnalati anche «Notifiche a schermo intero» e «Sveglie e promemoria» (senza, «Stai bene?» dopo una caduta poteva non comparire)
+- Ora a 12 o 24 ore come il telefono; menu e testi più chiari
+- Portale: di nuovo la sostituzione di un telefono reinstallato, stampa e conferme

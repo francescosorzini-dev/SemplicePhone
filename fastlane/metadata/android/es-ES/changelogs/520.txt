@@ -1,0 +1,4 @@
+- SOS en cadena: si el primer número no contesta, llama al siguiente; en la pantalla SOS «Llamar a …» pasa enseguida al siguiente
+- También se avisan «Notificaciones a pantalla completa» y «Alarmas y recordatorios» (sin ellas, «¿Estás bien?» tras una caída podía no aparecer)
+- Hora en formato de 12 o 24 horas como el teléfono; menús y textos más claros
+- Portal: vuelve a funcionar la sustitución de un teléfono reinstalado, la impresión y las confirmaciones

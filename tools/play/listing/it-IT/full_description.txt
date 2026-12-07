@@ -10,7 +10,7 @@ SemplicePhone sostituisce la schermata Home con pochi riquadri grandi e chiari, 
 Per ogni riquadro si scelgono testo, icona, colore e dimensione; la griglia può avere più pagine.
 
 <b>SOS</b>
-Si tiene premuto, parte un conto alla rovescia annullabile, poi la chiamata al primo numero. Subito dopo un pulsante grande apre Messaggi con la posizione già pronta per i familiari: basta premere Invia.
+Si tiene premuto, parte un conto alla rovescia annullabile, poi la chiamata al primo numero (se non risponde, al successivo). Subito dopo un pulsante grande apre Messaggi con la posizione già pronta per i familiari: basta premere Invia.
 
 <b>Promemoria per farmaci e attività</b>
 Medicine, doccia, spesa, visita, partita a carte: ogni giorno, in giorni scelti o in una sola data, con simbolo e foto. Allarme a schermo intero anche a telefono bloccato, con «Preso»/«Fatto» e rinvio; si ripete finché nessuno conferma.

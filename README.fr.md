@@ -26,7 +26,7 @@ logiciel libre.
   WhatsApp, envoyer un SMS, ouvrir un site. Gros caractères, couleurs franches et une police très
   lisible.
 - **SOS.** Il suffit de le maintenir appuyé : un compte à rebours annulable démarre, puis un appel au
-  premier proche et un SMS avec la position à tous.
+  premier proche (s'il ne répond pas, au suivant) et un SMS avec la position à tous.
 - **Rappels pour les médicaments et les activités** (médicament, douche, courses, rendez-vous, partie de
   cartes…) : alarme en plein écran même téléphone verrouillé, avec la photo du comprimé. Elle sonne
   jusqu'à ce que quelqu'un appuie sur « Pris » ou « Fait ».

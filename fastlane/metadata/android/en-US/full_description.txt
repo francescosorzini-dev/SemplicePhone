@@ -10,7 +10,7 @@ SemplicePhone replaces the home screen with a few large, clear tiles for people 
 <li>SOS button</li>
 </ul>
 
-<b>SOS</b>: long press, cancellable countdown, then a call to the first number and the location sent to family.
+<b>SOS</b>: long press, cancellable countdown, then a call to the first number (if there is no answer, the next one) and the location sent to family.
 
 <b>Reminders for medicines and activities</b>: shower, shopping, appointments, card games — every day, on chosen days or on one date, with symbol and photo. Full-screen alarm even on the lock screen; repeats until confirmed.
 

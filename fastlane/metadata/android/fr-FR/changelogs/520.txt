@@ -1,0 +1,4 @@
+- SOS en cascade : si le premier numéro ne répond pas, il appelle le suivant ; sur l'écran SOS, « Appeler … » passe tout de suite au suivant
+- « Notifications en plein écran » et « Alarmes et rappels » sont aussi signalés (sans eux, « Ça va ? » après une chute pouvait ne pas s'afficher)
+- Heure sur 12 ou 24 heures comme le téléphone ; menus et textes plus clairs
+- Portail : le remplacement d'un téléphone réinstallé fonctionne de nouveau, tout comme l’impression

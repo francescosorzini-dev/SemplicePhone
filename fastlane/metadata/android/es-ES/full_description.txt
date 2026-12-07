@@ -10,7 +10,7 @@ SemplicePhone sustituye la pantalla de inicio por unos pocos mosaicos grandes y 
 <li>Botón SOS</li>
 </ul>
 
-<b>SOS</b>: pulsación larga, cuenta atrás cancelable, después llamada al primer número y ubicación enviada a la familia.
+<b>SOS</b>: pulsación larga, cuenta atrás cancelable, después llamada al primer número (si no contesta, al siguiente) y ubicación enviada a la familia.
 
 <b>Recordatorios de medicamentos y actividades</b>: ducha, compra, citas, cartas — cada día, en días elegidos o en una fecha, con símbolo y foto. Alarma a pantalla completa incluso con el teléfono bloqueado; se repite hasta que se confirma.
 

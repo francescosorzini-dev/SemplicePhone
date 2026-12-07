@@ -25,7 +25,7 @@ publicidad, software libre.
 - **Pocos recuadros grandes y claros.** Cada recuadro hace una sola cosa: llamar a María, abrir
   WhatsApp, enviar un SMS, abrir una web. Letra grande, colores intensos y un tipo de letra muy legible.
 - **SOS.** Basta con mantenerlo pulsado: empieza una cuenta atrás que se puede cancelar, luego una
-  llamada al primer familiar y un SMS con la ubicación a todos.
+  llamada al primer familiar (si no contesta, al siguiente) y un SMS con la ubicación a todos.
 - **Recordatorios de medicinas y actividades** (medicina, ducha, compra, cita médica, partida de
   cartas…): alarma a pantalla completa incluso con el teléfono bloqueado, con la foto de la pastilla.
   Suena hasta que alguien pulsa «Tomada» o «Hecho».
