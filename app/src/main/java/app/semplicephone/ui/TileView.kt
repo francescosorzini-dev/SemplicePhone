@@ -332,7 +332,7 @@ private fun ClockTile(tile: Tile, launcher: TileLauncher, modifier: Modifier, on
     }
     val bg = parseColor(tile.color)
     val fg = contentColorFor(bg)
-    val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
+    val time = app.semplicephone.reminders.ReminderTime.show(androidx.compose.ui.platform.LocalContext.current, now.toLocalTime())
     // Formato del giorno nella lingua dell'app (es. «Lunedì 2 novembre», «Monday, November 2»).
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM")
@@ -360,7 +360,7 @@ private fun ClockTile(tile: Tile, launcher: TileLauncher, modifier: Modifier, on
         val dateSize = (timeSize * 0.32f).coerceAtLeast(18.dp)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(time, color = fg, fontSize = timeSize.fixedSp(), lineHeight = timeSize.fixedSp(), fontWeight = FontWeight.Bold)
-            Text(date, color = fg, fontSize = dateSize.fixedSp(), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(shown(date), color = fg, fontSize = dateSize.fixedSp(), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

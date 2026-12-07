@@ -164,7 +164,7 @@ private fun BedsideClock(onDismiss: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")), color = Color(0xFFB8B8B8), fontSize = 120.sp, fontWeight = FontWeight.Bold)
+            Text(app.semplicephone.reminders.ReminderTime.show(androidx.compose.ui.platform.LocalContext.current, now.toLocalTime()), color = Color(0xFFB8B8B8), fontSize = 120.sp, fontWeight = FontWeight.Bold)
             Text(date, color = Palette.Mute, fontSize = TextSize.Big, fontWeight = FontWeight.Bold)
         }
     }
@@ -256,8 +256,8 @@ private fun MessageBanner(m: app.semplicephone.remote.FamilyMessage, onClick: ()
         Row(verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.material3.Icon(Symbols.get("message"), null, Modifier.size(32.dp).padding(end = 8.dp), tint = Color.White)
         Text(
-            (if (m.from.isNotBlank()) stringResource(R.string.message_from, m.from) else stringResource(R.string.message_title)) +
-                ": " + m.text.take(60) + (if (m.text.length > 60) "…" else "") + "\n" + stringResource(R.string.message_tap),
+            shown((if (m.from.isNotBlank()) stringResource(R.string.message_from, m.from) else stringResource(R.string.message_title)) +
+                ": " + m.text.take(60) + (if (m.text.length > 60) "…" else "") + "\n" + stringResource(R.string.message_tap)),
             color = Color.White,
             fontSize = TextSize.Label,
             fontWeight = FontWeight.Bold,
@@ -306,8 +306,8 @@ private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
     ) {
         androidx.compose.material3.Icon(Symbols.get("alert"), null, Modifier.size(32.dp).padding(end = 8.dp), tint = Palette.Warn)
         Column(Modifier.weight(1f)) {
-            Text(shown(text), color = Palette.Ink, fontSize = TextSize.Label, fontWeight = FontWeight.Bold, maxLines = 4,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            // Mai troncato: chi lo legge deve sapere cosa manca (con testo grande va su più righe).
+            Text(shown(text), color = Palette.Ink, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
             Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.End))
         }

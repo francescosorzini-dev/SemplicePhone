@@ -96,9 +96,9 @@
     <string name="perm_sms_command">\"%1$s\" SMS command from family</string>
     <string name="perm_reminders">reminders</string>
     <string name="special_badges">Notification access</string>
-    <string name="special_badges_why">badge with missed calls and messages on tiles</string>
+    <string name="special_badges_why">Needed for the badge with missed calls and messages on the tiles: on the page that opens, turn on SemplicePhone.</string>
     <string name="special_dnd">\"Do Not Disturb\" access</string>
-    <string name="special_dnd_why">turn off silent mode if it is switched on by mistake</string>
+    <string name="special_dnd_why">Needed to turn off silent mode if it is switched on by mistake: on the page that opens, turn on SemplicePhone.</string>
     <string name="layout_title">Layout</string>
     <string name="layout_no_sos_confirm">No page contains the SOS button. Save anyway?</string>
     <string name="layout_add_page">+ Page</string>
@@ -113,10 +113,9 @@
     <string name="layout_save_failed">Save failed: %1$s</string>
     <string name="layout_missing_permissions">Missing permissions</string>
     <string name="layout_grant_permissions">Grant permissions</string>
-    <string name="layout_special_why">Needed for: %1$s. On the page that opens, turn on SemplicePhone.</string>
     <string name="layout_more_settings">More settings</string>
     <string name="layout_sos_numbers">SOS numbers and emergency card</string>
-    <string name="layout_phone_settings">Ringer, battery and badges</string>
+    <string name="layout_phone_settings">Phone settings</string>
     <string name="layout_reminders">Reminders (%1$d)</string>
     <string name="layout_remote">Remote management</string>
     <string name="layout_protection">Phone protection</string>
@@ -259,7 +258,7 @@
     <string name="perm_missed_contacts">show the names of who called</string>
     <string name="perm_block_contacts">recognise contacts in the call filter</string>
     <string name="special_overlay">Display over other apps</string>
-    <string name="special_overlay_why">the \"Home\" button over other apps</string>
+    <string name="special_overlay_why">Needed for the \"Home\" button over other apps: on the page that opens, turn on SemplicePhone.</string>
     <string name="phone_home_button">Always-visible \"Home\" button</string>
     <string name="phone_home_button_detail">Inside other apps a \"Home\" button appears: one tap returns to this screen. Drag it up or down to move it. It hides during calls.</string>
     <string name="phone_home_needs_overlay">The \"Display over other apps\" permission is needed.</string>
@@ -615,7 +614,7 @@
     <string name="prot_no_wifi">Lock Wi-Fi changes</string>
     <string name="prot_no_reset">Prevent factory reset</string>
     <string name="prot_no_reset_detail">From the system settings</string>
-    <string name="phone_title">Ringer and alerts</string>
+    <string name="phone_title">Phone settings</string>
     <string name="phone_ringer_lock">Protected ringer</string>
     <string name="phone_ringer_lock_detail">If the phone is set to silent or the volume is lowered, it goes back to the chosen level. This also applies to reminder alarms.</string>
     <string name="phone_min_volume">Minimum volume</string>
@@ -640,6 +639,7 @@
     <string name="sos_editor_number">Number %1$d</string>
     <string name="sos_editor_remove">Remove</string>
     <string name="sos_editor_add">+ Add number</string>
+    <string name="sos_editor_countdown">Seconds to cancel</string>
     <string name="sos_editor_hold">Hold seconds</string>
     <string name="remote_intro">Every 15 minutes the phone checks the configuration published on the server and applies it only if the signature is valid. Changes made here on the phone are replaced at the next publication.\nWhen on, the phone sends only to your server: battery level, version, reminder results, the list of installed apps (to choose tiles) and, when SOS is pressed, the location.</string>
     <string name="remote_enable">On</string>
@@ -926,4 +926,13 @@
     <string name="special_redirect_short">blocking costly or foreign calls</string>
     <string name="special_battery_short">on-time reminders and alerts</string>
     <string name="special_dnd_short">ringer always on</string>
+    <string name="special_fullscreen">Full-screen notifications</string>
+    <string name="special_fullscreen_why">Needed so that \"Are you OK?\" after a fall and the reminder alarm open full screen even with the screen off. Without it they stay a notification and after a fall SOS does not start by itself: on the page that opens, turn on SemplicePhone.</string>
+    <string name="special_fullscreen_short">\"Are you OK?\" after a fall and reminder alarms</string>
+    <string name="special_alarms">Alarms and reminders</string>
+    <string name="special_alarms_why">Needed so that reminders ring at the exact minute: on the page that opens, turn on SemplicePhone.</string>
+    <string name="special_alarms_short">reminders on time</string>
+    <string name="perm_sos_next">calling the next SOS number if nobody answers</string>
+    <string name="sos_calling_now">Now calling: %1$s</string>
+    <string name="sos_call_next">Call %1$s</string>
 </resources>

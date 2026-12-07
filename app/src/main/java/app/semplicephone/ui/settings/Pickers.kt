@@ -281,7 +281,7 @@ fun TimeSetting(label: String?, value: String, onChange: (String) -> Unit, big: 
     val context = androidx.compose.ui.platform.LocalContext.current
     val t = app.semplicephone.reminders.ReminderTime.parse(value) ?: java.time.LocalTime.of(8, 0)
     fun set(h: Int, m: Int) = onChange("%02d:%02d".format(h.coerceIn(0, 23), m.coerceIn(0, 59)))
-    val text = "%02d:%02d".format(t.hour, t.minute)
+    val text = app.semplicephone.reminders.ReminderTime.show(context, t)
     val pickHint = stringResource(R.string.time_pick_exact)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (label != null) SectionLabel(label)

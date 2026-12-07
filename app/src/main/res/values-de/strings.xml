@@ -95,9 +95,9 @@
     <string name="perm_sms_command">SMS-Befehl „%1$s“ von der Familie</string>
     <string name="perm_reminders">Erinnerungen</string>
     <string name="special_badges">Zugriff auf Benachrichtigungen</string>
-    <string name="special_badges_why">Zähler für verpasste Anrufe und Nachrichten auf den Kacheln</string>
+    <string name="special_badges_why">Nötig für den Zähler mit verpassten Anrufen und Nachrichten auf den Kacheln: Aktiviere auf der folgenden Seite SemplicePhone.</string>
     <string name="special_dnd">Zugriff auf „Nicht stören“</string>
-    <string name="special_dnd_why">den Lautlos-Modus ausschalten, wenn er versehentlich aktiviert wurde</string>
+    <string name="special_dnd_why">Nötig, um den Lautlos-Modus auszuschalten, wenn er versehentlich aktiviert wurde: Aktiviere auf der folgenden Seite SemplicePhone.</string>
     <string name="layout_title">Anordnung</string>
     <string name="layout_no_sos_confirm">Keine Seite enthält die SOS-Taste. Trotzdem speichern?</string>
     <string name="layout_add_page">+ Seite</string>
@@ -112,10 +112,9 @@
     <string name="layout_save_failed">Speichern fehlgeschlagen: %1$s</string>
     <string name="layout_missing_permissions">Fehlende Berechtigungen</string>
     <string name="layout_grant_permissions">Berechtigungen erteilen</string>
-    <string name="layout_special_why">Benötigt für: %1$s. Aktiviere auf der folgenden Seite SemplicePhone.</string>
     <string name="layout_more_settings">Weitere Einstellungen</string>
     <string name="layout_sos_numbers">SOS-Nummern und Notfallkarte</string>
-    <string name="layout_phone_settings">Klingelton, Akku und Zähler</string>
+    <string name="layout_phone_settings">Telefon-Einstellungen</string>
     <string name="layout_reminders">Erinnerungen (%1$d)</string>
     <string name="layout_remote">Fernverwaltung</string>
     <string name="layout_protection">Schutz des Telefons</string>
@@ -258,7 +257,7 @@
     <string name="perm_missed_contacts">die Namen der Anrufer anzeigen</string>
     <string name="perm_block_contacts">Kontakte im Anruffilter erkennen</string>
     <string name="special_overlay">Über anderen Apps einblenden</string>
-    <string name="special_overlay_why">die Schaltfläche „Start“ über anderen Apps</string>
+    <string name="special_overlay_why">Nötig für die Taste „Start“ über anderen Apps: Aktiviere auf der folgenden Seite SemplicePhone.</string>
     <string name="phone_home_button">Immer sichtbare Schaltfläche „Start“</string>
     <string name="phone_home_button_detail">In anderen Apps erscheint eine Schaltfläche „Start“: ein Tipp führt zu diesem Bildschirm zurück. Zum Verschieben nach oben oder unten ziehen. Während Anrufen ist sie ausgeblendet.</string>
     <string name="phone_home_needs_overlay">Die Berechtigung „Über anderen Apps einblenden“ ist nötig.</string>
@@ -614,7 +613,7 @@
     <string name="prot_no_wifi">WLAN-Änderungen sperren</string>
     <string name="prot_no_reset">Zurücksetzen auf Werkseinstellungen verhindern</string>
     <string name="prot_no_reset_detail">Über die Systemeinstellungen</string>
-    <string name="phone_title">Klingelton und Hinweise</string>
+    <string name="phone_title">Telefon-Einstellungen</string>
     <string name="phone_ringer_lock">Geschützter Klingelton</string>
     <string name="phone_ringer_lock_detail">Wird das Telefon stumm geschaltet oder leiser gestellt, kehrt es zur gewählten Lautstärke zurück. Gilt auch für die Wecker der Erinnerungen.</string>
     <string name="phone_min_volume">Mindestlautstärke</string>
@@ -639,6 +638,7 @@
     <string name="sos_editor_number">Nummer %1$d</string>
     <string name="sos_editor_remove">Entfernen</string>
     <string name="sos_editor_add">+ Nummer hinzufügen</string>
+    <string name="sos_editor_countdown">Sekunden zum Abbrechen</string>
     <string name="sos_editor_hold">Sekunden gedrückt halten</string>
     <string name="remote_intro">Alle 15 Minuten prüft das Telefon die auf dem Server veröffentlichte Konfiguration und übernimmt sie nur bei gültiger Signatur. Änderungen hier am Telefon werden bei der nächsten Veröffentlichung ersetzt.\nWenn aktiviert, sendet das Telefon nur an deinen Server: Akkustand, Version, Ergebnisse der Erinnerungen, die Liste der installierten Apps (zur Wahl der Kacheln) und bei SOS den Standort.</string>
     <string name="remote_enable">Aktiv</string>
@@ -924,4 +924,13 @@
     <string name="special_redirect_short">Sperre teurer oder ausländischer Anrufe</string>
     <string name="special_battery_short">pünktliche Erinnerungen und Hinweise</string>
     <string name="special_dnd_short">Klingelton immer an</string>
+    <string name="special_fullscreen">Vollbild-Benachrichtigungen</string>
+    <string name="special_fullscreen_why">Nötig, damit „Alles in Ordnung?“ nach einem Sturz und der Erinnerungsalarm auch bei ausgeschaltetem Bildschirm im Vollbild erscheinen. Ohne bleiben sie eine Benachrichtigung und nach einem Sturz startet SOS nicht von selbst: Aktiviere auf der folgenden Seite SemplicePhone.</string>
+    <string name="special_fullscreen_short">„Alles in Ordnung?“ nach einem Sturz und Erinnerungsalarm</string>
+    <string name="special_alarms">Wecker und Erinnerungen</string>
+    <string name="special_alarms_why">Nötig, damit Erinnerungen auf die Minute genau klingeln: Aktiviere auf der folgenden Seite SemplicePhone.</string>
+    <string name="special_alarms_short">pünktliche Erinnerungen</string>
+    <string name="perm_sos_next">die nächste SOS-Nummer anrufen, wenn niemand abhebt</string>
+    <string name="sos_calling_now">Jetzt wird angerufen: %1$s</string>
+    <string name="sos_call_next">%1$s anrufen</string>
 </resources>

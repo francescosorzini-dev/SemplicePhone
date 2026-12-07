@@ -110,7 +110,7 @@ fun RemindersEditor(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Symbols.get(r.icon.takeIf { it in Symbols.names } ?: "pill"), null, Modifier.size(30.dp).padding(end = 6.dp), tint = Palette.Ink)
-                    Text(r.time, fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = if (r.enabled) Palette.Ink else Palette.Mute)
+                    Text(ReminderTime.show(LocalContext.current, r.time), fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = if (r.enabled) Palette.Ink else Palette.Mute)
                     Column(Modifier.weight(1f).padding(start = 14.dp)) {
                         Text(r.title, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
                         Text(

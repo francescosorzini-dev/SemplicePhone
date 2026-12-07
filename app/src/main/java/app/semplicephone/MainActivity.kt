@@ -198,7 +198,7 @@ class MainActivity : ComponentActivity() {
                         onOpenSettings = ::openSettings,
                         message = familyMessage,
                         permissionProblems = remember(config, permissionsTick) {
-                            if (config.phone.permissionBanner) Permissions.problems(this@MainActivity, config) else emptyList()
+                            if (config.phone.permissionBanner) Permissions.problems(this@MainActivity, config, homeOnly = true) else emptyList()
                         },
                         onFixPermissions = { fixPermissions(config) },
                         onOpenMessage = {
@@ -645,7 +645,7 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        val sp = Permissions.missingSpecial(this, cfg).firstOrNull() ?: return
+        val sp = Permissions.firstMissingSpecial(this, cfg) ?: return
         val role = Permissions.roleIntent(this, sp)
         if (role != null) runCatching { requestRole.launch(role) } else Permissions.openSpecial(this, sp)
     }

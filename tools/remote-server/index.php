@@ -1403,7 +1403,7 @@ ol,ul{padding-left:22px}li{margin:4px 0}table{border-collapse:collapse;width:100
 td:first-child{width:40%;font-weight:600}.big{font-size:22px;font-weight:700}.line{display:inline-block;min-width:160px;border-bottom:1px solid #111}
 .noprint{margin:12px 0}@media print{.noprint{display:none}body{margin:0}}
 </style></head><body>
-<p class="noprint"><button onclick="print()"><?= th('sheet_print') ?></button> <a href="?edit=<?= h($edit) ?>"><?= th('sheet_back') ?></a></p>
+<p class="noprint"><button type="button" id="print"><?= th('sheet_print') ?></button> <a href="?edit=<?= h($edit) ?>"><?= th('sheet_back') ?></a></p>
 <h1><?= th('sheet_title', $who) ?></h1>
 <p><?= th('sheet_lead') ?></p>
 <h2><?= th('sheet_howto') ?></h2>
@@ -1428,6 +1428,7 @@ td:first-child{width:40%;font-weight:600}.big{font-size:22px;font-weight:700}.li
 <h2><?= th('sheet_problems') ?></h2>
 <ul><li><?= th('sheet_p_restart') ?></li><li><?= th('sheet_p_family') ?></li></ul>
 <p style="margin-top:28px;font-size:13px;color:#555"><?= th('sheet_footer', date('d/m/Y')) ?></p>
+<script nonce="<?= h($nonce) ?>">document.getElementById('print').addEventListener('click', () => print());</script>
 </body></html><?php
     exit;
 }
@@ -1765,7 +1766,7 @@ details summary{cursor:pointer;font-weight:600}
     if (only_from_phone($edit) && is_file(dev_path($edit, 'secret')) && $others): ?>
   <details class="card" open id="replace"><summary><?= sym_svg('phone') ?> <?= th('replace_title') ?></summary>
     <p><?= th('replace_text') ?></p>
-    <form method="post" onsubmit="return confirm(<?= h(json_encode(t('replace_confirm'))) ?>)"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="replace"><input type="hidden" name="id" value="<?= h($edit) ?>">
+    <form method="post" data-confirm="<?= h(t('replace_confirm')) ?>"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="replace"><input type="hidden" name="id" value="<?= h($edit) ?>">
       <div class="row"><div><label for="replacefrom"><?= th('replace_select') ?></label><select id="replacefrom" name="from">
         <?php foreach ($others as $o): $om = read_json(dev_path($o, 'meta.json'), []); ?><option value="<?= h($o) ?>"><?= h(device_name($o)) ?> · <?= h(ago(isset($om['lastSeen']) ? (int)$om['lastSeen'] : null)) ?></option><?php endforeach; ?></select></div></div>
       <p><button><?= th('replace_button') ?></button></p></form>
@@ -2034,6 +2035,10 @@ details summary{cursor:pointer;font-weight:600}
 </main>
 
 <script nonce="<?= h($nonce) ?>">
+// Conferma prima di inviare i moduli con data-confirm (gli attributi onsubmit li blocca la CSP).
+document.querySelectorAll('form[data-confirm]').forEach(f => f.addEventListener('submit', e => {
+  if (!confirm(f.dataset.confirm)) e.preventDefault();
+}));
 // Copia negli appunti (pagina elenco)
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
@@ -2148,7 +2153,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   cfg.pages.forEach(pg => (pg.tiles || []).forEach(t => { const n = OLD_COLORS[(t.color || '').toUpperCase()]; if (n) { t.color = n; recolored++; } }));
   if (cfg.phone.homeButtonColor && OLD_COLORS[cfg.phone.homeButtonColor.toUpperCase()]) { cfg.phone.homeButtonColor = OLD_COLORS[cfg.phone.homeButtonColor.toUpperCase()]; recolored++; }
   if (recolored) { ta.value = JSON.stringify(cfg, null, 2); dirty = true; }
-  if (dirty) document.getElementById('dirty').textContent = recolored ? T('recolored', recolored) : T('unpublished');
+  if (dirty) document.getElementById('dirty').textContent = recolored ? (recolored === 1 ? T('recolored_one') : T('recolored', recolored)) : T('unpublished');
 
   // -------- utilità
   function el(tag, attrs, ...kids) {
@@ -2468,8 +2473,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       ...list,
       el('p', {}, el('button', {type: 'button', class: 'sec', disabled: s.numbers.length >= 5, onclick: () => { s.numbers.push(''); renderSos(); }}, T('add_number'))),
       el('div', {class: 'row'},
-        field(T('hold_seconds'), select({1: '1', 2: '2', 3: '3', 4: '4', 5: '5'}, String(s.holdSeconds || 3), v => { s.holdSeconds = +v; changed(); })),
-        field(T('cancel_seconds'), select({3: '3', 5: '5', 8: '8', 10: '10'}, String(s.countdownSeconds || 5), v => { s.countdownSeconds = +v; changed(); }))),
+        field(T('hold_seconds'), select(Object.fromEntries(Array.from({length: 10}, (_, i) => [i + 1, String(i + 1)])), String(s.holdSeconds || 3), v => { s.holdSeconds = +v; changed(); })),
+        field(T('cancel_seconds'), select(Object.fromEntries(Array.from({length: 13}, (_, i) => [i + 3, String(i + 3)])), String(s.countdownSeconds || 5), v => { s.countdownSeconds = +v; changed(); }))),
       field(T('sms_text'), el('input', {type: 'text', value: s.message || '', onchange: e => { s.message = e.target.value; changed(); }}), T('sms_text_hint')),
       // Scheda per i soccorritori: compare sul telefono nella schermata SOS dopo l'invio.
       el('h3', {style: 'margin-top:22px'}, 'ℹ ' + T('em_title')), el('p', {class: 'hint'}, T('em_hint')),
@@ -2593,7 +2598,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       check('ringerLock', T('ringer_lock'), T('ringer_lock_hint')),
       p.ringerLock ? field(T('min_volume'), select({30: '30%', 50: '50%', 70: '70%', 80: '80%', 90: '90%', 100: '100%'}, String(p.ringVolumePercent), v => set('ringVolumePercent', +v))) : '',
       field(T('battery_alert'), select(Object.assign({0: T('never_cap')}, ...[10, 15, 20, 25, 30].map(n => ({[n]: T('below_pct', n)}))), String(p.batteryAlertPercent), v => set('batteryAlertPercent', +v)),
-        T('battery_alert_hint')),
+        T('battery_alert_hint') + (document.getElementById('pubform').dataset.edition === 'play' ? ' ' + T('battery_alert_play') : '')),
       ),
       group('grp_safety',
         check('remoteAppAlert', T('remote_apps'), T('remote_apps_hint')),
@@ -2634,7 +2639,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       ...(['standard', 'play'].includes(document.getElementById('pubform').dataset.edition)
         ? [el('p', {class: 'msg warn'}, document.getElementById('pubform').dataset.edition === 'play' ? T('edition_warn', T('edition_play')) : T('edition_warn_standard'))]
         : []),
-      check('smsUpdateCommand', T('sms_command'), T('sms_command_hint')),
+      // Il comando SMS c'è solo nell'Avanzata: per Standard e Play resta solo l'avviso sopra.
+      ...(['standard', 'play'].includes(document.getElementById('pubform').dataset.edition) ? [] : [check('smsUpdateCommand', T('sms_command'), T('sms_command_hint'))]),
       ),
     );
   }

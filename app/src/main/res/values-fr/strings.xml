@@ -95,9 +95,9 @@
     <string name="perm_sms_command">commande SMS « %1$s » de la famille</string>
     <string name="perm_reminders">rappels</string>
     <string name="special_badges">Accès aux notifications</string>
-    <string name="special_badges_why">pastille avec les appels manqués et les messages sur les tuiles</string>
+    <string name="special_badges_why">Nécessaire pour la pastille avec les appels manqués et les messages sur les tuiles : sur la page qui s\'ouvre, activez SemplicePhone.</string>
     <string name="special_dnd">Accès à « Ne pas déranger »</string>
-    <string name="special_dnd_why">désactiver le mode silencieux s\'il est activé par erreur</string>
+    <string name="special_dnd_why">Nécessaire pour désactiver le mode silencieux s\'il est activé par erreur : sur la page qui s\'ouvre, activez SemplicePhone.</string>
     <string name="layout_title">Disposition</string>
     <string name="layout_no_sos_confirm">Aucune page ne contient le bouton SOS. Enregistrer quand même ?</string>
     <string name="layout_add_page">+ Page</string>
@@ -112,10 +112,9 @@
     <string name="layout_save_failed">Échec de l\'enregistrement : %1$s</string>
     <string name="layout_missing_permissions">Autorisations manquantes</string>
     <string name="layout_grant_permissions">Accorder les autorisations</string>
-    <string name="layout_special_why">Nécessaire pour : %1$s. Sur la page qui s\'ouvre, activez SemplicePhone.</string>
     <string name="layout_more_settings">Autres paramètres</string>
     <string name="layout_sos_numbers">Numéros SOS et fiche de secours</string>
-    <string name="layout_phone_settings">Sonnerie, batterie et pastilles</string>
+    <string name="layout_phone_settings">Réglages du téléphone</string>
     <string name="layout_reminders">Rappels (%1$d)</string>
     <string name="layout_remote">Gestion à distance</string>
     <string name="layout_protection">Protection du téléphone</string>
@@ -258,7 +257,7 @@
     <string name="perm_missed_contacts">afficher le nom de qui a appelé</string>
     <string name="perm_block_contacts">reconnaître les contacts dans le filtre d\'appels</string>
     <string name="special_overlay">Superposition sur d\'autres applis</string>
-    <string name="special_overlay_why">le bouton « Accueil » par-dessus les autres applis</string>
+    <string name="special_overlay_why">Nécessaire pour le bouton « Accueil » par-dessus les autres applis : sur la page qui s\'ouvre, activez SemplicePhone.</string>
     <string name="phone_home_button">Bouton « Accueil » toujours visible</string>
     <string name="phone_home_button_detail">Dans les autres applis apparaît un bouton « Accueil » : un appui revient à cet écran. On le déplace en le faisant glisser vers le haut ou le bas. Il se cache pendant les appels.</string>
     <string name="phone_home_needs_overlay">L\'autorisation « Superposition sur d\'autres applis » est nécessaire.</string>
@@ -614,7 +613,7 @@
     <string name="prot_no_wifi">Bloquer les modifications Wi-Fi</string>
     <string name="prot_no_reset">Empêcher la réinitialisation d\'usine</string>
     <string name="prot_no_reset_detail">Depuis les paramètres système</string>
-    <string name="phone_title">Sonnerie et alertes</string>
+    <string name="phone_title">Réglages du téléphone</string>
     <string name="phone_ringer_lock">Sonnerie protégée</string>
     <string name="phone_ringer_lock_detail">Si le téléphone est mis en silencieux ou si le volume baisse, il revient au niveau choisi. Valable aussi pour les alarmes des rappels.</string>
     <string name="phone_min_volume">Volume minimal</string>
@@ -639,6 +638,7 @@
     <string name="sos_editor_number">Numéro %1$d</string>
     <string name="sos_editor_remove">Retirer</string>
     <string name="sos_editor_add">+ Ajouter un numéro</string>
+    <string name="sos_editor_countdown">Secondes pour annuler</string>
     <string name="sos_editor_hold">Secondes d\'appui</string>
     <string name="remote_intro">Toutes les 15 minutes, le téléphone vérifie la configuration publiée sur le serveur et ne l\'applique que si la signature est valide. Les modifications faites ici sur le téléphone sont remplacées à la publication suivante.\nSi activé, le téléphone envoie uniquement à votre serveur : niveau de batterie, version, résultat des rappels, liste des applis installées (pour choisir les tuiles) et, en cas de SOS, la position.</string>
     <string name="remote_enable">Activer</string>
@@ -927,4 +927,13 @@
     <string name="special_redirect_short">blocage des appels surtaxés ou étrangers</string>
     <string name="special_battery_short">rappels et alertes à l\'heure</string>
     <string name="special_dnd_short">sonnerie toujours active</string>
+    <string name="special_fullscreen">Notifications en plein écran</string>
+    <string name="special_fullscreen_why">Nécessaire pour que « Ça va ? » après une chute et l\'alarme des rappels s\'ouvrent en plein écran même écran éteint. Sans cela, ils restent une notification et après une chute le SOS ne part pas tout seul : sur la page qui s\'ouvre, activez SemplicePhone.</string>
+    <string name="special_fullscreen_short">« Ça va ? » après une chute et alarme des rappels</string>
+    <string name="special_alarms">Alarmes et rappels</string>
+    <string name="special_alarms_why">Nécessaire pour que les rappels sonnent à la minute près : sur la page qui s\'ouvre, activez SemplicePhone.</string>
+    <string name="special_alarms_short">rappels à l\'heure</string>
+    <string name="perm_sos_next">appeler le numéro SOS suivant si personne ne répond</string>
+    <string name="sos_calling_now">J\'appelle : %1$s</string>
+    <string name="sos_call_next">Appeler %1$s</string>
 </resources>

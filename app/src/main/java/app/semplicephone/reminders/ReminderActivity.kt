@@ -109,7 +109,7 @@ class ReminderActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
                     Spacer(Modifier.height(24.dp))
-                    Text(r.time, fontSize = 72.sp, fontWeight = FontWeight.Bold, color = Palette.Ink)
+                    Text(ReminderTime.show(this@ReminderActivity, r.time), fontSize = 72.sp, fontWeight = FontWeight.Bold, color = Palette.Ink)
                     Text(app.semplicephone.ui.shown(r.title), fontSize = TextSize.Big, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
                     val photo = androidx.compose.runtime.remember(r.photo) {
                         app.semplicephone.data.Media.bitmap(this@ReminderActivity, r.photo, 900)?.asImageBitmap()

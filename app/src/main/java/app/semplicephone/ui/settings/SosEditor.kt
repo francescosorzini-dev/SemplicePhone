@@ -46,10 +46,11 @@ fun SosEditor(
     var e by remember { mutableStateOf(emergency) }
     var numbers by remember { mutableStateOf(initial.numbers.ifEmpty { listOf("") }) }
     var hold by remember { mutableStateOf(initial.holdSeconds) }
+    var countdown by remember { mutableStateOf(initial.countdownSeconds.coerceIn(3, 15)) }
     val clean = numbers.map { it.trim() }.filter { it.isNotEmpty() }
 
     Column(Modifier.fillMaxSize().background(Palette.Soft).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        EditorHeader("SOS", onCancel, stringResource(R.string.action_done), enabled = clean.isNotEmpty()) { onSave(initial.copy(numbers = clean, holdSeconds = hold), e) }
+        EditorHeader("SOS", onCancel, stringResource(R.string.action_done), enabled = clean.isNotEmpty()) { onSave(initial.copy(numbers = clean, holdSeconds = hold, countdownSeconds = countdown), e) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -80,6 +81,8 @@ fun SosEditor(
                 Text(stringResource(R.string.sos_editor_add))
             }
             Stepper(stringResource(R.string.sos_editor_hold), hold, 1..10, { hold = it })
+            // Tempo per annullare prima che l'SOS parta (stesso limite della schermata SOS: 3–15).
+            Stepper(stringResource(R.string.sos_editor_countdown), countdown, 3..15, { countdown = it })
             // Scheda per i soccorritori: compare nella schermata SOS dopo l'invio.
             Text(stringResource(R.string.emergency_title), fontSize = TextSize.Label, color = Palette.Ink)
             Text(stringResource(R.string.emergency_editor_hint), fontSize = TextSize.Small, color = Palette.Mute)

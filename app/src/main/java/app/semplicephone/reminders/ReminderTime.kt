@@ -7,6 +7,18 @@ import java.time.ZonedDateTime
 /** Calcolo puro del prossimo orario (testabile su JVM, nessuna dipendenza Android). */
 object ReminderTime {
 
+    /**
+     * Ora da mostrare, secondo l'impostazione del telefono: «20:00» o «8:00 PM». Nella configurazione resta
+     * sempre "HH:mm".
+     */
+    fun show(context: android.content.Context, time: LocalTime): String =
+        time.format(java.time.format.DateTimeFormatter.ofPattern(
+            if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a",
+            context.resources.configuration.locales[0],
+        ))
+
+    fun show(context: android.content.Context, time: String): String = parse(time)?.let { show(context, it) } ?: time
+
     fun parse(time: String): LocalTime? = runCatching {
         val (h, m) = time.split(':').map { it.trim().toInt() }
         LocalTime.of(h, m)

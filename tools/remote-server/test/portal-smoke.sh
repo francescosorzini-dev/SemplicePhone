@@ -18,6 +18,11 @@ U=http://127.0.0.1:8099/index.php
 J="$W/cookies"
 step() { echo "▶ $1"; }
 fail() { echo "::error::❌ $1"; tail -20 "$W/server.log"; exit 1; }
+
+# La CSP ammette solo script con nonce: un attributo onclick/onsubmit… non funzionerebbe (pulsante morto).
+if grep -nE '<[a-z][^>]* on(click|submit|change|input|load|keyup|keydown)="' "$ROOT/tools/remote-server/index.php"; then
+  echo "::error::❌ gestori in linea nel portale: bloccati dalla CSP"; exit 1
+fi
 csrf() { grep -oP 'name="csrf" value="\K[0-9a-f]+' | head -1; }
 
 step "installazione: scelta della password"

@@ -88,7 +88,7 @@ class ReminderReceiver : BroadcastReceiver() {
             val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL)
                 .setSmallIcon(app.semplicephone.ui.SymbolDrawables.get(r.icon.takeIf { it in app.semplicephone.ui.Symbols.names } ?: "pill"))
                 .setContentTitle(r.title)
-                .setContentText(r.detail.ifBlank { context.getString(R.string.reminder_at, r.time) })
+                .setContentText(r.detail.ifBlank { context.getString(R.string.reminder_at, ReminderTime.show(context, r.time)) })
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setOngoing(true)

@@ -47,8 +47,11 @@ object Permissions {
             out[Manifest.permission.READ_PHONE_STATE] = s(R.string.perm_auto_answer)
         }
         if (cfg.phone.announceCaller) out.putIfAbsent(Manifest.permission.READ_CONTACTS, s(R.string.perm_announce_contacts))
-        if (tiles.any { it.type == TileType.SOS }) {
+        // Anche la caduta fa partire l'SOS: stessi permessi, anche senza il riquadro SOS in Home.
+        if (tiles.any { it.type == TileType.SOS } || cfg.phone.fallDetection) {
             out.putIfAbsent(Manifest.permission.CALL_PHONE, s(R.string.perm_sos_call))
+            // Per sapere quando la chiamata finisce e passare al numero successivo (SOS a cascata).
+            out.putIfAbsent(Manifest.permission.READ_PHONE_STATE, s(R.string.perm_sos_next))
             if (BuildConfig.SEND_SMS) out[Manifest.permission.SEND_SMS] = s(R.string.perm_sos_sms)
             out[Manifest.permission.ACCESS_FINE_LOCATION] = s(R.string.perm_sos_location)
             out[Manifest.permission.ACCESS_COARSE_LOCATION] = s(R.string.perm_sos_location)
@@ -85,8 +88,7 @@ object Permissions {
         val messagesTile = cfg.pages.any { p -> p.tiles.any { it.type == TileType.MESSAGES } }
         if ((cfg.phone.badges || messagesTile) && BuildConfig.NOTIFICATIONS) add(
             Special("badges", context.getString(R.string.special_badges),
-                // Chi mostra il motivo aggiunge il punto finale: la frase in più non deve averne uno suo («..»).
-                context.getString(R.string.special_badges_why) + (if (restricted()) ". " + context.getString(R.string.special_badges_restricted).trimEnd('.', '。') else ""),
+                context.getString(R.string.special_badges_why) + (if (restricted()) " " + context.getString(R.string.special_badges_restricted) else ""),
                 Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
         )
         if (cfg.phone.homeButton) add(
@@ -111,6 +113,17 @@ object Permissions {
             Special("dnd", context.getString(R.string.special_dnd), context.getString(R.string.special_dnd_why),
                 Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS),
         )
+        // Da Android 14 Play non concede più da solo lo schermo intero: senza, «Stai bene?» dopo una caduta
+        // e l'allarme dei promemoria restano una notifica (e l'SOS automatico della caduta non parte).
+        if (android.os.Build.VERSION.SDK_INT >= 34 && (cfg.reminders.isNotEmpty() || cfg.phone.fallDetection)) add(
+            Special("fullscreen", context.getString(R.string.special_fullscreen), context.getString(R.string.special_fullscreen_why),
+                Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT),
+        )
+        // Sveglie esatte (edizione Play da Android 14, tutte su Android 12): senza, i promemoria possono slittare.
+        if (android.os.Build.VERSION.SDK_INT >= 31 && cfg.reminders.isNotEmpty()) add(
+            Special("alarms", context.getString(R.string.special_alarms), context.getString(R.string.special_alarms_why),
+                Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM),
+        )
     }
 
     fun missingSpecial(context: Context, cfg: LauncherConfig): List<Special> = requiredSpecial(context, cfg).filter {
@@ -120,6 +133,8 @@ object Permissions {
             "overlay" -> !Settings.canDrawOverlays(context)
             "write_settings" -> !Settings.System.canWrite(context)
             "battery" -> !batteryUnrestricted(context)
+            "fullscreen" -> android.os.Build.VERSION.SDK_INT >= 34 && !context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+            "alarms" -> android.os.Build.VERSION.SDK_INT >= 31 && !context.getSystemService(android.app.AlarmManager::class.java).canScheduleExactAlarms()
             "redirect", "screening" -> {
                 val role = roleOf(it.key)
                 context.getSystemService(android.app.role.RoleManager::class.java).let { rm -> rm.isRoleAvailable(role) && !rm.isRoleHeld(role) }
@@ -156,7 +171,7 @@ object Permissions {
         if (s.key == "redirect" || s.key == "screening") return // vedi roleIntent: lo lancia l'Activity con un launcher
         val intent = Intent(s.settingsAction).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // La pagina della sovrapposizione va aperta direttamente sull'app, non sull'elenco.
-        if (s.key == "overlay" || s.key == "write_settings") intent.data = android.net.Uri.parse("package:${context.packageName}")
+        if (s.key == "overlay" || s.key == "write_settings" || s.key == "fullscreen" || s.key == "alarms") intent.data = android.net.Uri.parse("package:${context.packageName}")
         // Accesso alle notifiche: direttamente sulla pagina di SemplicePhone; se Android lo tiene
         // bloccato (app scaricata dal browser) toccando l'interruttore spiega come sbloccarlo.
         if (s.key == "badges") {
@@ -187,13 +202,13 @@ object Permissions {
      * Cosa non funziona per un permesso mancante, in parole semplici (Home e portale): prima la chiamata
      * SOS, poi il resto; per gli accessi speciali il loro nome.
      */
-    fun problems(context: Context, cfg: LauncherConfig): List<String> {
-        val runtime = missing(context, cfg)
-        val sos = cfg.pages.any { p -> p.tiles.any { it.type == TileType.SOS } }
+    fun problems(context: Context, cfg: LauncherConfig, homeOnly: Boolean = false): List<String> {
+        val runtime = missing(context, cfg).filter { !homeOnly || it.permission in SAFETY }
+        val sos = cfg.pages.any { p -> p.tiles.any { it.type == TileType.SOS } } || cfg.phone.fallDetection
         return buildList {
             if (sos && runtime.any { it.permission == Manifest.permission.CALL_PHONE }) add(context.getString(R.string.perm_sos_call))
             runtime.forEach { add(it.why) }
-            missingSpecial(context, cfg).forEach { add(shortWhy(context, it.key) ?: it.label) }
+            missingSpecial(context, cfg).filter { !homeOnly || it.key in SAFETY_SPECIAL }.forEach { add(shortWhy(context, it.key) ?: it.label) }
         }.distinct()
     }
 
@@ -206,12 +221,29 @@ object Permissions {
         "redirect" -> R.string.special_redirect_short
         "battery" -> R.string.special_battery_short
         "dnd" -> R.string.special_dnd_short
+        "fullscreen" -> R.string.special_fullscreen_short
+        "alarms" -> R.string.special_alarms_short
         else -> null
     }?.let { context.getString(it) }
 
+    /**
+     * In Home si segnala solo ciò che riguarda la sicurezza (SOS, cadute, promemoria, avvisi): il resto
+     * (pallini, testo grande…) solo nelle impostazioni e al portale, per non lasciare un riquadro fisso
+     * che porta la persona nelle pagine di Android.
+     */
+    private val SAFETY = setOf(
+        Manifest.permission.CALL_PHONE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.SEND_SMS,
+        Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS,
+    )
+    private val SAFETY_SPECIAL = setOf("fullscreen", "alarms", "battery")
+
+    /** Primo accesso speciale di sicurezza che manca (dopo i permessi normali). */
+    fun firstMissingSpecial(context: Context, cfg: LauncherConfig): Special? =
+        missingSpecial(context, cfg).firstOrNull { it.key in SAFETY_SPECIAL }
+
     /** Il permesso da sistemare per primo (quello della chiamata SOS, se manca), o null. */
     fun firstMissing(context: Context, cfg: LauncherConfig): String? {
-        val m = missing(context, cfg).map { it.permission }
+        val m = missing(context, cfg).map { it.permission }.filter { it in SAFETY }
         return m.firstOrNull { it == Manifest.permission.CALL_PHONE } ?: m.firstOrNull()
     }
 

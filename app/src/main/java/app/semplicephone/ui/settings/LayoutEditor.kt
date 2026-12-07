@@ -169,6 +169,10 @@ fun LayoutEditor(
             }
             if (error != null) Text(stringResource(R.string.layout_save_failed, error), color = Palette.Warn, fontSize = TextSize.Small)
 
+            // Prima il menu (Gestione da remoto, SOS, promemoria…), poi i permessi da sistemare.
+            SectionLabel(stringResource(R.string.layout_more_settings))
+            extraSections()
+
             if (missingPermissions.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.layout_missing_permissions))
@@ -180,15 +184,12 @@ fun LayoutEditor(
             missingSpecial.forEach { sp ->
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(sp.label)
-                    Text(stringResource(R.string.layout_special_why, sp.why), fontSize = TextSize.Small, color = Palette.Ink)
+                    Text(sp.why, fontSize = TextSize.Small, color = Palette.Ink)
                     OutlinedButton(onClick = { onExternalStart(); onOpenSpecial(sp) }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
                         Text(stringResource(R.string.action_open_settings))
                     }
                 }
             }
-
-            SectionLabel(stringResource(R.string.layout_more_settings))
-            extraSections()
             TextButton(onClick = { showAbout = true }, modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings)) {
                 Text(stringResource(R.string.layout_about), color = Palette.Ink)
             }
