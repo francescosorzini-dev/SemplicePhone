@@ -23,7 +23,7 @@ développeur.
 | Messages non lus (expéditeur, appli, texte, depuis les notifications) | tuile « Messages non lus » et pastilles (toutes les éditions) | non : ils restent dans la mémoire du téléphone, ne sont ni enregistrés ni envoyés au portail |
 | Copies de sauvegarde de la configuration | revenir à une version précédente, passer à un nouveau téléphone | non ; le fichier exporté va là où la personne qui l'exporte l'enregistre |
 | Dossiers du téléphone liés à l'album | montrer photos et vidéos dans une tuile | non : le téléphone les lit seulement en local, avec une autorisation pour chaque dossier |
-| Messages vidéo de la famille | les montrer en plein écran | envoyés par le proche sur son portail ; le téléphone les télécharge et les efface après « J'AI VU » |
+| Messages vidéo de la famille | les montrer en plein écran | envoyés par le proche sur son portail ; le téléphone les télécharge et les efface après « J'ai vu » |
 | Fiche pour les secours (médicaments, allergies, notes) | la montrer après le SOS | oui, si elle est remplie dans le portail ; elle reste sur le téléphone et dans le portail |
 | Réponses vocales aux messages | les faire écouter à la famille | oui, au portail de la famille (les 30 dernières) |
 | Expéditeur d'un message suspect (pas le texte) | prévenir la famille | oui, si l'alerte est active |
@@ -77,7 +77,7 @@ déjà envoyées sont effacées du portail.
 - Contacts : pour les tuiles et pour reconnaître les contacts dans le filtrage des appels.
 - Filtrage des appels (rôle choisi par l'utilisateur) : pour bloquer les numéros inconnus et pour la liste des appels manqués.
 - Journal d'appels (édition Avancée seulement) : pour la liste des appels manqués, y compris ceux d'avant l'installation.
-- Afficher par-dessus les autres applis : pour le bouton « ACCUEIL », s'il est activé.
+- Afficher par-dessus les autres applis : pour le bouton « Accueil », s'il est activé.
 - Service de lecture au premier plan : pour la radio, qui continue écran éteint.
 - Connexions non chiffrées (HTTP) : seulement pour les stations de radio qui diffusent sans HTTPS ; la
   gestion à distance utilise toujours HTTPS.

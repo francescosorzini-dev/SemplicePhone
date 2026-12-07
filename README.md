@@ -27,10 +27,10 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   primo familiare e un SMS con la posizione a tutti.
 - **Promemoria per farmaci e attività** (medicina, doccia, spesa, visita, partita a carte…):
   allarme a tutto schermo anche a telefono bloccato, con foto della pastiglia. Suona finché
-  qualcuno non preme «PRESO» o «FATTO».
+  qualcuno non preme «Preso» o «Fatto».
 - **Chiamate perse.** Il riquadro mostra chi ha chiamato e non è stato richiamato: un tocco sul
   nome e si richiama.
-- **Non ci si perde.** Un pulsante «CASA» resta visibile dentro le altre app: un tocco e si torna qui.
+- **Non ci si perde.** Un pulsante «Casa» resta visibile dentro le altre app: un tocco e si torna qui.
   Ogni app si apre dalla sua schermata iniziale, non dall'ultima pagina lasciata a metà.
 - **Cerca app.** Un riquadro apre la ricerca dentro il launcher: si scrive o si dice una parte del
   nome (anche le iniziali, «gm» per Google Maps) e un tocco apre l'app.
@@ -41,7 +41,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Chiamate più sicure e più facili.** I numeri sconosciuti si possono bloccare: passano solo
   rubrica e familiari. Vivavoce automatico, il telefono dice chi chiama e, se chiama un familiare e
   nessuno risponde, risponde da solo in vivavoce (per chi è caduto o non trova il telefono).
-- **Messaggi dalla famiglia** a tutto schermo e letti ad alta voce, finché non si tocca «HO LETTO».
+- **Messaggi dalla famiglia** a tutto schermo e letti ad alta voce, finché non si tocca «Ho letto».
 - **Messaggi da leggere.** Un riquadro elenca SMS e WhatsApp non letti: un tocco
   apre la conversazione, una pressione lunga la legge ad alta voce.
 - **Videochiamate WhatsApp e Telegram** con un tocco sulla foto del familiare.
@@ -92,7 +92,7 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
   telefono che non si fa sentire, chiamate bloccate.
 - **Foto dei familiari** sui riquadri di chiamata, caricate dal portale.
 - **Videomessaggi**: un breve video dal portale compare a tutto schermo e parte da solo, finché non si
-  tocca «HO VISTO». Se il file è troppo pesante per l'hosting, il browser lo rimpicciolisce prima di inviarlo.
+  tocca «Ho visto». Se il file è troppo pesante per l'hosting, il browser lo rimpicciolisce prima di inviarlo.
 - **Configurazione guidata al primo avvio**: domande semplici (nella lingua di chi configura) per
   familiare, persona stessa (con prove di lettura, tocco e ascolto, domande lette a voce), badante o
   ripristino da portale, copia o modello. Le risposte si combinano (vista ridotta + memoria fragile…),
@@ -235,7 +235,7 @@ adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
 ```
 
 Finché il permesso SMS resta bloccato l'SOS funziona lo stesso: parte la chiamata e lo schermo
-mostra **«MANDA LA POSIZIONE»**, che apre Messaggi con destinatari, testo e posizione già pronti.
+mostra **«Manda la posizione»**, che apre Messaggi con destinatari, testo e posizione già pronti.
 L'avviso al portale (Telegram/email) parte comunque via internet.
 
 ### Edizione Avanzata (ADB)
@@ -312,7 +312,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | **Pallini** | chiamate perse e messaggi non letti sui riquadri delle app (accesso alle notifiche) |
 | **Suoneria protetta** | silenzioso e volume basso tornano al livello scelto, anche per le sveglie |
 | **Batteria** | avviso in Home e SMS ai numeri SOS sotto soglia, una volta per scarica |
-| **Promemoria** | farmaci e attività (doccia, spesa, visita, carte…), ricorrenti o in una sola data, con simbolo e foto; allarme a schermo intero anche a telefono bloccato, «PRESO»/«FATTO» / rinvio, ripetizione fino a conferma, registro esiti |
+| **Promemoria** | farmaci e attività (doccia, spesa, visita, carte…), ricorrenti o in una sola data, con simbolo e foto; allarme a schermo intero anche a telefono bloccato, «Preso»/«Fatto» / rinvio, ripetizione fino a conferma, registro esiti |
 | **Chiamate** | blocco dei numeri sconosciuti (filtro chiamate di sistema: passano rubrica, SOS e riquadri), vivavoce e volume massimo automatici |
 | **Voce** | pressione lunga: il riquadro viene letto ad alta voce; conferma vocale prima di chiamare o aprire («Chiamo Maria») |
 | **Meteo e foto** | riquadro meteo (Open-Meteo, senza account) e riquadro con le foto di famiglia che scorrono, scelte sul telefono o caricate dal portale |

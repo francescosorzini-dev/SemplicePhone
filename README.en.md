@@ -27,9 +27,9 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   and an SMS with the location to everyone.
 - **Reminders for medicines and activities** (medicine, shower, shopping, appointments, card
   games…): full-screen alarm even on the lock screen, with a photo of the pill. It rings until
-  someone presses "TAKEN" or "DONE".
+  someone presses "Taken" or "Done".
 - **Missed calls.** The tile shows who called and was not called back: tap the name to call back.
-- **No getting lost.** A "HOME" button stays visible inside other apps: one tap and you are back.
+- **No getting lost.** A "Home" button stays visible inside other apps: one tap and you are back.
   Apps open on their first screen, not on the last page left half-way.
 - **Search apps.** A tile opens search inside the launcher: type or say part of the name (even
   the initials, "gm" for Google Maps) and one tap opens the app.
@@ -39,7 +39,7 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Safer, easier calls.** Unknown numbers can be blocked: only contacts and family get through.
   Automatic speakerphone, the phone says who is calling and, if a family member calls and nobody
   answers, it answers by itself on speakerphone (for someone who has fallen or cannot find the phone).
-- **Messages from the family** full screen and read aloud, until someone taps "GOT IT".
+- **Messages from the family** full screen and read aloud, until someone taps "Got it".
 - **Unread messages.** A tile lists unread SMS and WhatsApp messages: a tap opens the
   conversation, a long press reads it aloud.
 - **WhatsApp and Telegram video calls** with one tap on the family member's photo.
@@ -87,7 +87,7 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Alerts** on Telegram or email: SOS with location, unconfirmed reminder, low battery, phone
   out of contact, blocked calls.
 - **Family photos** on call tiles, uploaded from the portal.
-- **Video messages**: a short video from the portal appears full screen and starts by itself until "SEEN IT"
+- **Video messages**: a short video from the portal appears full screen and starts by itself until "Seen it"
   is tapped. If the file is too big for the hosting, the browser shrinks it before sending.
 - **Guided setup at first start**: simple questions (in the language of whoever sets it up) for a family
   member, the person themselves (with reading, touch and hearing tests, questions read aloud), a carer, or
@@ -228,7 +228,7 @@ adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
 ```
 
 While the SMS permission stays blocked, SOS still works: the call starts and the screen shows
-**"SEND LOCATION"**, which opens Messages with recipients, text and location ready. The alert to
+**"Send location"**, which opens Messages with recipients, text and location ready. The alert to
 the portal (Telegram/email) goes out anyway over the internet.
 
 ### Advanced edition (ADB)
@@ -302,7 +302,7 @@ Ed25519 (replaces the local one when a newer version arrives).
 | **Badges** | missed calls and unread messages on app tiles (notification access) |
 | **Protected ringer** | silent mode and low volume go back to the chosen level, alarms too |
 | **Battery** | Home alert and SMS to SOS numbers below the threshold, once per discharge |
-| **Reminders** | medicines and activities (shower, shopping, appointment, cards…), recurring or on one date, with symbol and photo; full-screen alarm even on the lock screen, "TAKEN"/"DONE" / snooze, repeats until confirmed, outcome log |
+| **Reminders** | medicines and activities (shower, shopping, appointment, cards…), recurring or on one date, with symbol and photo; full-screen alarm even on the lock screen, "Taken"/"Done" / snooze, repeats until confirmed, outcome log |
 | **Calls** | blocking of unknown numbers (system call screening: address book, SOS and tiles get through), automatic speakerphone and maximum volume |
 | **Voice** | long press: the tile is read aloud; spoken confirmation before calling or opening ("Calling Maria") |
 | **Weather and photos** | weather tile (Open-Meteo, no account) and a tile with family photos that change, chosen on the phone or uploaded from the portal |

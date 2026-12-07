@@ -22,7 +22,7 @@ Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the
 | Unread messages (sender, app, text, from notifications) | "Unread messages" tile and badges (all editions) | no: they stay in the phone's memory, are not saved or sent to the portal |
 | Backup copies of the configuration | going back to an earlier version, moving to a new phone | no; the exported file goes wherever the person exporting it saves it |
 | Phone folders linked to the album | showing photos and videos on a tile | no: the phone only reads them locally, with permission given for each folder |
-| Video messages from the family | showing them full screen | uploaded by the family member to their portal; the phone downloads them and deletes them after "SEEN IT" |
+| Video messages from the family | showing them full screen | uploaded by the family member to their portal; the phone downloads them and deletes them after "Seen it" |
 | Rescuers' card (medicines, allergies, notes) | showing it after SOS | yes, if filled in in the portal; it stays on the phone and in the portal |
 | Voice replies to messages | letting the family hear them | yes, to the family's portal (last 30) |
 | Sender of a suspicious message (not the text) | alerting the family | yes, if the alert is on |

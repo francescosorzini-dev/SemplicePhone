@@ -82,7 +82,7 @@ die APKs von GitHub ab. Prüfe in der Console, dass das Paket als registriert an
 ## 3. Store-Eintrag (Nutzerzahl erhöhen › Präsenz im Store › Store-Einträge › Haupteintrag)
 
 Die Texte für Play stehen in [`listing/<Sprache>/`](listing): Es sind die von F-Droid, angepasst
-an die Play-Ausgabe (SOS mit „STANDORT SENDEN“, „Verpasste Anrufe“ und „Nachrichten“ öffnen die
+an die Play-Ausgabe (SOS mit „Standort senden“, „Verpasste Anrufe“ und „Nachrichten“ öffnen die
 Apps des Handys, keine Markierung verdächtiger Links). Standardsprache `it-IT`; danach `en-US`,
 `de-DE`, `fr-FR`, `es-ES` über „Übersetzungen verwalten“.
 

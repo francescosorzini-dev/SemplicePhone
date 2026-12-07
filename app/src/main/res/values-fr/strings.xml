@@ -375,7 +375,7 @@
     <string name="message_seen">J\'ai vu</string>
     <string name="message_seen_event">Message vidéo vu : « %1$s »</string>
     <string name="tpl_title">Modèles prêts</string>
-    <string name="tpl_lead">Choisis la situation la plus proche : elle règle tuiles et options. Proches, SOS, rappels, météo et album restent. Tout reste modifiable ensuite.</string>
+    <string name="tpl_lead">Choisissez la situation la plus proche : elle règle tuiles et options. Proches, SOS, rappels, météo et album restent. Tout reste modifiable ensuite.</string>
     <string name="tpl_autonomous">Autonome</string>
     <string name="tpl_autonomous_desc">Utilise déjà bien le téléphone : WhatsApp, messages non lus, appareil photo, album, recherche d\'applis, internet.</string>
     <string name="tpl_calls">Appels seulement</string>
@@ -391,11 +391,11 @@
     <string name="tpl_skip_first">Partir de l\'écran de base</string>
     <string name="tpl_back">Retour</string>
     <string name="tpl_apply">Utiliser ce modèle</string>
-    <string name="tpl_confirm">La disposition des tuiles est remplacée. Proches, SOS, rappels, météo et album restent. Tant que tu n\'appuies pas sur Enregistrer, tu peux revenir en arrière.</string>
-    <string name="tile_wa_not_found">WhatsApp n\'a pas encore l\'appel vidéo pour ce numéro : enregistre-le dans les contacts, ouvre WhatsApp et actualise les contacts (Nouvelle discussion › ⋮ › Actualiser). En attendant, la tuile ouvre la discussion.</string>
+    <string name="tpl_confirm">La disposition des tuiles est remplacée. Proches, SOS, rappels, météo et album restent. Tant que vous n\'appuyez pas sur Enregistrer, vous pouvez revenir en arrière.</string>
+    <string name="tile_wa_not_found">WhatsApp n\'a pas encore l\'appel vidéo pour ce numéro : enregistrez-le dans les contacts, ouvrez WhatsApp et actualisez les contacts (Nouvelle discussion › ⋮ › Actualiser). En attendant, la tuile ouvre la discussion.</string>
     <string name="type_tg_video">Appel vidéo Telegram</string>
     <string name="tile_tg_hint">Le numéro doit être dans les contacts, avec Telegram actif et « Synchroniser les contacts » activé dans Telegram (Paramètres › Confidentialité).</string>
-    <string name="tile_tg_not_found">Telegram n\'a pas encore l\'appel vidéo pour ce numéro : vérifie qu\'il est dans les contacts, qu\'il utilise Telegram et que « Synchroniser les contacts » est activé dans Telegram. En attendant, la tuile ouvre la discussion.</string>
+    <string name="tile_tg_not_found">Telegram n\'a pas encore l\'appel vidéo pour ce numéro : vérifiez qu\'il est dans les contacts, qu\'il utilise Telegram et que « Synchroniser les contacts » est activé dans Telegram. En attendant, la tuile ouvre la discussion.</string>
     <string name="launch_no_telegram">Telegram n\'est pas installé</string>
     <string name="launch_telegram_chat">Appel vidéo indisponible pour ce numéro : ouverture de la discussion Telegram</string>
     <string name="type_call_me">« Tu m\'appelles ? » à un proche</string>
@@ -417,13 +417,13 @@
     <string name="tile_music_hint">Chansons des dossiers choisis (et sous-dossiers), l\'une après l\'autre, avec de gros boutons.</string>
     <string name="music_folders">Dossiers de musique</string>
     <string name="music_folders_hint">Par exemple Music ou Download : les fichiers audio des dossiers et sous-dossiers sont joués par ordre de nom.</string>
-    <string name="music_no_songs">Aucune chanson : choisis un dossier de musique en modifiant la tuile.</string>
+    <string name="music_no_songs">Aucune chanson : choisissez un dossier de musique en modifiant la tuile.</string>
     <string name="tile_news_hint">Titres de l\'actualité lus à voix haute, un à la fois ou tous à la suite ; « Ouvrir l\'article » affiche l\'article complet.</string>
     <string name="tile_news_source">Source</string>
     <string name="tile_news_other">Autre adresse</string>
     <string name="tile_news_url">Adresse du flux RSS</string>
     <string name="news_loading">Chargement des actualités…</string>
-    <string name="news_none">Actualités indisponibles : vérifie internet.</string>
+    <string name="news_none">Actualités indisponibles : vérifiez internet.</string>
     <string name="news_read_all">Tout lire</string>
     <string name="news_stop">Arrêter</string>
     <string name="magnifier_no_camera">L\'autorisation de l\'appareil photo est nécessaire.</string>
@@ -431,14 +431,14 @@
     <string name="magnifier_light_off">Éteindre</string>
     <string name="magnifier_freeze">Figer</string>
     <string name="magnifier_live">Reprendre</string>
-    <string name="where_searching">Je cherche où tu es…</string>
+    <string name="where_searching">Je cherche où vous êtes…</string>
     <string name="where_you_are">Tu es ici : %1$s</string>
     <string name="where_no_address">Position trouvée, mais pas l\'adresse.</string>
-    <string name="where_no_location">Position introuvable : essaie près d\'une fenêtre.</string>
+    <string name="where_no_location">Position introuvable : essayez près d\'une fenêtre.</string>
     <string name="where_repeat">Répéter</string>
     <string name="where_call">Appeler %1$s</string>
-    <string name="callme_ask">Demander à %1$s de te rappeler ?</string>
-    <string name="callme_sent">C\'est fait : %1$s sait que tu veux être rappelé.</string>
+    <string name="callme_ask">Demander à %1$s de vous rappeler ?</string>
+    <string name="callme_sent">C\'est fait : %1$s sait que vous voulez être rappelé.</string>
     <string name="callme_yes">Oui, demander</string>
     <string name="callme_no">NON</string>
     <string name="callme_sms">Tu peux me rappeler quand tu peux ? (message de SemplicePhone)</string>
@@ -459,7 +459,7 @@
     <string name="fall_channel">Détection de chute</string>
     <string name="fall_active">Détection de chute active</string>
     <string name="fall_question">Ça va ?</string>
-    <string name="fall_countdown">Si tu ne réponds pas, j\'appelle à l\'aide dans %1$d secondes.</string>
+    <string name="fall_countdown">Si vous ne répondez pas, j\'appelle à l\'aide dans %1$d secondes.</string>
     <string name="fall_ok">Ça va</string>
     <string name="fall_help">Aide</string>
     <string name="fall_event_auto">Chute possible : pas de réponse, SOS lancé</string>
@@ -470,14 +470,14 @@
     <string name="call_out_blocked_event">Appel sortant bloqué vers %1$s</string>
     <string name="long_call_event">Appel avec un numéro inconnu (%1$s) depuis plus de %2$d minutes</string>
     <string name="scam_label">Attention, arnaque possible</string>
-    <string name="scam_warning">Attention : ce message vient d\'un inconnu et contient un lien. C\'est peut-être une arnaque : ne l\'ouvre pas et demande à un proche.</string>
+    <string name="scam_warning">Attention : ce message vient d\'un inconnu et contient un lien. C\'est peut-être une arnaque : ne l\'ouvrez pas et demandez à un proche.</string>
     <string name="scam_event">Message suspect avec lien de %1$s (%2$s)</string>
-    <string name="voice_reply_hold">Maintiens et réponds</string>
+    <string name="voice_reply_hold">Maintenez et répondez</string>
     <string name="voice_reply_recording">Parle… relâche pour envoyer</string>
     <string name="voice_reply_sent">Réponse envoyée</string>
-    <string name="voice_reply_short">Trop court : maintiens pendant que tu parles</string>
+    <string name="voice_reply_short">Trop court : maintenez pendant que vous parlez</string>
     <string name="safety_remote_title">Attention : arnaque possible</string>
-    <string name="safety_remote_text">%1$s a été installée, une appli qui permet à quelqu\'un d\'autre de contrôler le téléphone. Si quelqu\'un te l\'a demandé au téléphone, c\'est une arnaque : raccroche et appelle un proche.</string>
+    <string name="safety_remote_text">%1$s a été installée, une appli qui permet à quelqu\'un d\'autre de contrôler le téléphone. Si quelqu\'un vous l\'a demandé au téléphone, c\'est une arnaque : raccrochez et appelez un proche.</string>
     <string name="safety_remote_event">Appli de contrôle à distance installée : %1$s</string>
     <string name="safety_sim_removed">La carte SIM a été retirée du téléphone</string>
     <string name="safety_sim_changed">La carte SIM du téléphone a changé</string>
@@ -489,7 +489,7 @@
     <string name="safety_zone_left">Le téléphone a quitté la zone sûre (à %1$d m de la maison)</string>
     <string name="safety_zone_back">Le téléphone est revenu dans la zone sûre (à %1$d m de la maison)</string>
     <string name="stock_title">Les comprimés vont manquer</string>
-    <string name="stock_text">%1$s : il en reste %2$d. Demande d\'en racheter.</string>
+    <string name="stock_text">%1$s : il en reste %2$d. Pensez à en racheter.</string>
     <string name="stock_event">Médicament bientôt épuisé : %1$s (il en reste %2$d)</string>
     <string name="morning_title">Bonjour !</string>
     <string name="morning_today">Aujourd\'hui, nous sommes %1$s.</string>
@@ -499,14 +499,14 @@
     <string name="conn_offline">Internet coupé : WhatsApp et les messages des proches n\'arrivent pas.</string>
     <string name="conn_fix">Régler ›</string>
     <string name="perm_magnifier">utiliser l\'appareil photo comme loupe</string>
-    <string name="perm_where">dire où tu te trouves</string>
+    <string name="perm_where">dire où vous vous trouvez</string>
     <string name="perm_call_me">envoyer « Tu m\'appelles ? » par SMS</string>
     <string name="perm_phone_state">surveiller la SIM et les appels longs</string>
     <string name="perm_safe_zone">surveiller la zone sûre même en arrière-plan (« Toujours autoriser »)</string>
     <string name="special_write_settings">Modifier les paramètres système</string>
     <string name="special_write_settings_why">Nécessaire pour le grand texte, la durée de l\'écran et la luminosité choisis par la famille.</string>
     <string name="special_redirect">Contrôle des appels sortants</string>
-    <string name="special_redirect_why">Nécessaire pour bloquer les numéros surtaxés ou étrangers et pour l\'alerte d\'appel long : choisis SemplicePhone comme appli de redirection d\'appels.</string>
+    <string name="special_redirect_why">Nécessaire pour bloquer les numéros surtaxés ou étrangers et pour l\'alerte d\'appel long : choisissez SemplicePhone comme appli de redirection d\'appels.</string>
     <string name="phone_safety">Sécurité</string>
     <string name="phone_remote_apps">Alerte appli de contrôle à distance</string>
     <string name="phone_remote_apps_detail">Si AnyDesk, TeamViewer ou similaire est installé, le téléphone avertit et la famille est prévenue.</string>
@@ -540,7 +540,7 @@
     <string name="reminder_stock_off">ne pas compter</string>
     <string name="reminder_per_dose">Par prise</string>
     <string name="reminder_low_at">Alerter quand il en reste</string>
-    <string name="fall_reason">Le téléphone a senti un choc fort, comme une chute. Si ça va, touche « Ça va ».</string>
+    <string name="fall_reason">Le téléphone a senti un choc fort, comme une chute. Si ça va, touchez « Ça va ».</string>
     <string name="news_open">Ouvrir l\'article</string>
     <string name="action_close_big">Fermer</string>
     <string name="search_clear">Effacer</string>
@@ -697,10 +697,10 @@
     </plurals>
     <string name="missed_open_log">Touchez pour ouvrir le journal d\'appels</string>
     <string name="special_screening">Filtrage des appels</string>
-    <string name="special_screening_why">Nécessaire pour la liste des appels manqués : choisis SemplicePhone comme appli de filtrage des appels. Les appels fonctionnent normalement ; SemplicePhone note seulement qui a appelé.</string>
+    <string name="special_screening_why">Nécessaire pour la liste des appels manqués : choisissez SemplicePhone comme appli de filtrage des appels. Les appels fonctionnent normalement ; SemplicePhone note seulement qui a appelé.</string>
     <string name="app_error_event">SemplicePhone s\'est fermée à cause d\'une erreur (%1$s) et a redémarré</string>
     <string name="special_battery">Aucune restriction de batterie</string>
-    <string name="special_battery_why">Rappels, détection de chute et mises à jour du portail doivent fonctionner même téléphone au repos : dans la liste, choisis SemplicePhone et « Ne pas optimiser » (sur Xiaomi et Samsung aussi « Démarrage automatique » / « Non restreinte »).</string>
+    <string name="special_battery_why">Rappels, détection de chute et mises à jour du portail doivent fonctionner même téléphone au repos : dans la liste, choisissez SemplicePhone et « Ne pas optimiser » (sur Xiaomi et Samsung aussi « Démarrage automatique » / « Non restreinte »).</string>
 
     <!-- Wizard di primo avvio (0.23) -->
     <string name="wiz_progress">Étape %1$d sur %2$d</string>

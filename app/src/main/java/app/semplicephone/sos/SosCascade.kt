@@ -49,7 +49,10 @@ object SosCascade {
     }
 
     /** Il prossimo numero da chiamare, se c'è. */
-    fun nextNumber(): String? = numbers.getOrNull((_current.value ?: return null) + 1)
+    fun nextNumber(): String? {
+        val i = _current.value ?: return null
+        return numbers.getOrNull(i + 1)
+    }
 
     fun stop() {
         run++

@@ -22,7 +22,7 @@ Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía da
 | Mensajes sin leer (remitente, app, texto, de las notificaciones) | recuadro «Mensajes sin leer» y puntos (todas las ediciones) | no: se quedan en la memoria del teléfono, no se guardan ni se envían al portal |
 | Copias de seguridad de la configuración | volver a una versión anterior, pasar a un teléfono nuevo | no; el archivo exportado va donde lo guarda quien lo exporta |
 | Carpetas del teléfono vinculadas al álbum | mostrar fotos y vídeos en un recuadro | no: el teléfono solo las lee en local, con permiso para cada carpeta |
-| Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra después de «LO HE VISTO» |
+| Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra después de «Lo he visto» |
 | Ficha para emergencias (medicinas, alergias, notas) | mostrarla después del SOS | sí, si se ha rellenado en el portal; se queda en el teléfono y en el portal |
 | Respuestas de voz a los mensajes | que las escuche la familia | sí, al portal de la familia (las 30 últimas) |
 | Remitente de un mensaje sospechoso (no el texto) | avisar a la familia | sí, si el aviso está activo |
@@ -75,7 +75,7 @@ del portal.
 - Contactos: para los recuadros y para reconocer los contactos en el filtro de llamadas.
 - Filtro de llamadas (rol elegido por el usuario): para bloquear números desconocidos y para la lista de llamadas perdidas.
 - Registro de llamadas (solo edición Avanzada): para la lista de llamadas perdidas, también de antes de la instalación.
-- Mostrar sobre otras apps: para el botón «INICIO», si está activado.
+- Mostrar sobre otras apps: para el botón «Inicio», si está activado.
 - Servicio de reproducción en primer plano: para la radio, que sigue sonando con la pantalla apagada.
 - Conexiones sin cifrar (HTTP): solo para las emisoras de radio que emiten sin HTTPS; la gestión remota
   usa siempre HTTPS.

@@ -28,10 +28,10 @@ publicidad, software libre.
   llamada al primer familiar y un SMS con la ubicación a todos.
 - **Recordatorios de medicinas y actividades** (medicina, ducha, compra, cita médica, partida de
   cartas…): alarma a pantalla completa incluso con el teléfono bloqueado, con la foto de la pastilla.
-  Suena hasta que alguien pulsa «TOMADA» o «HECHO».
+  Suena hasta que alguien pulsa «Tomada» o «Hecho».
 - **Llamadas perdidas.** El recuadro muestra quién llamó y aún no se le ha devuelto la llamada: un
   toque en el nombre y se le llama.
-- **No hay forma de perderse.** Un botón «INICIO» sigue visible dentro de las demás apps: un toque y se
+- **No hay forma de perderse.** Un botón «Inicio» sigue visible dentro de las demás apps: un toque y se
   vuelve aquí. Cada app se abre en su primera pantalla, no en la última página que se dejó a medias.
 - **Buscar apps.** Un recuadro abre la búsqueda dentro del launcher: se escribe o se dice parte del
   nombre (incluso las iniciales, «gm» para Google Maps) y un toque abre la app.
@@ -42,7 +42,7 @@ publicidad, software libre.
 - **Llamadas más seguras y sencillas.** Los números desconocidos se pueden bloquear: solo pasan los
   contactos y la familia. Altavoz automático, el teléfono dice quién llama y, si llama un familiar y
   nadie contesta, contesta solo en altavoz (para quien se ha caído o no encuentra el teléfono).
-- **Mensajes de la familia** a pantalla completa y leídos en voz alta, hasta que se toca «LEÍDO».
+- **Mensajes de la familia** a pantalla completa y leídos en voz alta, hasta que se toca «Leído».
 - **Mensajes sin leer.** Un recuadro muestra los SMS y mensajes de WhatsApp sin leer: un toque abre la
   conversación, una pulsación larga la lee en voz alta.
 - **Videollamadas de WhatsApp y Telegram** con un toque en la foto del familiar.
@@ -94,7 +94,7 @@ el teléfono. Los cambios van firmados: el teléfono solo acepta los de su propi
   teléfono que no da señales, llamadas bloqueadas.
 - **Fotos de los familiares** en los recuadros de llamada, subidas desde el portal.
 - **Videomensajes**: un vídeo corto desde el portal aparece a pantalla completa y empieza solo, hasta
-  que se toca «LO HE VISTO». Si el archivo es demasiado pesado para el alojamiento, el navegador lo
+  que se toca «Lo he visto». Si el archivo es demasiado pesado para el alojamiento, el navegador lo
   reduce antes de enviarlo.
 - **Configuración guiada al primer inicio**: preguntas sencillas (en el idioma de quien configura) para
   un familiar, la propia persona (con pruebas de lectura, toque y oído, preguntas en voz alta), un
@@ -242,7 +242,7 @@ adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
 ```
 
 Mientras el permiso de SMS siga bloqueado, el SOS funciona igual: empieza la llamada y la pantalla
-muestra **«ENVIAR UBICACIÓN»**, que abre Mensajes con destinatarios, texto y ubicación ya preparados.
+muestra **«Enviar ubicación»**, que abre Mensajes con destinatarios, texto y ubicación ya preparados.
 El aviso al portal (Telegram/correo) sale de todos modos por internet.
 
 ### Edición Avanzada (ADB)

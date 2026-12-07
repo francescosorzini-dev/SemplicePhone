@@ -272,12 +272,12 @@
     <string name="label_search">Buscar apps</string>
     <string name="search_title">Buscar una app</string>
     <string name="search_back">‹ Atrás</string>
-    <string name="search_placeholder">Escriba parte del nombre</string>
+    <string name="search_placeholder">Escribe parte del nombre</string>
     <string name="search_voice">Hablar</string>
     <string name="search_none">Ninguna app con «%1$s»</string>
-    <string name="tile_search_hint">Abre la búsqueda de apps sin salir del launcher: escriba (o diga) parte del nombre, incluso las iniciales, y un toque abre la app.</string>
+    <string name="tile_search_hint">Abre la búsqueda de apps sin salir del launcher: escribe (o di) parte del nombre, incluso las iniciales, y un toque abre la app.</string>
     <string name="find_title">Su familia le busca</string>
-    <string name="find_text">Toque aquí para parar el sonido</string>
+    <string name="find_text">Toca aquí para parar el sonido</string>
     <string name="find_stop">Parar</string>
     <string name="find_event_stopped">El teléfono sonó y se paró a los %1$d segundos</string>
     <string name="find_event_rang">El teléfono sonó durante %1$d segundos, nadie lo paró</string>
@@ -285,7 +285,7 @@
     <string name="message_from">Mensaje de %1$s</string>
     <string name="message_ok">Leído</string>
     <string name="message_read_again">Leer otra vez</string>
-    <string name="message_tap">Toque para leerlo</string>
+    <string name="message_tap">Toca para leerlo</string>
     <string name="message_read_event">Mensaje leído: «%1$s»</string>
     <string name="voice_incoming">Llama %1$s</string>
     <string name="perm_auto_answer">contestar solo las llamadas de los números SOS</string>
@@ -293,7 +293,7 @@
     <string name="phone_auto_answer">Respuesta automática a la familia</string>
     <string name="phone_auto_answer_detail">Si llama un número SOS y nadie contesta, el teléfono contesta solo en altavoz. Útil si la persona se ha caído o no encuentra el teléfono.</string>
     <string name="phone_auto_answer_after">Contesta tras</string>
-    <string name="phone_auto_answer_no_sos">Añada los números de la familia en la sección SOS.</string>
+    <string name="phone_auto_answer_no_sos">Añade los números de la familia en la sección SOS.</string>
     <string name="phone_announce">Decir quién llama</string>
     <string name="phone_announce_detail">Mientras suena, el teléfono dice el nombre («Llama Maria»).</string>
     <string name="color_light_blue">Celeste</string>
@@ -334,10 +334,10 @@
     <string name="phone_theme_normal">Normal</string>
     <string name="phone_theme_contrast">Alto contraste</string>
     <string name="phone_theme_night">Oscuro por la noche (21–7)</string>
-    <string name="hold_hint">Mantenga pulsado para abrir</string>
+    <string name="hold_hint">Mantén pulsado para abrir</string>
     <string name="backup_title">Copia de seguridad</string>
     <string name="backup_close">Cerrar</string>
-    <string name="backup_intro">En cada guardado el teléfono conserva una copia (las 10 últimas). También puede exportarlo todo a un archivo, fotos incluidas, para pasarlo a otro teléfono. Al restaurar, la copia se abre aquí: luego pulse Guardar.</string>
+    <string name="backup_intro">En cada guardado el teléfono conserva una copia (las 10 últimas). También puedes exportarlo todo a un archivo, fotos incluidas, para pasarlo a otro teléfono. Al restaurar, la copia se abre aquí: luego pulse Guardar.</string>
     <string name="backup_export">Exportar a archivo</string>
     <string name="backup_import">Importar desde archivo</string>
     <string name="backup_exported">Archivo guardado.</string>
@@ -350,7 +350,7 @@
     <string name="radio_channel">Radio</string>
     <string name="radio_playing">Sonando</string>
     <string name="radio_loading">Conectando…</string>
-    <string name="radio_error">Esta emisora no se oye ahora. Vuelva a intentarlo más tarde.</string>
+    <string name="radio_error">Esta emisora no se oye ahora. Vuelve a intentarlo más tarde.</string>
     <string name="radio_play">Escuchar</string>
     <string name="radio_stop">Parar</string>
     <string name="radio_prev">Anterior</string>
@@ -363,7 +363,7 @@
     <string name="tile_radio_url">Dirección del stream</string>
     <string name="tile_radio_remove">Quitar esta emisora</string>
     <string name="tile_radio_add">+ Añadir emisora</string>
-    <string name="special_badges_restricted">Si el interruptor está en gris: Ajustes › Aplicaciones › SemplicePhone › menú ⋮ arriba › «Permitir ajustes restringidos», y vuelva aquí.</string>
+    <string name="special_badges_restricted">Si el interruptor está en gris: Ajustes › Aplicaciones › SemplicePhone › menú ⋮ arriba › «Permitir ajustes restringidos», y vuelve aquí.</string>
     <string name="label_album">Álbum</string>
     <string name="album_folders">Carpetas del teléfono</string>
     <string name="album_folders_hint">Las fotos y vídeos de las carpetas elegidas y de todas sus subcarpetas (p. ej. DCIM, WhatsApp › Media) aparecen solos, también los nuevos. Se omiten las fotos enviadas desde WhatsApp y las carpetas ocultas.</string>
@@ -906,7 +906,7 @@
     <string name="album_slideshow">Presentación</string>
     <string name="album_slideshow_stop">Parar</string>
     <string name="tile_album_zoom">Ampliar con dos dedos</string>
-    <string name="tile_album_zoom_desc">A pantalla completa, separe dos dedos para ampliar una foto. Doble toque para volver a la normalidad.</string>
+    <string name="tile_album_zoom_desc">A pantalla completa, separa dos dedos para ampliar una foto. Doble toque para volver a la normalidad.</string>
     <string name="group_people">Personas y emergencias</string>
     <string name="group_phone">Teléfono</string>
     <string name="group_family">Familia</string>

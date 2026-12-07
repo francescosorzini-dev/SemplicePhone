@@ -4,7 +4,7 @@
 
 Su Play va l'**edizione play** (flavor `play`). È uguale alla standard tranne che per tre punti (dalla 0.21 le funzioni sono le stesse):
 - **non invia SMS da sola**: la policy di Play riserva il permesso agli SMS predefiniti. Durante
-  l'SOS parte la chiamata, poi lo schermo mostra «MANDA LA POSIZIONE», che apre Messaggi già
+  l'SOS parte la chiamata, poi lo schermo mostra «Manda la posizione», che apre Messaggi già
   compilato;
 - **promemoria con `SCHEDULE_EXACT_ALARM`** invece di `USE_EXACT_ALARM`, che Play riserva a
   sveglie e calendari. Da Android 14 va concesso «Sveglie e promemoria», e l'editor dei
@@ -77,7 +77,7 @@ di GitHub. Controlla nella Console che il pacchetto risulti registrato.
 ## 3. Scheda dello Store (Crescita › Presenza nello Store › Schede dello Store › Scheda principale)
 
 I testi per Play sono in [`listing/<lingua>/`](listing): sono quelli di F-Droid adattati
-all'edizione play (SOS con «MANDA LA POSIZIONE», «Chiamate perse» e «Messaggi» che aprono le app
+all'edizione play (SOS con «Manda la posizione», «Chiamate perse» e «Messaggi» che aprono le app
 del telefono, niente link sospetti segnalati). Lingua predefinita `it-IT`; poi `en-US`, `de-DE`,
 `fr-FR`, `es-ES` con «Gestisci traduzioni».
 

@@ -29,10 +29,10 @@ ohne Werbung, freie Software.
   Angehörigen und eine SMS mit dem Standort an alle.
 - **Erinnerungen für Medikamente und Tätigkeiten** (Tablette, Duschen, Einkaufen, Arzttermin,
   Kartenspiel…): Alarm im Vollbild auch bei gesperrtem Handy, mit Foto der Tablette. Er klingelt, bis
-  jemand „GENOMMEN“ oder „ERLEDIGT“ drückt.
+  jemand „Genommen“ oder „Erledigt“ drückt.
 - **Verpasste Anrufe.** Die Kachel zeigt, wer angerufen hat und noch nicht zurückgerufen wurde: ein
   Tipp auf den Namen, und der Rückruf startet.
-- **Man verirrt sich nicht.** Eine Taste „START“ bleibt in anderen Apps sichtbar: ein Tipp, und man ist
+- **Man verirrt sich nicht.** Eine Taste „Start“ bleibt in anderen Apps sichtbar: ein Tipp, und man ist
   wieder hier. Jede App öffnet sich auf ihrer Startseite, nicht auf der zuletzt halb verlassenen Seite.
 - **Apps suchen.** Eine Kachel öffnet die Suche im Launcher: Einen Teil des Namens schreiben oder sagen
   (auch die Anfangsbuchstaben, „gm“ für Google Maps), und ein Tipp öffnet die App.
@@ -44,7 +44,7 @@ ohne Werbung, freie Software.
   Familie kommen durch. Automatischer Lautsprecher, das Handy sagt, wer anruft, und wenn ein
   Angehöriger anruft und niemand abnimmt, nimmt es selbst im Lautsprecher ab (für jemanden, der
   gestürzt ist oder das Handy nicht findet).
-- **Nachrichten der Familie** im Vollbild und vorgelesen, bis jemand „GELESEN“ tippt.
+- **Nachrichten der Familie** im Vollbild und vorgelesen, bis jemand „Gelesen“ tippt.
 - **Ungelesene Nachrichten.** Eine Kachel listet ungelesene SMS und WhatsApp-Nachrichten: Ein Tipp
   öffnet die Unterhaltung, langes Drücken liest sie vor.
 - **Videoanrufe mit WhatsApp und Telegram** mit einem Tipp auf das Foto des Angehörigen.
@@ -96,7 +96,7 @@ auf dem Handy. Die Änderungen sind signiert: Das Handy nimmt nur die seines eig
   schwacher Akku, Handy meldet sich nicht, gesperrte Anrufe.
 - **Fotos der Angehörigen** auf den Anruf-Kacheln, im Portal hochgeladen.
 - **Videonachrichten**: Ein kurzes Video aus dem Portal erscheint im Vollbild und startet von selbst,
-  bis „GESEHEN“ getippt wird. Ist die Datei zu groß für das Hosting, verkleinert der Browser sie vor
+  bis „Gesehen“ getippt wird. Ist die Datei zu groß für das Hosting, verkleinert der Browser sie vor
   dem Senden.
 - **Geführte Einrichtung beim ersten Start**: einfache Fragen (in der Sprache der einrichtenden Person)
   für Angehörige, die Person selbst (mit Lese-, Tipp- und Hörtest, Fragen vorgelesen), Pflegekräfte oder
@@ -249,7 +249,7 @@ adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
 ```
 
 Solange die SMS-Berechtigung gesperrt bleibt, funktioniert SOS trotzdem: Der Anruf startet und der
-Bildschirm zeigt **„STANDORT SENDEN“**, das die Nachrichten-App mit Empfängern, Text und Standort öffnet.
+Bildschirm zeigt **„Standort senden“**, das die Nachrichten-App mit Empfängern, Text und Standort öffnet.
 Die Benachrichtigung an das Portal (Telegram/E-Mail) geht trotzdem über das Internet hinaus.
 
 ### Erweiterte Ausgabe (ADB)

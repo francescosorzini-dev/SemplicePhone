@@ -23,7 +23,7 @@ Daten an den Entwickler gesendet.
 | Ungelesene Nachrichten (Absender, App, Text, aus den Benachrichtigungen) | Kachel „Ungelesene Nachrichten“ und Punkte (alle Ausgaben) | nein: sie bleiben im Speicher des Handys, werden weder gespeichert noch an das Portal gesendet |
 | Sicherungskopien der Konfiguration | zu einer früheren Version zurückkehren, auf ein neues Handy wechseln | nein; die exportierte Datei landet dort, wo sie gespeichert wird |
 | Mit dem Album verbundene Ordner des Handys | Fotos und Videos in einer Kachel zeigen | nein: das Handy liest sie nur lokal, mit Erlaubnis für jeden einzelnen Ordner |
-| Videonachrichten der Familie | im Vollbild zeigen | vom Angehörigen in sein Portal hochgeladen; das Handy lädt sie herunter und löscht sie nach „GESEHEN“ |
+| Videonachrichten der Familie | im Vollbild zeigen | vom Angehörigen in sein Portal hochgeladen; das Handy lädt sie herunter und löscht sie nach „Gesehen“ |
 | Notfallkarte (Medikamente, Allergien, Hinweise) | nach dem SOS zeigen | ja, wenn im Portal ausgefüllt; sie bleibt auf dem Handy und im Portal |
 | Sprachantworten auf Nachrichten | der Familie zum Anhören | ja, an das Portal der Familie (die letzten 30) |
 | Absender einer verdächtigen Nachricht (nicht der Text) | die Familie warnen | ja, wenn der Hinweis aktiv ist |
@@ -77,7 +77,7 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
 - Kontakte: für die Kacheln und um Kontakte bei der Anruffilterung zu erkennen.
 - Anrufprüfung (vom Nutzer gewählte Rolle): um unbekannte Nummern zu sperren und für die Liste der verpassten Anrufe.
 - Anrufliste (nur Ausgabe „Erweitert“): für die Liste der verpassten Anrufe, auch von vor der Installation.
-- Über anderen Apps einblenden: für die Taste „START“, falls eingeschaltet.
+- Über anderen Apps einblenden: für die Taste „Start“, falls eingeschaltet.
 - Vordergrunddienst für die Wiedergabe: für das Radio, das bei ausgeschaltetem Bildschirm weiterläuft.
 - Unverschlüsselte Verbindungen (HTTP): nur für Radiosender ohne HTTPS; die Fernverwaltung nutzt immer
   HTTPS.

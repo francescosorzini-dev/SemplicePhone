@@ -79,7 +79,7 @@ también los APK de GitHub. Comprueba en la Console que el paquete aparece como 
 ## 3. Ficha de Play Store (Crecimiento › Presencia en Play Store › Fichas de Play Store › Ficha principal)
 
 Los textos para Play están en [`listing/<idioma>/`](listing): son los de F-Droid adaptados a la
-edición play (SOS con «ENVIAR UBICACIÓN», «Llamadas perdidas» y «Mensajes» que abren las apps del
+edición play (SOS con «Enviar ubicación», «Llamadas perdidas» y «Mensajes» que abren las apps del
 teléfono, sin aviso de enlaces sospechosos). Idioma predeterminado `it-IT`; después `en-US`,
 `de-DE`, `fr-FR`, `es-ES` con «Gestionar traducciones».
 

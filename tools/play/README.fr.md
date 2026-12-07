@@ -5,7 +5,7 @@
 Sur Play, c'est l'**édition play** (flavor `play`). Elle est identique à l'édition standard sauf sur
 trois points (depuis la 0.21, les fonctions sont les mêmes) :
 - **elle n'envoie pas de SMS toute seule** : la règle de Play réserve l'autorisation aux applis
-  SMS par défaut. Pendant le SOS, l'appel part, puis l'écran affiche « ENVOYER LA POSITION », qui
+  SMS par défaut. Pendant le SOS, l'appel part, puis l'écran affiche « Envoyer la position », qui
   ouvre Messages déjà rempli ;
 - **rappels avec `SCHEDULE_EXACT_ALARM`** au lieu de `USE_EXACT_ALARM`, que Play réserve aux
   réveils et aux agendas. À partir d'Android 14, il faut autoriser « Alarmes et rappels », et
@@ -83,7 +83,7 @@ aussi les APK de GitHub. Vérifiez dans la Console que le paquet apparaît comme
 ## 3. Fiche du Store (Développer votre audience › Présence sur le Store › Fiches Play Store › Fiche principale)
 
 Les textes pour Play sont dans [`listing/<langue>/`](listing) : ce sont ceux de F-Droid adaptés à
-l'édition play (SOS avec « ENVOYER LA POSITION », « Appels manqués » et « Messages » qui ouvrent les
+l'édition play (SOS avec « Envoyer la position », « Appels manqués » et « Messages » qui ouvrent les
 applis du téléphone, pas de signalement des liens suspects). Langue par défaut `it-IT` ; puis
 `en-US`, `de-DE`, `fr-FR`, `es-ES` avec « Gérer les traductions ».
 

@@ -29,10 +29,10 @@ logiciel libre.
   premier proche et un SMS avec la position à tous.
 - **Rappels pour les médicaments et les activités** (médicament, douche, courses, rendez-vous, partie de
   cartes…) : alarme en plein écran même téléphone verrouillé, avec la photo du comprimé. Elle sonne
-  jusqu'à ce que quelqu'un appuie sur « PRIS » ou « FAIT ».
+  jusqu'à ce que quelqu'un appuie sur « Pris » ou « Fait ».
 - **Appels manqués.** La tuile montre qui a appelé sans être rappelé : un appui sur le nom et on
   rappelle.
-- **On ne se perd pas.** Un bouton « ACCUEIL » reste visible dans les autres applis : un appui et on
+- **On ne se perd pas.** Un bouton « Accueil » reste visible dans les autres applis : un appui et on
   revient ici. Chaque appli s'ouvre sur son premier écran, pas sur la dernière page laissée à moitié.
 - **Rechercher une appli.** Une tuile ouvre la recherche dans le launcher : on écrit ou on dit une
   partie du nom (même les initiales, « gm » pour Google Maps) et un appui ouvre l'appli.
@@ -44,7 +44,7 @@ logiciel libre.
   contacts et la famille passent. Haut-parleur automatique, le téléphone dit qui appelle et, si un
   proche appelle et que personne ne répond, il décroche tout seul en haut-parleur (pour quelqu'un qui
   est tombé ou ne trouve pas le téléphone).
-- **Messages de la famille** en plein écran et lus à voix haute, jusqu'à ce qu'on touche « J'AI LU ».
+- **Messages de la famille** en plein écran et lus à voix haute, jusqu'à ce qu'on touche « J'ai lu ».
 - **Messages non lus.** Une tuile liste les SMS et messages WhatsApp non lus : un appui ouvre la
   conversation, un appui long la lit à voix haute.
 - **Appels vidéo WhatsApp et Telegram** d'un appui sur la photo du proche.
@@ -99,7 +99,7 @@ téléphone. Les modifications sont signées : le téléphone n'accepte que cell
   téléphone qui ne donne plus de nouvelles, appels bloqués.
 - **Photos des proches** sur les tuiles d'appel, envoyées depuis le portail.
 - **Messages vidéo** : une courte vidéo du portail apparaît en plein écran et démarre toute seule,
-  jusqu'à ce qu'on touche « J'AI VU ». Si le fichier est trop lourd pour l'hébergement, le navigateur le
+  jusqu'à ce qu'on touche « J'ai vu ». Si le fichier est trop lourd pour l'hébergement, le navigateur le
   réduit avant l'envoi.
 - **Configuration guidée au premier démarrage** : questions simples (dans la langue de qui configure)
   pour un proche, la personne elle-même (tests de lecture, de toucher et d'écoute, questions lues à voix
@@ -253,7 +253,7 @@ adb shell appops set app.semplicephone ACCESS_RESTRICTED_SETTINGS allow
 ```
 
 Tant que l'autorisation SMS reste bloquée, le SOS fonctionne quand même : l'appel démarre et l'écran
-affiche **« ENVOYER LA POSITION »**, qui ouvre Messages avec destinataires, texte et position déjà
+affiche **« Envoyer la position »**, qui ouvre Messages avec destinataires, texte et position déjà
 prêts. L'alerte au portail (Telegram/e-mail) part de toute façon par internet.
 
 ### Édition Avancée (ADB)

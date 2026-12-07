@@ -5,7 +5,7 @@
 Play gets the **play edition** (flavor `play`). It is the same as the standard one except for three
 points (from 0.21 the features are the same):
 - **it does not send SMS by itself**: Play's policy reserves the permission for default SMS apps.
-  During SOS the call starts, then the screen shows "SEND LOCATION", which opens Messages already
+  During SOS the call starts, then the screen shows "Send location", which opens Messages already
   filled in;
 - **reminders use `SCHEDULE_EXACT_ALARM`** instead of `USE_EXACT_ALARM`, which Play reserves for
   alarm clocks and calendars. From Android 14 "Alarms & reminders" must be allowed, and the
@@ -78,7 +78,7 @@ APKs. Check in the Console that the package shows as registered.
 ## 3. Store listing (Grow › Store presence › Store listings › Main store listing)
 
 The Play texts are in [`listing/<language>/`](listing): they are the F-Droid ones adapted to the
-play edition (SOS with "SEND LOCATION", "Missed calls" and "Messages" opening the phone's apps, no
+play edition (SOS with "Send location", "Missed calls" and "Messages" opening the phone's apps, no
 flagging of suspicious links). Default language `it-IT`; then `en-US`, `de-DE`, `fr-FR`, `es-ES`
 with "Manage translations".
 
