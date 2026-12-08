@@ -64,6 +64,7 @@ object SosCascade {
         val id = ++run
         main.removeCallbacksAndMessages(null)
         _current.value = index
+        android.util.Log.i("SosCascade", "chiamo ${index + 1}/${numbers.size}")
         call(numbers[index])
         val placed = System.currentTimeMillis()
         var started = 0L
@@ -72,6 +73,7 @@ object SosCascade {
                 if (id != run) return
                 val state = state(app)
                 val now = System.currentTimeMillis()
+                android.util.Log.i("SosCascade", "stato $state dopo ${(now - placed) / 1000} s")
                 when {
                     // Chiamata in arrivo: qualcuno richiama, la cascata si ferma.
                     state == TelephonyManager.CALL_STATE_RINGING -> return stop()

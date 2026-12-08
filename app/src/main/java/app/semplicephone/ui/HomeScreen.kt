@@ -297,20 +297,19 @@ private fun SetHomeBanner(onClick: () -> Unit) {
 @Composable
 private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
     val text = androidx.compose.ui.res.stringResource(R.string.perm_banner, problems.joinToString(", "))
+    // Compatto (testo piccolo, una riga per «Sistema ›»): non deve rubare spazio ai riquadri.
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(Ui.ShapeSmall).background(Palette.WarnSoft)
-            .border(3.dp, Palette.Warn, Ui.ShapeSmall)
+            .border(2.dp, Palette.Warn, Ui.ShapeSmall)
             .clickable(onClick = onFix)
-            .padding(14.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        androidx.compose.material3.Icon(Symbols.get("alert"), null, Modifier.size(32.dp).padding(end = 8.dp), tint = Palette.Warn)
-        Column(Modifier.weight(1f)) {
-            // Mai troncato: chi lo legge deve sapere cosa manca (con testo grande va su più righe).
-            Text(shown(text), color = Palette.Ink, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
-            Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Label, fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.End))
-        }
+        androidx.compose.material3.Icon(Symbols.get("alert"), null, Modifier.size(24.dp).padding(end = 6.dp), tint = Palette.Warn)
+        // Mai troncato: chi lo legge deve sapere cosa manca.
+        Text(shown(text), color = Palette.Ink, fontSize = TextSize.Small, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Small, fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 8.dp))
     }
 }
 

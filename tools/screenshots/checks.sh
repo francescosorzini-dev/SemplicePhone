@@ -155,8 +155,10 @@ home; sleep 4
 # Sull'emulatore mancano anche accessi speciali (filtro chiamate, batteria): conta la voce «SOS call».
 if has "missing for:.*SOS call"; then
   python3 tap.py --regex 'missing for:' >/dev/null 2>&1; sleep 3
-  # Richiesta di Android oppure, se Android non la mostra più, la pagina «Informazioni app».
+  # Richiesta di Android; oppure concesso subito (stesso gruppo «Telefono» già concesso); oppure, se Android
+  # non la mostra più, la pagina «Informazioni app».
   if python3 tap.py --regex '(?i)^(allow|while using the app)$' >/dev/null 2>&1 || \
+     adb shell dumpsys package $P | grep -q "android.permission.CALL_PHONE: granted=true" || \
      { has "App info" && adb shell pm grant $P android.permission.CALL_PHONE; }; then
     sleep 2; home; sleep 3
     if has "missing for:.*SOS call"; then ko "Permessi: chiamata SOS ancora nell'avviso dopo «Allow»" perm_after
@@ -178,7 +180,7 @@ PY
 adb push /tmp/c6.json /data/local/tmp/c6.json >/dev/null
 adb shell am force-stop $P
 adb shell "run-as $P sh -c 'cp /data/local/tmp/c6.json files/config.json'"
-home; sleep 4
+home; sleep 4; adb logcat -c
 python3 tap.py --long 3500 SOS >/dev/null; sleep 12
 calls() { adb emu gsm list 2>/dev/null | tr -d '\r'; }
 if calls | grep -q 15550101; then
@@ -187,6 +189,7 @@ if calls | grep -q 15550101; then
   else ko "SOS a cascata: dopo il primo numero non è partito il secondo ($(calls | tr '\n' ' '))" sos_cascade; fi
   adb emu gsm cancel 15550102 >/dev/null 2>&1
 else ko "SOS a cascata: il primo numero non è stato chiamato ($(calls | tr '\n' ' '))" sos_cascade_first; fi
+adb logcat -d -s SosCascade:I | tail -20
 sleep 3; home
 
 echo "Prove fallite: $FAILS"

@@ -232,7 +232,8 @@ object Permissions {
      * che porta la persona nelle pagine di Android.
      */
     private val SAFETY = setOf(
-        Manifest.permission.CALL_PHONE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.SEND_SMS,
+        // READ_PHONE_STATE no: senza, la cascata SOS usa la modalità audio (e va insieme a CALL_PHONE).
+        Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
         Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS,
     )
     private val SAFETY_SPECIAL = setOf("fullscreen", "alarms", "battery")

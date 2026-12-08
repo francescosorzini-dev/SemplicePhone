@@ -170,8 +170,13 @@ private fun StandardContent(tile: Tile, launcher: TileLauncher, fg: Color, wide:
                     TileLabel(tile.label, fg, textSize, TextAlign.Start, Modifier.weight(1f))
                 }
             } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    TileIconView(tile, launcher, fg, iconSize)
+                // Prima il nome (misurato per primo, non viene mai tagliato), l'icona prende lo spazio che resta:
+                // in un riquadro basso (telefono stretto, carattere grande) si rimpicciolisce o sparisce.
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
+                    BoxWithConstraints(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
+                        val room = if (tile.label.isBlank()) iconSize else minOf(iconSize, maxHeight)
+                        if (room >= 20.dp) TileIconView(tile, launcher, fg, room)
+                    }
                     TileLabel(tile.label, fg, textSize, TextAlign.Center, Modifier.fillMaxWidth())
                 }
             }

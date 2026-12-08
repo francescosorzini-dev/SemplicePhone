@@ -17,6 +17,8 @@ adb root >/dev/null; adb wait-for-device; sleep 2
 adb install -r "$APK"
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+# Subito dopo l'avvio lo schermo può essere spento o bloccato: i tocchi andrebbero persi.
+adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2
 adb shell cmd role add-role-holder android.app.role.HOME $P 0 || true
 for L0 in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $L0 >/dev/null 2>&1 || true; done
 adb shell settings put global hide_error_dialogs 1 || true
@@ -95,7 +97,7 @@ EOF
     adb shell cmd locale set-app-locales $P --locales $L
     adb shell am force-stop $P
     adb logcat -c
-    home; sleep 5; dump home
+    adb shell input keyevent WAKEUP; home; sleep 5; dump home
     # Conto alla rovescia SOS, poi annulla.
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
