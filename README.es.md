@@ -58,10 +58,11 @@ publicidad, software libre.
   hablado, volumen de llamada alto, texto grande en todas las apps, aviso en el inicio si internet está
   apagado o el modo avión activado (se puede desactivar); un recuadro cuando falta un permiso (p. ej. el SOS solo abriría el teclado), con aviso a la familia.
 - **Álbum.** Las fotos subidas y las de las carpetas del teléfono (Cámara, WhatsApp) pasan solas; un
-  toque abre la foto a pantalla completa con «‹ Atrás» y «Siguiente ›», presentación automática (la foto
-  ocupa toda la pantalla hasta que se toca), vídeos en el mismo visor; zoom con dos dedos si se activa en el recuadro.
-- **Radio.** Un recuadro con las emisoras favoritas: botones enormes «Escuchar»/«Parar», emisora siguiente,
-  volumen.
+  toque abre la foto a pantalla completa solo con símbolos grandes (‹ ›, presentación, girar, X arriba);
+  también gira con el teléfono; presentación sin botones hasta que se toca; vídeos con ▶/❚❚ en el centro,
+  ⏮, barra de progreso y volumen; zoom con dos dedos si se activa en el recuadro.
+- **Radio.** Un recuadro con las emisoras favoritas: ▶/■ enorme, emisora anterior y siguiente,
+  volumen (solo símbolos).
 - **Noche tranquila.** De noche el teléfono no suena, salvo para los números SOS. Por la tarde, si la
   batería está baja, recuerda en voz alta que hay que cargarlo.
 - **Contra los toques involuntarios**: los recuadros se pueden abrir solo manteniéndolos pulsados.

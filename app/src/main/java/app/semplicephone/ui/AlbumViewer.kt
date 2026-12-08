@@ -327,11 +327,13 @@ private fun AlbumPhoto(
             }
         }
         val sideways = turn % 180 != 0
+        val w = if (sideways) maxHeight else maxWidth
+        val h = if (sideways) maxWidth else maxHeight
         Box(gesture, contentAlignment = Alignment.Center) {
             bmp?.let {
                 Image(
                     it, null, contentScale = ContentScale.Fit,
-                    modifier = Modifier.requiredSize(if (sideways) maxHeight else maxWidth, if (sideways) maxWidth else maxHeight)
+                    modifier = Modifier.requiredSize(w, h)
                         .graphicsLayer { scaleX = scale; scaleY = scale; translationX = offset.x; translationY = offset.y; rotationZ = turn.toFloat() },
                 )
             }

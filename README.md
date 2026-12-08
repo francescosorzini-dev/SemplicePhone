@@ -56,10 +56,10 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
   attiva la modalità aereo (disattivabile); un riquadro quando manca un permesso (es. l’SOS aprirebbe solo il tastierino), con avviso alla famiglia.
 - **Album.** Le foto caricate e quelle delle cartelle del telefono (Fotocamera, WhatsApp) scorrono da sole;
-  un tocco apre la foto a tutto schermo con «‹ Indietro» e «Avanti ›», presentazione automatica
-  (foto a schermo pieno finché non si tocca), video nello stesso visore; ingrandimento con due dita
-  se attivato nel riquadro.
-- **Radio.** Un riquadro con le stazioni preferite: «Ascolta»/«Ferma» enormi, stazione dopo, volume.
+  un tocco apre la foto a tutto schermo con soli simboli grandi (‹ › presentazione, gira, X in alto);
+  si gira anche girando il telefono; presentazione senza pulsanti finché non si tocca; video con
+  ▶/❚❚ al centro, ⏮, barra di avanzamento e volume; ingrandimento con due dita se attivato nel riquadro.
+- **Radio.** Un riquadro con le stazioni preferite: ▶/■ enorme, stazione prima e dopo, volume (solo simboli).
 - **Notte tranquilla.** Di notte il telefono non squilla, tranne per i numeri SOS. La sera, se la
   batteria è bassa, ricorda a voce di metterlo in carica.
 - **Contro i tocchi involontari**: i riquadri si possono aprire solo tenendoli premuti. Temi ad
@@ -385,6 +385,7 @@ validazione.
 | M21 – album a tutto schermo con presentazione, scritte che non si spezzano mai, menu a gruppi | ✅ |
 | M22 – avviso in Home e al portale quando manca un permesso | ✅ |
 | M23 – SOS a cascata, schermo intero e sveglie segnalati, revisione completa dei testi | ✅ |
+| M24 – comandi a soli simboli negli strumenti, album e video che si girano | ✅ |
 
 ### Limiti noti
 

@@ -1,4 +1,4 @@
-- SOS-Kette: hebt die erste Nummer nicht ab, wird die nächste angerufen; im SOS-Bildschirm springt «… anrufen» sofort weiter
-- Auch «Vollbild-Benachrichtigungen» und «Wecker und Erinnerungen» werden gemeldet (ohne sie konnte «Alles in Ordnung?» nach einem Sturz ausbleiben)
+- SOS-Kette: hebt die erste Nummer nicht ab, wird die nächste angerufen; im SOS-Bildschirm springt „… anrufen“ sofort weiter
+- Auch „Vollbild-Benachrichtigungen“ und „Wecker und Erinnerungen“ werden gemeldet (ohne sie konnte „Alles in Ordnung?“ nach einem Sturz ausbleiben)
 - Uhrzeit im 12- oder 24-Stunden-Format wie am Telefon; klarere Menüs und Texte
 - Portal: Ersetzen eines neu installierten Telefons, Drucken und Bestätigungen funktionieren wieder

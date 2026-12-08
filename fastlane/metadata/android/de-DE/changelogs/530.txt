@@ -1,0 +1,4 @@
+- Album im Vollbild nur mit großen Symbolen: ‹ ›, Diashow, Drehen; es dreht sich auch mit dem Telefon
+- Videos mit großem ▶/❚❚ in der Mitte, ⏮, Fortschrittsbalken und Lautstärke
+- Radio, Musik, Nachrichten, Videonachrichten und Lupe: Symbol-Tasten, X zum Schließen immer oben rechts
+- Diashow ohne Tasten: ein Tippen beendet sie

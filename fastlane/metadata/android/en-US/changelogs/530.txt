@@ -1,0 +1,4 @@
+- Full-screen album with big symbols only: ‹ ›, slideshow, rotate; it also turns when you turn the phone
+- Videos with a big ▶/❚❚ in the middle, ⏮, progress bar and volume
+- Radio, music, news, video messages and magnifier: symbol controls, X to close always at the top right
+- Slideshow without buttons: one tap stops it

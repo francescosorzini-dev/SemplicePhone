@@ -1,0 +1,4 @@
+- Album plein écran avec seulement de grands symboles : ‹ ›, diaporama, tourner ; il tourne aussi avec le téléphone
+- Vidéos avec un grand ▶/❚❚ au centre, ⏮, barre de progression et volume
+- Radio, musique, nouvelles, messages vidéo et loupe : commandes par symboles, X pour fermer toujours en haut à droite
+- Diaporama sans boutons : un toucher l'arrête

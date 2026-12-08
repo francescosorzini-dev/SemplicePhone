@@ -61,11 +61,12 @@ logiciel libre.
   d'appel élevé, grand texte dans toutes les applis, avis sur l'accueil si internet est coupé ou si le
   mode avion est activé (désactivable) ; un cadre quand une autorisation manque (ex. le SOS ouvrirait seulement le clavier), avec alerte à la famille.
 - **Album.** Les photos envoyées et celles des dossiers du téléphone (Appareil photo, WhatsApp)
-  défilent toutes seules ; un appui ouvre la photo en plein écran avec « ‹ Retour » et « Suivant › »,
-  diaporama automatique (photo en plein écran tant qu'on ne touche pas), vidéos dans la même
-  visionneuse ; zoom à deux doigts si activé dans la tuile.
-- **Radio.** Une tuile avec les stations préférées : énormes boutons « Écouter »/« Arrêter », station
-  suivante, volume.
+  défilent toutes seules ; un appui ouvre la photo en plein écran avec seulement de grands symboles
+  (‹ ›, diaporama, tourner, X en haut) ; elle tourne aussi avec le téléphone ; diaporama sans boutons
+  tant qu'on ne touche pas ; vidéos avec ▶/❚❚ au centre, ⏮, barre de progression et volume ; zoom à
+  deux doigts si activé dans la tuile.
+- **Radio.** Une tuile avec les stations préférées : énorme ▶/■, station précédente et
+  suivante, volume (symboles seulement).
 - **Nuit tranquille.** La nuit le téléphone ne sonne pas, sauf pour les numéros SOS. Le soir, si la
   batterie est faible, il rappelle à voix haute de le mettre en charge.
 - **Contre les appuis involontaires** : les tuiles peuvent ne s'ouvrir qu'en restant appuyé. Thème à

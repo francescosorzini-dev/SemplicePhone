@@ -1,4 +1,4 @@
-- Cascading SOS: if the first number does not answer, it calls the next; on the SOS screen «Call …» skips to the next one at once
-- «Full-screen notifications» and «Alarms and reminders» are now flagged too (without them «Are you OK?» after a fall could fail to appear)
+- Cascading SOS: if the first number does not answer, it calls the next; on the SOS screen "Call …" skips to the next one at once
+- "Full-screen notifications" and "Alarms and reminders" are now flagged too (without them "Are you OK?" after a fall could fail to appear)
 - 12 or 24-hour time like the phone; clearer menus and texts
 - Portal: replacing a reinstalled phone works again, plus printing and confirmations

@@ -1,0 +1,4 @@
+- Álbum a pantalla completa solo con símbolos grandes: ‹ ›, presentación, girar; también gira al girar el teléfono
+- Vídeos con un ▶/❚❚ grande en el centro, ⏮, barra de progreso y volumen
+- Radio, música, noticias, videomensajes y lupa: mandos con símbolos, X para cerrar siempre arriba a la derecha
+- Presentación sin botones: un toque la detiene

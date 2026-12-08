@@ -1,0 +1,4 @@
+- Album a tutto schermo con soli simboli grandi: ‹ ›, presentazione, gira; si gira anche girando il telefono
+- Video con ▶/❚❚ grande al centro, ⏮, barra di avanzamento e volume
+- Radio, musica, notizie, videomessaggi e lente: comandi a simboli, X per chiudere sempre in alto a destra
+- Presentazione senza pulsanti: un tocco la ferma

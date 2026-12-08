@@ -60,10 +60,11 @@ ohne Werbung, freie Software.
   Morgen“, laute Anrufe, große Schrift in allen Apps, Hinweis auf dem Startbildschirm, wenn das
   Internet aus oder der Flugmodus an ist (abschaltbar); ein Feld, wenn eine Berechtigung fehlt (z. B. SOS würde nur die Wähltastatur öffnen), mit Hinweis an die Familie.
 - **Album.** Hochgeladene Fotos und die Ordner des Handys (Kamera, WhatsApp) wechseln von selbst; ein
-  Tipp öffnet das Foto im Vollbild mit «‹ Zurück» und «Weiter ›», automatische Diashow (Foto füllt den
-  Bildschirm, bis man tippt), Videos im selben Betrachter; Zoom mit zwei Fingern, wenn in der Kachel aktiviert.
-- **Radio.** Eine Kachel mit den Lieblingssendern: riesige Tasten «Hören»/«Stopp», nächster Sender,
-  Lautstärke.
+  Tipp öffnet das Foto im Vollbild nur mit großen Symbolen (‹ ›, Diashow, Drehen, X oben); es dreht
+  sich auch mit dem Handy; Diashow ohne Tasten, bis man tippt; Videos mit ▶/❚❚ in der Mitte, ⏮,
+  Fortschrittsbalken und Lautstärke; Zoom mit zwei Fingern, wenn in der Kachel aktiviert.
+- **Radio.** Eine Kachel mit den Lieblingssendern: riesiges ▶/■, voriger und nächster Sender,
+  Lautstärke (nur Symbole).
 - **Ruhige Nacht.** Nachts klingelt das Handy nicht, außer bei SOS-Nummern. Abends erinnert es bei
   schwachem Akku mit Sprache daran, es aufzuladen.
 - **Gegen versehentliches Tippen**: Kacheln lassen sich so einstellen, dass sie sich nur durch
