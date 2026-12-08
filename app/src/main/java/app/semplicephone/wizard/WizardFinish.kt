@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -28,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -136,6 +138,7 @@ private fun Section(title: Int, done: Boolean, content: @Composable () -> Unit) 
 
 /** SOS di prova: si tiene premuto come quello vero, ma alla fine dice solo chi avrebbe avvisato. */
 @Composable
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private fun SosTest(cfg: LauncherConfig, names: (String) -> String) {
     val scope = rememberCoroutineScope()
     var progress by remember { mutableFloatStateOf(0f) }
@@ -163,11 +166,15 @@ private fun SosTest(cfg: LauncherConfig, names: (String) -> String) {
         contentAlignment = Alignment.Center,
     ) { FitText(stringResource(R.string.wiz_fin_sos_button), Color.White, TextSize.Big) }
     if (progress > 0f && !done) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth().height(8.dp))
+    // L'esito compare sotto il pulsante: si fa scorrere la pagina perché si veda (altrimenti resta sotto «Fatto»).
+    val bring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    LaunchedEffect(done) { if (done) { delay(100); bring.bringIntoView() } }
     if (done) {
         val who = cfg.sos.numbers.joinToString(", ") { names(it).ifBlank { it } }
         Text(
             if (cfg.sos.numbers.isEmpty()) stringResource(R.string.wiz_fin_sos_none) else stringResource(R.string.wiz_fin_sos_done, who),
-            fontSize = TextSize.Body, color = Palette.Ink, modifier = Modifier.fillMaxWidth().background(Palette.InfoSoft, Ui.ShapeSmall).padding(10.dp),
+            fontSize = TextSize.Body, color = Palette.Ink,
+            modifier = Modifier.fillMaxWidth().bringIntoViewRequester(bring).background(Palette.InfoSoft, Ui.ShapeSmall).padding(10.dp),
         )
     }
 }
