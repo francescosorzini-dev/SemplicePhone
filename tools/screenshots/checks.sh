@@ -69,6 +69,8 @@ if has 'text="Languages"'; then
     wiz Save; sleep 4; dbg wizard_finish
     CFG=$(adb shell "run-as $P cat files/config.json" 2>/dev/null); echo "$CFG" > "$OUT/wizard_config.json"
     if has 'Almost done' && echo "$CFG" | grep -q '"contrast"' && echo "$CFG" | grep -q 'wiz-med1' && echo "$CFG" | grep -Eq '"fallDetection": *true'; then
+      # Il pulsante può stare sotto la barra «Fatto»: prima si scorre in fondo.
+      adb shell input swipe 540 1700 540 700 300; sleep 1
       python3 tap.py --long 4000 "SOS (TEST)" >/dev/null; sleep 1
       if has 'It works'; then ok "Wizard: percorso del familiare, configurazione salvata, SOS di prova"; else ko "Wizard: SOS di prova senza esito" wizard_sos; fi
       wiz "Done: go to the Home"; sleep 2
