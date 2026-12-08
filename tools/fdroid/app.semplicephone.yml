@@ -16,9 +16,9 @@ Binaries:
   https://github.com/francescosorzini-dev/SemplicePhone/releases/download/v%v/SemplicePhone-%v.apk
 
 Builds:
-  - versionName: 0.25.1
-    versionCode: 520
-    commit: 314f0a010da4a1b521300c7d1ece10aed93d7ffb
+  - versionName: 0.26.0
+    versionCode: 530
+    commit: ec87ceb49b5168c4d8341c97e55b833bec06c20c
     subdir: app
     gradle:
       - standard
@@ -27,5 +27,5 @@ AllowedAPKSigningKeys: 3871cf5b478aea297ec9aa665cebc98f7e62d9076fab62a548bac70e1
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.25.1
-CurrentVersionCode: 520
+CurrentVersion: 0.26.0
+CurrentVersionCode: 530
