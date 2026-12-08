@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -141,7 +144,7 @@ class VideoControl {
  * ferma o riprende il video. [onEnd] a fine video.
  */
 @Composable
-fun VideoSurface(uri: Uri, control: VideoControl, modifier: Modifier = Modifier, onTap: () -> Boolean = { false }, onEnd: () -> Unit = {}) {
+fun VideoSurface(uri: Uri, control: VideoControl, modifier: Modifier = Modifier, turn: Int = 0, onTap: () -> Boolean = { false }, onEnd: () -> Unit = {}) {
     val tap by rememberUpdatedState(onTap)
     val end by rememberUpdatedState(onEnd)
     var flash by remember { mutableStateOf(0) }
@@ -157,7 +160,8 @@ fun VideoSurface(uri: Uri, control: VideoControl, modifier: Modifier = Modifier,
     fun touched() { if (!tap()) { control.toggle(); flash++ } }
     Box(modifier.pointerInput(uri) { detectTapGestures { touched() } }, contentAlignment = Alignment.Center) {
         if (control.failed) EmptyState("video", stringResource(R.string.video_error), color = Color.White)
-        else AndroidView(
+        // Solo il video si gira: il ▶ / ❚❚ resta diritto.
+        else Turned(turn) { AndroidView(
             factory = { ctx ->
                 VideoView(ctx).apply {
                     setVideoURI(uri)
@@ -169,7 +173,7 @@ fun VideoSurface(uri: Uri, control: VideoControl, modifier: Modifier = Modifier,
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-        )
+        ) }
         if (!control.failed && (showSign || !control.playing)) {
             val label = stringResource(if (control.playing) R.string.ctl_pause else R.string.ctl_play)
             Box(
@@ -188,5 +192,18 @@ fun ProgressLine(progress: Float, onDark: Boolean, modifier: Modifier = Modifier
     val fill = if (onDark) Color.White else Palette.Ink
     Box(modifier.height(12.dp).clip(CircleShape).background(track)) {
         Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(12.dp).clip(CircleShape).background(fill))
+    }
+}
+
+/** Contenuto girato di [turn] gradi: a 90 e 270 occupa lo spazio con lati scambiati, così resta intero. */
+@Composable
+internal fun Turned(turn: Int, content: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        val sideways = turn % 180 != 0
+        Box(
+            Modifier.requiredSize(if (sideways) maxHeight else maxWidth, if (sideways) maxWidth else maxHeight)
+                .graphicsLayer { rotationZ = turn.toFloat() },
+            contentAlignment = Alignment.Center,
+        ) { content() }
     }
 }

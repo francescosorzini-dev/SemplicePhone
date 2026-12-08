@@ -113,7 +113,7 @@ PNG
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
     # Album a tutto schermo: in verticale e col telefono girato (comandi ai lati), poi la X.
-    if python3 tap.py --regex '(?i)^album$' >/dev/null 2>&1; then
+    if python3 tap.py --regex '(?i)^[aá]lbum$' >/dev/null 2>&1; then
       sleep 3; dump album
       adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3; dump album_land
       adb shell settings put system user_rotation 0; sleep 2

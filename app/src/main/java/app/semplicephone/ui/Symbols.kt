@@ -99,7 +99,7 @@ object Symbols {
         "restart" to listOf("M6 5v14", "M19 5v14L9 12z"),
         "voldown" to listOf("M3 9h3l5-4v14l-5-4H3z", "M15 12h6"),
         "volup" to listOf("M3 9h3l5-4v14l-5-4H3z", "M15 12h6", "M18 9v6"),
-        "rotate" to listOf("M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4", "M9 9h6v6H9z"),
+        "rotate" to listOf("M20 12a8 8 0 1 1-2.6-5.9", "M20 3.5v4.5h-4.5"),
         "slideshow" to listOf("M8 3h13v11", "M3 7h14v14H3z", "M8 11v6l5-3z"),
         "zoomout" to listOf("M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0", "M15 15l6 6", "M7 10h6"),
         "freeze" to listOf("M4 8V4h4", "M16 4h4v4", "M20 16v4h-4", "M8 20H4v-4", "M10 9v6", "M14 9v6"),

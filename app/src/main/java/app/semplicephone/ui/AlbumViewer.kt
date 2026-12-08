@@ -170,9 +170,9 @@ fun AlbumViewer(tile: Tile, start: Int, onClose: () -> Unit) {
             if (current != null) {
                 if (current.video) {
                     androidx.compose.runtime.key(current.ref) {
-                        Turned(turn) {
+                        run {
                             VideoSurface(
-                                Uri.parse(current.ref), video, Modifier.fillMaxSize(),
+                                Uri.parse(current.ref), video, Modifier.fillMaxSize(), turn = turn,
                                 // Durante la presentazione un tocco la ferma (e fa tornare i comandi).
                                 onTap = { if (slideshow) { stopSlideshow(); true } else false },
                             ) { videoEnded++ }
@@ -273,19 +273,6 @@ private fun volume(context: android.content.Context, up: Boolean) = runCatching 
         if (up) android.media.AudioManager.ADJUST_RAISE else android.media.AudioManager.ADJUST_LOWER,
         android.media.AudioManager.FLAG_SHOW_UI,
     )
-}
-
-/** Contenuto girato di [turn] gradi: a 90 e 270 occupa lo spazio con lati scambiati, così resta intero. */
-@Composable
-private fun Turned(turn: Int, content: @Composable () -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        val sideways = turn % 180 != 0
-        Box(
-            Modifier.requiredSize(if (sideways) maxHeight else maxWidth, if (sideways) maxWidth else maxHeight)
-                .graphicsLayer { rotationZ = turn.toFloat() },
-            contentAlignment = Alignment.Center,
-        ) { content() }
-    }
 }
 
 /** Foto intera (senza tagli), con zoom facoltativo e scorrimento col dito quando non è ingrandita. */
