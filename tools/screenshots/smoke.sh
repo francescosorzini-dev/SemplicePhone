@@ -135,7 +135,7 @@ home; sleep 3
 setl() { echo "-- set $1: $(adb shell cmd locale set-app-locales $P --locales $1 2>&1)" >> "$OUT/crash.txt"; }
 step() { echo "== $1" >> "$OUT/crash.txt"; adb shell pidof $P >> "$OUT/crash.txt" || echo "PROCESSO MORTO" >> "$OUT/crash.txt"; adb shell cmd locale get-app-locales $P >> "$OUT/crash.txt"; adb shell dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity" | head -2 >> "$OUT/crash.txt"; }
 setl en; sleep 5; step "home it->en"; shot crash_1_home 1
-python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
 for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py Confirm >/dev/null; sleep 1; done
 shot crash_2_editor 2
 setl de; sleep 5; step "editor en->de"; shot crash_3_editor_de 1
@@ -260,7 +260,7 @@ printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <bo
 adb push /tmp/wizard.xml /data/local/tmp/wizard.xml >/dev/null
 adb shell "run-as $P sh -c 'rm -f files/config.json shared_prefs/pin.xml; mkdir -p shared_prefs; cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml'"
 home; sleep 4
-python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
 for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py Conferma >/dev/null; sleep 1; done
 shot v15_3_templates 3
 python3 tap.py "Memoria fragile" >/dev/null || true; shot v15_4_after_template 3
@@ -337,7 +337,7 @@ python3 tap.py "Mi chiami?" >/dev/null || python3 tap.py "Anna" >/dev/null; shot
 adb shell input keyevent KEYCODE_BACK; sleep 1; home
 # Musica: cartella scelta col selettore di Android
 adb shell "run-as $P sh -c 'rm -f shared_prefs/pin.xml'"
-python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
 for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py Conferma >/dev/null; sleep 1; done
 python3 tap.py "Musica" >/dev/null || true; sleep 2
 python3 tap.py --scroll "+ Aggiungi una cartella" >/dev/null || true; sleep 3
@@ -401,7 +401,7 @@ for L in it de fr; do
   # Tocco breve con «tenere premuto»: fascia grande in basso invece del toast
   python3 tap.py "Luca" >/dev/null || true; shot "v18_${L}_2_hint" 1
   # Impostazioni: telefono (icone a tinta unita), promemoria (modelli), riquadro (simboli), conferma eliminazione
-  python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+  python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
   for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py --regex "^(Conferma|Bestätigen|Confirmer)$" >/dev/null; sleep 1; done
   shot "v18_${L}_7_settings" 2
   python3 tap.py Badante >/dev/null; sleep 2
@@ -431,7 +431,7 @@ for L in it de; do
   adb shell input keyevent BACK; sleep 1; home
   python3 tap.py --regex "^(LUCA|Luca)$" >/dev/null || true; shot "v20_${L}_5_hint" 1
   # Impostazioni: restano in minuscolo
-  python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+  python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
   for round in 1 2; do for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done; python3 tap.py --regex "^(Conferma|Bestätigen)$" >/dev/null; sleep 1; done
   shot "v20_${L}_6_settings" 2
   adb shell input keyevent BACK; sleep 1; home; adb shell input keyevent BACK

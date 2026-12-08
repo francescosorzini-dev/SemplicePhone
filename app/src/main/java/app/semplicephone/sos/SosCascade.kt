@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 object SosCascade {
     /** Chiamata più breve di così = nessuno ha parlato davvero: si passa al numero successivo. */
     const val SHORT_MS = 60_000L
-    private const val POLL_MS = 1_000L
+    private const val POLL_MS = 500L
     /** Se la chiamata non parte entro questo tempo (permesso negato, tastierino) la cascata si ferma. */
     private const val START_MS = 15_000L
     private const val PAUSE_MS = 2_000L
@@ -56,6 +56,7 @@ object SosCascade {
 
     fun stop() {
         run++
+        unlisten()
         main.removeCallbacksAndMessages(null)
         _current.value = null
     }
@@ -63,26 +64,44 @@ object SosCascade {
     private fun dial(app: Context, index: Int) {
         val id = ++run
         main.removeCallbacksAndMessages(null)
+        unlisten()
         _current.value = index
         android.util.Log.i("SosCascade", "chiamo ${index + 1}/${numbers.size}")
-        call(numbers[index])
         val placed = System.currentTimeMillis()
+        // Con il permesso, Android avvisa a ogni cambio di stato: anche una chiamata che fallisce in meno
+        // di un secondo (che il controllo periodico non vedrebbe). Senza, resta il controllo ogni mezzo secondo.
         var started = 0L
+        var ended = 0L
+        var ringing = false
+        var last = -1
+        listen(app) { state ->
+            val now = System.currentTimeMillis()
+            when (state) {
+                TelephonyManager.CALL_STATE_OFFHOOK -> if (started == 0L) started = now
+                TelephonyManager.CALL_STATE_IDLE -> if (started != 0L && ended == 0L) ended = now
+                TelephonyManager.CALL_STATE_RINGING -> ringing = true
+            }
+        }
+        call(numbers[index])
         val check = object : Runnable {
             override fun run() {
                 if (id != run) return
                 val state = state(app)
                 val now = System.currentTimeMillis()
-                android.util.Log.i("SosCascade", "stato $state dopo ${(now - placed) / 1000} s")
+                if (state == TelephonyManager.CALL_STATE_OFFHOOK && started == 0L) started = now
+                if (state == TelephonyManager.CALL_STATE_IDLE && started != 0L && ended == 0L) ended = now
+                if (state != last) android.util.Log.i("SosCascade", "stato $state dopo ${(now - placed) / 1000} s, inizio ${started > 0}, fine ${ended > 0}")
+                last = state
                 when {
                     // Chiamata in arrivo: qualcuno richiama, la cascata si ferma.
-                    state == TelephonyManager.CALL_STATE_RINGING -> return stop()
-                    state == TelephonyManager.CALL_STATE_OFFHOOK -> if (started == 0L) started = now
+                    ringing || state == TelephonyManager.CALL_STATE_RINGING -> return stop()
                     started == 0L && now - placed > START_MS -> return stop()
-                    started != 0L -> {
+                    ended != 0L -> {
                         // Chiamata finita: breve → prossimo numero; lunga → qualcuno ha risposto.
-                        val last = index + 1 >= numbers.size
-                        if (now - started < SHORT_MS && !last) {
+                        val final = index + 1 >= numbers.size
+                        unlisten()
+                        android.util.Log.i("SosCascade", "chiamata finita dopo ${(ended - started) / 1000} s")
+                        if (ended - started < SHORT_MS && !final) {
                             main.postDelayed({ if (id == run) dial(app, index + 1) }, PAUSE_MS)
                         } else stop()
                         return
@@ -92,6 +111,31 @@ object SosCascade {
             }
         }
         main.postDelayed(check, POLL_MS)
+    }
+
+    private var unlistenFn: (() -> Unit)? = null
+
+    private fun unlisten() { unlistenFn?.invoke(); unlistenFn = null }
+
+    @Suppress("DEPRECATION", "MissingPermission")
+    private fun listen(context: Context, onState: (Int) -> Unit) {
+        if (!app.semplicephone.launch.Permissions.granted(context, Manifest.permission.READ_PHONE_STATE)) return
+        val tm = context.getSystemService(TelephonyManager::class.java) ?: return
+        runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                val cb = object : android.telephony.TelephonyCallback(), android.telephony.TelephonyCallback.CallStateListener {
+                    override fun onCallStateChanged(state: Int) = onState(state)
+                }
+                tm.registerTelephonyCallback(context.mainExecutor, cb)
+                unlistenFn = { runCatching { tm.unregisterTelephonyCallback(cb) } }
+            } else {
+                val l = object : android.telephony.PhoneStateListener() {
+                    override fun onCallStateChanged(state: Int, phoneNumber: String?) = onState(state)
+                }
+                tm.listen(l, android.telephony.PhoneStateListener.LISTEN_CALL_STATE)
+                unlistenFn = { runCatching { tm.listen(l, android.telephony.PhoneStateListener.LISTEN_NONE) } }
+            }
+        }
     }
 
     /** Stato del telefono: dal servizio di telefonia se c'è il permesso, altrimenti dalla modalità audio. */

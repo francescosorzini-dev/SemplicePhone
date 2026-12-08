@@ -306,10 +306,18 @@ private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(Symbols.get("alert"), null, Modifier.size(24.dp).padding(end = 6.dp), tint = Palette.Warn)
-        // Mai troncato: chi lo legge deve sapere cosa manca.
-        Text(shown(text), color = Palette.Ink, fontSize = TextSize.Small, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        Text(shown(androidx.compose.ui.res.stringResource(R.string.conn_fix)), color = Palette.Warn, fontSize = TextSize.Small, fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 8.dp))
+        // Mai troncato e su tutta la larghezza (una colonna stretta spezzerebbe le parole): «Sistema ›» in coda.
+        val fix = shown(androidx.compose.ui.res.stringResource(R.string.conn_fix))
+        Text(
+            androidx.compose.ui.text.buildAnnotatedString {
+                append(shown(text))
+                append("  ")
+                pushStyle(androidx.compose.ui.text.SpanStyle(color = Palette.Warn))
+                append(fix.replace(' ', '\u00A0'))
+                pop()
+            },
+            color = Palette.Ink, fontSize = TextSize.Small, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f),
+        )
     }
 }
 

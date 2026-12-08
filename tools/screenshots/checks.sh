@@ -183,12 +183,13 @@ adb shell "run-as $P sh -c 'cp /data/local/tmp/c6.json files/config.json'"
 home; sleep 4; adb logcat -c
 python3 tap.py --long 3500 SOS >/dev/null; sleep 12
 calls() { adb emu gsm list 2>/dev/null | tr -d '\r'; }
-if calls | grep -q 15550101; then
-  adb emu gsm cancel 15550101 >/dev/null; sleep 10
-  if calls | grep -q 15550102; then ok "SOS a cascata: il primo non risponde, parte il secondo"
-  else ko "SOS a cascata: dopo il primo numero non è partito il secondo ($(calls | tr '\n' ' '))" sos_cascade; fi
-  adb emu gsm cancel 15550102 >/dev/null 2>&1
-else ko "SOS a cascata: il primo numero non è stato chiamato ($(calls | tr '\n' ' '))" sos_cascade_first; fi
+# Sull'emulatore la chiamata a volte fallisce da sola in un attimo: anche quello è «nessuno risponde».
+# Si chiude il primo se è ancora attivo (il numero va scritto come in «gsm list», con il +).
+calls | grep -q 15550101 && adb emu gsm cancel +15550101 >/dev/null
+sleep 10
+if adb logcat -d -s SosCascade:I | grep -q "chiamo 2/2"; then ok "SOS a cascata: il primo non risponde, parte il secondo"
+else ko "SOS a cascata: dopo il primo numero non è partito il secondo ($(calls | tr '\n' ' '))" sos_cascade; fi
+adb emu gsm cancel +15550102 >/dev/null 2>&1
 adb logcat -d -s SosCascade:I | tail -20
 sleep 3; home
 

@@ -102,7 +102,7 @@ EOF
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
     # Impostazioni: 5 tocchi sull'orologio (senza PIN).
-    python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 2
+    python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 2
     pin; sleep 2
     dump settings; down; dump settings2; down; dump settings3; down; dump settings4
     if taps layout_phone_settings; then sleep 2; dump phone; down; dump phone2; down; dump phone3; back; fi

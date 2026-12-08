@@ -68,7 +68,7 @@ for L in it en de fr es; do
   home; sleep 1
 
   # Impostazioni: 5 tocchi sull'orologio, PIN (creato la prima volta), editor
-  python3 tap.py --times 5 --regex '^\d\d:\d\d$' >/dev/null; sleep 1
+  python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 1
   for round in $( [ $first = 1 ] && echo 1 2 || echo 1 ); do
     for d in 1 2 3 4; do python3 tap.py "$d" >/dev/null; done
     python3 tap.py "${CONFIRM[$L]}" >/dev/null; sleep 1
