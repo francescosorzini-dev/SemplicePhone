@@ -1,5 +1,8 @@
 package app.semplicephone.tools
 
+import app.semplicephone.ui.CloseCircle
+import app.semplicephone.ui.VolumeRow
+import app.semplicephone.ui.ControlButton
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -69,7 +72,6 @@ import app.semplicephone.sos.LocationFetcher
 import app.semplicephone.ui.BigButton
 import app.semplicephone.ui.BigOutlined
 import app.semplicephone.ui.BigScreen
-import app.semplicephone.ui.CloseButton
 import app.semplicephone.ui.EmptyState
 import app.semplicephone.ui.Palette
 import app.semplicephone.ui.TextSize
@@ -130,20 +132,21 @@ fun MagnifierScreen(onClose: () -> Unit) {
                 )
                 frozen?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().background(Color.Black)) }
             }
+            CloseCircle(onClose, onDark = true, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BigButton("", Tone.Accent, Modifier.weight(1f), symbol = "minus") { zoom = (zoom - 0.15f).coerceIn(0f, 1f); camera?.cameraControl?.setLinearZoom(zoom) }
-            BigButton("", Tone.Accent, Modifier.weight(1f), symbol = "plus") { zoom = (zoom + 0.15f).coerceIn(0f, 1f); camera?.cameraControl?.setLinearZoom(zoom) }
-            BigButton(stringResource(if (light) R.string.magnifier_light_off else R.string.magnifier_light_on), Tone.Amber, Modifier.weight(1.4f), textSize = TextSize.Label) {
+        // Lente −/+, torcia e ferma immagine: solo simboli; la ✕ è in alto a destra, sopra l'immagine.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ControlButton("zoomout", stringResource(R.string.ctl_zoomout), Tone.Accent, Modifier.weight(1f)) { zoom = (zoom - 0.15f).coerceIn(0f, 1f); camera?.cameraControl?.setLinearZoom(zoom) }
+            ControlButton("magnifier", stringResource(R.string.ctl_zoomin), Tone.Accent, Modifier.weight(1f)) { zoom = (zoom + 0.15f).coerceIn(0f, 1f); camera?.cameraControl?.setLinearZoom(zoom) }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ControlButton("torch", stringResource(if (light) R.string.magnifier_light_off else R.string.magnifier_light_on), if (light) Tone.Light else Tone.Amber, Modifier.weight(1f)) {
                 light = !light; camera?.cameraControl?.enableTorch(light)
             }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BigButton(stringResource(if (frozen == null) R.string.magnifier_freeze else R.string.magnifier_live), Tone.Ok, Modifier.weight(1.4f), textSize = TextSize.Label) {
+            ControlButton(if (frozen == null) "freeze" else "play", stringResource(if (frozen == null) R.string.magnifier_freeze else R.string.magnifier_live), Tone.Ok, Modifier.weight(1f)) {
                 frozen = if (frozen == null) view?.bitmap else null
             }
         }
-        CloseButton(onClose, onDark = true)
     }
 }
 
@@ -320,22 +323,28 @@ fun NewsScreen(tile: Tile, onOpen: (String) -> Unit, onClose: () -> Unit) {
             list == null -> Text(stringResource(R.string.news_loading), fontSize = TextSize.Title, color = Palette.Ink)
             list.isEmpty() -> EmptyState("news", stringResource(R.string.news_none))
             else -> {
-                Text("${index + 1} / ${list.size}", fontSize = TextSize.Body, color = Palette.Mute)
+                Text("${index + 1} / ${list.size}", fontSize = TextSize.Body, fontWeight = FontWeight.Bold, color = Palette.Mute)
                 Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
                     Text(list[index].title, fontSize = TextSize.Big, lineHeight = 44.sp, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
                 }
-                // Pagina completa della notizia nel browser (con il pulsante Casa per tornare).
-                if (list[index].link.startsWith("http")) BigOutlined(stringResource(R.string.news_open), symbol = "web") {
-                    reading = false; Voice.speak(context, " "); onOpen(list[index].link)
-                }
-                BigButton(stringResource(if (reading) R.string.news_stop else R.string.news_read_all), if (reading) Tone.Warn else Tone.Ok, symbol = "speaker") {
-                    reading = !reading
-                    if (reading) read(index) else Voice.speak(context, " ")
+                // ■ smetti / ▶ leggi tutte a voce, 🌐 apri la pagina (con il pulsante Casa per tornare).
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ControlButton(
+                        if (reading) "stop" else "play", stringResource(if (reading) R.string.ctl_stop_reading else R.string.ctl_read_all),
+                        if (reading) Tone.Warn else Tone.Ok, Modifier.weight(1f), height = 150.dp, iconSize = 92.dp,
+                    ) {
+                        reading = !reading
+                        if (reading) read(index) else Voice.speak(context, " ")
+                    }
+                    if (list[index].link.startsWith("http")) ControlButton("web", stringResource(R.string.ctl_open_news), Tone.Dim, Modifier.weight(1f), height = 150.dp, iconSize = 80.dp) {
+                        reading = false; Voice.speak(context, " "); onOpen(list[index].link)
+                    }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    BigOutlined("‹ " + stringResource(R.string.radio_prev), Modifier.weight(1f)) { reading = false; read((index - 1).coerceAtLeast(0)) }
-                    BigOutlined(stringResource(R.string.radio_next) + " ›", Modifier.weight(1f)) { reading = false; read((index + 1).coerceAtMost(list.lastIndex)) }
+                    ControlButton("prev", stringResource(R.string.ctl_prev_news), Tone.Accent, Modifier.weight(1f)) { reading = false; read((index - 1).coerceAtLeast(0)) }
+                    ControlButton("next", stringResource(R.string.ctl_next_news), Tone.Accent, Modifier.weight(1f)) { reading = false; read((index + 1).coerceAtMost(list.lastIndex)) }
                 }
+                VolumeRow()
             }
         }
     }

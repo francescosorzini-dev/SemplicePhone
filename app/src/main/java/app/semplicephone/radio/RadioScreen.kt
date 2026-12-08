@@ -1,6 +1,5 @@
 package app.semplicephone.radio
 
-import android.media.AudioManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,13 +36,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.semplicephone.R
 import app.semplicephone.model.Tile
-import app.semplicephone.ui.BigButton
-import app.semplicephone.ui.BigOutlined
 import app.semplicephone.ui.BigScreen
 import app.semplicephone.ui.EmptyState
 import app.semplicephone.ui.Palette
 import app.semplicephone.ui.TextSize
 import app.semplicephone.ui.Tone
+import app.semplicephone.ui.ControlButton
+import app.semplicephone.ui.VolumeRow
 import app.semplicephone.ui.Ui
 import app.semplicephone.ui.Symbols
 
@@ -64,7 +63,6 @@ fun RadioScreen(tile: Tile, onClose: () -> Unit, songs: List<app.semplicephone.m
         stations.indexOfFirst { it.url == state.station?.url }.takeIf { it >= 0 }?.let { index = it }
     }
     val current = stations.getOrNull(index)
-    val am = remember { context.getSystemService(AudioManager::class.java) }
     val active = state.station?.url == current?.url && (state.playing || state.loading)
 
     fun select(i: Int) {
@@ -79,6 +77,7 @@ fun RadioScreen(tile: Tile, onClose: () -> Unit, songs: List<app.semplicephone.m
             return@BigScreen
         }
         Text(current.name.ifBlank { stringResource(R.string.label_radio) }, fontSize = TextSize.Big, lineHeight = 42.sp, fontWeight = FontWeight.Bold, color = Palette.Ink, textAlign = TextAlign.Center)
+        if (stations.size > 1) Text("${index + 1} / ${stations.size}", fontSize = TextSize.Body, fontWeight = FontWeight.Bold, color = Palette.Mute)
         Text(
             when {
                 state.error && state.station?.url == current.url -> stringResource(R.string.radio_error)
@@ -88,21 +87,15 @@ fun RadioScreen(tile: Tile, onClose: () -> Unit, songs: List<app.semplicephone.m
             },
             fontSize = TextSize.Label, color = if (state.error) Palette.Warn else Palette.Ink, textAlign = TextAlign.Center,
         )
-        BigButton(
-            stringResource(if (active) R.string.radio_stop else R.string.radio_play), if (active) Tone.Warn else Tone.Ok,
-            symbol = if (active) "close" else "play", height = Ui.HeightHuge, textSize = TextSize.Huge,
+        // Solo simboli: ■ ferma (arancio) / ▶ avvia (verde), ‹ › per cambiare, volume.
+        ControlButton(
+            if (active) "stop" else "play", stringResource(if (active) R.string.ctl_stop else R.string.ctl_play),
+            if (active) Tone.Warn else Tone.Ok, Modifier.fillMaxWidth(), height = 150.dp, iconSize = 92.dp,
         ) { if (active) RadioService.stop(context) else RadioService.play(context, current, playlist) }
         if (stations.size > 1) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigOutlined("‹ " + stringResource(R.string.radio_prev), Modifier.weight(1f)) { select(index - 1) }
-            BigOutlined(stringResource(R.string.radio_next) + " ›", Modifier.weight(1f)) { select(index + 1) }
+            ControlButton("prev", stringResource(if (music) R.string.ctl_prev_song else R.string.ctl_prev_station), Tone.Accent, Modifier.weight(1f)) { select(index - 1) }
+            ControlButton("next", stringResource(if (music) R.string.ctl_next_song else R.string.ctl_next_station), Tone.Accent, Modifier.weight(1f)) { select(index + 1) }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigOutlined(stringResource(R.string.radio_quieter), Modifier.weight(1f), symbol = "minus") {
-                am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI)
-            }
-            BigOutlined(stringResource(R.string.radio_louder), Modifier.weight(1f), symbol = "plus") {
-                am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI)
-            }
-        }
+        VolumeRow()
     }
 }

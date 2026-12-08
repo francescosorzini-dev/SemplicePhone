@@ -353,10 +353,6 @@
     <string name="radio_error">Esta emisora no se oye ahora. Vuelve a intentarlo más tarde.</string>
     <string name="radio_play">Escuchar</string>
     <string name="radio_stop">Parar</string>
-    <string name="radio_prev">Anterior</string>
-    <string name="radio_next">Siguiente</string>
-    <string name="radio_quieter">Más bajo</string>
-    <string name="radio_louder">Más alto</string>
     <string name="radio_no_stations">Ninguna emisora: añádala en los ajustes del mosaico.</string>
     <string name="tile_radio_hint">Una o varias emisoras: nombre y dirección del stream (en la web de la emisora, suele terminar en .mp3, .aac o .m3u8). La radio sigue con la pantalla apagada y se para si llega una llamada.</string>
     <string name="tile_radio_name">Nombre de la emisora</string>
@@ -370,7 +366,6 @@
     <string name="album_folder_other_phone">carpeta de otro teléfono (aquí no se lee)</string>
     <string name="album_add_folder">+ Añadir una carpeta</string>
     <string name="video_error">Este vídeo no se puede ver.</string>
-    <string name="video_again">Otra vez</string>
     <string name="video_close">Cerrar</string>
     <string name="message_seen">Lo he visto</string>
     <string name="message_seen_event">Videomensaje visto: «%1$s»</string>
@@ -424,8 +419,6 @@
     <string name="tile_news_url">Dirección del feed RSS</string>
     <string name="news_loading">Cargando noticias…</string>
     <string name="news_none">Noticias no disponibles: revisa internet.</string>
-    <string name="news_read_all">Leer todas</string>
-    <string name="news_stop">Parar</string>
     <string name="magnifier_no_camera">Hace falta el permiso de la cámara.</string>
     <string name="magnifier_light_on">Luz</string>
     <string name="magnifier_light_off">Apagar</string>
@@ -541,7 +534,6 @@
     <string name="reminder_per_dose">Por toma</string>
     <string name="reminder_low_at">Avisar cuando queden</string>
     <string name="fall_reason">El teléfono ha notado un golpe fuerte, como una caída. Si estás bien, toca «Estoy bien».</string>
-    <string name="news_open">Abrir la noticia</string>
     <string name="action_close_big">Cerrar</string>
     <string name="search_clear">Borrar</string>
     <string name="preset_measure">Tomar la temperatura</string>
@@ -900,11 +892,6 @@
     <string name="wiz_fin_done">Hecho: ir al inicio</string>
     <string name="time_pick_exact">Toca para elegir cualquier minuto</string>
     <string name="wiz_meds_time_n">Medicina %1$d</string>
-    <string name="album_position">%1$d de %2$d</string>
-    <string name="album_previous">‹ Atrás</string>
-    <string name="album_next">Siguiente ›</string>
-    <string name="album_slideshow">Presentación</string>
-    <string name="album_slideshow_stop">Parar</string>
     <string name="tile_album_zoom">Ampliar con dos dedos</string>
     <string name="tile_album_zoom_desc">A pantalla completa, separa dos dedos para ampliar una foto. Doble toque para volver a la normalidad.</string>
     <string name="group_people">Personas y emergencias</string>
@@ -936,4 +923,27 @@
     <string name="perm_sos_next">llamar al siguiente número SOS si nadie contesta</string>
     <string name="sos_calling_now">Llamando a: %1$s</string>
     <string name="sos_call_next">Llamar a %1$s</string>
+
+    <!-- Comandi a soli simboli: nome letto da TalkBack -->
+    <string name="ctl_prev">Anterior</string>
+    <string name="ctl_next">Siguiente</string>
+    <string name="ctl_play">Reproducir</string>
+    <string name="ctl_pause">Pausa</string>
+    <string name="ctl_stop">Detener</string>
+    <string name="ctl_restart">Empezar de nuevo</string>
+    <string name="ctl_voldown">Bajar volumen</string>
+    <string name="ctl_volup">Subir volumen</string>
+    <string name="ctl_rotate">Girar</string>
+    <string name="ctl_slideshow">Presentación</string>
+    <string name="ctl_zoomin">Ampliar</string>
+    <string name="ctl_zoomout">Reducir</string>
+    <string name="ctl_prev_song">Canción anterior</string>
+    <string name="ctl_next_song">Canción siguiente</string>
+    <string name="ctl_prev_station">Emisora anterior</string>
+    <string name="ctl_next_station">Emisora siguiente</string>
+    <string name="ctl_prev_news">Noticia anterior</string>
+    <string name="ctl_next_news">Noticia siguiente</string>
+    <string name="ctl_read_all">Leer todas las noticias</string>
+    <string name="ctl_stop_reading">Dejar de leer</string>
+    <string name="ctl_open_news">Abrir el artículo</string>
 </resources>

@@ -113,11 +113,7 @@ fun AppSearchScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Symbols.get("search"), null, Modifier.size(40.dp), tint = Palette.Ink)
-            Spacer(Modifier.width(12.dp))
-            FitText(stringResource(R.string.search_title), Palette.Ink, TextSize.Title, Modifier.weight(1f), align = TextAlign.Start)
-        }
+        ToolHeader(stringResource(R.string.search_title), "search", onClose)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = query,
@@ -156,7 +152,6 @@ fun AppSearchScreen(
                 items(results, key = { it.target }) { app -> AppRow(app, launcher) { open(app) } }
             }
         }
-        CloseButton(onClose)
     }
 }
 

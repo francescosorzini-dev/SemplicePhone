@@ -109,7 +109,7 @@
             android:resumeWhilePausing="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustPan"
-            android:configChanges="locale|layoutDirection|uiMode|fontScale|density|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation">
+            android:configChanges="orientation|locale|layoutDirection|uiMode|fontScale|density|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />

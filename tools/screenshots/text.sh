@@ -78,7 +78,7 @@ print(json.dumps({
         {'id': 'anna', 'col': 0, 'row': 1, 'type': 'call', 'target': '+15550101', 'label': 'Anna', 'icon': sym('person'), 'color': '#0B6E4F'},
         {'id': 'missed', 'col': 1, 'row': 1, 'type': 'missed_calls', 'color': '#FFD54F'},
         {'id': 'msg', 'col': 0, 'row': 2, 'type': 'messages', 'color': '#1565C0'},
-        {'id': 'torch', 'col': 1, 'row': 2, 'type': 'torch', 'color': '#37474F'},
+        {'id': 'album', 'col': 1, 'row': 2, 'type': 'photos', 'label': 'Album', 'color': '#37474F', 'photos': ['media:' + 'a' * 64, 'media:' + 'b' * 64]},
         {'id': 'mag', 'col': 0, 'row': 3, 'type': 'magnifier', 'color': '#4E342E'},
         {'id': 'where', 'col': 1, 'row': 3, 'type': 'where', 'color': '#2E7D32'},
         {'id': 'sos', 'col': 0, 'row': 4, 'w': 2, 'h': 1, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
@@ -89,11 +89,22 @@ print(json.dumps({
 }))
 EOF
   adb push /tmp/t.json /data/local/tmp/t.json >/dev/null
+  # Due foto per l'album (una larga e una alta), come se le avesse mandate il portale.
+  python3 - <<'PNG'
+import struct, zlib
+def png(path, w, h, rgb):
+    raw = b''.join(b'\0' + bytes(rgb) * w for _ in range(h))
+    chunk = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+    open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+png('/tmp/a.img', 800, 500, (70, 130, 180)); png('/tmp/b.img', 500, 800, (200, 140, 60))
+PNG
+  adb push /tmp/a.img /data/local/tmp/a.img >/dev/null; adb push /tmp/b.img /data/local/tmp/b.img >/dev/null
+  HA=$(printf 'a%.0s' $(seq 64)); HB=$(printf 'b%.0s' $(seq 64))
   for L in en it de fr es; do
     TAG="$L-caps_$CAPS"; N=0
     echo "== $TAG"
     adb shell am force-stop $P
-    adb shell "run-as $P sh -c 'mkdir -p files shared_prefs && cp /data/local/tmp/t.json files/config.json && cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml && rm -f shared_prefs/pin.xml && touch files/text-audit'"
+    adb shell "run-as $P sh -c 'mkdir -p files shared_prefs && cp /data/local/tmp/t.json files/config.json && cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml && rm -f shared_prefs/pin.xml && touch files/text-audit && mkdir -p files/media && cp /data/local/tmp/a.img files/media/$HA.img && cp /data/local/tmp/b.img files/media/$HB.img'"
     adb shell cmd locale set-app-locales $P --locales $L
     adb shell am force-stop $P
     adb logcat -c
@@ -101,6 +112,14 @@ EOF
     # Conto alla rovescia SOS, poi annulla.
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
+    # Album a tutto schermo: in verticale e col telefono girato (comandi ai lati), poi la X.
+    if python3 tap.py --regex '(?i)^album$' >/dev/null 2>&1; then
+      sleep 3; dump album
+      adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3; dump album_land
+      adb shell settings put system user_rotation 0; sleep 2
+      tapt action_close || back; sleep 2
+    else echo "::error::[$TAG] album non aperto"; FAILS=$((FAILS + 1)); fi
+    home; sleep 2
     # Impostazioni: 5 tocchi sull'orologio (senza PIN).
     python3 tap.py --times 5 --regex '^\d{1,2}:\d\d(\s?[ap]\.?m\.?)?$' >/dev/null; sleep 2
     pin; sleep 2

@@ -353,10 +353,6 @@
     <string name="radio_error">Cette station ne s\'entend pas pour le moment. Réessayez plus tard.</string>
     <string name="radio_play">Écouter</string>
     <string name="radio_stop">Arrêter</string>
-    <string name="radio_prev">Précédente</string>
-    <string name="radio_next">Suivante</string>
-    <string name="radio_quieter">Moins fort</string>
-    <string name="radio_louder">Plus fort</string>
     <string name="radio_no_stations">Aucune station : ajoutez-en une dans les réglages de la tuile.</string>
     <string name="tile_radio_hint">Une ou plusieurs stations : nom et adresse du flux (sur le site de la radio, elle finit souvent par .mp3, .aac ou .m3u8). La radio continue écran éteint et s\'arrête si un appel arrive.</string>
     <string name="tile_radio_name">Nom de la station</string>
@@ -370,7 +366,6 @@
     <string name="album_folder_other_phone">dossier d\'un autre téléphone (illisible ici)</string>
     <string name="album_add_folder">+ Ajouter un dossier</string>
     <string name="video_error">Impossible de lire cette vidéo.</string>
-    <string name="video_again">Encore</string>
     <string name="video_close">Fermer</string>
     <string name="message_seen">J\'ai vu</string>
     <string name="message_seen_event">Message vidéo vu : « %1$s »</string>
@@ -424,8 +419,6 @@
     <string name="tile_news_url">Adresse du flux RSS</string>
     <string name="news_loading">Chargement des actualités…</string>
     <string name="news_none">Actualités indisponibles : vérifiez internet.</string>
-    <string name="news_read_all">Tout lire</string>
-    <string name="news_stop">Arrêter</string>
     <string name="magnifier_no_camera">L\'autorisation de l\'appareil photo est nécessaire.</string>
     <string name="magnifier_light_on">Lumière</string>
     <string name="magnifier_light_off">Éteindre</string>
@@ -541,7 +534,6 @@
     <string name="reminder_per_dose">Par prise</string>
     <string name="reminder_low_at">Alerter quand il en reste</string>
     <string name="fall_reason">Le téléphone a senti un choc fort, comme une chute. Si ça va, touchez « Ça va ».</string>
-    <string name="news_open">Ouvrir l\'article</string>
     <string name="action_close_big">Fermer</string>
     <string name="search_clear">Effacer</string>
     <string name="preset_measure">Prendre la température</string>
@@ -900,11 +892,6 @@
     <string name="wiz_fin_done">Terminé : aller à l\'accueil</string>
     <string name="time_pick_exact">Touchez pour choisir n\'importe quelle minute</string>
     <string name="wiz_meds_time_n">Médicament %1$d</string>
-    <string name="album_position">%1$d sur %2$d</string>
-    <string name="album_previous">‹ Retour</string>
-    <string name="album_next">Suivant ›</string>
-    <string name="album_slideshow">Diaporama</string>
-    <string name="album_slideshow_stop">Arrêter</string>
     <string name="tile_album_zoom">Agrandir avec deux doigts</string>
     <string name="tile_album_zoom_desc">En plein écran, écartez deux doigts pour agrandir une photo. Double appui pour revenir à la normale.</string>
     <string name="group_people">Personnes et urgences</string>
@@ -936,4 +923,27 @@
     <string name="perm_sos_next">appeler le numéro SOS suivant si personne ne répond</string>
     <string name="sos_calling_now">J\'appelle : %1$s</string>
     <string name="sos_call_next">Appeler %1$s</string>
+
+    <!-- Comandi a soli simboli: nome letto da TalkBack -->
+    <string name="ctl_prev">Précédent</string>
+    <string name="ctl_next">Suivant</string>
+    <string name="ctl_play">Lire</string>
+    <string name="ctl_pause">Pause</string>
+    <string name="ctl_stop">Arrêter</string>
+    <string name="ctl_restart">Recommencer</string>
+    <string name="ctl_voldown">Moins fort</string>
+    <string name="ctl_volup">Plus fort</string>
+    <string name="ctl_rotate">Tourner</string>
+    <string name="ctl_slideshow">Diaporama</string>
+    <string name="ctl_zoomin">Agrandir</string>
+    <string name="ctl_zoomout">Réduire</string>
+    <string name="ctl_prev_song">Chanson précédente</string>
+    <string name="ctl_next_song">Chanson suivante</string>
+    <string name="ctl_prev_station">Station précédente</string>
+    <string name="ctl_next_station">Station suivante</string>
+    <string name="ctl_prev_news">Nouvelle précédente</string>
+    <string name="ctl_next_news">Nouvelle suivante</string>
+    <string name="ctl_read_all">Lire toutes les nouvelles</string>
+    <string name="ctl_stop_reading">Arrêter la lecture</string>
+    <string name="ctl_open_news">Ouvrir l\'article</string>
 </resources>

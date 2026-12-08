@@ -3,7 +3,6 @@ package app.semplicephone.remote
 import app.semplicephone.ui.Ui
 import app.semplicephone.ui.TextSize
 import app.semplicephone.ui.Tone
-import app.semplicephone.ui.BigOutlined
 import app.semplicephone.ui.BigButton
 import android.content.Intent
 import android.os.Bundle
@@ -75,7 +74,7 @@ class MessageActivity : ComponentActivity() {
         val caps = runCatching { app.semplicephone.data.ConfigRepository.readCurrent(this).phone.uppercase }.getOrDefault(false)
 
         if (video != null) {
-            // Videomessaggio: il video parte da solo (senza voce sopra), poi «HO VISTO».
+            // Videomessaggio: il video parte da solo (senza voce sopra); la ✕ in alto vale «ho visto».
             setContent {
                 SempliceTheme(caps = caps) {
                     app.semplicephone.ui.VideoPlayer(
@@ -106,7 +105,13 @@ class MessageActivity : ComponentActivity() {
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(body, fontSize = TextSize.Big, lineHeight = 44.sp, color = Palette.Ink, textAlign = TextAlign.Center)
                     }
-                    BigOutlined(stringResource(R.string.message_read_again), symbol = "speaker") { Voice.speak(this@MessageActivity, spoken) }
+                    // ⏮ leggi di nuovo e volume: solo simboli; «Ho letto» e la risposta restano con le parole.
+                    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        app.semplicephone.ui.ControlButton("restart", stringResource(R.string.message_read_again), app.semplicephone.ui.Tone.Soft, Modifier.weight(1f)) {
+                            Voice.speak(this@MessageActivity, spoken)
+                        }
+                        app.semplicephone.ui.VolumeRow(modifier = Modifier.weight(2f))
+                    }
                     // Risposta a voce alla famiglia (solo per i messaggi, non per gli avvisi del telefono).
                     if (m != null) VoiceReplyButton(m.id)
                     BigButton(

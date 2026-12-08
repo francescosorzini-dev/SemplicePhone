@@ -354,10 +354,6 @@
     <string name="radio_error">This station cannot be heard right now. Try again later.</string>
     <string name="radio_play">Play</string>
     <string name="radio_stop">Stop</string>
-    <string name="radio_prev">Previous</string>
-    <string name="radio_next">Next</string>
-    <string name="radio_quieter">Quieter</string>
-    <string name="radio_louder">Louder</string>
     <string name="radio_no_stations">No stations: add one in the tile settings.</string>
     <string name="tile_radio_hint">One or more stations: name and stream address (find it on the station\'s website, it often ends with .mp3, .aac or .m3u8). The radio keeps playing with the screen off and stops when a call comes in.</string>
     <string name="tile_radio_name">Station name</string>
@@ -371,7 +367,6 @@
     <string name="album_folder_other_phone">folder from another phone (not readable here)</string>
     <string name="album_add_folder">+ Add a folder</string>
     <string name="video_error">This video cannot be played.</string>
-    <string name="video_again">Again</string>
     <string name="video_close">Close</string>
     <string name="message_seen">Seen it</string>
     <string name="message_seen_event">Video message seen: \"%1$s\"</string>
@@ -425,8 +420,6 @@
     <string name="tile_news_url">RSS feed address</string>
     <string name="news_loading">Loading the news…</string>
     <string name="news_none">News not available: check the internet.</string>
-    <string name="news_read_all">Read all</string>
-    <string name="news_stop">Stop</string>
     <string name="magnifier_no_camera">Camera permission is needed.</string>
     <string name="magnifier_light_on">Light</string>
     <string name="magnifier_light_off">Light off</string>
@@ -542,7 +535,6 @@
     <string name="reminder_per_dose">Per dose</string>
     <string name="reminder_low_at">Warn when left</string>
     <string name="fall_reason">The phone felt a hard knock, like a fall. If you are OK, tap «I\'m OK».</string>
-    <string name="news_open">Open the article</string>
     <string name="action_close_big">Close</string>
     <string name="search_clear">Clear</string>
     <string name="preset_measure">Take temperature</string>
@@ -899,11 +891,6 @@
     <string name="wiz_invite_url" translatable="false">https://github.com/francescosorzini-dev/SemplicePhone/blob/main/tools/remote-server/README.md</string>
     <string name="time_pick_exact">Tap to choose any minute</string>
     <string name="wiz_meds_time_n">Medicine %1$d</string>
-    <string name="album_position">%1$d of %2$d</string>
-    <string name="album_previous">‹ Back</string>
-    <string name="album_next">Next ›</string>
-    <string name="album_slideshow">Slideshow</string>
-    <string name="album_slideshow_stop">Stop</string>
     <string name="tile_album_zoom">Zoom with two fingers</string>
     <string name="tile_album_zoom_desc">In full screen, spread two fingers to enlarge a photo. Double tap to return to normal.</string>
     <string name="group_people">People and emergencies</string>
@@ -935,4 +922,27 @@
     <string name="perm_sos_next">calling the next SOS number if nobody answers</string>
     <string name="sos_calling_now">Now calling: %1$s</string>
     <string name="sos_call_next">Call %1$s</string>
+
+    <!-- Comandi a soli simboli: nome letto da TalkBack -->
+    <string name="ctl_prev">Previous</string>
+    <string name="ctl_next">Next</string>
+    <string name="ctl_play">Play</string>
+    <string name="ctl_pause">Pause</string>
+    <string name="ctl_stop">Stop</string>
+    <string name="ctl_restart">Start again</string>
+    <string name="ctl_voldown">Volume down</string>
+    <string name="ctl_volup">Volume up</string>
+    <string name="ctl_rotate">Rotate</string>
+    <string name="ctl_slideshow">Slideshow</string>
+    <string name="ctl_zoomin">Zoom in</string>
+    <string name="ctl_zoomout">Zoom out</string>
+    <string name="ctl_prev_song">Previous song</string>
+    <string name="ctl_next_song">Next song</string>
+    <string name="ctl_prev_station">Previous station</string>
+    <string name="ctl_next_station">Next station</string>
+    <string name="ctl_prev_news">Previous news</string>
+    <string name="ctl_next_news">Next news</string>
+    <string name="ctl_read_all">Read all the news</string>
+    <string name="ctl_stop_reading">Stop reading</string>
+    <string name="ctl_open_news">Open the article</string>
 </resources>

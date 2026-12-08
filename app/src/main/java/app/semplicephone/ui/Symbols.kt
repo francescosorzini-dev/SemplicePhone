@@ -91,6 +91,18 @@ object Symbols {
         "chart" to listOf("M4 20h16", "M6 20v-6M10 20V8M14 20v-9M18 20V5"),
         "history" to listOf("M4 12a8 8 0 1 0 2.3-5.6", "M4 4v4h4", "M12 8v4l3 2"),
         "refresh" to listOf("M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4"),
+        // Comandi dei lettori (album, radio, musica, notizie, video, lente): solo simboli.
+        "prev" to listOf("M15 5l-7 7 7 7"),
+        "next" to listOf("M9 5l7 7-7 7"),
+        "pause" to listOf("M8 5v14", "M16 5v14"),
+        "stop" to listOf("M6 6h12v12H6z"),
+        "restart" to listOf("M6 5v14", "M19 5v14L9 12z"),
+        "voldown" to listOf("M3 9h3l5-4v14l-5-4H3z", "M15 12h6"),
+        "volup" to listOf("M3 9h3l5-4v14l-5-4H3z", "M15 12h6", "M18 9v6"),
+        "rotate" to listOf("M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4", "M9 9h6v6H9z"),
+        "slideshow" to listOf("M8 3h13v11", "M3 7h14v14H3z", "M8 11v6l5-3z"),
+        "zoomout" to listOf("M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0", "M15 15l6 6", "M7 10h6"),
+        "freeze" to listOf("M4 8V4h4", "M16 4h4v4", "M20 16v4h-4", "M8 20H4v-4", "M10 9v6", "M14 9v6"),
         "edit" to listOf("M5 19l1-4L16 5l3 3L9 18z", "M14 7l3 3"),
     )
 
@@ -99,7 +111,7 @@ object Symbols {
     val names: Set<String> get() = paths.keys
 
     /** Simboli dei pulsanti dell'app: non si scelgono per riquadri e promemoria. */
-    private val uiOnly = setOf("speaker", "mic", "folder", "close", "backspace", "play", "chevron", "minus", "plus", "check", "settings", "chart", "history", "refresh", "edit")
+    private val uiOnly = setOf("speaker", "mic", "folder", "close", "backspace", "play", "chevron", "minus", "plus", "check", "settings", "chart", "history", "refresh", "edit", "prev", "next", "pause", "stop", "restart", "voldown", "volup", "rotate", "slideshow", "zoomout", "freeze")
 
     /** Simboli da offrire nella scelta (riquadri, promemoria). */
     val pickable: List<String> get() = paths.keys.filter { it !in uiOnly }

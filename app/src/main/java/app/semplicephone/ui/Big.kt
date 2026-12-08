@@ -62,7 +62,9 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /** Significato del colore di un pulsante (vedi [Palette]). */
 enum class Tone(val bg: Color) {
-    Ok(Palette.Ok), Accent(Palette.Accent), Warn(Palette.Warn), Sos(Palette.Sos), Close(Palette.Ink), Amber(Palette.Amber), Light(Color.White);
+    Ok(Palette.Ok), Accent(Palette.Accent), Warn(Palette.Warn), Sos(Palette.Sos), Close(Palette.Ink), Amber(Palette.Amber), Light(Color.White),
+    /** Comandi secondari dei lettori: grigio scuro sulle schermate nere, grigio chiaro sulle altre. */
+    Dim(Color(0xFF3A3A3A)), Soft(Palette.Soft);
 
     val fg: Color get() = contentColorFor(bg)
 }
@@ -188,8 +190,8 @@ fun CloseButton(onClick: () -> Unit, modifier: Modifier = Modifier.fillMaxWidth(
 }
 
 /**
- * Cornice delle schermate grandi (strumenti, video, messaggi, radio…): simbolo e titolo in alto,
- * contenuto al centro, «CHIUDI» in basso. Così ogni funzione si usa allo stesso modo.
+ * Cornice delle schermate grandi (strumenti, radio, notizie…): simbolo, titolo e ✕ in alto,
+ * contenuto al centro. Così ogni funzione si usa allo stesso modo.
  */
 @Composable
 fun BigScreen(
@@ -197,26 +199,19 @@ fun BigScreen(
     background: Color = Palette.Ground, onDark: Boolean = false, showClose: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val fg = if (onDark) Color.White else Palette.Ink
     Column(
         Modifier.fillMaxSize().background(background).windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (title.isNotBlank() || symbol != null) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (symbol != null) {
-                Icon(Symbols.get(symbol), null, Modifier.size(40.dp), tint = fg)
-                Spacer(Modifier.width(12.dp))
-            }
-            FitText(title, fg, TextSize.Title, Modifier.weight(1f), align = TextAlign.Start)
-        }
+        // ✕ sempre in alto a destra, come in tutti gli strumenti.
+        if (title.isNotBlank() || symbol != null || showClose) ToolHeader(title, symbol, if (showClose) onClose else null, onDark)
         Column(
             Modifier.weight(1f).fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
             content = content,
         )
-        if (showClose) CloseButton(onClose, onDark = onDark)
     }
 }
 

@@ -76,6 +76,17 @@ object SymbolDrawables {
         "chart" to R.drawable.sym_chart,
         "history" to R.drawable.sym_history,
         "refresh" to R.drawable.sym_refresh,
+        "prev" to R.drawable.sym_prev,
+        "next" to R.drawable.sym_next,
+        "pause" to R.drawable.sym_pause,
+        "stop" to R.drawable.sym_stop,
+        "restart" to R.drawable.sym_restart,
+        "voldown" to R.drawable.sym_voldown,
+        "volup" to R.drawable.sym_volup,
+        "rotate" to R.drawable.sym_rotate,
+        "slideshow" to R.drawable.sym_slideshow,
+        "zoomout" to R.drawable.sym_zoomout,
+        "freeze" to R.drawable.sym_freeze,
         "edit" to R.drawable.sym_edit,
     )
 

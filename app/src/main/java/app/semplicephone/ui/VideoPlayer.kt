@@ -42,58 +42,37 @@ import app.semplicephone.R
 
 /**
  * Video a tutto schermo per chi fatica con i comandi: parte da solo, volume alzato almeno ai tre
- * quarti (rimesso com'era all'uscita), un tocco sul video lo ferma o lo riprende; sotto, «DI NUOVO»
- * e un pulsante enorme per chiudere. [extra] può aggiungere un testo sopra i pulsanti.
+ * quarti (rimesso com'era all'uscita), un tocco sul video lo ferma o lo riprende (grande ▶ / ❚❚ al
+ * centro); sotto ⏮ ricomincia e il volume, ✕ in alto. [extra] può aggiungere un testo sopra i comandi.
  */
 @Composable
 fun VideoPlayer(uri: Uri, closeLabel: String, onClose: () -> Unit, title: String = "", extra: String = "", footer: (@Composable () -> Unit)? = null) {
     val context = LocalContext.current
-    var view by remember { mutableStateOf<VideoView?>(null) }
-    var ended by remember { mutableStateOf(false) }
-    var failed by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         val am = context.getSystemService(AudioManager::class.java)
         val before = am.getStreamVolume(AudioManager.STREAM_MUSIC)
         val loud = (am.getStreamMaxVolume(AudioManager.STREAM_MUSIC) * 3 + 3) / 4
         if (before < loud) runCatching { am.setStreamVolume(AudioManager.STREAM_MUSIC, loud, 0) }
         onDispose {
-            view?.stopPlayback()
             if (before < loud) runCatching { am.setStreamVolume(AudioManager.STREAM_MUSIC, before, 0) }
         }
     }
+    val control = remember { VideoControl() }
     Column(
         Modifier.fillMaxSize().background(Color.Black).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        if (title.isNotBlank()) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            androidx.compose.material3.Icon(Symbols.get("video"), null, Modifier.size(40.dp), tint = Color.White)
-            androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
-            FitText(title, Color.White, TextSize.Title, Modifier.weight(1f), align = TextAlign.Start)
-        }
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            if (failed) EmptyState("video", stringResource(R.string.video_error), color = Color.White)
-            else AndroidView(
-                factory = { ctx ->
-                    VideoView(ctx).apply {
-                        setVideoURI(uri)
-                        setOnPreparedListener { start() }
-                        setOnCompletionListener { ended = true }
-                        setOnErrorListener { _, _, _ -> failed = true; true }
-                        setOnClickListener { if (isPlaying) pause() else { ended = false; start() } }
-                        view = this
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+        // Simbolo, titolo e ✕ in alto (chiudere = «ho visto» per i videomessaggi).
+        ToolHeader(title, "video", onClose, onDark = true)
+        VideoSurface(uri, control, Modifier.weight(1f).fillMaxWidth())
+        if (!control.failed) ProgressLine(control.progress, onDark = true, modifier = Modifier.fillMaxWidth())
         if (extra.isNotBlank()) Text(extra, fontSize = TextSize.Label, lineHeight = 30.sp, color = Color.White, textAlign = TextAlign.Center)
-        footer?.invoke()
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!failed) BigButton(stringResource(R.string.video_again), Tone.Accent, Modifier.weight(1f), symbol = "play", textSize = TextSize.Label) {
-                ended = false; view?.seekTo(0); view?.start()
-            }
-            CloseButton(onClose, Modifier.weight(1.4f), onDark = true, label = closeLabel)
+        // ⏮ ricomincia e volume: solo simboli.
+        if (!control.failed) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ControlButton("restart", stringResource(R.string.ctl_restart), Tone.Dim, Modifier.weight(1f)) { control.restart() }
+            VolumeRow(onDark = true, modifier = Modifier.weight(2f))
         }
+        footer?.invoke()
     }
 }
