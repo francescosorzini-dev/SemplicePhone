@@ -2,7 +2,7 @@ SemplicePhone replaces the home screen with a few large, clear tiles for people 
 
 <b>Every tile is customizable</b>
 • Direct call to a contact, with their photo
-• WhatsApp video call
+• WhatsApp or Telegram video call
 • Open an app, a website or a shortcut
 • Pre-written SMS
 • Large clock and date
@@ -18,7 +18,7 @@ SemplicePhone replaces the home screen with a few large, clear tiles for people 
 
 <b>Messages, radio, quiet night</b>: a tile with unread messages (SMS, WhatsApp) read aloud; radio with favourite stations and huge buttons. At night only SOS numbers ring; in the evening it reminds to charge the phone. Tiles can open only when held, against accidental touches; high contrast or dark theme in the evening.
 
-<b>Ready-made layouts and album</b>: at first start a guided setup with simple questions (also for people setting up their own phone, read aloud) prepares tiles, SOS, reminders and permissions; or pick a ready-made layout by situation. The album also shows photos and videos from the phone's folders; the family can send full-screen video messages.
+<b>Ready-made layouts and album</b>: at first start a guided setup with simple questions (also for people setting up their own phone, read aloud) prepares tiles, SOS, reminders and permissions; or pick a ready-made layout by situation. The album also shows photos and videos from the phone's folders; one tap opens them full screen with big symbols only (next, back, slideshow, rotate), and they also turn when the phone is turned; the family can send full-screen video messages.
 
 <b>Against scams</b>: alert when a remote-control app is installed (AnyDesk, TeamViewer…), links from strangers flagged, premium and foreign calls blocked, alert on long calls with strangers. Fall detection, rescuers' card, torch and magnifier.
 

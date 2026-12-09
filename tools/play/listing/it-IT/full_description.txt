@@ -2,7 +2,7 @@ SemplicePhone sostituisce la schermata Home con pochi riquadri grandi e chiari, 
 
 <b>Ogni riquadro si personalizza</b>
 • Chiamata diretta a un contatto, con la sua foto
-• Videochiamata WhatsApp a un contatto
+• Videochiamata WhatsApp o Telegram a un contatto
 • Apertura di un'app, di un sito o di una scorciatoia
 • SMS già scritto
 • Orologio e data in grande
@@ -25,7 +25,7 @@ Riquadro meteo, riquadro con le foto di famiglia che scorrono, orologio grande q
 Riquadro con i messaggi non letti (SMS, WhatsApp), letti ad alta voce; radio con le stazioni preferite e pulsanti enormi. Di notte squillano solo i numeri SOS; la sera ricorda di mettere in carica. Riquadri che si aprono solo tenendoli premuti, contro i tocchi involontari; alto contrasto o tema scuro la sera.
 
 <b>Modelli pronti e album</b>
-Al primo avvio una configurazione guidata con domande semplici (anche per chi si configura il telefono da solo, con domande lette a voce) prepara riquadri, SOS, promemoria e permessi; in alternativa i modelli pronti per situazione. L'album mostra anche foto e video delle cartelle del telefono; la famiglia può mandare videomessaggi a tutto schermo.
+Al primo avvio una configurazione guidata con domande semplici (anche per chi si configura il telefono da solo, con domande lette a voce) prepara riquadri, SOS, promemoria e permessi; in alternativa i modelli pronti per situazione. L'album mostra anche foto e video delle cartelle del telefono; un tocco li apre a tutto schermo con soli simboli grandi (avanti, indietro, presentazione, gira) e si girano anche girando il telefono; la famiglia può mandare videomessaggi a tutto schermo.
 
 <b>Contro le truffe</b>
 Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…), messaggi con link da sconosciuti segnalati, blocco delle chiamate a pagamento ed estere, avviso sulle chiamate lunghe con sconosciuti. Rilevamento cadute, scheda per i soccorsi, torcia e lente d'ingrandimento.

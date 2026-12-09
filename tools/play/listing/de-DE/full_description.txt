@@ -2,7 +2,7 @@ SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln fü
 
 <b>Jede Kachel ist anpassbar</b>
 • Direktanruf bei einem Kontakt, mit Foto
-• WhatsApp-Videoanruf
+• WhatsApp- oder Telegram-Videoanruf
 • Eine App, eine Webseite oder eine Verknüpfung öffnen
 • Vorgefertigte SMS
 • Große Uhr mit Datum
@@ -18,7 +18,7 @@ SemplicePhone ersetzt den Startbildschirm durch wenige große, klare Kacheln fü
 
 <b>Nachrichten, Radio, ruhige Nacht</b>: Kachel mit ungelesenen Nachrichten (SMS, WhatsApp), vorgelesen; Radio mit Lieblingssendern und großen Tasten. Nachts klingeln nur SOS-Nummern; abends erinnert es ans Laden. Kacheln öffnen sich auf Wunsch nur durch Halten, gegen versehentliches Tippen; hoher Kontrast oder abends dunkel.
 
-<b>Fertige Vorlagen und Album</b>: beim ersten Start richtet eine geführte Einrichtung mit einfachen Fragen (auch für die Person selbst, vorgelesen) Kacheln, SOS, Erinnerungen und Berechtigungen ein; alternativ fertige Vorlagen je nach Situation. Das Album zeigt auch Fotos und Videos aus Ordnern des Telefons; die Familie kann Videonachrichten im Vollbild senden.
+<b>Fertige Vorlagen und Album</b>: beim ersten Start richtet eine geführte Einrichtung mit einfachen Fragen (auch für die Person selbst, vorgelesen) Kacheln, SOS, Erinnerungen und Berechtigungen ein; alternativ fertige Vorlagen je nach Situation. Das Album zeigt auch Fotos und Videos aus Ordnern des Telefons; ein Tipp öffnet sie im Vollbild nur mit großen Symbolen (weiter, zurück, Diashow, drehen), und sie drehen sich auch mit dem Telefon; die Familie kann Videonachrichten im Vollbild senden.
 
 <b>Gegen Betrug</b>: Hinweis bei Installation einer Fernsteuerungs-App (AnyDesk, TeamViewer…), Links von Unbekannten markiert, teure und Auslandsanrufe gesperrt, Hinweis bei langen Anrufen mit Unbekannten. Sturzerkennung, Notfallkarte, Lampe und Lupe.
 
