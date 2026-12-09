@@ -69,8 +69,8 @@ ohne Werbung, freie Software.
   schwachem Akku mit Sprache daran, es aufzuladen.
 - **Gegen versehentliches Tippen**: Kacheln lassen sich so einstellen, dass sie sich nur durch
   Gedrückthalten öffnen. Design mit hohem Kontrast oder abends dunkel.
-- **Alles funktioniert gleich.** Jeder große Bildschirm hat oben den Titel mit seinem Symbol und unten
-  «Schließen»; Farben haben eine Bedeutung (Rot nur für SOS, Grün für „ja“, Orange für „Achtung“);
+- **Alles funktioniert gleich.** Jeder große Bildschirm hat oben den Titel mit seinem Symbol und
+  rechts oben das X zum Schließen; Farben haben eine Bedeutung (Rot nur für SOS, Grün für „ja“, Orange für „Achtung“);
   eigens gezeichnete Symbole statt Emojis, gleich auf dem Handy und im Portal. Wahlweise einfarbige
   App-Symbole in der Farbe der Kachel und nur Großbuchstaben.
 - **Sicherungskopie** der Einstellungen auf dem Handy, als Datei exportierbar und auf einem neuen Handy
@@ -96,10 +96,10 @@ auf dem Handy. Die Änderungen sind signiert: Das Handy nimmt nur die seines eig
 - **Benachrichtigungen** über Telegram oder E-Mail: SOS mit Standort, nicht bestätigte Erinnerung,
   schwacher Akku, Handy meldet sich nicht, gesperrte Anrufe.
 - **Fotos der Angehörigen** auf den Anruf-Kacheln, im Portal hochgeladen.
-- **Videonachrichten**: Ein kurzes Video aus dem Portal erscheint im Vollbild und startet von selbst,
-  bis „Gesehen“ getippt wird. Ist die Datei zu groß für das Hosting, verkleinert der Browser sie vor
+- **Videonachrichten**: Ein kurzes Video aus dem Portal erscheint im Vollbild und startet von selbst;
+  geschlossen wird es mit dem X oben. Ist die Datei zu groß für das Hosting, verkleinert der Browser sie vor
   dem Senden.
-- **Geführte Einrichtung beim ersten Start**: einfache Fragen (in der Sprache der einrichtenden Person)
+- **Geführte Einrichtung beim ersten Start** (auf dem Handy): einfache Fragen (in der Sprache der einrichtenden Person)
   für Angehörige, die Person selbst (mit Lese-, Tipp- und Hörtest, Fragen vorgelesen), Pflegekräfte oder
   Wiederherstellung aus Portal, Kopie oder Vorlage. Antworten lassen sich kombinieren, die Übersicht nennt
   Abweichungen von den Empfehlungen, dann Berechtigungen einzeln, PIN und Test-SOS. In den Einstellungen
@@ -109,7 +109,7 @@ auf dem Handy. Die Änderungen sind signiert: Das Handy nimmt nur die seines eig
   Einrichtung des Portals.
 - **Familienkalender**: Termine aus einem Google-, Outlook- oder iCloud-Kalender (iCal-Adresse) werden
   zu Erinnerungen auf dem Handy, auch am Vorabend.
-- **Geführte Einrichtung**: ein paar Fragen (wen man anruft, was gebraucht wird, welche Medikamente),
+- **Geführte Einrichtung im Portal**: ein paar Fragen (wen man anruft, was gebraucht wird, welche Medikamente),
   und der Bildschirm ist fertig.
 - **Nachricht an das Handy** (im Vollbild und vorgelesen, mit Lesebestätigung) und **„Klingeln lassen“**
   mit voller Lautstärke auch im Lautlos-Modus, um es in der Wohnung zu finden.
@@ -180,7 +180,7 @@ müssen einmal erlaubt werden.
 ⁵ Die Liste entsteht über die „Anrufprüfung“ (SemplicePhone als App zur Anrufprüfung gewählt): Sie
 enthält die Anrufe ab diesem Zeitpunkt.
 
-Ab 0.21 sind die Funktionen in allen Ausgaben gleich. „Erweitert“ nutzt zusätzlich den SMS-Empfang,
+Ab 0.21 haben die Ausgaben fast alle Funktionen gemeinsam (die Unterschiede stehen in der Tabelle). „Erweitert“ nutzt zusätzlich den SMS-Empfang,
 die Installation von APKs, den Standort im Hintergrund und die Anrufliste, die Google Play Protect
 bei aus dem Internet geladenen Apps blockiert: Deshalb wird sie mit ADB installiert. Alle Ausgaben
 sind mit demselben Schlüssel signiert: Man wechselt, indem man darüber installiert, ohne
@@ -197,12 +197,11 @@ Einstellungen zu verlieren.
    Standort, Anrufe). **Trotzdem installieren** drücken. Der Quellcode ist hier und kann geprüft werden.
    Erscheint dagegen **„App zum Schutz deines Geräts blockiert“** nur mit der Taste „OK“, bitte
    [den Abschnitt unten](#app-zum-schutz-deines-geräts-blockiert) lesen.
-5. SemplicePhone öffnen und auf das Banner „Hier tippen, um SemplicePhone als Startbildschirm zu
-   verwenden“ tippen.
-6. **5-mal schnell hintereinander** auf die Uhr oder eine freie Stelle des Startbildschirms tippen
-   (auch zwischen den Kacheln) und die PIN wählen.
-7. Kacheln, SOS-Nummern und Erinnerungen einrichten, dann **Speichern** drücken. Es werden nur die
-   nötigen Berechtigungen abgefragt.
+5. SemplicePhone öffnen: Die **geführte Einrichtung** startet (sie lässt sich überspringen). Sie
+   stellt ein paar Fragen, fragt die Berechtigungen einzeln und die PIN ab und schlägt ein Test-SOS vor.
+6. Auf das Banner „Hier tippen, um SemplicePhone als Startbildschirm zu verwenden“ tippen.
+7. Um später etwas zu ändern: **5-mal schnell hintereinander** auf die Uhr oder eine freie Stelle des
+   Startbildschirms tippen (auch zwischen den Kacheln), die PIN eingeben, ändern und **Speichern** drücken.
 
 ### „App zum Schutz deines Geräts blockiert“
 

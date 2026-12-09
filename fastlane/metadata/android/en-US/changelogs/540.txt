@@ -1,0 +1,3 @@
+- Tile explanations updated: album, magnifier and news with the new symbol controls
+- Portal: printable sheet with the X at the top and the SOS calling the next number; video messages close with the X
+- Documentation and privacy policy reviewed

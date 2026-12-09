@@ -1,0 +1,3 @@
+- Erklärungen der Kacheln aktualisiert: Album, Lupe und Nachrichten mit den neuen Symbol-Tasten
+- Portal: Blatt zum Ausdrucken mit dem X oben und dem SOS, das die nächste Nummer anruft; Videonachrichten schließen mit dem X
+- Dokumentation und Datenschutzerklärung überarbeitet

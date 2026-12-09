@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · **Español**
 
-*Última actualización: 3 de diciembre de 2026 (0.21.0). El texto de referencia es la [versión italiana](PRIVACY.md).*
+*Última actualización: 9 de diciembre de 2026 (0.26.1). El texto de referencia es la [versión italiana](PRIVACY.md).*
 
 SemplicePhone es un launcher (pantalla de inicio) para Android, software libre distribuido gratis por
 Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía datos al desarrollador.
@@ -22,7 +22,7 @@ Francesco Sorzini. No tiene publicidad, estadísticas ni cuentas, y no envía da
 | Mensajes sin leer (remitente, app, texto, de las notificaciones) | recuadro «Mensajes sin leer» y puntos (todas las ediciones) | no: se quedan en la memoria del teléfono, no se guardan ni se envían al portal |
 | Copias de seguridad de la configuración | volver a una versión anterior, pasar a un teléfono nuevo | no; el archivo exportado va donde lo guarda quien lo exporta |
 | Carpetas del teléfono vinculadas al álbum | mostrar fotos y vídeos en un recuadro | no: el teléfono solo las lee en local, con permiso para cada carpeta |
-| Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra después de «Lo he visto» |
+| Videomensajes de la familia | mostrarlos a pantalla completa | los sube el familiar a su portal; el teléfono los descarga y los borra cuando se han visto y cerrado |
 | Ficha para emergencias (medicinas, alergias, notas) | mostrarla después del SOS | sí, si se ha rellenado en el portal; se queda en el teléfono y en el portal |
 | Respuestas de voz a los mensajes | que las escuche la familia | sí, al portal de la familia (las 30 últimas) |
 | Remitente de un mensaje sospechoso (no el texto) | avisar a la familia | sí, si el aviso está activo |
@@ -72,6 +72,9 @@ del portal.
 ## Permisos
 
 - Teléfono: para llamar.
+- Envío de SMS (no en la edición de Google Play, hasta que Google apruebe la excepción para
+  emergencias): para el SMS del SOS con la ubicación, el aviso de batería baja y «¿Me llamas?».
+- Recepción de SMS (solo edición Avanzada): para el comando «#ACTUALIZAR» desde los números SOS.
 - Contactos: para los recuadros y para reconocer los contactos en el filtro de llamadas.
 - Filtro de llamadas (rol elegido por el usuario): para bloquear números desconocidos y para la lista de llamadas perdidas.
 - Registro de llamadas (solo edición Avanzada): para la lista de llamadas perdidas, también de antes de la instalación.
@@ -79,8 +82,9 @@ del portal.
 - Servicio de reproducción en primer plano: para la radio, que sigue sonando con la pantalla apagada.
 - Conexiones sin cifrar (HTTP): solo para las emisoras de radio que emiten sin HTTPS; la gestión remota
   usa siempre HTTPS.
-- Responder llamadas y estado del teléfono: solo para la respuesta automática a los números SOS, si está
-  activada (para contestar y mostrar luego la pantalla de la llamada).
+- Responder llamadas y estado del teléfono: para la respuesta automática a los números SOS, si está
+  activada (para contestar y mostrar luego la pantalla de la llamada), y para el SOS en cascada (saber
+  si la llamada terminó enseguida, para llamar al número siguiente).
 - Ubicación: para el SOS, «¿Dónde estoy?» y la zona segura.
 - Cámara: para el recuadro «Lupa».
 - Micrófono: para las respuestas de voz a los mensajes de la familia.

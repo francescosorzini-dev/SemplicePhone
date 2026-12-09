@@ -233,7 +233,7 @@
     <string name="type_weather">Wetter</string>
     <string name="type_photos">Album</string>
     <string name="tile_photos">Fotos</string>
-    <string name="tile_photos_hint">Die Fotos wechseln von selbst; ein Tipp zeigt das nächste. Ein Tipp auf ein Video öffnet es im Vollbild.</string>
+    <string name="tile_photos_hint">Die Fotos wechseln von selbst; ein Tipp öffnet sie im Vollbild, mit großen Symbolen zum Blättern, für die Diashow und zum Drehen. Auch Videos.</string>
     <string name="tile_unknown_hint">Diese Kachel hat einen Typ, den diese App-Version nicht kennt: bitte aktualisieren.</string>
     <string name="weather_place">Ort</string>
     <string name="weather_current_place">Aktuell: %1$s</string>
@@ -407,13 +407,13 @@
     <string name="label_news">Nachrichten</string>
     <string name="tile_call_me_hint">Ein Tipp bittet diese Person um Rückruf: sie bekommt eine SMS (wenn möglich) und einen Hinweis im Portal.</string>
     <string name="tile_torch_hint">Ein Tipp schaltet das Licht ein oder aus; nach 15 Minuten geht es von selbst aus.</string>
-    <string name="tile_magnifier_hint">Kamera als Lupe: Zoom mit + und −, Licht, „Anhalten“, um das Bild festzuhalten.</string>
+    <string name="tile_magnifier_hint">Kamera als Lupe: Zoom mit + und −, Licht und eine Taste, um das Bild festzuhalten.</string>
     <string name="tile_where_hint">Sagt die aktuelle Adresse laut und bietet an, die erste SOS-Nummer anzurufen.</string>
     <string name="tile_music_hint">Lieder aus den gewählten Ordnern (und Unterordnern), nacheinander, mit großen Tasten.</string>
     <string name="music_folders">Musikordner</string>
     <string name="music_folders_hint">Zum Beispiel Music oder Download: Audiodateien der Ordner und Unterordner werden nach Namen abgespielt.</string>
     <string name="music_no_songs">Keine Lieder: wähle beim Bearbeiten der Kachel einen Musikordner.</string>
-    <string name="tile_news_hint">Schlagzeilen werden einzeln oder nacheinander vorgelesen; „Artikel öffnen“ zeigt den ganzen Artikel.</string>
+    <string name="tile_news_hint">Schlagzeilen werden einzeln oder nacheinander vorgelesen; eine Taste öffnet den ganzen Artikel.</string>
     <string name="tile_news_source">Quelle</string>
     <string name="tile_news_other">Andere Adresse</string>
     <string name="tile_news_url">RSS-Feed-Adresse</string>

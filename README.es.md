@@ -67,8 +67,8 @@ publicidad, software libre.
   batería está baja, recuerda en voz alta que hay que cargarlo.
 - **Contra los toques involuntarios**: los recuadros se pueden abrir solo manteniéndolos pulsados.
   Tema de alto contraste u oscuro por la noche.
-- **Una sola forma de usarlo todo.** Cada pantalla grande tiene arriba el título con su símbolo y abajo
-  «Cerrar»; los colores tienen un significado (rojo solo para el SOS, verde para «sí», naranja para
+- **Una sola forma de usarlo todo.** Cada pantalla grande tiene arriba el título con su símbolo y
+  la X para cerrar a la derecha; los colores tienen un significado (rojo solo para el SOS, verde para «sí», naranja para
   «atención»); símbolos dibujados a propósito en lugar de emojis, iguales en el teléfono y en el portal.
   Si se quiere, iconos de las apps de un solo color, el del recuadro, y texto todo en mayúsculas.
 - **Copia de seguridad** de los ajustes en el teléfono, para exportarla a un archivo e importarla en un
@@ -94,10 +94,10 @@ el teléfono. Los cambios van firmados: el teléfono solo acepta los de su propi
 - **Avisos** por Telegram o correo: SOS con ubicación, recordatorio no confirmado, batería baja,
   teléfono que no da señales, llamadas bloqueadas.
 - **Fotos de los familiares** en los recuadros de llamada, subidas desde el portal.
-- **Videomensajes**: un vídeo corto desde el portal aparece a pantalla completa y empieza solo, hasta
-  que se toca «Lo he visto». Si el archivo es demasiado pesado para el alojamiento, el navegador lo
+- **Videomensajes**: un vídeo corto desde el portal aparece a pantalla completa y empieza solo; se
+  cierra con la X de arriba. Si el archivo es demasiado pesado para el alojamiento, el navegador lo
   reduce antes de enviarlo.
-- **Configuración guiada al primer inicio**: preguntas sencillas (en el idioma de quien configura) para
+- **Configuración guiada al primer inicio** (en el teléfono): preguntas sencillas (en el idioma de quien configura) para
   un familiar, la propia persona (con pruebas de lectura, toque y oído, preguntas en voz alta), un
   cuidador, o recuperación desde portal, copia o plantilla. Las respuestas se combinan, el resumen indica
   los conflictos con los consejos y luego permisos de uno en uno, PIN y SOS de prueba. Se repite desde los
@@ -106,7 +106,7 @@ el teléfono. Los cambios van firmados: el teléfono solo acepta los de su propi
   manos que tiemblan), desde los ajustes y en la configuración guiada del portal.
 - **Calendario familiar**: las citas de un calendario de Google, Outlook o iCloud (dirección iCal) se
   convierten en recordatorios en el teléfono, también la tarde anterior.
-- **Configuración guiada**: unas pocas preguntas (a quién llama, qué necesita, qué medicinas) y la
+- **Configuración guiada en el portal**: unas pocas preguntas (a quién llama, qué necesita, qué medicinas) y la
   pantalla está lista.
 - **Mensaje al teléfono** (a pantalla completa y leído en voz alta, con confirmación de lectura) y
   **«Hacer sonar»** a todo volumen incluso en silencio, para encontrarlo en casa.
@@ -176,7 +176,7 @@ que permitirlas una vez.
 ⁵ La lista se construye con el «Filtro de llamadas» (SemplicePhone elegida como app de filtro de
 llamadas): contiene las llamadas recibidas desde ese momento.
 
-Desde la 0.21 las funciones son las mismas en todas las ediciones. La Avanzada usa además la
+Desde la 0.21 las ediciones comparten casi todas las funciones (las diferencias están en la tabla). La Avanzada usa además la
 recepción de SMS, la instalación de APK, la ubicación en segundo plano y el registro de llamadas, que
 Google Play Protect bloquea en las apps descargadas de internet: por eso se instala con ADB. Todas
 las ediciones están firmadas con la misma clave: se pasa de una a otra instalando encima, sin perder
@@ -192,11 +192,11 @@ los ajustes.
    (SMS, ubicación, llamadas). Pulsa **Instalar de todos modos**. El código fuente está aquí y se puede
    comprobar. Si en cambio aparece **«Aplicación bloqueada para proteger tu dispositivo»** solo con el
    botón «Aceptar», lee [la sección de abajo](#aplicación-bloqueada-para-proteger-tu-dispositivo).
-5. Abre SemplicePhone y toca el aviso «Toca aquí para usar SemplicePhone como pantalla de inicio».
-6. Toca **5 veces seguidas, rápido,** el reloj o un espacio vacío del inicio (también entre los
-   recuadros) y elige el PIN.
-7. Configura los recuadros, los números SOS y los recordatorios y pulsa **Guardar**. Solo se piden los
-   permisos necesarios.
+5. Abre SemplicePhone: empieza la **configuración guiada** (se puede saltar). Hace algunas
+   preguntas, pide los permisos uno a uno y el PIN, y propone un SOS de prueba.
+6. Toca el aviso «Toca aquí para usar SemplicePhone como pantalla de inicio».
+7. Para cambiar algo más adelante: toca **5 veces seguidas, rápido,** el reloj o un espacio vacío del
+   inicio (también entre los recuadros), escribe el PIN, haz los cambios y pulsa **Guardar**.
 
 ### «Aplicación bloqueada para proteger tu dispositivo»
 

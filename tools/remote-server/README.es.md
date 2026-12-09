@@ -65,7 +65,7 @@ El teléfono aparece en el portal. Ábrelo y configúralo todo sin tocar código
 - **Configurar**:
   - **Pantalla**: vista previa de la cuadrícula; toca un recuadro para modificarlo o un «+» para añadir
     uno.
-  - **SOS**: números, segundos que hay que mantener pulsado, texto del SMS, ficha para emergencias.
+  - **SOS**: números, segundos que hay que mantener pulsado, cuenta atrás, texto del SMS, ficha para emergencias.
   - **Recordatorios**: hora, días, título y detalle, repeticiones, existencias de pastillas.
   - **Teléfono**: llamadas, ayudas para el uso, seguridad y estafas, comodidad.
   - **Avanzado**: la misma configuración en JSON, para quien prefiera escribirla a mano.
@@ -87,7 +87,7 @@ PIN nuevo.
 
 El teléfono comprueba cada 15 minutos, si tiene red. Cuando no hay novedades el servidor responde `304`
 y la petición pesa pocos bytes. Para aplicar al momento están «Actualizar ahora» en el teléfono y, si se
-ha activado en la pestaña **Teléfono** (solo edición completa de la app), el SMS «#ACTUALIZAR» enviado
+ha activado en la pestaña **Teléfono** (solo edición Avanzada de la app), el SMS «#ACTUALIZAR» enviado
 desde uno de los números SOS.
 
 ## Avisos inmediatos
@@ -101,6 +101,7 @@ por ejemplo cuando:
 - se bloquea una llamada, llega un mensaje sospechoso o se instala una app de control remoto;
 - se quita o se cambia la SIM, el teléfono lleva horas sin usarse, se sale de la zona segura;
 - la persona pide que la llamen («¿Me llamas?») o responde con la voz a un mensaje;
+- al teléfono le falta un permiso necesario (p. ej. el SOS solo abriría el teclado), y cuando vuelve a estar;
 - la app se cerró por un error (desde la 0.21: se reinicia sola, el aviso dice dónde ocurrió).
 
 Está el botón «Enviar un mensaje de prueba». La comprobación de los teléfonos silenciosos arranca sola

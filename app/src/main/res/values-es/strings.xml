@@ -233,7 +233,7 @@
     <string name="type_weather">Tiempo</string>
     <string name="type_photos">Álbum</string>
     <string name="tile_photos">Fotos</string>
-    <string name="tile_photos_hint">Las fotos pasan solas; un toque muestra la siguiente. Un toque en un vídeo lo abre a pantalla completa.</string>
+    <string name="tile_photos_hint">Las fotos pasan solas; un toque las abre a pantalla completa, con símbolos grandes para pasar, iniciar la presentación y girarlas. También los vídeos.</string>
     <string name="tile_unknown_hint">Este mosaico es de un tipo que esta versión de la app no conoce: actualízala.</string>
     <string name="weather_place">Lugar</string>
     <string name="weather_current_place">Ahora: %1$s</string>
@@ -407,13 +407,13 @@
     <string name="label_news">Noticias</string>
     <string name="tile_call_me_hint">Un toque pide a este familiar que devuelva la llamada: recibe un SMS (si es posible) y un aviso en el portal.</string>
     <string name="tile_torch_hint">Un toque enciende o apaga la luz; se apaga sola a los 15 minutos.</string>
-    <string name="tile_magnifier_hint">Cámara como lupa: zoom con + y −, luz, «Congelar» para fijar la imagen y leer con calma.</string>
+    <string name="tile_magnifier_hint">Cámara como lupa: zoom con + y −, luz y un botón para fijar la imagen y leer con calma.</string>
     <string name="tile_where_hint">Dice en voz alta la dirección donde se está y ofrece llamar al primer número SOS.</string>
     <string name="tile_music_hint">Canciones de las carpetas elegidas (y subcarpetas), una tras otra, con botones grandes.</string>
     <string name="music_folders">Carpetas de música</string>
     <string name="music_folders_hint">Por ejemplo Music o Download: los archivos de audio de las carpetas y subcarpetas suenan por orden de nombre.</string>
     <string name="music_no_songs">Ninguna canción: elige una carpeta de música al editar el mosaico.</string>
-    <string name="tile_news_hint">Titulares leídos en voz alta, uno a uno o todos seguidos; «Abrir la noticia» muestra el artículo completo.</string>
+    <string name="tile_news_hint">Titulares leídos en voz alta, uno a uno o todos seguidos; un botón abre el artículo completo.</string>
     <string name="tile_news_source">Fuente</string>
     <string name="tile_news_other">Otra dirección</string>
     <string name="tile_news_url">Dirección del feed RSS</string>

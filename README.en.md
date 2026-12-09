@@ -61,8 +61,8 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   battery is low, it reminds aloud to put it on charge.
 - **Against accidental touches**: tiles can be set to open only when held. High-contrast theme, or
   dark in the evening.
-- **One way to use everything.** Every large screen has its title with symbol at the top and «Close»
-  at the bottom; colours have a meaning (red only for SOS, green for "yes", orange for "careful");
+- **One way to use everything.** Every large screen has its title with symbol at the top and the X to
+  close at the top right; colours have a meaning (red only for SOS, green for "yes", orange for "careful");
   purpose-drawn symbols instead of emoji, the same on the phone and in the portal. Optionally,
   single-colour app icons in the tile colour and all capital letters.
 - **Backup** of the settings on the phone, exportable to a file and importable on a new phone, even
@@ -88,9 +88,9 @@ Changes are signed: the phone only accepts those from its own portal.
 - **Alerts** on Telegram or email: SOS with location, unconfirmed reminder, low battery, phone
   out of contact, blocked calls.
 - **Family photos** on call tiles, uploaded from the portal.
-- **Video messages**: a short video from the portal appears full screen and starts by itself until "Seen it"
-  is tapped. If the file is too big for the hosting, the browser shrinks it before sending.
-- **Guided setup at first start**: simple questions (in the language of whoever sets it up) for a family
+- **Video messages**: a short video from the portal appears full screen and starts by itself; it closes with
+  the X at the top. If the file is too big for the hosting, the browser shrinks it before sending.
+- **Guided setup at first start** (on the phone): simple questions (in the language of whoever sets it up) for a family
   member, the person themselves (with reading, touch and hearing tests, questions read aloud), a carer, or
   restore from portal, backup or template. Answers combine (poor eyesight + fragile memory…), the summary
   states conflicts with the advice, then permissions one at a time, PIN and a test SOS. It can be run
@@ -99,7 +99,7 @@ Changes are signed: the phone only accepts those from its own portal.
   hearing, shaky hands), from the settings and in the portal's guided setup.
 - **Family calendar**: appointments from a Google, Outlook or iCloud calendar (iCal address) become
   reminders on the phone, also the evening before.
-- **Guided setup**: a few questions (who they call, what they need, which medicines) and the screen is ready.
+- **Guided setup in the portal**: a few questions (who they call, what they need, which medicines) and the screen is ready.
 - **Message to the phone** (full screen, read aloud, with read receipt) and **"Ring the phone"** at full
   volume even on silent, to find it at home.
 - **"Where is it?"**: phone location on request, only if allowed on the phone.
@@ -165,7 +165,7 @@ Messages already filled in (just press Send); reminder alarms have to be allowed
 ⁵ The list is built with "Call screening" (SemplicePhone chosen as the call screening app): it
 holds the calls received from then on.
 
-From 0.21 the features are the same in every edition. Advanced also uses SMS reception, APK
+From 0.21 the editions share almost all features (the differences are in the table). Advanced also uses SMS reception, APK
 installation, background location and the call log, which Google Play Protect blocks on apps
 downloaded from the internet: that is why it is installed with ADB. All editions are signed with
 the same key: you can switch from one to another by installing over it, without losing settings.
@@ -180,11 +180,11 @@ the same key: you can switch from one to another by installing over it, without 
    location, calls). Press **Install anyway**. The source code is right here, open to inspection.
    If instead **"App blocked to protect your device"** appears with only an "OK" button, read
    [the section below](#app-blocked-to-protect-your-device).
-5. Open SemplicePhone and tap the banner "use SemplicePhone as Home screen".
-6. Tap the clock or an empty spot of the Home screen (also between tiles) **5 times in a row,
-   quickly**, and choose the PIN.
-7. Set up tiles, SOS numbers and reminders, then press **Save**. Only the permissions that are
-   needed are requested.
+5. Open SemplicePhone: the **guided setup** starts (it can be skipped). It asks a few questions,
+   requests the permissions one at a time and the PIN, and offers a test SOS.
+6. Tap the banner "use SemplicePhone as Home screen".
+7. To change something later: tap the clock or an empty spot of the Home screen (also between tiles)
+   **5 times in a row, quickly**, enter the PIN, make the changes and press **Save**.
 
 ### "App blocked to protect your device"
 
@@ -299,7 +299,7 @@ Ed25519 (replaces the local one when a newer version arrives).
 | **Tiles** | `app` (package or roles `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
 | **Contacts** | picked from the address book, round photo (or initials) or full-tile photo, direct call with `CALL_PHONE` |
 | **Apps from the start** | tapping a tile restarts the app from its first screen (chat list, messages…), not the last page seen; set for the whole phone and per tile |
-| **SOS** | long press → cancellable countdown → SMS with location to all numbers → call to the first |
+| **SOS** | long press → cancellable countdown → SMS with location to all numbers → call to the first; if the call ends within 60 seconds, the next number once |
 | **Badges** | missed calls and unread messages on app tiles (notification access) |
 | **Protected ringer** | silent mode and low volume go back to the chosen level, alarms too |
 | **Battery** | Home alert and SMS to SOS numbers below the threshold, once per discharge |
@@ -327,7 +327,7 @@ Ed25519 (replaces the local one when a newer version arrives).
   The GitHub Release will contain the signed APKs, the Play AAB, the `update.json` files and `index.php`.
   The workflow also checks that the build is reproducible.
 - Locally: `./gradlew assembleStandardDebug testStandardDebugUnitTest` (JDK 21, Android SDK 37; target 36).
-- Automated tests: **checks** (emulator Android 10, 14 and 16, standard and play editions, plus the portal), **tablet** (Home and SOS in landscape and portrait, Android 16 and 17) and **preflight** (every edition in release, permissions per edition, reproducible build); they start by themselves on `vX.Y` branches.
+- Automated tests: **checks** (emulator Android 10, 14 and 16, standard and play editions, plus the portal and the text test in 5 languages with large font), **tablet** (Home and SOS in landscape and portrait, Android 16 and 17), **preflight** (every edition in release, permissions per edition, reproducible build) and **upgrade** (update from an old version, R8-shrunk release build); they start by themselves on `vX.Y` branches. **smoke** (full run of the Advanced edition) starts with a push to the `smoke-run` branch.
 
 Defaults can be overridden with `-P` or in `gradle.properties`: `semplice.remoteUrl`,
 `semplice.remotePubkey`, `semplice.updateUrl`.
@@ -355,6 +355,7 @@ last valid one stays in use. The app, the PHP server and the unit tests apply th
   missing, the chat opens.
 - **Notification shade and system settings**: can only be locked with Device Owner.
 - **Badges**: need "Notification access", granted by hand (not even the Device Owner can grant it).
+- **SOS cascade**: if voicemail answers, the call does not end quickly, so the next number is not called.
 - **Check every 15 minutes**: the minimum Android allows; in deep battery saving (Doze) it can slip.
   To apply at once: "Update now" or the "#UPDATE" SMS.
 

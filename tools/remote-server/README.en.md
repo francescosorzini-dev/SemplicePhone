@@ -63,7 +63,7 @@ or connect by hand.
 The phone appears in the panel. Open it and set everything up without touching code:
 - **Set up**:
   - **Screen**: preview of the grid; tap a tile to edit it or a "+" to add one.
-  - **SOS**: numbers, seconds to hold, SMS text, rescuers' card.
+  - **SOS**: numbers, seconds to hold, countdown, SMS text, rescuers' card.
   - **Reminders**: time, days, title and detail, repeats, pill stock.
   - **Phone**: calls, help with use, safety and scams, comfort.
   - **Advanced**: the same configuration in JSON, for those who prefer to write it by hand.
@@ -82,7 +82,7 @@ The panel shows what is missing before you can press **Publish to phone**. Optio
 
 The phone checks every 15 minutes, when online. When there is nothing new the server answers `304` and
 the request weighs a few bytes. To apply at once there is "Update now" on the phone and, if turned on in
-the **Phone** tab (full edition of the app only), the "#UPDATE" SMS sent from one of the SOS numbers.
+the **Phone** tab (Advanced edition of the app only), the "#UPDATE" SMS sent from one of the SOS numbers.
 
 ## Immediate alerts
 
@@ -95,6 +95,7 @@ example when:
 - a call is blocked, a suspicious message arrives or a remote-control app is installed;
 - the SIM is removed or changed, the phone has not been used for hours, the safe zone is left;
 - the person asks to be called back ("Call me?") or replies by voice to a message;
+- a permission the phone needs is missing (e.g. SOS would only open the dialler), and when it is back;
 - the app closed because of an error (from 0.21: it restarts by itself, the alert says where it happened).
 
 There is a "Send a test message" button. The check for silent phones starts by itself on every request,

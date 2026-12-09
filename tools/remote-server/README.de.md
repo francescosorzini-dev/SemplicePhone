@@ -67,7 +67,7 @@ Das Handy erscheint im Portal. Öffne es und richte alles ein, ohne Code anzufas
 - **Einrichten**:
   - **Bildschirm**: Vorschau des Rasters; auf eine Kachel tippen, um sie zu ändern, oder auf „+“, um
     eine hinzuzufügen.
-  - **SOS**: Nummern, Sekunden zum Gedrückthalten, SMS-Text, Notfallkarte.
+  - **SOS**: Nummern, Sekunden zum Gedrückthalten, Countdown, SMS-Text, Notfallkarte.
   - **Erinnerungen**: Uhrzeit, Tage, Titel und Details, Wiederholungen, Tablettenvorrat.
   - **Telefon**: Anrufe, Hilfen bei der Bedienung, Sicherheit und Betrug, Komfort.
   - **Erweitert**: dieselbe Konfiguration als JSON, für alle, die sie lieber von Hand schreiben.
@@ -88,7 +88,7 @@ eine neue PIN festlegen.
 
 Das Handy fragt alle 15 Minuten nach, wenn es Netz hat. Gibt es nichts Neues, antwortet der Server mit
 `304` und die Anfrage wiegt nur wenige Bytes. Um sofort anzuwenden, gibt es „Jetzt aktualisieren“ auf
-dem Handy und, falls im Reiter **Telefon** eingeschaltet (nur Vollversion der App), die SMS
+dem Handy und, falls im Reiter **Telefon** eingeschaltet (nur Ausgabe „Erweitert“ der App), die SMS
 „#AKTUALISIEREN“ von einer der SOS-Nummern.
 
 ## Sofortige Hinweise
@@ -104,6 +104,7 @@ bekommen, zum Beispiel wenn:
 - die SIM-Karte entfernt oder gewechselt wird, das Handy seit Stunden nicht benutzt wurde, die sichere
   Zone verlassen wird;
 - die Person um Rückruf bittet („Rufst du mich an?“) oder mit Sprache auf eine Nachricht antwortet;
+- auf dem Handy eine nötige Berechtigung fehlt (z. B. würde SOS nur die Wähltastatur öffnen), und wenn sie wieder da ist;
 - die App wegen eines Fehlers beendet wurde (ab 0.21: Sie startet von selbst neu, der Hinweis sagt, wo es passiert ist).
 
 Es gibt die Taste „Testnachricht senden“. Die Prüfung stiller Handys startet bei jeder Anfrage von

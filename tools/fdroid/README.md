@@ -20,7 +20,7 @@ di SemplicePhone. Chi ha già l'APK del sito può quindi aggiornarlo da F-Droid,
 ## Passi (una volta)
 
 1. Crea un account su <https://gitlab.com> e fai il fork di <https://gitlab.com/fdroid/fdroiddata>.
-2. Nel fork crea un ramo `semplicephone` e copia `app.semplicephone.yml` in `metadata/`.
+2. Nel fork crea un ramo `app.semplicephone` e copia `app.semplicephone.yml` in `metadata/`.
 3. Facoltativo ma consigliato: prova la build in locale (Linux o WSL, con Docker):
 
    ```
@@ -38,7 +38,7 @@ di SemplicePhone. Chi ha già l'APK del sito può quindi aggiornarlo da F-Droid,
 
 Non serve fare niente su F-Droid. Per ogni nuova versione:
 1. in `app/build.gradle.kts`: `versionName = "X.Y.Z"` e `versionCode` +10;
-2. aggiungi `fastlane/metadata/android/it-IT/changelogs/<versionCode>.txt` (e `en-US`);
+2. aggiungi `fastlane/metadata/android/<lingua>/changelogs/<versionCode>.txt` in tutte e 5 le lingue;
 3. commit e avvio del workflow **release** con la stessa versione.
 
 F-Droid vede il nuovo tag `vX.Y.Z` (`UpdateCheckMode: Tags`), compila, confronta e pubblica.

@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · **Deutsch** · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Letzte Aktualisierung: 3. Dezember 2026 (0.21.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
+*Letzte Aktualisierung: 9. Dezember 2026 (0.26.1). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
 
 SemplicePhone ist ein Launcher (Startbildschirm) für Android, freie Software, die Francesco Sorzini
 kostenlos verbreitet. Es gibt keine Werbung, keine Statistiken und kein Konto, und es werden keine
@@ -23,7 +23,7 @@ Daten an den Entwickler gesendet.
 | Ungelesene Nachrichten (Absender, App, Text, aus den Benachrichtigungen) | Kachel „Ungelesene Nachrichten“ und Punkte (alle Ausgaben) | nein: sie bleiben im Speicher des Handys, werden weder gespeichert noch an das Portal gesendet |
 | Sicherungskopien der Konfiguration | zu einer früheren Version zurückkehren, auf ein neues Handy wechseln | nein; die exportierte Datei landet dort, wo sie gespeichert wird |
 | Mit dem Album verbundene Ordner des Handys | Fotos und Videos in einer Kachel zeigen | nein: das Handy liest sie nur lokal, mit Erlaubnis für jeden einzelnen Ordner |
-| Videonachrichten der Familie | im Vollbild zeigen | vom Angehörigen in sein Portal hochgeladen; das Handy lädt sie herunter und löscht sie nach „Gesehen“ |
+| Videonachrichten der Familie | im Vollbild zeigen | vom Angehörigen in sein Portal hochgeladen; das Handy lädt sie herunter und löscht sie, sobald sie angesehen und geschlossen wurden |
 | Notfallkarte (Medikamente, Allergien, Hinweise) | nach dem SOS zeigen | ja, wenn im Portal ausgefüllt; sie bleibt auf dem Handy und im Portal |
 | Sprachantworten auf Nachrichten | der Familie zum Anhören | ja, an das Portal der Familie (die letzten 30) |
 | Absender einer verdächtigen Nachricht (nicht der Text) | die Familie warnen | ja, wenn der Hinweis aktiv ist |
@@ -74,6 +74,9 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
 ## Berechtigungen
 
 - Telefon: zum Anrufen.
+- SMS senden (nicht in der Google-Play-Ausgabe, solange Google die Ausnahme für Notfälle nicht
+  genehmigt): für die SOS-SMS mit Standort, die Warnung bei schwachem Akku und „Rufst du an?“.
+- SMS empfangen (nur Ausgabe „Erweitert“): für den Befehl „#AKTUALISIEREN“ von den SOS-Nummern.
 - Kontakte: für die Kacheln und um Kontakte bei der Anruffilterung zu erkennen.
 - Anrufprüfung (vom Nutzer gewählte Rolle): um unbekannte Nummern zu sperren und für die Liste der verpassten Anrufe.
 - Anrufliste (nur Ausgabe „Erweitert“): für die Liste der verpassten Anrufe, auch von vor der Installation.
@@ -81,8 +84,9 @@ deinstallieren; bereits gesendete Daten werden im Portal gelöscht.
 - Vordergrunddienst für die Wiedergabe: für das Radio, das bei ausgeschaltetem Bildschirm weiterläuft.
 - Unverschlüsselte Verbindungen (HTTP): nur für Radiosender ohne HTTPS; die Fernverwaltung nutzt immer
   HTTPS.
-- Anrufe annehmen und Telefonstatus: nur für die automatische Annahme bei SOS-Nummern, falls
-  eingeschaltet (um abzunehmen und dann den Anrufbildschirm zu zeigen).
+- Anrufe annehmen und Telefonstatus: für die automatische Annahme bei SOS-Nummern, falls
+  eingeschaltet (um abzunehmen und dann den Anrufbildschirm zu zeigen), und für die SOS-Kette (um zu
+  erkennen, ob der Anruf sofort endete, und dann die nächste Nummer anzurufen).
 - Standort: für SOS, „Wo bin ich?“ und die sichere Zone.
 - Kamera: für die Kachel „Lupe“.
 - Mikrofon: für Sprachantworten auf Nachrichten der Familie.

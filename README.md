@@ -65,7 +65,7 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Contro i tocchi involontari**: i riquadri si possono aprire solo tenendoli premuti. Temi ad
   alto contrasto o scuro la sera.
 - **Un solo modo di usare tutto.** Ogni schermata grande ha il titolo con il suo simbolo in alto e
-  «Chiudi» in basso; i colori hanno un significato (rosso solo per l'SOS, verde per «sì», arancio per
+  la X per chiudere in alto a destra; i colori hanno un significato (rosso solo per l'SOS, verde per «sì», arancio per
   «attenzione»); simboli disegnati apposta al posto delle emoji, uguali sul telefono e nel portale.
   A scelta, icone delle app a tinta unita nel colore del riquadro e scritte tutte maiuscole.
 - **Copia di sicurezza** delle impostazioni sul telefono, da esportare in un file e reimportare
@@ -91,9 +91,9 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
 - **Avvisi** su Telegram o email: SOS con posizione, promemoria non confermato, batteria scarica,
   telefono che non si fa sentire, chiamate bloccate.
 - **Foto dei familiari** sui riquadri di chiamata, caricate dal portale.
-- **Videomessaggi**: un breve video dal portale compare a tutto schermo e parte da solo, finché non si
-  tocca «Ho visto». Se il file è troppo pesante per l'hosting, il browser lo rimpicciolisce prima di inviarlo.
-- **Configurazione guidata al primo avvio**: domande semplici (nella lingua di chi configura) per
+- **Videomessaggi**: un breve video dal portale compare a tutto schermo e parte da solo; si
+  chiude con la X in alto. Se il file è troppo pesante per l'hosting, il browser lo rimpicciolisce prima di inviarlo.
+- **Configurazione guidata al primo avvio** (sul telefono): domande semplici (nella lingua di chi configura) per
   familiare, persona stessa (con prove di lettura, tocco e ascolto, domande lette a voce), badante o
   ripristino da portale, copia o modello. Le risposte si combinano (vista ridotta + memoria fragile…),
   il riepilogo dice i conflitti con i consigli, poi permessi uno alla volta, PIN, SOS di prova. Si rifà
@@ -102,7 +102,7 @@ telefono. Le modifiche sono firmate: il telefono accetta solo quelle del proprio
   ridotto, mani che tremano), dalle impostazioni e nella configurazione guidata del portale.
 - **Calendario di famiglia**: gli appuntamenti di un calendario Google, Outlook o iCloud (indirizzo
   iCal) diventano promemoria sul telefono, anche la sera prima.
-- **Configurazione guidata**: poche domande (chi chiama, cosa serve, quali medicine) e la schermata è pronta.
+- **Configurazione guidata nel portale**: poche domande (chi chiama, cosa serve, quali medicine) e la schermata è pronta.
 - **Messaggio al telefono** (a tutto schermo e letto a voce, con conferma di lettura) e **«Fai squillare»**
   a tutto volume anche in silenzioso, per ritrovarlo in casa.
 - **«Dov'è?»**: posizione del telefono su richiesta, solo se consentito sul telefono.
@@ -168,7 +168,7 @@ apre Messaggi già compilato (basta premere Invia); le sveglie dei promemoria va
 ⁵ L'elenco si costruisce con il «Filtro chiamate» (SemplicePhone scelta come app per filtrare le
 chiamate): contiene le chiamate arrivate da quel momento.
 
-Dalla 0.21 le funzioni sono le stesse in tutte le edizioni. L'Avanzata usa in più la ricezione SMS,
+Dalla 0.21 le edizioni hanno quasi tutte le funzioni in comune (le differenze sono nella tabella). L'Avanzata usa in più la ricezione SMS,
 l'installazione di APK, la posizione in background e il registro chiamate, che Google Play Protect
 blocca sulle app scaricate da internet: per questo si installa con ADB. Tutte le edizioni sono
 firmate con la stessa chiave: si passa dall'una all'altra installando sopra, senza perdere le
@@ -184,10 +184,11 @@ impostazioni.
    (SMS, posizione, chiamate). Premi **Installa comunque**. Il codice sorgente è qui, verificabile.
    Se invece compare **«App bloccata per proteggere il tuo dispositivo»** con il solo pulsante
    «Ok», leggi [la sezione qui sotto](#app-bloccata-per-proteggere-il-tuo-dispositivo).
-5. Apri SemplicePhone e tocca il banner «usa SemplicePhone come schermata Home».
-6. Tocca **5 volte di seguito, in fretta,** l'orologio o uno spazio vuoto della Home (anche tra i riquadri) e scegli il PIN.
-7. Configura riquadri, numeri SOS e promemoria, poi premi **Salva**. Vengono chiesti solo i
-   permessi che servono.
+5. Apri SemplicePhone: parte la **configurazione guidata** (si può saltare). Fa qualche domanda,
+   chiede i permessi uno alla volta, il PIN e propone un SOS di prova.
+6. Tocca il banner «usa SemplicePhone come schermata Home».
+7. Per cambiare qualcosa in seguito: tocca **5 volte di seguito, in fretta,** l'orologio o uno spazio
+   vuoto della Home (anche tra i riquadri), inserisci il PIN, modifica e premi **Salva**.
 
 ### «App bloccata per proteggere il tuo dispositivo»
 
@@ -308,7 +309,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | **Tile** | `app` (package o ruoli `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
 | **Contatti** | scelta dalla rubrica, foto in cerchio (o iniziali) oppure a tutto riquadro, chiamata diretta con `CALL_PHONE` |
 | **App dall'inizio** | toccando un riquadro l'app riparte dalla sua schermata iniziale (elenco chat, messaggi…), non dall'ultima pagina vista; si sceglie per tutto il telefono e per singolo riquadro |
-| **SOS** | pressione prolungata → conto alla rovescia annullabile → SMS con posizione a tutti i numeri → chiamata al primo |
+| **SOS** | pressione prolungata → conto alla rovescia annullabile → SMS con posizione a tutti i numeri → chiamata al primo; se la chiamata finisce entro 60 secondi, una volta il numero successivo |
 | **Pallini** | chiamate perse e messaggi non letti sui riquadri delle app (accesso alle notifiche) |
 | **Suoneria protetta** | silenzioso e volume basso tornano al livello scelto, anche per le sveglie |
 | **Batteria** | avviso in Home e SMS ai numeri SOS sotto soglia, una volta per scarica |
@@ -336,7 +337,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
   La GitHub Release conterrà gli APK firmati, l'AAB per Play, gli `update.json` e `index.php`.
   Il workflow verifica anche che la build sia riproducibile.
 - In locale: `./gradlew assembleStandardDebug testStandardDebugUnitTest` (JDK 21, Android SDK 37; target 36).
-- Prove automatiche: **checks** (emulatore Android 10, 14 e 16, edizioni standard e play, più il portale), **tablet** (Home e SOS in orizzontale e in verticale, Android 16 e 17) e **preflight** (tutte le edizioni in release, permessi per edizione, build riproducibile); partono da sole sui rami `vX.Y`.
+- Prove automatiche: **checks** (emulatore Android 10, 14 e 16, edizioni standard e play, più il portale e la prova dei testi in 5 lingue con carattere grande), **tablet** (Home e SOS in orizzontale e in verticale, Android 16 e 17), **preflight** (tutte le edizioni in release, permessi per edizione, build riproducibile) e **upgrade** (aggiornamento da una versione vecchia, build release ridotta da R8); partono da sole sui rami `vX.Y`. **smoke** (giro completo dell'edizione Avanzata) parte con un push sul ramo `smoke-run`.
 
 Valori di default sovrascrivibili con `-P` o in `gradle.properties`: `semplice.remoteUrl`,
 `semplice.remotePubkey`, `semplice.updateUrl`.
@@ -396,6 +397,7 @@ validazione.
   Se manca apre la chat.
 - **Tendina e impostazioni di sistema**: bloccabili solo con Device Owner.
 - **Pallini**: richiedono l'«Accesso alle notifiche», da concedere a mano (nemmeno il Device Owner può concederlo da solo).
+- **SOS a cascata**: se risponde la segreteria la chiamata non finisce subito, quindi il numero successivo non viene chiamato.
 - **Controllo ogni 15 minuti**: è il minimo consentito da Android; in risparmio energetico profondo (Doze) può slittare. Per applicare subito: «Aggiorna ora» o SMS «#AGGIORNA».
 
 ## Licenza

@@ -72,7 +72,7 @@ logiciel libre.
 - **Contre les appuis involontaires** : les tuiles peuvent ne s'ouvrir qu'en restant appuyé. Thème à
   contraste élevé ou sombre le soir.
 - **Une seule façon de tout utiliser.** Chaque grand écran a son titre avec son symbole en haut et
-  « Fermer » en bas ; les couleurs ont un sens (rouge seulement pour le SOS, vert pour « oui », orange pour
+  le X pour fermer en haut à droite ; les couleurs ont un sens (rouge seulement pour le SOS, vert pour « oui », orange pour
   « attention ») ; des symboles dessinés exprès à la place des emoji, identiques sur le téléphone et
   dans le portail. Au choix, icônes d'applis unies de la couleur de la tuile et texte tout en
   majuscules.
@@ -99,10 +99,10 @@ téléphone. Les modifications sont signées : le téléphone n'accepte que cell
 - **Alertes** sur Telegram ou par e-mail : SOS avec position, rappel non confirmé, batterie faible,
   téléphone qui ne donne plus de nouvelles, appels bloqués.
 - **Photos des proches** sur les tuiles d'appel, envoyées depuis le portail.
-- **Messages vidéo** : une courte vidéo du portail apparaît en plein écran et démarre toute seule,
-  jusqu'à ce qu'on touche « J'ai vu ». Si le fichier est trop lourd pour l'hébergement, le navigateur le
+- **Messages vidéo** : une courte vidéo du portail apparaît en plein écran et démarre toute seule ;
+  elle se ferme avec le X en haut. Si le fichier est trop lourd pour l'hébergement, le navigateur le
   réduit avant l'envoi.
-- **Configuration guidée au premier démarrage** : questions simples (dans la langue de qui configure)
+- **Configuration guidée au premier démarrage** (sur le téléphone) : questions simples (dans la langue de qui configure)
   pour un proche, la personne elle-même (tests de lecture, de toucher et d'écoute, questions lues à voix
   haute), une aide à domicile, ou reprise depuis portail, copie ou modèle. Les réponses se combinent, le
   récapitulatif signale les écarts avec les conseils, puis autorisations une à une, code et SOS d'essai.
@@ -111,7 +111,7 @@ téléphone. Les modifications sont signées : le téléphone n'accepte que cell
   réduite, mains qui tremblent), depuis les réglages et dans la configuration guidée du portail.
 - **Calendrier familial** : les rendez-vous d'un calendrier Google, Outlook ou iCloud (adresse iCal)
   deviennent des rappels sur le téléphone, y compris la veille au soir.
-- **Configuration guidée** : quelques questions (qui appeler, de quoi on a besoin, quels médicaments)
+- **Configuration guidée dans le portail** : quelques questions (qui appeler, de quoi on a besoin, quels médicaments)
   et l'écran est prêt.
 - **Message au téléphone** (en plein écran et lu à voix haute, avec accusé de lecture) et **« Faire
   sonner »** à plein volume même en silencieux, pour le retrouver dans la maison.
@@ -183,7 +183,7 @@ puis ouvre Messages déjà rempli (il suffit d'appuyer sur Envoyer) ; les alarme
 ⁵ La liste se construit avec le « Filtrage des appels » (SemplicePhone choisie comme appli de
 filtrage des appels) : elle contient les appels reçus à partir de ce moment.
 
-Depuis la 0.21, les fonctions sont les mêmes dans toutes les éditions. L'Avancée utilise en plus la
+Depuis la 0.21, les éditions ont presque toutes les fonctions en commun (les différences sont dans le tableau). L'Avancée utilise en plus la
 réception des SMS, l'installation d'APK, la position en arrière-plan et le journal d'appels, que
 Google Play Protect bloque sur les applis téléchargées depuis Internet : c'est pourquoi elle
 s'installe avec ADB. Toutes les éditions sont signées avec la même clé : on passe de l'une à l'autre
@@ -200,12 +200,12 @@ en installant par-dessus, sans perdre les réglages.
    SOS (SMS, position, appels). Appuyez sur **Installer quand même**. Le code source est ici,
    vérifiable. Si c'est plutôt **« Application bloquée pour protéger votre appareil »** qui apparaît,
    avec seulement le bouton « OK », lisez [la section ci-dessous](#-application-bloquée-pour-protéger-votre-appareil-).
-5. Ouvrez SemplicePhone et touchez la bannière « Touchez ici pour utiliser SemplicePhone comme écran
-   d'accueil ».
-6. Touchez **5 fois de suite, rapidement,** l'horloge ou un espace vide de l'accueil (même entre les
-   tuiles) et choisissez le code PIN.
-7. Réglez les tuiles, les numéros SOS et les rappels, puis appuyez sur **Enregistrer**. Seules les
-   autorisations nécessaires sont demandées.
+5. Ouvrez SemplicePhone : la **configuration guidée** démarre (on peut la passer). Elle pose
+   quelques questions, demande les autorisations une à une et le code PIN, et propose un SOS d'essai.
+6. Touchez la bannière « Touchez ici pour utiliser SemplicePhone comme écran d'accueil ».
+7. Pour changer quelque chose plus tard : touchez **5 fois de suite, rapidement,** l'horloge ou un
+   espace vide de l'accueil (même entre les tuiles), saisissez le code PIN, modifiez et appuyez sur
+   **Enregistrer**.
 
 ### « Application bloquée pour protéger votre appareil »
 

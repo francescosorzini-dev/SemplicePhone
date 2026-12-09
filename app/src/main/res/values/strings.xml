@@ -234,7 +234,7 @@
     <string name="type_weather">Weather</string>
     <string name="type_photos">Album</string>
     <string name="tile_photos">Photos</string>
-    <string name="tile_photos_hint">Photos change by themselves; one tap shows the next. A tap on a video opens it full screen.</string>
+    <string name="tile_photos_hint">Photos change by themselves; one tap opens them full screen, with big symbols to scroll, start the slideshow and rotate. Videos too.</string>
     <string name="tile_unknown_hint">This tile is of a type this app version does not know: update it.</string>
     <string name="weather_place">Place</string>
     <string name="weather_current_place">Now: %1$s</string>
@@ -408,13 +408,13 @@
     <string name="label_news">News</string>
     <string name="tile_call_me_hint">One tap asks this family member to call back: they get an SMS (where possible) and an alert in the portal.</string>
     <string name="tile_torch_hint">One tap turns the phone light on or off; it turns off by itself after 15 minutes.</string>
-    <string name="tile_magnifier_hint">Camera as a magnifier: zoom with + and −, light, \"Freeze\" to hold the image and read calmly.</string>
+    <string name="tile_magnifier_hint">Camera as a magnifier: zoom with + and −, light, and a button to freeze the image and read calmly.</string>
     <string name="tile_where_hint">Says aloud the address you are at and offers to call the first SOS number.</string>
     <string name="tile_music_hint">Songs from the chosen folders (and subfolders), one after another, with big buttons.</string>
     <string name="music_folders">Music folders</string>
     <string name="music_folders_hint">For example Music or Download: audio files in the folders and subfolders play in name order.</string>
     <string name="music_no_songs">No songs: choose a music folder when editing the tile.</string>
-    <string name="tile_news_hint">News headlines read aloud, one at a time or all in a row; \"Open the article\" shows the full story.</string>
+    <string name="tile_news_hint">News headlines read aloud, one at a time or all in a row; a button opens the full article.</string>
     <string name="tile_news_source">Source</string>
     <string name="tile_news_other">Other address</string>
     <string name="tile_news_url">RSS feed address</string>

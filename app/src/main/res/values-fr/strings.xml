@@ -233,7 +233,7 @@
     <string name="type_weather">Météo</string>
     <string name="type_photos">Album</string>
     <string name="tile_photos">Photos</string>
-    <string name="tile_photos_hint">Les photos défilent seules ; un appui affiche la suivante. Un appui sur une vidéo l\'ouvre en plein écran.</string>
+    <string name="tile_photos_hint">Les photos défilent seules ; un appui les ouvre en plein écran, avec de grands symboles pour passer, lancer le diaporama et les tourner. Les vidéos aussi.</string>
     <string name="tile_unknown_hint">Cette tuile est d\'un type que cette version de l\'appli ne connaît pas : mettez-la à jour.</string>
     <string name="weather_place">Lieu</string>
     <string name="weather_current_place">Actuel : %1$s</string>
@@ -407,13 +407,13 @@
     <string name="label_news">Actualités</string>
     <string name="tile_call_me_hint">Un appui demande à ce proche de rappeler : il reçoit un SMS (si possible) et une alerte dans le portail.</string>
     <string name="tile_torch_hint">Un appui allume ou éteint la lumière ; elle s\'éteint seule après 15 minutes.</string>
-    <string name="tile_magnifier_hint">Appareil photo en loupe : zoom avec + et −, lumière, « Figer » pour garder l\'image et lire tranquillement.</string>
+    <string name="tile_magnifier_hint">Appareil photo en loupe : zoom avec + et −, lumière et un bouton pour figer l\'image et lire tranquillement.</string>
     <string name="tile_where_hint">Dit à voix haute l\'adresse où l\'on se trouve et propose d\'appeler le premier numéro SOS.</string>
     <string name="tile_music_hint">Chansons des dossiers choisis (et sous-dossiers), l\'une après l\'autre, avec de gros boutons.</string>
     <string name="music_folders">Dossiers de musique</string>
     <string name="music_folders_hint">Par exemple Music ou Download : les fichiers audio des dossiers et sous-dossiers sont joués par ordre de nom.</string>
     <string name="music_no_songs">Aucune chanson : choisissez un dossier de musique en modifiant la tuile.</string>
-    <string name="tile_news_hint">Titres de l\'actualité lus à voix haute, un à la fois ou tous à la suite ; « Ouvrir l\'article » affiche l\'article complet.</string>
+    <string name="tile_news_hint">Titres de l\'actualité lus à voix haute, un à la fois ou tous à la suite ; un bouton ouvre l\'article complet.</string>
     <string name="tile_news_source">Source</string>
     <string name="tile_news_other">Autre adresse</string>
     <string name="tile_news_url">Adresse du flux RSS</string>

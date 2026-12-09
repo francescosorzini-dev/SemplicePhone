@@ -64,7 +64,7 @@ codes QR, on utilise une appli de lecture de QR ou la connexion à la main.
 Le téléphone apparaît dans le portail. Ouvrez-le et réglez tout sans toucher au code :
 - **Configurer** :
   - **Écran** : aperçu de la grille ; touchez une tuile pour la modifier ou un « + » pour en ajouter une.
-  - **SOS** : numéros, secondes d'appui, texte du SMS, fiche pour les secours.
+  - **SOS** : numéros, secondes d'appui, compte à rebours, texte du SMS, fiche pour les secours.
   - **Rappels** : heure, jours, titre et détail, répétitions, stock de comprimés.
   - **Téléphone** : appels, aides à l'utilisation, sécurité et arnaques, confort.
   - **Avancé** : la même configuration en JSON, pour qui préfère l'écrire à la main.
@@ -86,7 +86,7 @@ Facultatif : définir un nouveau code PIN.
 
 Le téléphone vérifie toutes les 15 minutes, s'il a du réseau. Quand il n'y a rien de nouveau, le serveur
 répond `304` et la requête pèse quelques octets. Pour appliquer tout de suite, il y a « Mettre à jour »
-sur le téléphone et, si c'est activé dans l'onglet **Téléphone** (édition complète de l'appli
+sur le téléphone et, si c'est activé dans l'onglet **Téléphone** (édition Avancée de l'appli
 seulement), le SMS « #ACTUALISER » envoyé depuis l'un des numéros SOS.
 
 ## Alertes immédiates
@@ -102,6 +102,7 @@ e-mail, par exemple quand :
 - la carte SIM est retirée ou changée, le téléphone n'est pas utilisé depuis des heures, on sort de la
   zone sûre ;
 - la personne demande à être rappelée (« Tu m'appelles ? ») ou répond à voix haute à un message ;
+- il manque au téléphone une autorisation nécessaire (par ex. le SOS n'ouvrirait que le clavier), et quand elle revient ;
 - l'appli s'est fermée à cause d'une erreur (depuis la 0.21 : elle redémarre seule, l'alerte dit où c'est arrivé).
 
 Il y a le bouton « Envoyer un message de test ». La vérification des téléphones silencieux démarre toute

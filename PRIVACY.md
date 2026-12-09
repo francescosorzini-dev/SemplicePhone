@@ -2,7 +2,7 @@
 
 **Italiano** · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Ultimo aggiornamento: 3 dicembre 2026 (0.21.0)*
+*Ultimo aggiornamento: 9 dicembre 2026 (0.26.1)*
 
 SemplicePhone è un launcher (schermata Home) per Android, software libero distribuito
 gratuitamente da Francesco Sorzini. Non ha pubblicità, analisi statistiche o account e non
@@ -23,7 +23,7 @@ invia dati allo sviluppatore.
 | Messaggi non letti (mittente, app, testo, dalle notifiche) | riquadro «Messaggi da leggere» e pallini (tutte le edizioni) | no: restano in memoria sul telefono, non vengono salvati né inviati al portale |
 | Copie di sicurezza della configurazione | tornare a una versione precedente, passare a un telefono nuovo | no; il file esportato va dove lo salva chi lo esporta |
 | Cartelle del telefono collegate all'album | mostrare foto e video in un riquadro | no: il telefono le legge solo localmente, con il permesso dato sulla singola cartella |
-| Videomessaggi della famiglia | mostrarli a tutto schermo | caricati dal familiare sul suo portale; il telefono li scarica e li cancella dopo «Ho visto» |
+| Videomessaggi della famiglia | mostrarli a tutto schermo | caricati dal familiare sul suo portale; il telefono li scarica e li cancella dopo che sono stati guardati e chiusi |
 | Scheda per i soccorsi (farmaci, allergie, note) | mostrarla dopo l'SOS | sì, se compilata nel portale; resta sul telefono e nel portale |
 | Risposte vocali ai messaggi | farle ascoltare alla famiglia | sì, al portale della famiglia (ultime 30) |
 | Mittente di un messaggio sospetto (non il testo) | avvisare la famiglia | sì, se l'avviso è attivo |
@@ -72,6 +72,9 @@ dati già inviati si cancellano dal portale.
 ## Permessi
 
 - Telefono: per chiamare.
+- Invio di SMS (non nell'edizione di Google Play, finché Google non approva l'eccezione per le
+  emergenze): per l'SMS dell'SOS con la posizione, l'avviso di batteria scarica e «Mi chiami?».
+- Ricezione di SMS (solo edizione Avanzata): per il comando «#AGGIORNA» dai numeri SOS.
 - Contatti: per i riquadri e per riconoscere i contatti nel filtro chiamate.
 - Filtro chiamate (ruolo scelto dall'utente): per bloccare i numeri sconosciuti e per l'elenco delle chiamate perse.
 - Registro chiamate (solo edizione Avanzata): per l'elenco delle chiamate perse anche di prima dell'installazione.
@@ -79,8 +82,9 @@ dati già inviati si cancellano dal portale.
 - Servizio in primo piano per la riproduzione: per la radio, che continua a schermo spento.
 - Connessioni non cifrate (HTTP): solo per le stazioni radio che trasmettono senza HTTPS; la
   gestione da remoto usa sempre HTTPS.
-- Rispondere alle chiamate e stato del telefono: solo per la risposta automatica ai numeri SOS, se
-  attivata (per rispondere e mostrare poi la schermata della chiamata).
+- Rispondere alle chiamate e stato del telefono: per la risposta automatica ai numeri SOS, se
+  attivata (per rispondere e mostrare poi la schermata della chiamata), e per l'SOS a cascata (capire
+  se la chiamata è finita subito, per chiamare il numero successivo).
 - Posizione: per l'SOS, «Dove sono?» e la zona sicura.
 - Fotocamera: per il riquadro «Lente».
 - Microfono: per le risposte vocali ai messaggi della famiglia.

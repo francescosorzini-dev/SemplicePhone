@@ -10,14 +10,17 @@ Da seguire a **ogni** versione, su tutti i livelli di pubblicazione.
   la build se ne manca uno).
 - [ ] Testi nuovi del portale in tutti i `tools/remote-server/lang/*.json` (`embed-langs.php`
   blocca la release se ne manca uno).
-- [ ] Sul ramo della versione (`vX.Y`) devono essere verdi anche **preflight** (edizioni, permessi, riproducibilità) e **tablet**; il workflow **checks** deve essere verde: prove sull'emulatore
-  (SOS, promemoria, caduta, chiamate perse, edizioni standard e play) e prova completa del portale
-  (`tools/remote-server/test/portal-smoke.sh`, si lancia anche in locale).
+- [ ] Sul ramo della versione (`vX.Y`) devono essere verdi anche **preflight** (edizioni, permessi, riproducibilità),
+  **tablet** e **upgrade** (aggiornamento da una versione vecchia con build release R8); il workflow **checks** deve essere verde: prove sull'emulatore
+  (SOS anche a cascata, promemoria, caduta, chiamate perse, permessi mancanti, edizioni standard e play), prova dei testi
+  in 5 lingue con carattere grande e prova completa del portale
+  (`tools/remote-server/test/portal-smoke.sh`, si lancia anche in locale). Se è cambiato l'aspetto, anche **smoke**
+  (push sul ramo `smoke-run`) e controllo delle schermate.
 - [ ] Commit e push su `main`. La CI di build deve essere verde.
 
 ## 2. GitHub Release (workflow «release», versione = `X.Y.Z`)
 Il workflow pubblica e verifica:
-- APK standard e completo, con i nomi fissi per i link `latest/download/...`;
+- APK standard e Avanzata (file `-completo`), con i nomi fissi per i link `latest/download/...`;
 - AAB per Google Play;
 - `update.json` e `update-completo.json` per l'aggiornamento interno;
 - `index.php` del portale con versione e lingue incorporate;

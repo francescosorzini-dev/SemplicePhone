@@ -66,7 +66,7 @@ Il telefono compare nel pannello. Aprilo e configura tutto senza toccare codice:
 - **Configura**:
   - **Schermata**: anteprima della griglia; tocca un riquadro per modificarlo o un «+» per
     aggiungerne uno.
-  - **SOS**: numeri, secondi da tenere premuto, testo dell'SMS, scheda per i soccorsi.
+  - **SOS**: numeri, secondi da tenere premuto, conto alla rovescia, testo dell'SMS, scheda per i soccorsi.
   - **Promemoria**: ora, giorni, titolo e dettaglio, ripetizioni, scorta delle pastiglie.
   - **Telefono**: chiamate, aiuti per l'uso, sicurezza e truffe, comodità.
   - **Avanzato**: la stessa configurazione in JSON, per chi preferisce scriverla a mano.
@@ -86,7 +86,7 @@ imposta un nuovo PIN.
 
 Il telefono controlla ogni 15 minuti, con rete. Quando non ci sono novità il server risponde `304`
 e la richiesta pesa pochi byte. Per applicare subito ci sono «Aggiorna ora» sul telefono e, se
-attivato nella scheda **Telefono** (solo edizione completa dell'app), l'SMS «#AGGIORNA» inviato da
+attivato nella scheda **Telefono** (solo edizione Avanzata dell'app), l'SMS «#AGGIORNA» inviato da
 uno dei numeri SOS.
 
 ## Avvisi immediati
@@ -101,6 +101,7 @@ email, per esempio quando:
   remoto;
 - la SIM viene tolta o cambiata, il telefono non viene usato da ore, si esce dalla zona sicura;
 - la persona chiede di essere richiamata («Mi chiami?») o risponde a voce a un messaggio;
+- sul telefono manca un permesso che serve (es. l'SOS aprirebbe solo il tastierino), e quando torna a posto;
 - l'app si è chiusa per un errore (dalla 0.21: si riavvia da sola, l'avviso dice dove è successo).
 
 C'è il pulsante «Invia un messaggio di prova». Il controllo dei telefoni silenziosi parte da solo a
