@@ -981,4 +981,8 @@
         <item quantity="other">Hoy tienes %d citas:</item>
         <item quantity="many">Hoy tienes %d citas:</item>
     </plurals>
+    <string name="phone_weather_from">Tiempo de</string>
+    <string name="phone_weather_from_hint">Lo usan los buenos días hablados y el aviso de calor.</string>
+    <string name="phone_weather_none">Ningún recuadro de Tiempo con una ciudad: los buenos días no dirán el tiempo.</string>
+    <string name="phone_weather_tile_name">%1$s (página %2$d)</string>
 </resources>

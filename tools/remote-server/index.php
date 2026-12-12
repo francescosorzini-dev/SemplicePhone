@@ -2668,6 +2668,13 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     const check = (k, label, hint) => el('div', {style: 'margin:12px 0'},
       el('label', {style: 'font-weight:600'}, el('input', {type: 'checkbox', checked: !!p[k], onchange: e => set(k, e.target.checked)}), ' ' + label),
       el('div', {class: 'hint'}, hint));
+    // «Meteo da»: il riquadro Meteo (con una città) che usano buongiorno e avviso di caldo.
+    const weatherFrom = () => {
+      const tiles = cfg.pages.flatMap((pg, i) => pg.tiles.filter(t => t.type === 'weather' && t.target).map(t => [t.id, T('weather_tile_name', t.label || T('type_weather'), i + 1)]));
+      if (!tiles.length) return el('p', {class: 'hint', style: 'color:var(--warn)'}, T('weather_none'));
+      const cur = tiles.some(x => x[0] === p.weatherTile) ? p.weatherTile : tiles[0][0];
+      return field(T('weather_from'), select(Object.fromEntries(tiles), cur, v => set('weatherTile', v)), T('weather_from_hint'));
+    };
     const GRP_SYM = {grp_calls: 'phone', grp_aids: 'heart', grp_home: 'home', grp_battery: 'battery', grp_safety: 'alert', grp_comfort: 'moon', grp_remote: 'web'};
     const group = (k, ...kids) => el('div', {class: 'phgroup'}, el('h4', {}, sym(GRP_SYM[k] || 'grid'), ' ', T(k)), ...kids);
     box.replaceChildren(
@@ -2744,6 +2751,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         p.fallDetection ? field(T('fall_sens'), select({low: T('fall_low'), medium: T('fall_medium'), high: T('fall_high')}, p.fallSensitivity || 'medium', v => set('fallSensitivity', v)), T('fall_sens_hint')) : '',
         check('heatAlert', T('heat'), T('heat_hint')),
         p.heatAlert ? field(T('heat_from'), select(Object.fromEntries([28, 30, 32, 34, 36].map(n => [n, n + '°'])), String(p.heatThreshold || 32), v => set('heatThreshold', +v))) : '',
+        p.heatAlert && !p.morningBrief ? weatherFrom() : '',
         el('h4', {style: 'margin-top:14px'}, sym('pin'), ' ', T('zone')),
         document.getElementById('pubform').dataset.edition === 'completo'
           ? el('div', {},
@@ -2765,7 +2773,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         check('connectivityBanner', T('conn_banner'), T('conn_banner_hint')),
         check('permissionBanner', T('perm_banner'), T('perm_banner_hint')),
         check('morningBrief', T('morning'), T('morning_hint')),
-        p.morningBrief ? field(T('morning_time'), timeIn(p.morningTime || '09:00', v => set('morningTime', v))) : ''
+        p.morningBrief ? field(T('morning_time'), timeIn(p.morningTime || '09:00', v => set('morningTime', v))) : '',
+        p.morningBrief ? weatherFrom() : ''
       ),
       group('grp_remote',
       ...(['standard', 'play'].includes(document.getElementById('pubform').dataset.edition)

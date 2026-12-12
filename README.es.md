@@ -32,7 +32,7 @@ publicidad, software libre.
 - **Citas.** Un recuadro muestra los recordatorios solo para leer, divididos en Todos los días,
   Recurrentes, Hoy, Mañana, Pasado mañana y Próximamente (las secciones las elige la familia); una
   pulsación larga lee una línea en voz alta. Los buenos días hablados dicen las citas del día con las
-  horas en palabras.
+  horas en palabras y el tiempo del recuadro de Tiempo elegido («Tiempo de»).
 - **Llamadas perdidas.** El recuadro muestra quién llamó y aún no se le ha devuelto la llamada: un
   toque en el nombre y se le llama.
 - **No hay forma de perderse.** Un botón «Inicio» sigue visible dentro de las demás apps: un toque y se

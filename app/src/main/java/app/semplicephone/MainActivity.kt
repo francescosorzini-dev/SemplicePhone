@@ -388,6 +388,10 @@ class MainActivity : ComponentActivity() {
                             onSave = { draft = d.copy(phone = it); screen = Screen.Layout },
                             onCancel = { screen = Screen.Layout },
                             onExternalStart = { externalActivity = true },
+                            weatherTiles = d.pages.flatMapIndexed { i, pg ->
+                                pg.tiles.filter { it.type == app.semplicephone.model.TileType.WEATHER && it.target.isNotBlank() }
+                                    .map { it.id to getString(R.string.phone_weather_tile_name, it.label.ifBlank { getString(R.string.type_weather) }, i + 1) }
+                            },
                         )
                     }
                     Screen.Protection -> ProtectionScreen(protection, onBack = { screen = Screen.Layout })

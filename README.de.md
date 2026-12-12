@@ -33,7 +33,7 @@ ohne Werbung, freie Software.
 - **Termine.** Eine Kachel zeigt die Erinnerungen nur zum Lesen, geordnet nach Jeden Tag,
   Wiederkehrend, Heute, Morgen, Übermorgen und Demnächst (die Abschnitte wählt die Familie); langes
   Drücken liest eine Zeile vor. Der gesprochene Guten-Morgen-Gruß nennt die Termine des Tages mit den
-  Uhrzeiten in Worten.
+  Uhrzeiten in Worten und das Wetter der gewählten Wetter-Kachel („Wetter von“).
 - **Verpasste Anrufe.** Die Kachel zeigt, wer angerufen hat und noch nicht zurückgerufen wurde: ein
   Tipp auf den Namen, und der Rückruf startet.
 - **Man verirrt sich nicht.** Eine Taste „Start“ bleibt in anderen Apps sichtbar: ein Tipp, und man ist

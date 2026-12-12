@@ -1,1 +1,2 @@
 - Find an app: the field always stays on one line (before, when empty, it wrapped and the list jumped) and the speak button is a big 🎤 as tall as the field
+- Good morning and heat alert: choose which Weather tile gives the weather ("Weather from")

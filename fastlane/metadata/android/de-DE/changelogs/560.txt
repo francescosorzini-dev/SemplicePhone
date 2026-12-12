@@ -1,1 +1,2 @@
 - App suchen: Das Feld bleibt immer einzeilig (vorher brach es leer um und die Liste sprang) und die Sprechtaste ist ein großes 🎤 so hoch wie das Feld
+- Guten-Morgen-Gruß und Hitzewarnung: wählbar, welche Wetter-Kachel das Wetter liefert („Wetter von“)

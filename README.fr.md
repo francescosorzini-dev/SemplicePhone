@@ -32,7 +32,8 @@ logiciel libre.
   jusqu'à ce que quelqu'un appuie sur « Pris » ou « Fait ».
 - **Rendez-vous.** Une tuile montre les rappels en lecture seule, par Tous les jours, Récurrents,
   Aujourd'hui, Demain, Après-demain et Prochainement (la famille choisit les sections) ; un appui long
-  lit une ligne à voix haute. Le bonjour parlé dit les rendez-vous du jour avec les heures en toutes lettres.
+  lit une ligne à voix haute. Le bonjour parlé dit les rendez-vous du jour avec les heures en toutes lettres et
+  la météo de la tuile Météo choisie (« Météo de »).
 - **Appels manqués.** La tuile montre qui a appelé sans être rappelé : un appui sur le nom et on
   rappelle.
 - **On ne se perd pas.** Un bouton « Accueil » reste visible dans les autres applis : un appui et on

@@ -856,5 +856,9 @@
  "remote_apps_list": "Marca las apps que usáis: sin aviso para esas. Las demás siguen vigiladas.",
  "remote_apps_installed": "instalada",
  "remote_apps_words": "Otras apps que vigilar",
- "remote_apps_words_hint": "(nombres separados por comas, también solo una parte, al menos 3 letras)"
+ "remote_apps_words_hint": "(nombres separados por comas, también solo una parte, al menos 3 letras)",
+ "weather_from": "Tiempo de",
+ "weather_from_hint": "(lo usan los buenos días hablados y el aviso de calor)",
+ "weather_none": "Ningún recuadro de Tiempo con una ciudad: los buenos días no dirán el tiempo.",
+ "weather_tile_name": "{0} (página {1})"
 }

@@ -979,4 +979,8 @@
         <item quantity="one">Today you have one appointment:</item>
         <item quantity="other">Today you have %d appointments:</item>
     </plurals>
+    <string name="phone_weather_from">Weather from</string>
+    <string name="phone_weather_from_hint">Used by the spoken good morning and the heat alert.</string>
+    <string name="phone_weather_none">No Weather tile with a city: the good morning will not say the weather.</string>
+    <string name="phone_weather_tile_name">%1$s (page %2$d)</string>
 </resources>

@@ -168,7 +168,11 @@ object Safety {
 
     // ------------------------------------------------------------ 11. caldo estremo
 
-    private fun weatherTarget(cfg: LauncherConfig) = cfg.pages.flatMap { it.tiles }.firstOrNull { it.type == TileType.WEATHER && it.target.isNotBlank() }?.target
+    /** Città del meteo per buongiorno e caldo: il riquadro scelto nelle impostazioni, altrimenti il primo con una città. */
+    fun weatherTarget(cfg: LauncherConfig): String? {
+        val tiles = cfg.pages.flatMap { it.tiles }.filter { it.type == TileType.WEATHER && it.target.isNotBlank() }
+        return (tiles.firstOrNull { it.id == cfg.phone.weatherTile } ?: tiles.firstOrNull())?.target
+    }
 
     fun heat(context: Context, cfg: LauncherConfig) {
         if (!cfg.phone.heatAlert) return

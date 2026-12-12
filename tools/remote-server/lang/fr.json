@@ -856,5 +856,9 @@
  "remote_apps_list": "Cochez les applis que vous utilisez : pas d'alerte pour elles. Les autres restent surveillées.",
  "remote_apps_installed": "installée",
  "remote_apps_words": "Autres applis à surveiller",
- "remote_apps_words_hint": "(noms séparés par des virgules, même une partie, au moins 3 lettres)"
+ "remote_apps_words_hint": "(noms séparés par des virgules, même une partie, au moins 3 lettres)",
+ "weather_from": "Météo de",
+ "weather_from_hint": "(utilisée par le bonjour parlé et l'alerte de chaleur)",
+ "weather_none": "Aucune tuile Météo avec une ville : le bonjour ne dira pas le temps.",
+ "weather_tile_name": "{0} (page {1})"
 }

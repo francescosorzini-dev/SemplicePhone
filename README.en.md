@@ -30,7 +30,8 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   someone presses "Taken" or "Done".
 - **Appointments.** A tile shows the reminders read only, divided into Every day, Recurring, Today,
   Tomorrow, Day after tomorrow and Coming up (the family chooses the sections); a long press reads a
-  line aloud. The spoken good morning says the day's appointments with the times in words.
+  line aloud. The spoken good morning says the day's appointments with the times in words
+  and the weather from the chosen Weather tile ("Weather from").
 - **Missed calls.** The tile shows who called and was not called back: tap the name to call back.
 - **No getting lost.** A "Home" button stays visible inside other apps: one tap and you are back.
   Apps open on their first screen, not on the last page left half-way.

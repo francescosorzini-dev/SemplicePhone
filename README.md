@@ -30,7 +30,8 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
   qualcuno non preme «Preso» o «Fatto».
 - **Impegni.** Un riquadro mostra i promemoria in sola lettura, divisi in Tutti i giorni, Ricorrenti,
   Oggi, Domani, Dopodomani e Prossimamente (le sezioni le sceglie la famiglia); una pressione lunga
-  legge una riga a voce. Il buongiorno parlato dice gli impegni del giorno con gli orari a parole.
+  legge una riga a voce. Il buongiorno parlato dice gli impegni del giorno con gli orari a parole
+  e il tempo del riquadro Meteo scelto («Meteo da»).
 - **Chiamate perse.** Il riquadro mostra chi ha chiamato e non è stato richiamato: un tocco sul
   nome e si richiama.
 - **Non ci si perde.** Un pulsante «Casa» resta visibile dentro le altre app: un tocco e si torna qui.

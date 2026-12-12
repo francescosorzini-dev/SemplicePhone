@@ -1,1 +1,2 @@
 - Buscar una app: el campo queda siempre en una línea (antes, vacío, saltaba de línea y la lista se movía) y el botón para hablar es un 🎤 grande tan alto como el campo
+- Buenos días y aviso de calor: se elige de qué recuadro de Tiempo sale el tiempo («Tiempo de»)

@@ -981,4 +981,8 @@
         <item quantity="other">Aujourd\'hui, vous avez %d rendez-vous :</item>
         <item quantity="many">Aujourd\'hui, vous avez %d rendez-vous :</item>
     </plurals>
+    <string name="phone_weather_from">Météo de</string>
+    <string name="phone_weather_from_hint">Utilisée par le bonjour parlé et l\'alerte de chaleur.</string>
+    <string name="phone_weather_none">Aucune tuile Météo avec une ville : le bonjour ne dira pas le temps.</string>
+    <string name="phone_weather_tile_name">%1$s (page %2$d)</string>
 </resources>

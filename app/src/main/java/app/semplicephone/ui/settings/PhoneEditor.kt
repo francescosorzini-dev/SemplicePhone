@@ -39,6 +39,8 @@ import app.semplicephone.ui.Palette
 fun PhoneEditor(
     initial: PhoneConfig, hasSosNumbers: Boolean, onSave: (PhoneConfig) -> Unit, onCancel: () -> Unit,
     onExternalStart: () -> Unit = {},
+    /** Riquadri Meteo con una città (id → nome), per scegliere da dove buongiorno e caldo prendono il tempo. */
+    weatherTiles: List<Pair<String, String>> = emptyList(),
 ) {
     var p by remember { mutableStateOf(initial) }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -213,6 +215,7 @@ fun PhoneEditor(
             }
             Toggle(stringResource(R.string.phone_heat), stringResource(R.string.phone_heat_detail), p.heatAlert) { p = p.copy(heatAlert = it) }
             if (p.heatAlert) Stepper(stringResource(R.string.phone_heat_threshold), p.heatThreshold, 28..38, { p = p.copy(heatThreshold = it) }, format = { "$it°" })
+            if (p.heatAlert && !p.morningBrief) WeatherFrom(p.weatherTile, weatherTiles) { p = p.copy(weatherTile = it) }
             if (BuildConfig.FULL) Text(
                 if (p.safeZoneRadius > 0) stringResource(R.string.phone_zone_on, p.safeZoneRadius) else stringResource(R.string.phone_zone_off),
                 fontSize = TextSize.Small, color = Palette.Mute,
@@ -232,6 +235,7 @@ fun PhoneEditor(
             Toggle(stringResource(R.string.phone_perm_banner), stringResource(R.string.phone_perm_banner_detail), p.permissionBanner) { p = p.copy(permissionBanner = it) }
             Toggle(stringResource(R.string.phone_morning), stringResource(R.string.phone_morning_detail), p.morningBrief) { p = p.copy(morningBrief = it) }
             if (p.morningBrief) TimeSetting(stringResource(R.string.phone_morning_time), p.morningTime, { p = p.copy(morningTime = it) })
+            if (p.morningBrief) WeatherFrom(p.weatherTile, weatherTiles) { p = p.copy(weatherTile = it) }
 
             SectionLabel(stringResource(R.string.phone_battery))
             Stepper(
@@ -334,5 +338,15 @@ private fun RemoteAppsSettings(allowed: List<String>, words: List<String>, onCha
             modifier = Modifier.fillMaxWidth(),
         )
     }
+}
+
+/** «Meteo da»: quale riquadro Meteo usano buongiorno e avviso di caldo (scelta esplicita, vale per entrambi). */
+@Composable
+private fun WeatherFrom(selected: String, tiles: List<Pair<String, String>>, onSelect: (String) -> Unit) {
+    if (tiles.isEmpty()) { Text(stringResource(R.string.phone_weather_none), fontSize = TextSize.Small, color = Palette.Warn); return }
+    val names = tiles.toMap()
+    val current = selected.takeIf { it in names } ?: tiles.first().first
+    OptionPicker(stringResource(R.string.phone_weather_from), tiles.map { it.first }, current, { names[it].orEmpty() }) { onSelect(it) }
+    Text(stringResource(R.string.phone_weather_from_hint), fontSize = TextSize.Small, color = Palette.Mute)
 }
 

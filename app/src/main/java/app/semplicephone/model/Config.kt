@@ -127,6 +127,8 @@ data class PhoneConfig(
     val brightnessPercent: Int = 0,
     /** «Buongiorno» parlato con data, meteo e appuntamenti all'ora scelta. */
     val morningBrief: Boolean = false,
+    /** Riquadro Meteo (id) da cui buongiorno e avviso di caldo prendono il tempo; vuoto = il primo con una città. */
+    val weatherTile: String = "",
     val morningTime: String = "09:00",
     /** Pulsante «Casa» sempre visibile sopra le altre app: un tocco riporta al launcher. */
     val homeButton: Boolean = false,
