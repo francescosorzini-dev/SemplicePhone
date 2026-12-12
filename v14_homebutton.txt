@@ -1,0 +1,2 @@
+  Window #7 Window{971db43 u0 app.semplicephone}:
+  Window #11 Window{3c7e32a u0 app.semplicephone/app.semplicephone.MainActivity}:

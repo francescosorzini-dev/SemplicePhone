@@ -1,0 +1,4 @@
+--------- beginning of main
+12-12 06:47:28.046  8885  8885 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-12 06:47:28.085  8885  8904 I TextToSpeech: Connected to TTS engine
+12-12 06:47:28.089  8885  8998 I TextToSpeech: Setting up the connection to TTS engine...

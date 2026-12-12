@@ -1,0 +1,1 @@
+  mCurrentFocus=Window{6d750c4 u0 com.google.android.dialer/com.android.incallui.LegacyInCallActivity}

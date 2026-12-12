@@ -1,0 +1,1 @@
+text="06:48" text="Sabato 12 dicembre" text="Messaggi nuovi" text="Nessun messaggio da leggere" text="Radio" text="Cerca" 

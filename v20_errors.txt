@@ -1,0 +1,60 @@
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: Caused by: tek: Firebase Installations Service is unavailable. Please try again later.
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: 	at tew.b(PG:1)
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: 	at teg.run(PG:11)
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 06:47:26.829  2375  8972 E FirebaseInstanceId: 	... 1 more
+12-12 06:47:26.832  2375  2631 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+--
+12-12 06:47:26.838  2375  2631 I DialerPrivate: Caused by: csb: NOT_RECEIVED
+12-12 06:47:26.838  2375  2631 I DialerPrivate: 	at cll.a(PG:127)
+12-12 06:47:26.838  2375  2631 I DialerPrivate: 	at svt.a(PG:3)
+12-12 06:47:26.838  2375  2631 I DialerPrivate: 	... 9 more
+12-12 06:47:26.839  2375  2631 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceVerificationResponse:147 failed to produce standalone pull response
+12-12 06:47:26.839  2375  2631 I DialerPrivate: java.util.concurrent.ExecutionException: crm: UNSPECIFIED
+12-12 06:47:26.839  2375  2631 I DialerPrivate: 	at uzf.a(Unknown Source:4)
+--
+12-12 06:47:26.839  2375  2631 I DialerPrivate: Caused by: crm: UNSPECIFIED
+12-12 06:47:26.839  2375  2631 I DialerPrivate: 	at crn.a(PG:48)
+12-12 06:47:26.839  2375  2631 I DialerPrivate: 	at svt.a(PG:3)
+12-12 06:47:26.839  2375  2631 I DialerPrivate: 	... 9 more
+12-12 06:47:26.839  2375  2631 I DialerGamingModeSupportImpl: com.android.incallui.gamingmodesupport.impl.GamingModeSupportImpl.isGamingModeOn:61 gaming mode off
+12-12 06:47:26.839  2375  2631 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceBusinessLogo:92 Business logo url is not accessible
+12-12 06:47:26.839  2375  2375 I DialerInCallUpdatePropagatorImpl: com.android.dialer.incall.core.dataservice.impl.InCallUpdatePropagatorImpl$1.onSuccess:77 IN_CALL_UPDATE_MONITORING: fire update in the ui thread
+--
+12-12 06:47:42.982  2375  2679 I DialerPrivate: Caused by: csb: NOT_RECEIVED
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	at cll.a(PG:127)
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	at svt.a(PG:3)
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	... 9 more
+12-12 06:47:42.982  2375  2679 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceVerificationResponse:147 failed to produce standalone pull response
+12-12 06:47:42.982  2375  2679 I DialerPrivate: java.util.concurrent.ExecutionException: crm: UNSPECIFIED
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	at uzf.a(Unknown Source:4)
+--
+12-12 06:47:42.982  2375  2679 I DialerPrivate: Caused by: crm: UNSPECIFIED
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	at crn.a(PG:48)
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	at svt.a(PG:3)
+12-12 06:47:42.982  2375  2679 I DialerPrivate: 	... 9 more
+12-12 06:47:42.982  2375  2679 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceBusinessLogo:92 Business logo url is not accessible
+12-12 06:47:42.982  2375  2631 I DialerVCallLiftRateMetricsExperiment: com.android.dialer.businessvoice.verifiedcall.impl.VCallLiftRateMetricsExperiment.isEnabled:51 disabled.
+12-12 06:47:42.982  2375  2631 I DialerPrivate: com.android.dialer.businessvoice.verifiedcall.impl.production.VerificationInternalProducerModule.produceBusinessDisabledForLiftMetrics:332 A/B testing is not enabled
+--
+12-12 06:48:07.674  6154  9364 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-12 06:48:07.674  6154  9364 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5159)
+12-12 06:48:07.674  6154  9364 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5141)
+12-12 06:48:07.674  6154  9364 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-12 06:48:07.674  6154  9364 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-12 06:48:07.674  6154  9364 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-12 06:48:07.674  6154  9364 W PeoplePU: 
+--
+12-12 06:48:17.731  1528  1536 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'CursorWindow.close' not called
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at android.database.CursorWindow.<init>(CursorWindow.java:150)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at android.database.CursorWindow.<init>(CursorWindow.java:122)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at android.database.AbstractWindowedCursor.clearOrCreateWindow(AbstractWindowedCursor.java:203)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:139)
+--
+12-12 06:48:17.731  1528  1536 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 06:48:17.731  1528  1536 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)

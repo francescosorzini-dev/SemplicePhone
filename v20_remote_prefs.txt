@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="config_local_at" value="1797059006431" />
+    <string name="device_id">d65mcj24sb</string>
+    <string name="last_ring"></string>
+    <string name="last_message"></string>
+    <string name="url">https://example.invalid/semplicephone/?device={device}</string>
+    <boolean name="enabled" value="true" />
+    <int name="apps_hash" value="0" />
+    <boolean name="last_ok" value="false" />
+    <string name="last_result">Errore: UnknownHostException – Unable to resolve host &quot;example.invalid&quot;: No address associated with hostname</string>
+    <string name="config_sent_hash"></string>
+    <string name="etag"></string>
+    <long name="apps_sent_at" value="0" />
+    <long name="last_check" value="1797059785615" />
+    <long name="last_seq" value="0" />
+    <string name="device_secret">haz5zgnyv7mvh5pn8t3pdr43egasb73eaeu6jwqw</string>
+    <string name="pubkey">AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</string>
+    <string name="config_remote_hash"></string>
+</map>

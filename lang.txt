@@ -1,0 +1,12 @@
+text="Permission missing for: emergency SMS, location in the emergency message, reminders, on-time reminders and alerts  Fix ›" text="6:43 AM" text="Saturday, December 12" text="Phone" text="Messages" text="Family" text="Maria" text="Missed calls (1)" text="0612345678" text="today 6:32 AM" text="SOS" text="press and hold"  <- en home
+text="8:00 AM" text="Shower" text="Done" text="Remind me in 10 minutes"  <- en reminder
+text="9:00 AM" text="Time for your medicine" text="Taken" text="Remind me in 10 minutes"  <- en reminder2
+text="9:00 AM" text="Time for your medicine" text="Taken" text="Remind me in 10 minutes"  <- en reminder3
+text="Berechtigung fehlt für: Notfall-SMS, Standort in der Notfallnachricht, Erinnerungen, pünktliche Erinnerungen und Hinweise  Beheben ›" text="06:43" text="Samstag, 12. Dezember" text="Telefon" text="Nachrichten" text="Familie" text="Maria" text="Verpasste Anrufe (1)" text="0612345678" text="heute 06:32" text="SOS" text="gedrückt halten"  <- de home
+text="08:00" text="Duschen" text="Erledigt" text="In 10 Minuten erinnern"  <- de reminder
+text="09:00" text="Zeit für die Medizin" text="Genommen" text="In 10 Minuten erinnern"  <- de reminder2
+text="09:00" text="Zeit für die Medizin" text="Genommen" text="In 10 Minuten erinnern"  <- de reminder3
+text="Manca un permesso per: SMS di emergenza, posizione nel messaggio di emergenza, promemoria, promemoria e avvisi puntuali  Sistema ›" text="06:44" text="Sabato 12 dicembre" text="Telefono" text="Messaggi" text="Famiglia" text="Maria" text="Chiamate perse (1)" text="0612345678" text="oggi 06:32" text="SOS" text="tieni premuto"  <- it home
+text="08:00" text="Doccia" text="Fatto" text="Ricordamelo tra 10 minuti"  <- it reminder
+text="09:00" text="È ora della medicina" text="Preso" text="Ricordamelo tra 10 minuti"  <- it reminder2
+text="09:00" text="È ora della medicina" text="Preso" text="Ricordamelo tra 10 minuti"  <- it reminder3
