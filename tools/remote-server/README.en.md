@@ -66,7 +66,9 @@ The phone appears in the panel. Open it and set everything up without touching c
   - **SOS**: numbers, seconds to hold, countdown, SMS text, rescuers' card.
   - **Reminders**: time, days, title and detail, repeats, pill stock. Divided into Every day, Recurring, Today, Tomorrow, Day after
     tomorrow, Coming up and Past; tap a line to open it. Time and date format of your choice (24/12 hours).
-  - **Phone**: calls, help with use, safety and scams, comfort.
+  - **Phone**: calls, help with use, safety and scams (also which remote control apps to allow and
+    which others to watch by name), comfort (spoken good morning with "Weather from": the Weather tile
+    that gives the weather).
   - **Advanced**: the same configuration in JSON, for those who prefer to write it by hand.
 - **Contact**: messages and video messages, "Ring the phone", "Where is it?", voice replies.
 - **What happens**: last 7 days, alerts from the phone, reminder outcomes.

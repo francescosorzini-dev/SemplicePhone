@@ -68,7 +68,9 @@ El teléfono aparece en el portal. Ábrelo y configúralo todo sin tocar código
   - **SOS**: números, segundos que hay que mantener pulsado, cuenta atrás, texto del SMS, ficha para emergencias.
   - **Recordatorios**: hora, días, título y detalle, repeticiones, existencias de pastillas. Divididos en Todos los días, Recurrentes, Hoy,
     Mañana, Pasado mañana, Próximamente y Pasados; un toque en una línea la abre. Formato de hora y fecha a elegir (24/12 horas).
-  - **Teléfono**: llamadas, ayudas para el uso, seguridad y estafas, comodidad.
+  - **Teléfono**: llamadas, ayudas para el uso, seguridad y estafas (también qué apps de control remoto
+    permitir y cuáles otras vigilar por nombre), comodidad (buenos días hablados con «Tiempo de»: el
+    recuadro de Tiempo del que sale el tiempo).
   - **Avanzado**: la misma configuración en JSON, para quien prefiera escribirla a mano.
 - **Comunicar**: mensajes y videomensajes, «Hacer sonar el teléfono», «¿Dónde está?», respuestas de
   voz.

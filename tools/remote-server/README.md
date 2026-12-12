@@ -69,7 +69,9 @@ Il telefono compare nel pannello. Aprilo e configura tutto senza toccare codice:
   - **SOS**: numeri, secondi da tenere premuto, conto alla rovescia, testo dell'SMS, scheda per i soccorsi.
   - **Promemoria**: ora, giorni, titolo e dettaglio, ripetizioni, scorta delle pastiglie. Divisi in Tutti i giorni, Ricorrenti, Oggi, Domani,
     Dopodomani, Prossimamente e Passati; un tocco su una riga la apre. Formato di ora e data a scelta (24/12 ore).
-  - **Telefono**: chiamate, aiuti per l'uso, sicurezza e truffe, comodità.
+  - **Telefono**: chiamate, aiuti per l'uso, sicurezza e truffe (anche quali app di controllo remoto
+    consentire e quali altre sorvegliare per nome), comodità (buongiorno parlato con «Meteo da»: il riquadro
+    Meteo da cui prendere il tempo).
   - **Avanzato**: la stessa configurazione in JSON, per chi preferisce scriverla a mano.
 - **Comunica**: messaggi e videomessaggi, «Fai squillare», «Dov'è?», risposte vocali.
 - **Cosa succede**: ultimi 7 giorni, avvisi arrivati dal telefono, esiti dei promemoria.

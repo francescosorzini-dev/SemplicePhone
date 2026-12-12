@@ -13,7 +13,8 @@ Da seguire a **ogni** versione, su tutti i livelli di pubblicazione.
 - [ ] Sul ramo della versione (`vX.Y`) devono essere verdi anche **preflight** (edizioni, permessi, riproducibilità),
   **tablet** e **upgrade** (aggiornamento da una versione vecchia con build release R8); il workflow **checks** deve essere verde: prove sull'emulatore
   (SOS anche a cascata, promemoria, caduta, chiamate perse, permessi mancanti, edizioni standard e play), prova dei testi
-  in 5 lingue con carattere grande e prova completa del portale
+  in 5 lingue con carattere grande (scritte spezzate o tagliate, schermate che non si aprono, chiusure dell'app per errore:
+  se si aggiunge una schermata, va aggiunta anche lì) e prova completa del portale
   (`tools/remote-server/test/portal-smoke.sh`, si lancia anche in locale). Se è cambiato l'aspetto, anche **smoke**
   (push sul ramo `smoke-run`) e controllo delle schermate.
 - [ ] Commit e push su `main`. La CI di build deve essere verde.
