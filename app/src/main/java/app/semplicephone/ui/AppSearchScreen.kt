@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -114,11 +114,15 @@ fun AppSearchScreen(
     ) {
         ToolHeader(stringResource(R.string.search_title), "search", onClose)
         // Campo sempre di una riga (anche vuoto) e 🎤 alto quanto il campo: niente salti della lista.
-        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // L'altezza del campo si misura (non IntrinsicSize: il testo d'esempio usa FitText, che non la supporta).
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        var fieldHeight by remember { mutableStateOf(56.dp) }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                modifier = Modifier.weight(1f).focusRequester(focus),
+                modifier = Modifier.weight(1f).focusRequester(focus)
+                    .onSizeChanged { fieldHeight = with(density) { it.height.toDp() } },
                 singleLine = true,
                 textStyle = TextStyle(fontSize = TextSize.Title, color = Palette.Ink),
                 placeholder = { FitText(stringResource(R.string.search_placeholder), Palette.Mute, TextSize.Label, Modifier.fillMaxWidth(), align = androidx.compose.ui.text.style.TextAlign.Start, maxLines = 1) },
@@ -133,7 +137,7 @@ fun AppSearchScreen(
             if (canSpeak) {
                 ControlButton(
                     "mic", stringResource(R.string.search_voice), Tone.Soft,
-                    Modifier.fillMaxHeight().width(76.dp), height = 56.dp, iconSize = 38.dp,
+                    Modifier.height(fieldHeight).width(76.dp), height = 0.dp, iconSize = 38.dp,
                 ) { onExternalStart(); runCatching { dictate.launch(speech) } }
             }
         }

@@ -56,6 +56,10 @@ dump() {  # salva albero e schermata
     grep -q '<hierarchy' "$f.xml" && break; sleep 1
   done
   adb exec-out screencap -p > "$f.png" || true
+  LAST="$f.xml"
+}
+shows() {  # l'ultima schermata contiene la stringa $1 (es. il titolo): se no, la schermata non si è aperta (o l'app si è chiusa)
+  python3 -c 'import html, sys; sys.exit(0 if html.unescape(sys.argv[1]).casefold() in html.unescape(open(sys.argv[2], encoding="utf-8").read()).casefold() else 1)' "$(str "$1")" "$LAST"
 }
 tapt() { python3 tap.py --regex "^$(str "$1")\$" >/dev/null 2>&1; }
 taps() { up; python3 tap.py --scroll --regex "^$(str "$1")\$" >/dev/null 2>&1; }  # dall'alto, scorrendo
@@ -114,17 +118,21 @@ PNG
     adb shell "run-as $P sh -c 'mkdir -p files shared_prefs && cp /data/local/tmp/t.json files/config.json && cp /data/local/tmp/wizard.xml shared_prefs/wizard.xml && rm -f shared_prefs/pin.xml && touch files/text-audit && mkdir -p files/media && cp /data/local/tmp/a.img files/media/$HA.img && cp /data/local/tmp/b.img files/media/$HB.img'"
     adb shell cmd locale set-app-locales $P --locales $L
     adb shell am force-stop $P
-    adb logcat -c
+    adb logcat -c; adb logcat -c -b crash
     adb shell input keyevent WAKEUP; home; sleep 5; dump home
     # Conto alla rovescia SOS, poi annulla.
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
     # Cerca un'app: campo vuoto (il testo d'esempio deve stare su una riga) e con una parola senza risultati.
-    if tapt label_search; then sleep 2; dump search; adb shell input text hh; sleep 1; dump search_none; back; sleep 1; tapt action_close || back; sleep 2
+    if tapt label_search; then sleep 2; dump search
+      shows search_title || { echo "::error::[$TAG] ricerca: la schermata non si è aperta (l'app si è chiusa?)"; FAILS=$((FAILS + 1)); }
+      adb shell input text hh; sleep 1; dump search_none; back; sleep 1; tapt action_close || back; sleep 2
     else echo "::error::[$TAG] ricerca non aperta"; FAILS=$((FAILS + 1)); fi
     home; sleep 2
     # Impegni in sola lettura, divisi per sezioni.
-    if tapt label_agenda; then sleep 2; dump agenda; tapt action_close || back; sleep 2
+    if tapt label_agenda; then sleep 2; dump agenda
+      shows agenda_today || { echo "::error::[$TAG] impegni: la schermata non si è aperta"; FAILS=$((FAILS + 1)); }
+      tapt action_close || back; sleep 2
     else echo "::error::[$TAG] impegni non aperti"; FAILS=$((FAILS + 1)); fi
     home; sleep 2
     # Album a tutto schermo: in verticale e col telefono girato (comandi ai lati), poi la X.
@@ -151,6 +159,11 @@ PNG
     done
     adb logcat -d -s TextAudit:I | grep RETRY | sed "s/^/[$TAG] /" >> "$OUT/retry.txt" || true
     adb logcat -d -s TextAudit:W | grep -E 'BROKEN|CUT' | sed "s/^/[$TAG] /" >> "$OUT/textaudit.txt" || true
+    # L'app non deve mai chiudersi per un errore durante il giro.
+    if adb logcat -d -b crash | grep -q "FATAL EXCEPTION"; then
+      echo "::error::[$TAG] l'app si è chiusa per un errore:"; adb logcat -d -b crash | grep -A12 "FATAL EXCEPTION" | head -25
+      adb logcat -d -b crash > "$OUT/$TAG-crash.txt"; FAILS=$((FAILS + 1))
+    fi
     home
   done
 done
