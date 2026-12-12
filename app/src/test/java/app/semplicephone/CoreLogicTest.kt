@@ -157,7 +157,7 @@ class I18nTest {
             for (i in 0 until strings.length) {
                 val e = strings.item(i) as org.w3c.dom.Element
                 if (e.getAttribute("translatable") == "false") continue
-                out[e.getAttribute("name")] = fmt.findAll(e.textContent).map { it.value.replace(Regex("\\$0?\\d+"), "$") }.sorted().toList()
+                out[e.getAttribute("name")] = fmt.findAll(e.textContent).map { it.value.replace(Regex("\\$0?\\d+")) { "\$" } }.sorted().toList()
             }
             val plurals = doc.getElementsByTagName("plurals")
             for (i in 0 until plurals.length) {
