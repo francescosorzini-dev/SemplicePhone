@@ -160,8 +160,9 @@ PNG
     adb logcat -d -s TextAudit:I | grep RETRY | sed "s/^/[$TAG] /" >> "$OUT/retry.txt" || true
     adb logcat -d -s TextAudit:W | grep -E 'BROKEN|CUT' | sed "s/^/[$TAG] /" >> "$OUT/textaudit.txt" || true
     # L'app non deve mai chiudersi per un errore durante il giro.
-    if adb logcat -d -b crash | grep -q "FATAL EXCEPTION"; then
-      echo "::error::[$TAG] l'app si è chiusa per un errore:"; adb logcat -d -b crash | grep -A12 "FATAL EXCEPTION" | head -25
+    # (solo la nostra app: anche l'interfaccia di sistema dell'emulatore a volte si chiude da sola).
+    if adb logcat -d -b crash | grep -q "Process: $P,"; then
+      echo "::error::[$TAG] l'app si è chiusa per un errore:"; adb logcat -d -b crash | grep -A12 "Process: $P," | head -25
       adb logcat -d -b crash > "$OUT/$TAG-crash.txt"; FAILS=$((FAILS + 1))
     fi
     home
