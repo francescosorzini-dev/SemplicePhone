@@ -272,7 +272,7 @@
     <string name="label_search">Chercher une appli</string>
     <string name="search_title">Trouver une appli</string>
     <string name="search_back">‹ Retour</string>
-    <string name="search_placeholder">Tapez une partie du nom</string>
+    <string name="search_placeholder">Nom de l\'appli</string>
     <string name="search_voice">Parler</string>
     <string name="search_none">Aucune appli avec « %1$s »</string>
     <string name="tile_search_hint">Ouvre la recherche d\'applis sans quitter le launcher : tapez (ou dites) une partie du nom, même les initiales, et un appui ouvre l\'appli.</string>

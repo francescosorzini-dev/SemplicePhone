@@ -13,9 +13,9 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +32,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -114,14 +113,15 @@ fun AppSearchScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ToolHeader(stringResource(R.string.search_title), "search", onClose)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Campo sempre di una riga (anche vuoto) e 🎤 alto quanto il campo: niente salti della lista.
+        Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier.weight(1f).focusRequester(focus),
                 singleLine = true,
                 textStyle = TextStyle(fontSize = TextSize.Title, color = Palette.Ink),
-                placeholder = { Text(stringResource(R.string.search_placeholder), fontSize = TextSize.Label) },
+                placeholder = { FitText(stringResource(R.string.search_placeholder), Palette.Mute, TextSize.Label, Modifier.fillMaxWidth(), align = androidx.compose.ui.text.style.TextAlign.Start, maxLines = 1) },
                 leadingIcon = { Icon(Symbols.get("search"), null, Modifier.size(30.dp), tint = Palette.Ink) },
                 trailingIcon = if (query.isNotEmpty()) {
                     { IconButton(onClick = { query = "" }) { Icon(Symbols.get("backspace"), stringResource(R.string.search_clear), Modifier.size(30.dp), tint = Palette.Ink) } }
@@ -131,17 +131,10 @@ fun AppSearchScreen(
                 shape = Ui.ShapeSmall,
             )
             if (canSpeak) {
-                OutlinedButton(
-                    onClick = { onExternalStart(); runCatching { dictate.launch(speech) } },
-                    modifier = Modifier.heightIn(min = Ui.HeightRow),
-                    shape = Ui.ShapeSmall,
-                    border = androidx.compose.foundation.BorderStroke(2.dp, Palette.Ink),
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                ) {
-                    Icon(Symbols.get("mic"), null, Modifier.size(28.dp), tint = Palette.Ink)
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.search_voice), fontSize = TextSize.Body, color = Palette.Ink)
-                }
+                ControlButton(
+                    "mic", stringResource(R.string.search_voice), Tone.Soft,
+                    Modifier.fillMaxHeight().width(76.dp), height = 56.dp, iconSize = 38.dp,
+                ) { onExternalStart(); runCatching { dictate.launch(speech) } }
             }
         }
 

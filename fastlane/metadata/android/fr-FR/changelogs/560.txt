@@ -1,0 +1,1 @@
+- Chercher une appli : le champ reste toujours sur une ligne (avant, vide, il passait à la ligne et la liste sautait) et le bouton pour parler est un grand 🎤 aussi haut que le champ

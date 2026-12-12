@@ -82,7 +82,8 @@ print(json.dumps({
         {'id': 'album', 'col': 1, 'row': 2, 'type': 'photos', 'label': 'Album', 'color': '#37474F', 'photos': ['media:' + 'a' * 64, 'media:' + 'b' * 64]},
         {'id': 'mag', 'col': 0, 'row': 3, 'type': 'magnifier', 'color': '#4E342E'},
         {'id': 'agenda', 'col': 1, 'row': 3, 'type': 'agenda', 'color': '#1F4FA8'},
-        {'id': 'sos', 'col': 0, 'row': 4, 'w': 2, 'h': 1, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
+        {'id': 'sos', 'col': 0, 'row': 4, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
+        {'id': 'search', 'col': 1, 'row': 4, 'type': 'search', 'color': '#1A1A1A'},
     ]}],
     'sos': {'numbers': ['+15550101'], 'holdSeconds': 2, 'countdownSeconds': 30, 'message': 'Help'},
     'reminders': [{'id': 'r1', 'time': '08:00', 'days': [], 'title': 'Pill', 'enabled': True, 'icon': 'pill'},
@@ -118,6 +119,10 @@ PNG
     # Conto alla rovescia SOS, poi annulla.
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
+    # Cerca un'app: campo vuoto (il testo d'esempio deve stare su una riga) e con una parola senza risultati.
+    if tapt label_search; then sleep 2; dump search; adb shell input text hh; sleep 1; dump search_none; back; sleep 1; tapt action_close || back; sleep 2
+    else echo "::error::[$TAG] ricerca non aperta"; FAILS=$((FAILS + 1)); fi
+    home; sleep 2
     # Impegni in sola lettura, divisi per sezioni.
     if tapt label_agenda; then sleep 2; dump agenda; tapt action_close || back; sleep 2
     else echo "::error::[$TAG] impegni non aperti"; FAILS=$((FAILS + 1)); fi

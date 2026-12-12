@@ -273,7 +273,7 @@
     <string name="label_search">Search apps</string>
     <string name="search_title">Find an app</string>
     <string name="search_back">‹ Back</string>
-    <string name="search_placeholder">Type part of the name</string>
+    <string name="search_placeholder">App name</string>
     <string name="search_voice">Speak</string>
     <string name="search_none">No app matching \"%1$s\"</string>
     <string name="tile_search_hint">Opens app search without leaving the launcher: type (or say) part of the name, even the initials, and one tap opens the app.</string>

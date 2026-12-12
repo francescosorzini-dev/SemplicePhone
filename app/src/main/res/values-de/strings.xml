@@ -272,7 +272,7 @@
     <string name="label_search">Apps suchen</string>
     <string name="search_title">App suchen</string>
     <string name="search_back">‹ Zurück</string>
-    <string name="search_placeholder">Teil des Namens eingeben</string>
+    <string name="search_placeholder">Name der App</string>
     <string name="search_voice">Sprechen</string>
     <string name="search_none">Keine App mit „%1$s“</string>
     <string name="tile_search_hint">Öffnet die App-Suche, ohne den Launcher zu verlassen: einen Teil des Namens tippen (oder sagen), auch die Anfangsbuchstaben, und ein Tipp öffnet die App.</string>

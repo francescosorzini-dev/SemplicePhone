@@ -1,0 +1,1 @@
+- Cerca un'app: il campo resta sempre di una riga (prima, vuoto, andava a capo e la lista saltava) e il pulsante per parlare è un grande 🎤 alto quanto il campo
