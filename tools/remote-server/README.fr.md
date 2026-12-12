@@ -65,7 +65,8 @@ Le téléphone apparaît dans le portail. Ouvrez-le et réglez tout sans toucher
 - **Configurer** :
   - **Écran** : aperçu de la grille ; touchez une tuile pour la modifier ou un « + » pour en ajouter une.
   - **SOS** : numéros, secondes d'appui, compte à rebours, texte du SMS, fiche pour les secours.
-  - **Rappels** : heure, jours, titre et détail, répétitions, stock de comprimés.
+  - **Rappels** : heure, jours, titre et détail, répétitions, stock de comprimés. Par Tous les jours, Récurrents, Aujourd'hui, Demain,
+    Après-demain, Prochainement et Passés ; un appui sur une ligne l'ouvre. Format de l'heure et de la date au choix (24/12 heures).
   - **Téléphone** : appels, aides à l'utilisation, sécurité et arnaques, confort.
   - **Avancé** : la même configuration en JSON, pour qui préfère l'écrire à la main.
 - **Communiquer** : messages et messages vidéo, « Faire sonner le téléphone », « Où est-il ? »,

@@ -28,6 +28,9 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **Reminders for medicines and activities** (medicine, shower, shopping, appointments, card
   games…): full-screen alarm even on the lock screen, with a photo of the pill. It rings until
   someone presses "Taken" or "Done".
+- **Appointments.** A tile shows the reminders read only, divided into Every day, Recurring, Today,
+  Tomorrow, Day after tomorrow and Coming up (the family chooses the sections); a long press reads a
+  line aloud. The spoken good morning says the day's appointments with the times in words.
 - **Missed calls.** The tile shows who called and was not called back: tap the name to call back.
 - **No getting lost.** A "Home" button stays visible inside other apps: one tap and you are back.
   Apps open on their first screen, not on the last page left half-way.
@@ -45,7 +48,8 @@ and a web page where the family sets everything up from afar. Free, no ads, free
 - **WhatsApp and Telegram video calls** with one tap on the family member's photo.
 - **Tools**: torch, magnifier (camera with zoom and freeze), "Where am I?" read aloud, "Call me?" to a
   family member, music from the phone's folders, news read aloud.
-- **Against scams**: alert when a remote-control app is installed (AnyDesk, TeamViewer…), links from
+- **Against scams**: alert when a remote-control app is installed (AnyDesk, TeamViewer…; the family
+  can allow the ones it uses and add others by name), links from
   strangers flagged and not openable, premium and foreign calls blocked, alert to the family on long
   calls with strangers.
 - **Safety**: fall detection with "Are you OK?" and adjustable sensitivity, alerts for SIM removed and
@@ -296,7 +300,7 @@ Ed25519 (replaces the local one when a newer version arrives).
 | | |
 |---|---|
 | **Home** | grid by pages (1–4 columns × 1–8 rows), w×h tiles, swipe between pages, Home key → page 1 |
-| **Tiles** | `app` (package or roles `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
+| **Tiles** | `app` (package or roles `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news`, `agenda` |
 | **Contacts** | picked from the address book, round photo (or initials) or full-tile photo, direct call with `CALL_PHONE` |
 | **Apps from the start** | tapping a tile restarts the app from its first screen (chat list, messages…), not the last page seen; set for the whole phone and per tile |
 | **SOS** | long press → cancellable countdown → SMS with location to all numbers → call to the first; if the call ends within 60 seconds, the next number once |
@@ -336,7 +340,7 @@ Defaults can be overridden with `-P` or in `gradle.properties`: `semplice.remote
 
 ```json
 { "id": "t1", "col": 0, "row": 1, "w": 2, "h": 1,
-  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news",
+  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news | agenda",
   "target": "package | @role | number | https://… | package/shortcutId",
   "label": "Phone",
   "icon": { "kind": "auto | app | symbol | photo | none", "ref": "phone | contact:<lookupKey>" },

@@ -88,6 +88,10 @@ data class PhoneConfig(
     val uppercase: Boolean = false,
     /** Avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…). */
     val remoteAppAlert: Boolean = true,
+    /** App dell'elenco conosciuto che la famiglia consente (pacchetti): nessun avviso per queste. */
+    val remoteAppAllowed: List<String> = emptyList(),
+    /** Nomi di altre app da sorvegliare, scritti dalla famiglia (basta una parte del nome, almeno 3 lettere). */
+    val remoteAppWords: List<String> = emptyList(),
     /** Messaggi da sconosciuti con link segnalati come possibile truffa e non apribili col tocco. */
     val scamGuard: Boolean = true,
     /** Chiamate in uscita bloccate verso numeri a pagamento (899, 144, 166…) ed estere. */
@@ -208,6 +212,8 @@ data class Tile(
     val open: String = OPEN_DEFAULT,
     /** Pulsante «Casa» (se attivo sul telefono) dentro l'app aperta da questo riquadro. */
     val homeButton: Boolean = true,
+    /** Solo per AGENDA: sezioni da mostrare (codici di Agenda.Section); vuoto = tutte. */
+    val sections: List<String> = emptyList(),
 )
 
 const val OPEN_DEFAULT = "default"
@@ -240,6 +246,8 @@ enum class TileType(val code: String) {
     CALL_ME("call_me"),
     MUSIC("music"),
     NEWS("news"),
+    /** Impegni: i promemoria in sola lettura, divisi per sezioni (Oggi, Domani…). */
+    AGENDA("agenda"),
     UNKNOWN("unknown"),
 }
 

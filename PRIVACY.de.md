@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · **Deutsch** · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Letzte Aktualisierung: 9. Dezember 2026 (0.26.1). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
+*Letzte Aktualisierung: 12. Dezember 2026 (0.27.0). Maßgeblich ist die [italienische Fassung](PRIVACY.md).*
 
 SemplicePhone ist ein Launcher (Startbildschirm) für Android, freie Software, die Francesco Sorzini
 kostenlos verbreitet. Es gibt keine Werbung, keine Statistiken und kein Konto, und es werden keine
@@ -14,7 +14,7 @@ Daten an den Entwickler gesendet.
 |---|---|---|
 | Kontakte (Name, Nummer, Foto) | Kacheln für Anruf, SMS und Videoanruf | nein |
 | Standort | nur beim Drücken von SOS, um ihn den Notfallnummern mitzuteilen | nur an die SOS-Nummern (SMS oder Nachrichten-App) und, falls aktiv, an das Portal des Angehörigen |
-| Liste der installierten Apps | die App für eine Kachel auswählen | nur bei aktiver Fernverwaltung, an das Portal des Angehörigen |
+| Liste der installierten Apps | die App für eine Kachel auswählen; Fernsteuerungs-Apps erkennen (Warnung vor Betrug) | nur bei aktiver Fernverwaltung, an das Portal des Angehörigen |
 | Erinnerungen und Ergebnisse (genommen, verschoben, nicht bestätigt) | Medikamentenalarme | nur bei aktiver Fernverwaltung |
 | Akkustand, App-Version | Hinweis bei schwachem Akku | nur bei aktiver Fernverwaltung |
 | Nummern gesperrter Anrufe | Sperre unbekannter Nummern (falls eingeschaltet) | nur bei aktiver Fernverwaltung, an das Portal des Angehörigen |

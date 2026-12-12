@@ -1,3 +1,0 @@
-- Spiegazioni dei riquadri aggiornate: album, lente e notizie con i nuovi comandi a simboli
-- Portale: foglio da stampare con la X in alto e l'SOS che chiama il numero successivo; videomessaggi che si chiudono con la X
-- Documentazione e informativa sulla privacy riviste

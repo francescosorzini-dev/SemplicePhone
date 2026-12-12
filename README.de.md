@@ -30,6 +30,10 @@ ohne Werbung, freie Software.
 - **Erinnerungen für Medikamente und Tätigkeiten** (Tablette, Duschen, Einkaufen, Arzttermin,
   Kartenspiel…): Alarm im Vollbild auch bei gesperrtem Handy, mit Foto der Tablette. Er klingelt, bis
   jemand „Genommen“ oder „Erledigt“ drückt.
+- **Termine.** Eine Kachel zeigt die Erinnerungen nur zum Lesen, geordnet nach Jeden Tag,
+  Wiederkehrend, Heute, Morgen, Übermorgen und Demnächst (die Abschnitte wählt die Familie); langes
+  Drücken liest eine Zeile vor. Der gesprochene Guten-Morgen-Gruß nennt die Termine des Tages mit den
+  Uhrzeiten in Worten.
 - **Verpasste Anrufe.** Die Kachel zeigt, wer angerufen hat und noch nicht zurückgerufen wurde: ein
   Tipp auf den Namen, und der Rückruf startet.
 - **Man verirrt sich nicht.** Eine Taste „Start“ bleibt in anderen Apps sichtbar: ein Tipp, und man ist
@@ -50,7 +54,8 @@ ohne Werbung, freie Software.
 - **Videoanrufe mit WhatsApp und Telegram** mit einem Tipp auf das Foto des Angehörigen.
 - **Werkzeuge**: Taschenlampe, Lupe (Kamera mit Zoom und Standbild), „Wo bin ich?“ vorgelesen,
   „Rufst du mich an?“ an Angehörige, Musik aus den Ordnern des Handys, vorgelesene Nachrichten.
-- **Gegen Betrug**: Hinweis, wenn eine Fernsteuerungs-App installiert wird (AnyDesk, TeamViewer…),
+- **Gegen Betrug**: Hinweis, wenn eine Fernsteuerungs-App installiert wird (AnyDesk, TeamViewer…; die
+  Familie kann die eigenen erlauben und weitere per Name hinzufügen),
   Links von Unbekannten markiert und nicht zu öffnen, Sperre von teuren und ausländischen Nummern,
   Hinweis an die Familie bei langen Anrufen mit Unbekannten.
 - **Sicherheit**: Sturzerkennung mit „Geht es dir gut?“ und einstellbarer Empfindlichkeit, Hinweise bei

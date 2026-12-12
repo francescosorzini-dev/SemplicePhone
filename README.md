@@ -28,6 +28,9 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Promemoria per farmaci e attività** (medicina, doccia, spesa, visita, partita a carte…):
   allarme a tutto schermo anche a telefono bloccato, con foto della pastiglia. Suona finché
   qualcuno non preme «Preso» o «Fatto».
+- **Impegni.** Un riquadro mostra i promemoria in sola lettura, divisi in Tutti i giorni, Ricorrenti,
+  Oggi, Domani, Dopodomani e Prossimamente (le sezioni le sceglie la famiglia); una pressione lunga
+  legge una riga a voce. Il buongiorno parlato dice gli impegni del giorno con gli orari a parole.
 - **Chiamate perse.** Il riquadro mostra chi ha chiamato e non è stato richiamato: un tocco sul
   nome e si richiama.
 - **Non ci si perde.** Un pulsante «Casa» resta visibile dentro le altre app: un tocco e si torna qui.
@@ -47,7 +50,8 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Videochiamate WhatsApp e Telegram** con un tocco sulla foto del familiare.
 - **Strumenti**: torcia, lente d'ingrandimento (fotocamera con zoom e «ferma immagine»), «Dove sono?»
   detto a voce, «Mi chiami?» a un familiare, musica dalle cartelle del telefono, notizie lette a voce.
-- **Contro le truffe**: avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…),
+- **Contro le truffe**: avviso se viene installata un'app di controllo remoto (AnyDesk, TeamViewer…;
+  la famiglia può consentire quelle che usa e aggiungerne altre per nome),
   messaggi con link da sconosciuti segnalati e non apribili, blocco delle chiamate a pagamento ed estere,
   avviso alla famiglia sulle chiamate lunghe con sconosciuti.
 - **Sicurezza**: rilevamento cadute con «Stai bene?» e sensibilità regolabile, avvisi per SIM tolta e telefono non usato,
@@ -306,7 +310,7 @@ firmata Ed25519 (sostituisce quella locale quando arriva una versione più nuova
 | | |
 |---|---|
 | **Home** | griglia per pagine (1–4 colonne × 1–8 righe), tile w×h, swipe tra pagine, tasto Home → pagina 1 |
-| **Tile** | `app` (package o ruoli `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news` |
+| **Tile** | `app` (package o ruoli `@dialer @sms @camera @gallery @browser`), `call`, `wa_video`, `tg_video`, `sms`, `url`, `shortcut`, `clock`, `sos`, `weather`, `photos`, `missed_calls`, `search`, `messages`, `radio`, `torch`, `magnifier`, `where`, `call_me`, `music`, `news`, `agenda` |
 | **Contatti** | scelta dalla rubrica, foto in cerchio (o iniziali) oppure a tutto riquadro, chiamata diretta con `CALL_PHONE` |
 | **App dall'inizio** | toccando un riquadro l'app riparte dalla sua schermata iniziale (elenco chat, messaggi…), non dall'ultima pagina vista; si sceglie per tutto il telefono e per singolo riquadro |
 | **SOS** | pressione prolungata → conto alla rovescia annullabile → SMS con posizione a tutti i numeri → chiamata al primo; se la chiamata finisce entro 60 secondi, una volta il numero successivo |
@@ -346,7 +350,7 @@ Valori di default sovrascrivibili con `-P` o in `gradle.properties`: `semplice.r
 
 ```json
 { "id": "t1", "col": 0, "row": 1, "w": 2, "h": 1,
-  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news",
+  "type": "app | call | wa_video | tg_video | sms | url | shortcut | clock | sos | weather | photos | missed_calls | search | messages | radio | torch | magnifier | where | call_me | music | news | agenda",
   "target": "package | @ruolo | numero | https://… | pacchetto/shortcutId",
   "label": "Telefono",
   "icon": { "kind": "auto | app | symbol | photo | none", "ref": "phone | contact:<lookupKey>" },
@@ -387,6 +391,7 @@ validazione.
 | M22 – avviso in Home e al portale quando manca un permesso | ✅ |
 | M23 – SOS a cascata, schermo intero e sveglie segnalati, revisione completa dei testi | ✅ |
 | M24 – comandi a soli simboli negli strumenti, album e video che si girano | ✅ |
+| M25 – impegni in sola lettura, promemoria a sezioni, buongiorno naturale, app remote consentite | ✅ |
 
 ### Limiti noti
 

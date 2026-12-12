@@ -1,3 +1,0 @@
-- Explicaciones de los recuadros actualizadas: álbum, lupa y noticias con los nuevos mandos con símbolos
-- Portal: hoja para imprimir con la X arriba y el SOS que llama al número siguiente; videomensajes que se cierran con la X
-- Documentación y política de privacidad revisadas

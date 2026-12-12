@@ -69,8 +69,9 @@ adb push /tmp/wizard.xml /data/local/tmp/wizard.xml >/dev/null
 
 for CAPS in false true; do
   python3 - "$CAPS" > /tmp/t.json <<'EOF'
-import json, sys
+import json, sys, datetime
 sym = lambda r: {'kind': 'symbol', 'ref': r}
+day = lambda n: (datetime.date.today() + datetime.timedelta(days=n)).isoformat()
 print(json.dumps({
     'version': 1,
     'pages': [{'cols': 2, 'rows': 5, 'tiles': [
@@ -80,11 +81,16 @@ print(json.dumps({
         {'id': 'msg', 'col': 0, 'row': 2, 'type': 'messages', 'color': '#1565C0'},
         {'id': 'album', 'col': 1, 'row': 2, 'type': 'photos', 'label': 'Album', 'color': '#37474F', 'photos': ['media:' + 'a' * 64, 'media:' + 'b' * 64]},
         {'id': 'mag', 'col': 0, 'row': 3, 'type': 'magnifier', 'color': '#4E342E'},
-        {'id': 'where', 'col': 1, 'row': 3, 'type': 'where', 'color': '#2E7D32'},
+        {'id': 'agenda', 'col': 1, 'row': 3, 'type': 'agenda', 'color': '#1F4FA8'},
         {'id': 'sos', 'col': 0, 'row': 4, 'w': 2, 'h': 1, 'type': 'sos', 'label': 'SOS', 'color': '#B71C1C'},
     ]}],
     'sos': {'numbers': ['+15550101'], 'holdSeconds': 2, 'countdownSeconds': 30, 'message': 'Help'},
-    'reminders': [{'id': 'r1', 'time': '08:00', 'days': [], 'title': 'Pill', 'enabled': True, 'icon': 'pill'}],
+    'reminders': [{'id': 'r1', 'time': '08:00', 'days': [], 'title': 'Pill', 'enabled': True, 'icon': 'pill'},
+                  {'id': 'r2', 'time': '09:30', 'days': [1, 4], 'title': 'Gym', 'detail': 'Community centre, room 2', 'icon': 'walk'},
+                  {'id': 'r3', 'time': '15:00', 'date': day(0), 'title': 'Doctor', 'icon': 'doctor'},
+                  {'id': 'r4', 'time': '10:00', 'date': day(1), 'title': 'Hairdresser', 'icon': 'cards'},
+                  {'id': 'r5', 'time': '11:15', 'date': day(2), 'title': 'Shopping', 'icon': 'cart'},
+                  {'id': 'r6', 'time': '17:45', 'date': day(9), 'title': 'Birthday party', 'icon': 'cake'}],
     'phone': {'uppercase': sys.argv[1] == 'true', 'ringerLock': False, 'homeButton': True, 'fallDetection': False},
 }))
 EOF
@@ -112,6 +118,10 @@ PNG
     # Conto alla rovescia SOS, poi annulla.
     python3 tap.py --long 3000 SOS >/dev/null 2>&1; sleep 2; dump sos
     tapt sos_cancel || back; sleep 2; home; sleep 2
+    # Impegni in sola lettura, divisi per sezioni.
+    if tapt label_agenda; then sleep 2; dump agenda; tapt action_close || back; sleep 2
+    else echo "::error::[$TAG] impegni non aperti"; FAILS=$((FAILS + 1)); fi
+    home; sleep 2
     # Album a tutto schermo: in verticale e col telefono girato (comandi ai lati), poi la X.
     if python3 tap.py --regex '(?i)^[aá]lbum$' >/dev/null 2>&1; then
       sleep 3; dump album

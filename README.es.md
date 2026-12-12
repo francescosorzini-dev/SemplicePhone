@@ -29,6 +29,10 @@ publicidad, software libre.
 - **Recordatorios de medicinas y actividades** (medicina, ducha, compra, cita médica, partida de
   cartas…): alarma a pantalla completa incluso con el teléfono bloqueado, con la foto de la pastilla.
   Suena hasta que alguien pulsa «Tomada» o «Hecho».
+- **Citas.** Un recuadro muestra los recordatorios solo para leer, divididos en Todos los días,
+  Recurrentes, Hoy, Mañana, Pasado mañana y Próximamente (las secciones las elige la familia); una
+  pulsación larga lee una línea en voz alta. Los buenos días hablados dicen las citas del día con las
+  horas en palabras.
 - **Llamadas perdidas.** El recuadro muestra quién llamó y aún no se le ha devuelto la llamada: un
   toque en el nombre y se le llama.
 - **No hay forma de perderse.** Un botón «Inicio» sigue visible dentro de las demás apps: un toque y se
@@ -48,7 +52,8 @@ publicidad, software libre.
 - **Videollamadas de WhatsApp y Telegram** con un toque en la foto del familiar.
 - **Herramientas**: linterna, lupa (cámara con zoom e imagen congelada), «¿Dónde estoy?» dicho en voz
   alta, «¿Me llamas?» a un familiar, música de las carpetas del teléfono, noticias leídas en voz alta.
-- **Contra las estafas**: aviso si se instala una app de control remoto (AnyDesk, TeamViewer…), enlaces
+- **Contra las estafas**: aviso si se instala una app de control remoto (AnyDesk, TeamViewer…; la familia
+  puede permitir las que usa y añadir otras por nombre), enlaces
   de desconocidos señalados y que no se pueden abrir, bloqueo de las llamadas de pago y al extranjero,
   aviso a la familia por llamadas largas con desconocidos.
 - **Seguridad**: detección de caídas con «¿Estás bien?» y sensibilidad ajustable, avisos por SIM

@@ -66,7 +66,8 @@ El teléfono aparece en el portal. Ábrelo y configúralo todo sin tocar código
   - **Pantalla**: vista previa de la cuadrícula; toca un recuadro para modificarlo o un «+» para añadir
     uno.
   - **SOS**: números, segundos que hay que mantener pulsado, cuenta atrás, texto del SMS, ficha para emergencias.
-  - **Recordatorios**: hora, días, título y detalle, repeticiones, existencias de pastillas.
+  - **Recordatorios**: hora, días, título y detalle, repeticiones, existencias de pastillas. Divididos en Todos los días, Recurrentes, Hoy,
+    Mañana, Pasado mañana, Próximamente y Pasados; un toque en una línea la abre. Formato de hora y fecha a elegir (24/12 horas).
   - **Teléfono**: llamadas, ayudas para el uso, seguridad y estafas, comodidad.
   - **Avanzado**: la misma configuración en JSON, para quien prefiera escribirla a mano.
 - **Comunicar**: mensajes y videomensajes, «Hacer sonar el teléfono», «¿Dónde está?», respuestas de

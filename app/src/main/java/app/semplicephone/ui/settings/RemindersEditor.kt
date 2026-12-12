@@ -98,32 +98,41 @@ fun RemindersEditor(
                     app.semplicephone.launch.Permissions.openSystemPage(context, Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${context.packageName}")))
                 }
             }
-            if (list.isEmpty()) Text(stringResource(R.string.reminders_none), fontSize = TextSize.Body, color = Palette.Mute)
-            list.sortedBy { it.time }.forEach { r ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(Ui.ShapeSmall)
-                        .background(Color.White)
-                        .clickable { editing = r }
-                        .padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Symbols.get(r.icon.takeIf { it in Symbols.names } ?: "pill"), null, Modifier.size(30.dp).padding(end = 6.dp), tint = Palette.Ink)
-                    Text(ReminderTime.show(LocalContext.current, r.time), fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = if (r.enabled) Palette.Ink else Palette.Mute)
-                    Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                        Text(r.title, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
-                        Text(
-                            listOfNotNull(r.detail.takeIf { it.isNotBlank() }, if (r.date.isNotBlank()) r.date else daysSummary(r.days), if (!r.enabled) stringResource(R.string.reminder_disabled) else null).joinToString(" · "),
-                            fontSize = TextSize.Small, color = Palette.Mute,
-                        )
-                    }
-                }
-            }
+            // «Nuovo promemoria» in alto, poi le sezioni: Tutti i giorni, Ricorrenti, Oggi, Domani, Dopodomani, Prossimamente, Passati.
             OutlinedButton(
                 onClick = { editing = Reminder(id = "r" + System.currentTimeMillis().toString(36), time = "08:00", title = context.getString(R.string.default_reminder_title)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
             ) { Text(stringResource(R.string.reminders_add)) }
+            if (list.isEmpty()) Text(stringResource(R.string.reminders_none), fontSize = TextSize.Body, color = Palette.Mute)
+            val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+            app.semplicephone.reminders.Agenda.groups(list, java.time.LocalDate.now()).forEach { g ->
+                SectionLabel(stringResource(sectionLabel(g.section)))
+                g.items.forEach { r ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(Ui.ShapeSmall)
+                            .background(Color.White)
+                            .clickable { editing = r }
+                            .padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Symbols.get(r.icon.takeIf { it in Symbols.names } ?: "pill"), null, Modifier.size(30.dp).padding(end = 6.dp), tint = Palette.Ink)
+                        Text(ReminderTime.show(LocalContext.current, r.time), fontSize = TextSize.Title, fontWeight = FontWeight.Bold, color = if (r.enabled) Palette.Ink else Palette.Mute)
+                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                            Text(r.title, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
+                            val whenText = when (g.section) {
+                                app.semplicephone.reminders.Agenda.Section.RECURRING -> daysSummary(r.days)
+                                app.semplicephone.reminders.Agenda.Section.LATER, app.semplicephone.reminders.Agenda.Section.PAST ->
+                                    ReminderTime.parseDate(r.date)?.let { longDate(it, locale) } ?: r.date
+                                else -> null
+                            }
+                            val line = listOfNotNull(r.detail.takeIf { it.isNotBlank() }, whenText, if (!r.enabled) stringResource(R.string.reminder_disabled) else null).joinToString(" · ")
+                            if (line.isNotEmpty()) Text(line, fontSize = TextSize.Small, color = Palette.Mute)
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -274,3 +283,21 @@ private val ReminderPresets = listOf(
     "plant" to R.string.preset_plants,
     "moon" to R.string.preset_bed,
 )
+
+/** Nome della sezione (Oggi, Domani…), uguale nelle impostazioni e nel riquadro «Impegni». */
+fun sectionLabel(s: app.semplicephone.reminders.Agenda.Section): Int = when (s) {
+    app.semplicephone.reminders.Agenda.Section.DAILY -> R.string.agenda_daily
+    app.semplicephone.reminders.Agenda.Section.RECURRING -> R.string.agenda_recurring
+    app.semplicephone.reminders.Agenda.Section.TODAY -> R.string.agenda_today
+    app.semplicephone.reminders.Agenda.Section.TOMORROW -> R.string.agenda_tomorrow
+    app.semplicephone.reminders.Agenda.Section.AFTER -> R.string.agenda_after
+    app.semplicephone.reminders.Agenda.Section.LATER -> R.string.agenda_later
+    app.semplicephone.reminders.Agenda.Section.PAST -> R.string.agenda_past
+}
+
+/** «lunedì 14 dicembre» (con l'anno solo se non è quello in corso), nella lingua del telefono. */
+fun longDate(d: java.time.LocalDate, locale: java.util.Locale): String {
+    val skeleton = if (d.year == java.time.LocalDate.now().year) "EEEEdMMMM" else "EEEEdMMMMyyyy"
+    return d.format(java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton), locale))
+}
+

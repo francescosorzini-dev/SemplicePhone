@@ -1,0 +1,5 @@
+- New "Appointments" tile: read-only reminders divided into Today, Tomorrow, Coming up…
+- Reminders in sections with "New" at the top, on the phone and in the portal; time and date format of your choice in the portal
+- More natural spoken good morning: times in words, only what is left, also tomorrow's
+- Remote control apps: allow the ones you use and add others by name
+- Texts and documentation reviewed

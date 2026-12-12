@@ -486,8 +486,7 @@
     <string name="stock_event">Médicament bientôt épuisé : %1$s (il en reste %2$d)</string>
     <string name="morning_title">Bonjour !</string>
     <string name="morning_today">Aujourd\'hui, nous sommes %1$s.</string>
-    <string name="morning_weather">Météo : %1$s, de %2$d à %3$d degrés.</string>
-    <string name="morning_agenda">Aujourd\'hui : %1$s.</string>
+    <string name="morning_weather">Le temps : %1$s, minimum %2$d et maximum %3$d degrés.</string>
     <string name="conn_airplane">Mode avion activé : le téléphone ne reçoit pas d\'appels.</string>
     <string name="conn_offline">Internet coupé : WhatsApp et les messages des proches n\'arrivent pas.</string>
     <string name="conn_fix">Régler ›</string>
@@ -502,7 +501,7 @@
     <string name="special_redirect_why">Nécessaire pour bloquer les numéros surtaxés ou étrangers et pour l\'alerte d\'appel long : choisissez SemplicePhone comme appli de redirection d\'appels.</string>
     <string name="phone_safety">Sécurité</string>
     <string name="phone_remote_apps">Alerte appli de contrôle à distance</string>
-    <string name="phone_remote_apps_detail">Si AnyDesk, TeamViewer ou similaire est installé, le téléphone avertit et la famille est prévenue.</string>
+    <string name="phone_remote_apps_detail">Si AnyDesk, TeamViewer ou une appli semblable est installée, le téléphone prévient et la famille le sait. Ci-dessous, vous pouvez autoriser celles que vous utilisez et en ajouter d\'autres.</string>
     <string name="phone_scam">Messages suspects</string>
     <string name="phone_scam_detail">Dans « Messages non lus », les liens d\'inconnus sont signalés et ne s\'ouvrent pas d\'un appui.</string>
     <string name="phone_block_premium">Bloquer les numéros surtaxés</string>
@@ -946,4 +945,40 @@
     <string name="ctl_read_all">Lire toutes les nouvelles</string>
     <string name="ctl_stop_reading">Arrêter la lecture</string>
     <string name="ctl_open_news">Ouvrir l\'article</string>
+
+    <!-- 0.27: impegni, buongiorno, app di controllo remoto -->
+    <string name="morning_agenda_none">Aujourd\'hui, vous n\'avez plus de rendez-vous.</string>
+    <string name="morning_tomorrow">Demain : %1$s.</string>
+    <string name="spoken_at_hour">à %1$d h</string>
+    <string name="spoken_at_hour_minute">à %1$d h %2$d</string>
+    <string name="spoken_am">du matin</string>
+    <string name="spoken_pm">de l\'après-midi</string>
+    <string name="spoken_and"> et </string>
+    <string name="spoken_item">%1$s, %2$s</string>
+    <string name="remote_apps_list">Applis de la liste : celles surveillées déclenchent l\'alerte, celles autorisées non.</string>
+    <string name="remote_apps_none_installed">Aucune de ces applis n\'est installée sur ce téléphone.</string>
+    <string name="remote_apps_installed">installée</string>
+    <string name="remote_apps_allowed">autorisée</string>
+    <string name="remote_apps_watched">surveillée</string>
+    <string name="remote_apps_show_all">Afficher toute la liste (%1$d)</string>
+    <string name="remote_apps_show_less">Afficher seulement les installées</string>
+    <string name="remote_apps_words">Autres applis à surveiller</string>
+    <string name="remote_apps_words_hint">Noms séparés par des virgules, même une partie du nom (au moins 3 lettres), par ex. pippolodesk</string>
+    <string name="agenda_daily">Tous les jours</string>
+    <string name="agenda_recurring">Récurrents</string>
+    <string name="agenda_today">Aujourd\'hui</string>
+    <string name="agenda_tomorrow">Demain</string>
+    <string name="agenda_after">Après-demain</string>
+    <string name="agenda_later">Prochainement</string>
+    <string name="agenda_past">Passés</string>
+    <string name="type_agenda">Rendez-vous</string>
+    <string name="label_agenda">Rendez-vous</string>
+    <string name="agenda_none">Aucun rendez-vous.</string>
+    <string name="tile_agenda_hint">Affiche les rappels en plein écran, en lecture seule, par sections. Un appui long sur une ligne la lit à voix haute. Rien ne peut être modifié ici.</string>
+    <string name="tile_agenda_sections">Sections à afficher</string>
+    <plurals name="morning_agenda_count">
+        <item quantity="one">Aujourd\'hui, vous avez un rendez-vous :</item>
+        <item quantity="other">Aujourd\'hui, vous avez %d rendez-vous :</item>
+        <item quantity="many">Aujourd\'hui, vous avez %d rendez-vous :</item>
+    </plurals>
 </resources>

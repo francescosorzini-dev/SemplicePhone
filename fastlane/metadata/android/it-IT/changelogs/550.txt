@@ -1,0 +1,5 @@
+- Nuovo riquadro «Impegni»: promemoria in sola lettura divisi in Oggi, Domani, Prossimamente…
+- Promemoria a sezioni con «Nuovo» in alto, sul telefono e nel portale; nel portale ora e data a scelta (24/12 ore)
+- Buongiorno parlato più naturale: orari a parole, solo gli impegni che restano, anche quelli di domani
+- App di controllo remoto: si consentono quelle che usate e se ne aggiungono altre per nome
+- Testi e documentazione rivisti

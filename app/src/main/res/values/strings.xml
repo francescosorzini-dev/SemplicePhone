@@ -487,8 +487,7 @@
     <string name="stock_event">Medicine running out: %1$s (%2$d left)</string>
     <string name="morning_title">Good morning!</string>
     <string name="morning_today">Today is %1$s.</string>
-    <string name="morning_weather">Weather: %1$s, from %2$d to %3$d degrees.</string>
-    <string name="morning_agenda">Today: %1$s.</string>
+    <string name="morning_weather">The weather: %1$s, low %2$d and high %3$d degrees.</string>
     <string name="conn_airplane">Airplane mode is on: the phone gets no calls.</string>
     <string name="conn_offline">Internet is off: WhatsApp and family messages don\'t arrive.</string>
     <string name="conn_fix">Fix ›</string>
@@ -503,7 +502,7 @@
     <string name="special_redirect_why">Needed to block premium or foreign numbers and for the long-call alert: choose SemplicePhone as the call redirecting app.</string>
     <string name="phone_safety">Safety</string>
     <string name="phone_remote_apps">Remote control app alert</string>
-    <string name="phone_remote_apps_detail">If AnyDesk, TeamViewer or similar is installed, the phone warns and the family is told.</string>
+    <string name="phone_remote_apps_detail">If AnyDesk, TeamViewer or a similar app is installed, the phone warns and the family knows. Below you can allow the ones you use and add others.</string>
     <string name="phone_scam">Suspicious messages</string>
     <string name="phone_scam_detail">In \"Unread messages\", links from strangers are flagged and don\'t open with a tap.</string>
     <string name="phone_block_premium">Block premium numbers</string>
@@ -945,4 +944,39 @@
     <string name="ctl_read_all">Read all the news</string>
     <string name="ctl_stop_reading">Stop reading</string>
     <string name="ctl_open_news">Open the article</string>
+
+    <!-- 0.27: impegni, buongiorno, app di controllo remoto -->
+    <string name="morning_agenda_none">Today you have no more appointments.</string>
+    <string name="morning_tomorrow">Tomorrow: %1$s.</string>
+    <string name="spoken_at_hour">at %1$d</string>
+    <string name="spoken_at_hour_minute">at %1$d:%2$02d</string>
+    <string name="spoken_am">a.m.</string>
+    <string name="spoken_pm">p.m.</string>
+    <string name="spoken_and"> and </string>
+    <string name="spoken_item">%1$s, %2$s</string>
+    <string name="remote_apps_list">Apps on the list: watched ones trigger the warning, allowed ones do not.</string>
+    <string name="remote_apps_none_installed">None of these apps is installed on this phone.</string>
+    <string name="remote_apps_installed">installed</string>
+    <string name="remote_apps_allowed">allowed</string>
+    <string name="remote_apps_watched">watched</string>
+    <string name="remote_apps_show_all">Show the whole list (%1$d)</string>
+    <string name="remote_apps_show_less">Show only the installed ones</string>
+    <string name="remote_apps_words">Other apps to watch</string>
+    <string name="remote_apps_words_hint">Names separated by commas, also just part of the name (at least 3 letters), e.g. pippolodesk</string>
+    <string name="agenda_daily">Every day</string>
+    <string name="agenda_recurring">Recurring</string>
+    <string name="agenda_today">Today</string>
+    <string name="agenda_tomorrow">Tomorrow</string>
+    <string name="agenda_after">Day after tomorrow</string>
+    <string name="agenda_later">Coming up</string>
+    <string name="agenda_past">Past</string>
+    <string name="type_agenda">Appointments</string>
+    <string name="label_agenda">Appointments</string>
+    <string name="agenda_none">No appointments.</string>
+    <string name="tile_agenda_hint">Shows the reminders full screen, read only, divided into sections. A long press on a line reads it aloud. Nothing can be changed from here.</string>
+    <string name="tile_agenda_sections">Sections to show</string>
+    <plurals name="morning_agenda_count">
+        <item quantity="one">Today you have one appointment:</item>
+        <item quantity="other">Today you have %d appointments:</item>
+    </plurals>
 </resources>

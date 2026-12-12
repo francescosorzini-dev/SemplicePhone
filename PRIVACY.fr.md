@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · [English](PRIVACY.en.md) · [Deutsch](PRIVACY.de.md) · **Français** · [Español](PRIVACY.es.md)
 
-*Dernière mise à jour : 9 décembre 2026 (0.26.1). La [version italienne](PRIVACY.md) fait foi.*
+*Dernière mise à jour : 12 décembre 2026 (0.27.0). La [version italienne](PRIVACY.md) fait foi.*
 
 SemplicePhone est un launcher (écran d'accueil) pour Android, logiciel libre distribué gratuitement par
 Francesco Sorzini. Il n'a ni publicité, ni statistiques, ni compte, et n'envoie aucune donnée au
@@ -14,7 +14,7 @@ développeur.
 |---|---|---|
 | Contacts (nom, numéro, photo) | tuiles d'appel, de SMS et d'appel vidéo | non |
 | Position | seulement quand on appuie sur SOS, pour l'indiquer aux numéros d'urgence | seulement aux numéros SOS (SMS ou appli Messages) et, si activé, au portail du proche |
-| Liste des applis installées | choisir l'appli à mettre dans une tuile | seulement si la gestion à distance est active, vers le portail du proche |
+| Liste des applis installées | choisir l'appli à mettre dans une tuile ; reconnaître les applis de contrôle à distance (alerte anti-arnaque) | seulement si la gestion à distance est active, vers le portail du proche |
 | Rappels et résultats (pris, reporté, non confirmé) | alarmes des médicaments | seulement si la gestion à distance est active |
 | Niveau de batterie, version de l'appli | alerte de batterie faible | seulement si la gestion à distance est active |
 | Numéros des appels bloqués | blocage des numéros inconnus (si activé) | seulement si la gestion à distance est active, vers le portail du proche |

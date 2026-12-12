@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -193,6 +194,7 @@ fun PhoneEditor(
 
             SectionLabel(stringResource(R.string.phone_safety))
             Toggle(stringResource(R.string.phone_remote_apps), stringResource(R.string.phone_remote_apps_detail), p.remoteAppAlert) { p = p.copy(remoteAppAlert = it) }
+            if (p.remoteAppAlert) RemoteAppsSettings(p.remoteAppAllowed, p.remoteAppWords) { allowed, words -> p = p.copy(remoteAppAllowed = allowed, remoteAppWords = words) }
             Toggle(stringResource(R.string.phone_scam), stringResource(R.string.phone_scam_detail), p.scamGuard) { p = p.copy(scamGuard = it) }
             Toggle(stringResource(R.string.phone_block_premium), stringResource(R.string.phone_block_premium_detail), p.blockPremium) { p = p.copy(blockPremium = it); if (it) requestRedirect() }
             Toggle(stringResource(R.string.phone_block_international), stringResource(R.string.phone_block_international_detail), p.blockInternational) { p = p.copy(blockInternational = it); if (it) requestRedirect() }
@@ -281,3 +283,56 @@ internal fun Toggle(title: String, detail: String, checked: Boolean, onChange: (
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }
+
+/**
+ * App di controllo remoto: per ognuna dell'elenco «Sorvegliata» o «Consentita» (installate per prime),
+ * più un campo per i nomi di altre app da sorvegliare.
+ */
+@Composable
+private fun RemoteAppsSettings(allowed: List<String>, words: List<String>, onChange: (List<String>, List<String>) -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val installed = androidx.compose.runtime.remember {
+        val pm = context.packageManager
+        app.semplicephone.safety.RemoteApps.KNOWN.keys.filter { runCatching { pm.getPackageInfo(it, 0) }.isSuccess }.toSet()
+    }
+    var showAll by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    // Stesso nome con più pacchetti (RustDesk): una sola riga per tutti.
+    val known = app.semplicephone.safety.RemoteApps.KNOWN.entries.groupBy({ it.value }, { it.key }).entries
+        .sortedByDescending { e -> e.value.any { it in installed } }
+    val shown = if (showAll) known else known.filter { e -> e.value.any { it in installed || it in allowed } }
+    Column(
+        Modifier.fillMaxWidth().clip(Ui.ShapeSmall).background(androidx.compose.ui.graphics.Color.White).padding(12.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+    ) {
+        Text(stringResource(R.string.remote_apps_list), fontSize = TextSize.Small, color = Palette.Mute)
+        if (shown.isEmpty()) Text(stringResource(R.string.remote_apps_none_installed), fontSize = TextSize.Small, color = Palette.Ink)
+        shown.forEach { (name, pkgs) ->
+            val ok = pkgs.all { it in allowed }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(name, fontSize = TextSize.Body, color = Palette.Ink)
+                    Text(
+                        listOfNotNull(
+                            stringResource(R.string.remote_apps_installed).takeIf { pkgs.any { it in installed } },
+                            stringResource(if (ok) R.string.remote_apps_allowed else R.string.remote_apps_watched),
+                        ).joinToString(" · "),
+                        fontSize = TextSize.Small, color = if (ok) Palette.Mute else Palette.Warn,
+                    )
+                }
+                Switch(checked = ok, onCheckedChange = { on -> onChange(if (on) (allowed + pkgs).distinct() else allowed - pkgs.toSet(), words) })
+            }
+        }
+        androidx.compose.material3.TextButton(onClick = { showAll = !showAll }) {
+            Text(stringResource(if (showAll) R.string.remote_apps_show_less else R.string.remote_apps_show_all, known.size), color = Palette.Ink)
+        }
+        var text by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(words.joinToString(", ")) }
+        androidx.compose.material3.OutlinedTextField(
+            value = text,
+            onValueChange = { v -> text = v; onChange(allowed, v.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }) },
+            label = { Text(stringResource(R.string.remote_apps_words)) },
+            supportingText = { Text(stringResource(R.string.remote_apps_words_hint)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+

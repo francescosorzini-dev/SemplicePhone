@@ -2,7 +2,7 @@
 
 [Italiano](PRIVACY.md) · **English** · [Deutsch](PRIVACY.de.md) · [Français](PRIVACY.fr.md) · [Español](PRIVACY.es.md)
 
-*Last updated: 9 December 2026 (0.26.1). The [Italian version](PRIVACY.md) is the reference text.*
+*Last updated: 12 December 2026 (0.27.0). The [Italian version](PRIVACY.md) is the reference text.*
 
 SemplicePhone is a launcher (Home screen) for Android, free software distributed at no cost by
 Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the developer.
@@ -13,7 +13,7 @@ Francesco Sorzini. It has no ads, analytics or accounts and sends no data to the
 |---|---|---|
 | Contacts (name, number, photo) | call, SMS and video call tiles | no |
 | Location | only when SOS is pressed, to give it to the emergency numbers | only to the SOS numbers (SMS or Messages app) and, if active, to the family member's portal |
-| List of installed apps | choosing the app to put on a tile | only if remote management is on, to the family member's portal |
+| List of installed apps | choosing the app to put on a tile; recognising remote control apps (anti-scam alert) | only if remote management is on, to the family member's portal |
 | Reminders and outcomes (taken, snoozed, not confirmed) | medicine alarms | only if remote management is on |
 | Battery level, app version | low battery alert | only if remote management is on |
 | Numbers of blocked calls | blocking unknown numbers (if turned on) | only if remote management is on, to the family member's portal |

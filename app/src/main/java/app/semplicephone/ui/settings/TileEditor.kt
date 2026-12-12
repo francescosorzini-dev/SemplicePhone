@@ -81,6 +81,7 @@ private val TypeLabels = linkedMapOf(
     TileType.WHERE_AM_I to R.string.type_where,
     TileType.MUSIC to R.string.type_music,
     TileType.NEWS to R.string.type_news,
+    TileType.AGENDA to R.string.type_agenda,
     TileType.SMS to R.string.type_sms,
     TileType.URL to R.string.type_url,
     TileType.SHORTCUT to R.string.type_shortcut,
@@ -298,6 +299,19 @@ fun TileEditor(
                         modifier = Modifier.fillMaxWidth().heightIn(min = Ui.HeightSettings),
                     ) { Text(stringResource(R.string.tile_radio_add)) }
                 }
+                TileType.AGENDA -> {
+                    Hint(stringResource(R.string.tile_agenda_hint))
+                    SectionLabel(stringResource(R.string.tile_agenda_sections))
+                    val chosen = app.semplicephone.reminders.Agenda.tileSections(t.sections)
+                    app.semplicephone.reminders.Agenda.TILE_SECTIONS.forEach { sec ->
+                        Toggle(stringResource(sectionLabel(sec)), "", sec in chosen) { on ->
+                            val next = if (on) chosen + sec else chosen - sec
+                            // Almeno una sezione; tutte = lista vuota (così le sezioni future compaiono da sole).
+                            if (next.isNotEmpty()) t = t.copy(sections = if (next.size == app.semplicephone.reminders.Agenda.TILE_SECTIONS.size) emptyList()
+                                else app.semplicephone.reminders.Agenda.TILE_SECTIONS.filter { it in next }.map { it.code })
+                        }
+                    }
+                }
                 TileType.MESSAGES -> Hint(stringResource(if (app.semplicephone.BuildConfig.NOTIFICATIONS) R.string.tile_messages_hint else R.string.tile_messages_hint_basic))
                 TileType.UNKNOWN -> Hint(stringResource(R.string.tile_unknown_hint))
                 TileType.SOS -> Hint(stringResource(R.string.tile_sos_hint))
@@ -411,6 +425,7 @@ fun defaultColor(type: TileType): String = when (type) {
     TileType.RADIO, TileType.MUSIC -> "#FFA726"
     TileType.TORCH, TileType.MAGNIFIER -> "#FFD54F"
     TileType.WHERE_AM_I, TileType.NEWS -> "#1A1A1A"
+    TileType.AGENDA -> "#1F4FA8"
     TileType.CALL_ME -> "#1B7A34"
     TileType.SOS -> "#C62828"
     else -> "#1F4FA8"
@@ -458,6 +473,7 @@ fun defaultLabel(context: Context, type: TileType): String = when (type) {
     TileType.CALL_ME -> context.getString(R.string.label_call_me)
     TileType.MUSIC -> context.getString(R.string.label_music)
     TileType.NEWS -> context.getString(R.string.label_news)
+    TileType.AGENDA -> context.getString(R.string.label_agenda)
     TileType.UNKNOWN -> ""
     TileType.SOS -> "SOS"
 }

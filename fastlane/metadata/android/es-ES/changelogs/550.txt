@@ -1,0 +1,5 @@
+- Nuevo recuadro «Citas»: recordatorios solo para leer divididos en Hoy, Mañana, Próximamente…
+- Recordatorios por secciones con «Nuevo» arriba, en el teléfono y en el portal; formato de hora y fecha a elegir en el portal
+- Buenos días hablados más naturales: horas en palabras, solo lo que queda, también mañana
+- Apps de control remoto: permitir las vuestras y añadir otras por nombre
+- Textos y documentación revisados

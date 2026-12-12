@@ -1,0 +1,5 @@
+- Nouvelle tuile « Rendez-vous » : rappels en lecture seule par Aujourd'hui, Demain, Prochainement…
+- Rappels par sections avec « Nouveau » en haut, sur le téléphone et dans le portail ; format de l'heure et de la date au choix dans le portail
+- Bonjour parlé plus naturel : heures en toutes lettres, seulement ce qui reste, aussi demain
+- Applis de contrôle à distance : autoriser les vôtres, en ajouter par leur nom
+- Textes et documentation revus

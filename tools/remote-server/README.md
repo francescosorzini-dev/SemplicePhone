@@ -67,7 +67,8 @@ Il telefono compare nel pannello. Aprilo e configura tutto senza toccare codice:
   - **Schermata**: anteprima della griglia; tocca un riquadro per modificarlo o un «+» per
     aggiungerne uno.
   - **SOS**: numeri, secondi da tenere premuto, conto alla rovescia, testo dell'SMS, scheda per i soccorsi.
-  - **Promemoria**: ora, giorni, titolo e dettaglio, ripetizioni, scorta delle pastiglie.
+  - **Promemoria**: ora, giorni, titolo e dettaglio, ripetizioni, scorta delle pastiglie. Divisi in Tutti i giorni, Ricorrenti, Oggi, Domani,
+    Dopodomani, Prossimamente e Passati; un tocco su una riga la apre. Formato di ora e data a scelta (24/12 ore).
   - **Telefono**: chiamate, aiuti per l'uso, sicurezza e truffe, comodità.
   - **Avanzato**: la stessa configurazione in JSON, per chi preferisce scriverla a mano.
 - **Comunica**: messaggi e videomessaggi, «Fai squillare», «Dov'è?», risposte vocali.

@@ -486,8 +486,7 @@
     <string name="stock_event">Medicina acabándose: %1$s (quedan %2$d)</string>
     <string name="morning_title">¡Buenos días!</string>
     <string name="morning_today">Hoy es %1$s.</string>
-    <string name="morning_weather">Tiempo: %1$s, de %2$d a %3$d grados.</string>
-    <string name="morning_agenda">Hoy: %1$s.</string>
+    <string name="morning_weather">El tiempo: %1$s, mínima de %2$d y máxima de %3$d grados.</string>
     <string name="conn_airplane">Modo avión activado: el teléfono no recibe llamadas.</string>
     <string name="conn_offline">Internet apagado: WhatsApp y los mensajes de la familia no llegan.</string>
     <string name="conn_fix">Arreglar ›</string>
@@ -502,7 +501,7 @@
     <string name="special_redirect_why">Necesario para bloquear números de pago o extranjeros y para el aviso de llamadas largas: elige SemplicePhone como app de redirección de llamadas.</string>
     <string name="phone_safety">Seguridad</string>
     <string name="phone_remote_apps">Aviso de apps de control remoto</string>
-    <string name="phone_remote_apps_detail">Si se instala AnyDesk, TeamViewer o similar, el teléfono avisa y la familia lo sabe.</string>
+    <string name="phone_remote_apps_detail">Si se instala AnyDesk, TeamViewer o una app parecida, el teléfono avisa y la familia lo sabe. Aquí abajo se pueden permitir las que usáis y añadir otras.</string>
     <string name="phone_scam">Mensajes sospechosos</string>
     <string name="phone_scam_detail">En «Mensajes sin leer», los enlaces de desconocidos se marcan y no se abren con un toque.</string>
     <string name="phone_block_premium">Bloquear números de pago</string>
@@ -946,4 +945,40 @@
     <string name="ctl_read_all">Leer todas las noticias</string>
     <string name="ctl_stop_reading">Dejar de leer</string>
     <string name="ctl_open_news">Abrir el artículo</string>
+
+    <!-- 0.27: impegni, buongiorno, app di controllo remoto -->
+    <string name="morning_agenda_none">Hoy no tienes más citas.</string>
+    <string name="morning_tomorrow">Mañana: %1$s.</string>
+    <string name="spoken_at_hour">a las %1$d</string>
+    <string name="spoken_at_hour_minute">a las %1$d y %2$d</string>
+    <string name="spoken_am">de la mañana</string>
+    <string name="spoken_pm">de la tarde</string>
+    <string name="spoken_and"> y </string>
+    <string name="spoken_item">%1$s, %2$s</string>
+    <string name="remote_apps_list">Apps de la lista: las vigiladas hacen saltar el aviso, las permitidas no.</string>
+    <string name="remote_apps_none_installed">Ninguna de estas apps está instalada en este teléfono.</string>
+    <string name="remote_apps_installed">instalada</string>
+    <string name="remote_apps_allowed">permitida</string>
+    <string name="remote_apps_watched">vigilada</string>
+    <string name="remote_apps_show_all">Mostrar toda la lista (%1$d)</string>
+    <string name="remote_apps_show_less">Mostrar solo las instaladas</string>
+    <string name="remote_apps_words">Otras apps que vigilar</string>
+    <string name="remote_apps_words_hint">Nombres separados por comas, también solo una parte del nombre (al menos 3 letras), p. ej. pippolodesk</string>
+    <string name="agenda_daily">Todos los días</string>
+    <string name="agenda_recurring">Recurrentes</string>
+    <string name="agenda_today">Hoy</string>
+    <string name="agenda_tomorrow">Mañana</string>
+    <string name="agenda_after">Pasado mañana</string>
+    <string name="agenda_later">Próximamente</string>
+    <string name="agenda_past">Pasados</string>
+    <string name="type_agenda">Citas</string>
+    <string name="label_agenda">Citas</string>
+    <string name="agenda_none">Ninguna cita.</string>
+    <string name="tile_agenda_hint">Muestra los recordatorios a pantalla completa, solo para leer, divididos en secciones. Una pulsación larga en una línea la lee en voz alta. Desde aquí no se puede cambiar nada.</string>
+    <string name="tile_agenda_sections">Secciones que mostrar</string>
+    <plurals name="morning_agenda_count">
+        <item quantity="one">Hoy tienes una cita:</item>
+        <item quantity="other">Hoy tienes %d citas:</item>
+        <item quantity="many">Hoy tienes %d citas:</item>
+    </plurals>
 </resources>

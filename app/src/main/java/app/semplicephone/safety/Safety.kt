@@ -46,39 +46,32 @@ object Safety {
 
     // ------------------------------------------------------------ 1. app di controllo remoto
 
-    /** App usate dai finti tecnici/finte banche per prendere il controllo del telefono. */
-    val REMOTE_APPS = mapOf(
-        "com.anydesk.anydeskandroid" to "AnyDesk",
-        "com.teamviewer.quicksupport.market" to "TeamViewer QuickSupport",
-        "com.teamviewer.teamviewer.market.mobile" to "TeamViewer",
-        "com.teamviewer.host.market" to "TeamViewer Host",
-        "com.carriez.flutter_hbb" to "RustDesk",
-        "com.rustdesk.rustdesk" to "RustDesk",
-        "com.sand.airdroid" to "AirDroid",
-        "com.sand.airdroidbiz" to "AirDroid Business",
-        "com.sand.airmirror" to "AirMirror",
-        "com.splashtop.remote.pad.v2" to "Splashtop",
-        "com.splashtop.sos" to "Splashtop SOS",
-        "com.logmein.rescuemobile" to "LogMeIn Rescue",
-        "com.zoho.assist.agent" to "Zoho Assist",
-        "com.supremocontrol.supremo" to "Supremo",
-        "com.realvnc.viewer.android" to "VNC Viewer",
-        "com.microsoft.rdc.androidx" to "Remote Desktop",
-        "com.google.chromeremotedesktop" to "Chrome Remote Desktop",
-        "com.iiordanov.freebVNC" to "bVNC",
-        "com.ammyy.admin" to "Ammyy Admin",
-        "net.ultraviewer.android" to "UltraViewer",
-    )
+    /** App avviabili installate (pacchetto → nome), le sole che Android ci lascia vedere senza permessi speciali. */
+    fun launchableApps(context: Context): Map<String, String> {
+        val pm = context.packageManager
+        val intent = android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+        return runCatching {
+            pm.queryIntentActivities(intent, 0).associate { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+        }.getOrDefault(emptyMap())
+    }
+
+    /** App di controllo remoto sorvegliate presenti ora (pacchetto → nome), vedi [RemoteApps]. */
+    fun remoteAppsPresent(context: Context, cfg: LauncherConfig): Map<String, String> {
+        val pm = context.packageManager
+        // Le conosciute si cercano anche per nome di pacchetto (alcune non hanno un'icona da avviare).
+        val known = RemoteApps.KNOWN.filterKeys { runCatching { pm.getPackageInfo(it, 0) }.isSuccess }
+        return RemoteApps.watched(known + launchableApps(context), cfg.phone.remoteAppAllowed, cfg.phone.remoteAppWords)
+    }
 
     fun remoteApps(context: Context, cfg: LauncherConfig) {
-        val pm = context.packageManager
-        val present = REMOTE_APPS.keys.filter { runCatching { pm.getPackageInfo(it, 0) }.isSuccess }.toSet()
+        val found = remoteAppsPresent(context, cfg)
+        val present = found.keys
         val p = prefs(context)
         val known = p.getStringSet("remoteApps", null)
         p.edit().putStringSet("remoteApps", present).apply()
         if (known == null || !cfg.phone.remoteAppAlert) return // primo controllo: si prende nota di ciò che c'è già
         (present - known).forEach { pkg ->
-            val name = REMOTE_APPS.getValue(pkg)
+            val name = found.getValue(pkg)
             Notice.show(context, context.getString(R.string.safety_remote_title), context.getString(R.string.safety_remote_text, name), "alert")
             RemoteEvents.enqueue(context, "remote_app", Res("safety_remote_event", R.string.safety_remote_event), name, extra = mapOf("pkg" to pkg))
         }
@@ -231,16 +224,44 @@ object Safety {
         Notice.show(context, context.getString(R.string.morning_title), morningText(context, cfg), "weather")
     }
 
+    /** Parole per dire gli orari nella lingua del telefono (12 o 24 ore come l'orologio). */
+    fun spokenWords(context: Context) = app.semplicephone.reminders.Spoken.Words(
+        context.getString(R.string.spoken_at_hour), context.getString(R.string.spoken_at_hour_minute),
+        context.getString(R.string.spoken_am), context.getString(R.string.spoken_pm), context.getString(R.string.spoken_and),
+    )
+
+    /** «alle 12 e 30, pranzo»: un promemoria detto a voce. */
+    fun spokenItem(context: Context, r: Reminder): String {
+        val t = app.semplicephone.reminders.ReminderTime.parse(r.time) ?: return r.title
+        val h24 = android.text.format.DateFormat.is24HourFormat(context)
+        return context.getString(R.string.spoken_item, app.semplicephone.reminders.Spoken.time(t, h24, spokenWords(context)), r.title)
+    }
+
+    /**
+     * «Buongiorno! Oggi è sabato 12 dicembre. Il tempo: nuvoloso, minima 3 e massima 9 gradi. Oggi hai 2
+     * impegni: alle 12 e 30, pranzo e alle 20, pastiglia. Domani: alle 10, visita.» Solo gli impegni da
+     * adesso in poi; di domani solo quelli con una data (i quotidiani si sanno già).
+     */
     fun morningText(context: Context, cfg: LauncherConfig): String {
         val date = LocalDate.now()
+        val now = LocalTime.now()
         val loc = context.resources.configuration.locales[0] ?: Locale.getDefault()
-        val day = date.format(java.time.format.DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(loc))
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(loc, "EEEEdMMMM")
+        val day = date.format(java.time.format.DateTimeFormatter.ofPattern(pattern, loc))
         val parts = mutableListOf(context.getString(R.string.morning_today, day))
         weatherTarget(cfg)?.let { Weather.current(context, it) }?.let { w ->
             parts += context.getString(R.string.morning_weather, context.getString(Weather.description(w.code)), w.min, w.max)
         }
-        val todays = cfg.reminders.filter { it.enabled && isToday(it, date) }.sortedBy { it.time }
-        if (todays.isNotEmpty()) parts += context.getString(R.string.morning_agenda, todays.joinToString("; ") { "${it.time} ${it.title}" })
+        val and = context.getString(R.string.spoken_and)
+        val todays = cfg.reminders
+            .filter { it.enabled && isToday(it, date) && (app.semplicephone.reminders.ReminderTime.parse(it.time)?.let { t -> !t.isBefore(now.withSecond(0).withNano(0)) } ?: false) }
+            .sortedBy { it.time }
+        parts += if (todays.isEmpty()) context.getString(R.string.morning_agenda_none)
+        else context.resources.getQuantityString(R.plurals.morning_agenda_count, todays.size, todays.size) + " " +
+            app.semplicephone.reminders.Spoken.list(todays.map { spokenItem(context, it) }, and) + "."
+        val tomorrow = date.plusDays(1).toString()
+        val next = cfg.reminders.filter { it.enabled && it.date == tomorrow }.sortedBy { it.time }
+        if (next.isNotEmpty()) parts += context.getString(R.string.morning_tomorrow, app.semplicephone.reminders.Spoken.list(next.map { spokenItem(context, it) }, and))
         return parts.joinToString(" ")
     }
 

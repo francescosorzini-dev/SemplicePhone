@@ -136,6 +136,7 @@ object Symbols {
         TileType.CALL_ME -> "callme"
         TileType.MUSIC -> "music"
         TileType.NEWS -> "news"
+        TileType.AGENDA -> "calendar"
         TileType.CLOCK -> "clock"
         else -> "grid"
     }

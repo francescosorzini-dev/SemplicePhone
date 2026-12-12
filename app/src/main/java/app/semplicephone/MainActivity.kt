@@ -396,6 +396,7 @@ class MainActivity : ComponentActivity() {
                     is Screen.Video -> app.semplicephone.ui.VideoPlayer(android.net.Uri.parse(s.uri), stringResource(R.string.video_close), onClose = { screen = Screen.Home })
                     is Screen.Tool -> when (s.tile.type) {
                         TileType.MAGNIFIER -> app.semplicephone.tools.MagnifierScreen(onClose = { screen = Screen.Home })
+                        TileType.AGENDA -> app.semplicephone.tools.AgendaScreen(s.tile, config.reminders, onClose = { screen = Screen.Home })
                         TileType.WHERE_AM_I -> app.semplicephone.tools.WhereAmIScreen(
                             sosNumbers = config.sos.numbers, nameOf = { contacts.displayName(it) },
                             onCall = { n -> launcher.launch(Tile("where-call", 0, 0, type = TileType.CALL, target = n), config.sos) },

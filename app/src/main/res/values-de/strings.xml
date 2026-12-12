@@ -486,8 +486,7 @@
     <string name="stock_event">Medikament geht aus: %1$s (noch %2$d)</string>
     <string name="morning_title">Guten Morgen!</string>
     <string name="morning_today">Heute ist %1$s.</string>
-    <string name="morning_weather">Wetter: %1$s, von %2$d bis %3$d Grad.</string>
-    <string name="morning_agenda">Heute: %1$s.</string>
+    <string name="morning_weather">Das Wetter: %1$s, mindestens %2$d und höchstens %3$d Grad.</string>
     <string name="conn_airplane">Flugmodus ist an: das Telefon empfängt keine Anrufe.</string>
     <string name="conn_offline">Internet ist aus: WhatsApp und Familiennachrichten kommen nicht an.</string>
     <string name="conn_fix">Beheben ›</string>
@@ -502,7 +501,7 @@
     <string name="special_redirect_why">Nötig, um kostenpflichtige oder ausländische Nummern zu sperren und für den Hinweis bei langen Anrufen: SemplicePhone als Anrufweiterleitungs-App wählen.</string>
     <string name="phone_safety">Sicherheit</string>
     <string name="phone_remote_apps">Hinweis bei Fernsteuerungs-Apps</string>
-    <string name="phone_remote_apps_detail">Wird AnyDesk, TeamViewer o. ä. installiert, warnt das Telefon und die Familie erfährt es.</string>
+    <string name="phone_remote_apps_detail">Wird AnyDesk, TeamViewer oder Ähnliches installiert, warnt das Handy und die Familie erfährt es. Unten lassen sich die Apps erlauben, die ihr selbst nutzt, und weitere hinzufügen.</string>
     <string name="phone_scam">Verdächtige Nachrichten</string>
     <string name="phone_scam_detail">In „Ungelesene Nachrichten“ werden Links von Unbekannten markiert und öffnen sich nicht per Tipp.</string>
     <string name="phone_block_premium">Kostenpflichtige Nummern sperren</string>
@@ -943,4 +942,39 @@
     <string name="ctl_read_all">Alle Nachrichten vorlesen</string>
     <string name="ctl_stop_reading">Vorlesen beenden</string>
     <string name="ctl_open_news">Artikel öffnen</string>
+
+    <!-- 0.27: impegni, buongiorno, app di controllo remoto -->
+    <string name="morning_agenda_none">Heute hast du keine weiteren Termine.</string>
+    <string name="morning_tomorrow">Morgen: %1$s.</string>
+    <string name="spoken_at_hour">um %1$d Uhr</string>
+    <string name="spoken_at_hour_minute">um %1$d Uhr %2$d</string>
+    <string name="spoken_am">morgens</string>
+    <string name="spoken_pm">nachmittags</string>
+    <string name="spoken_and"> und </string>
+    <string name="spoken_item">%1$s, %2$s</string>
+    <string name="remote_apps_list">Apps auf der Liste: überwachte lösen die Warnung aus, erlaubte nicht.</string>
+    <string name="remote_apps_none_installed">Keine dieser Apps ist auf diesem Handy installiert.</string>
+    <string name="remote_apps_installed">installiert</string>
+    <string name="remote_apps_allowed">erlaubt</string>
+    <string name="remote_apps_watched">überwacht</string>
+    <string name="remote_apps_show_all">Ganze Liste zeigen (%1$d)</string>
+    <string name="remote_apps_show_less">Nur installierte zeigen</string>
+    <string name="remote_apps_words">Weitere Apps überwachen</string>
+    <string name="remote_apps_words_hint">Namen durch Kommas getrennt, auch nur ein Teil des Namens (mindestens 3 Buchstaben), z. B. pippolodesk</string>
+    <string name="agenda_daily">Jeden Tag</string>
+    <string name="agenda_recurring">Wiederkehrend</string>
+    <string name="agenda_today">Heute</string>
+    <string name="agenda_tomorrow">Morgen</string>
+    <string name="agenda_after">Übermorgen</string>
+    <string name="agenda_later">Demnächst</string>
+    <string name="agenda_past">Vorbei</string>
+    <string name="type_agenda">Termine</string>
+    <string name="label_agenda">Termine</string>
+    <string name="agenda_none">Keine Termine.</string>
+    <string name="tile_agenda_hint">Zeigt die Erinnerungen im Vollbild, nur zum Lesen, nach Abschnitten geordnet. Langes Drücken auf eine Zeile liest sie vor. Hier lässt sich nichts ändern.</string>
+    <string name="tile_agenda_sections">Angezeigte Abschnitte</string>
+    <plurals name="morning_agenda_count">
+        <item quantity="one">Heute hast du einen Termin:</item>
+        <item quantity="other">Heute hast du %d Termine:</item>
+    </plurals>
 </resources>

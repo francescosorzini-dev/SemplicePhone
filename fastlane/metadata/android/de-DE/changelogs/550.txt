@@ -1,0 +1,5 @@
+- Neue Kachel „Termine“: Erinnerungen nur zum Lesen, nach Heute, Morgen, Demnächst… geordnet
+- Erinnerungen in Abschnitten mit „Neu“ oben, auf dem Handy und im Portal; im Portal Uhrzeit- und Datumsformat wählbar
+- Natürlicherer Guten-Morgen-Gruß: Uhrzeiten in Worten, nur was noch ansteht, auch für morgen
+- Fernsteuerungs-Apps: eigene erlauben, weitere per Name hinzufügen
+- Texte und Dokumentation überarbeitet

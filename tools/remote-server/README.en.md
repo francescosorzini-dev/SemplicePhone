@@ -64,7 +64,8 @@ The phone appears in the panel. Open it and set everything up without touching c
 - **Set up**:
   - **Screen**: preview of the grid; tap a tile to edit it or a "+" to add one.
   - **SOS**: numbers, seconds to hold, countdown, SMS text, rescuers' card.
-  - **Reminders**: time, days, title and detail, repeats, pill stock.
+  - **Reminders**: time, days, title and detail, repeats, pill stock. Divided into Every day, Recurring, Today, Tomorrow, Day after
+    tomorrow, Coming up and Past; tap a line to open it. Time and date format of your choice (24/12 hours).
   - **Phone**: calls, help with use, safety and scams, comfort.
   - **Advanced**: the same configuration in JSON, for those who prefer to write it by hand.
 - **Contact**: messages and video messages, "Ring the phone", "Where is it?", voice replies.

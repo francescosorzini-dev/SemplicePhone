@@ -68,7 +68,8 @@ Das Handy erscheint im Portal. Öffne es und richte alles ein, ohne Code anzufas
   - **Bildschirm**: Vorschau des Rasters; auf eine Kachel tippen, um sie zu ändern, oder auf „+“, um
     eine hinzuzufügen.
   - **SOS**: Nummern, Sekunden zum Gedrückthalten, Countdown, SMS-Text, Notfallkarte.
-  - **Erinnerungen**: Uhrzeit, Tage, Titel und Details, Wiederholungen, Tablettenvorrat.
+  - **Erinnerungen**: Uhrzeit, Tage, Titel und Details, Wiederholungen, Tablettenvorrat. Geordnet nach Jeden Tag, Wiederkehrend, Heute, Morgen,
+    Übermorgen, Demnächst und Vorbei; ein Tipp auf eine Zeile öffnet sie. Uhrzeit- und Datumsformat wählbar (24/12 Stunden).
   - **Telefon**: Anrufe, Hilfen bei der Bedienung, Sicherheit und Betrug, Komfort.
   - **Erweitert**: dieselbe Konfiguration als JSON, für alle, die sie lieber von Hand schreiben.
 - **Kontakt**: Nachrichten und Videonachrichten, „Telefon klingeln lassen“, „Wo ist es?“,

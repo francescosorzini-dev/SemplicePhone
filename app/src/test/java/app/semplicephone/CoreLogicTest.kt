@@ -148,7 +148,8 @@ class I18nTest {
     /** Ogni lingua ha le stesse chiavi e gli stessi segnaposto della lingua di riserva (inglese). */
     @Test fun translationsMatchBase() {
         val res = java.io.File("src/main/res")
-        val fmt = Regex("%(\\d+\\$)?[sd]")
+        // Numero dell'argomento e tipo; la larghezza ("%2$02d") può cambiare da lingua a lingua.
+        val fmt = Regex("%(\\d+\\$)?(?:0?\\d+)?[sd]")
         fun read(f: java.io.File): Map<String, List<String>> {
             val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f)
             val out = mutableMapOf<String, List<String>>()
@@ -156,7 +157,7 @@ class I18nTest {
             for (i in 0 until strings.length) {
                 val e = strings.item(i) as org.w3c.dom.Element
                 if (e.getAttribute("translatable") == "false") continue
-                out[e.getAttribute("name")] = fmt.findAll(e.textContent).map { it.value }.sorted().toList()
+                out[e.getAttribute("name")] = fmt.findAll(e.textContent).map { it.value.replace(Regex("\\$0?\\d+"), "$") }.sorted().toList()
             }
             val plurals = doc.getElementsByTagName("plurals")
             for (i in 0 until plurals.length) {

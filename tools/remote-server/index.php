@@ -28,7 +28,7 @@ const MAX_REPORT = 262144;
 const HISTORY_KEEP = 30;
 const SOURCE_URL = 'https://github.com/francescosorzini-dev/SemplicePhone';
 const VERSION = '0.5.1'; // aggiornata in automatico nelle release
-const TILE_TYPES = ['app', 'call', 'wa_video', 'tg_video', 'sms', 'call_me', 'torch', 'magnifier', 'where', 'music', 'news', 'url', 'shortcut', 'clock', 'sos', 'weather', 'photos', 'missed_calls', 'search', 'messages', 'radio'];
+const TILE_TYPES = ['app', 'call', 'wa_video', 'tg_video', 'sms', 'call_me', 'torch', 'magnifier', 'where', 'music', 'news', 'url', 'shortcut', 'clock', 'sos', 'weather', 'photos', 'missed_calls', 'search', 'messages', 'radio', 'agenda'];
 const MEDIA_MAX = 8 * 1024 * 1024;
 // Versione dell'app che conosce meteo, foto e promemoria in una data: le precedenti li ignorano o scartano.
 const APP_FEATURES_090 = '0.9.0';
@@ -1504,6 +1504,16 @@ ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 .issues{background:#FCE4E4;color:#7a1010;border-radius:12px;padding:10px 14px;margin:10px 0}
 .issues:empty{display:none}
 .rem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.remsec{margin:18px 0 6px;font-size:1.05em}
+.remitem{border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;overflow:hidden}
+.remitem .rem{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.remrow{width:100%;background:#fff;color:var(--ink);border-radius:0;justify-content:flex-start;text-align:left;gap:12px;font-weight:400;padding:10px 14px}
+.remrow .remtime{font-size:1.2em;min-width:4.6em}
+.remrow .remtitle{flex:1;display:flex;flex-direction:column;font-weight:700}
+.remrow .remtitle small{font-weight:400;color:var(--mute)}
+.remrow .sym.up{transform:rotate(180deg)}
+.timein,.datein{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.timein select,.datein select{width:auto}
 .pagebar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .pagebar button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .invite{border-color:#FFA726 !important;box-shadow:0 0 0 3px #FFE0B2}
@@ -2054,7 +2064,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
 
   // Tipi nell'ordine del menu «Cosa fa»; il simbolo di ciascuno è in TYPE_SYM (come sul telefono).
   const TYPE_ORDER = ['app', 'call', 'wa_video', 'tg_video', 'call_me', 'torch', 'magnifier', 'where', 'music', 'news', 'sms', 'url', 'shortcut', 'clock', 'weather', 'photos', 'missed_calls',
-    'messages', 'search', 'radio', 'sos'];
+    'messages', 'search', 'radio', 'agenda', 'sos'];
   const TYPES = Object.fromEntries(TYPE_ORDER.map(k => [k, T('type_' + k)]));
   // Colore tipico di ogni tipo (stessa tavolozza del telefono) e colori predefiniti delle versioni vecchie.
   const TYPE_COLOR = {wa_video: '#4FC3F7', tg_video: '#4FC3F7', call_me: '#1B7A34', torch: '#FFD54F', magnifier: '#FFD54F', where: '#1A1A1A', news: '#1A1A1A', music: '#FFA726', weather: '#4FC3F7', clock: '#FFFFFF', photos: '#6A1B9A', missed_calls: '#FFD54F', search: '#1A1A1A', url: '#1A1A1A',
@@ -2068,7 +2078,11 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   const SYM_UI = new Set(<?= SYM_UI_JSON ?>);
   const TYPE_SYM = {call: 'phone', wa_video: 'video', tg_video: 'video', sms: 'message', url: 'web', sos: 'alert', weather: 'weather', photos: 'photo',
     missed_calls: 'missed', search: 'search', messages: 'message', radio: 'radio', torch: 'torch', magnifier: 'magnifier', where: 'pin', call_me: 'callme',
-    music: 'music', news: 'news', clock: 'clock'};
+    music: 'music', news: 'news', clock: 'clock', agenda: 'calendar'};
+  // Sezioni dei promemoria (come Agenda.kt): il riquadro «Impegni» mostra quelle scelte, mai i passati.
+  const AGENDA_ALL = ['daily', 'recurring', 'today', 'tomorrow', 'after', 'later', 'past'], AGENDA_TILE = AGENDA_ALL.slice(0, 6);
+  // App di controllo remoto conosciute (stesso elenco di RemoteApps.kt): la famiglia può consentirne alcune.
+  const REMOTE_APPS = [["com.anydesk.anydeskandroid", "AnyDesk"], ["com.teamviewer.quicksupport.market", "TeamViewer QuickSupport"], ["com.teamviewer.teamviewer.market.mobile", "TeamViewer"], ["com.teamviewer.host.market", "TeamViewer Host"], ["com.carriez.flutter_hbb", "RustDesk"], ["com.rustdesk.rustdesk", "RustDesk"], ["com.sand.airdroid", "AirDroid"], ["com.sand.airdroidbiz", "AirDroid Business"], ["com.sand.airmirror", "AirMirror"], ["com.splashtop.remote.pad.v2", "Splashtop"], ["com.splashtop.sos", "Splashtop SOS"], ["com.logmein.rescuemobile", "LogMeIn Rescue"], ["com.zoho.assist.agent", "Zoho Assist"], ["com.supremocontrol.supremo", "Supremo"], ["com.realvnc.viewer.android", "VNC Viewer"], ["com.microsoft.rdc.androidx", "Remote Desktop"], ["com.google.chromeremotedesktop", "Chrome Remote Desktop"], ["com.iiordanov.freebVNC", "bVNC"], ["com.ammyy.admin", "Ammyy Admin"], ["net.ultraviewer.android", "UltraViewer"]];
   const ROLE_SYM = {'@dialer': 'phone', '@sms': 'message', '@camera': 'camera', '@gallery': 'photo', '@browser': 'web'};
   function sym(name, cls) {
     const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
@@ -2115,9 +2129,9 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   /** Scritta automatica del tipo ('' = da scrivere, es. il nome del familiare). */
   const typeLabel = (k, target) => ({photos: T('def_album'), missed_calls: T('def_missed'), search: T('def_search'), messages: T('def_messages_unread'),
     radio: T('def_radio'), sos: 'SOS', clock: '', app: APP_LABEL[target] || '', call_me: T('def_call_me'), torch: T('def_torch'), magnifier: T('def_magnifier'),
-    where: T('def_where'), music: T('def_music'), news: T('def_news')})[k] ?? '';
+    where: T('def_where'), music: T('def_music'), news: T('def_news'), agenda: T('def_agenda')})[k] ?? '';
   const AUTO_LABELS = new Set([T('def_album'), T('def_photos'), T('def_missed'), T('def_search'), T('def_messages_unread'), T('def_radio'), 'SOS',
-    T('def_call_me'), T('def_torch'), T('def_magnifier'), T('def_where'), T('def_music'), T('def_news'),
+    T('def_call_me'), T('def_torch'), T('def_magnifier'), T('def_where'), T('def_music'), T('def_news'), T('def_agenda'),
     ...Object.values(APP_LABEL), ...Object.values(TYPES)]);
   const ICONS = Object.fromEntries(['auto', 'app', 'symbol', 'photo', 'none'].map(k => [k, T('icon_' + k)]));
   const SYMBOLS = Object.fromEntries(Object.keys(SYM_PATHS).filter(k => !SYM_UI.has(k)).map(k => [k, T('sym_' + k)]));
@@ -2168,9 +2182,68 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     return n;
   }
   // Orario con ore e minuti ("HH:MM"); valori vecchi senza zero iniziale ("7:00") restano validi.
+  // Formato di ora e data nel portale (24/12 ore, ordine della data): scelto da chi guarda, ricordato nel browser.
+  // I campi del browser (type=time/date) seguono la lingua del sistema, non quella del portale: per questo
+  // ora e data si scelgono con menu nostri.
+  const PLANG = (document.documentElement.lang || 'en').slice(0, 2);
+  const FMT = (() => {
+    let f = null; try { f = JSON.parse(localStorage.getItem('sp-fmt') || 'null'); } catch (e) { f = null; }
+    return Object.assign({h12: PLANG === 'en', date: PLANG === 'en' ? 'mdy' : 'dmy'}, f || {});
+  })();
+  function saveFmt() { try { localStorage.setItem('sp-fmt', JSON.stringify(FMT)); } catch (e) { /* solo per questa pagina */ } }
+  const pad2 = n => String(n).padStart(2, '0');
+  /** «20:15» o «8:15 PM», come scelto. */
+  function fmtTime(hhmm) {
+    const m = /^(\d{1,2}):(\d\d)$/.exec(hhmm || ''); if (!m) return hhmm || '';
+    const h = +m[1];
+    return FMT.h12 ? ((h % 12) || 12) + ':' + m[2] + ' ' + (h < 12 ? 'AM' : 'PM') : pad2(h) + ':' + m[2];
+  }
+  /** «lunedì 14 dicembre» nella lingua del portale (con l'anno se non è quello in corso). */
+  function fmtDate(iso) {
+    const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); if (!m) return iso || '';
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const o = {weekday: 'long', day: 'numeric', month: 'long'};
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+    try { return d.toLocaleDateString(PLANG, o); } catch (e) { return iso; }
+  }
   function timeIn(value, onchange) {
-    const v = /^\d:\d\d$/.test(value) ? '0' + value : value;
-    return el('input', {type: 'time', value: v, onchange: e => { if (/^([01]\d|2[0-3]):[0-5]\d$/.test(e.target.value)) onchange(e.target.value); }});
+    const m = /^(\d{1,2}):(\d\d)$/.exec(value || '') || [0, '8', '00'];
+    let h = Math.min(23, +m[1]), mi = Math.min(59, +m[2]);
+    const emit = () => onchange(pad2(h) + ':' + pad2(mi));
+    const mins = select(Object.fromEntries(Array.from({length: 60}, (_, i) => [String(i), pad2(i)])), String(mi), v => { mi = +v; emit(); });
+    mins.setAttribute('aria-label', T('minutes'));
+    if (!FMT.h12) {
+      const hours = select(Object.fromEntries(Array.from({length: 24}, (_, i) => [String(i), pad2(i)])), String(h), v => { h = +v; emit(); });
+      hours.setAttribute('aria-label', T('hour'));
+      return el('span', {class: 'timein'}, hours, ' : ', mins);
+    }
+    const pm = h >= 12;
+    const hours = select(Object.fromEntries(Array.from({length: 12}, (_, i) => [String(i + 1), String(i + 1)])), String((h % 12) || 12), v => { h = (+v % 12) + (h >= 12 ? 12 : 0); emit(); });
+    hours.setAttribute('aria-label', T('hour'));
+    const ap = select({am: 'AM', pm: 'PM'}, pm ? 'pm' : 'am', v => { h = (h % 12) + (v === 'pm' ? 12 : 0); emit(); });
+    return el('span', {class: 'timein'}, hours, ' : ', mins, ' ', ap);
+  }
+  function dateIn(value, onchange) {
+    const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(value || '');
+    const now = new Date();
+    let y = m ? +m[1] : now.getFullYear(), mo = m ? +m[2] : now.getMonth() + 1, d = m ? +m[3] : now.getDate();
+    const emit = () => { const last = new Date(y, mo, 0).getDate(); d = Math.min(d, last); onchange(y + '-' + pad2(mo) + '-' + pad2(d)); };
+    const months = {};
+    for (let i = 1; i <= 12; i++) { let n; try { n = new Date(2000, i - 1, 1).toLocaleDateString(PLANG, {month: 'long'}); } catch (e) { n = String(i); } months[i] = n; }
+    const years = {};
+    for (let i = Math.min(y, now.getFullYear()); i <= Math.max(y, now.getFullYear() + 5); i++) years[i] = String(i);
+    const sd = select(Object.fromEntries(Array.from({length: 31}, (_, i) => [String(i + 1), String(i + 1)])), String(d), v => { d = +v; emit(); });
+    const sm = select(months, String(mo), v => { mo = +v; emit(); });
+    const sy = select(years, String(y), v => { y = +v; emit(); });
+    sd.setAttribute('aria-label', T('day')); sm.setAttribute('aria-label', T('month')); sy.setAttribute('aria-label', T('year'));
+    const order = FMT.date === 'mdy' ? [sm, sd, sy] : FMT.date === 'ymd' ? [sy, sm, sd] : [sd, sm, sy];
+    return el('span', {class: 'datein'}, ...order.flatMap((x, i) => i ? [' ', x] : [x]));
+  }
+  /** Scelta del formato (in cima ai promemoria). */
+  function fmtChooser(onchange) {
+    return el('div', {class: 'row', style: 'max-width:520px'},
+      field(T('fmt_time'), select({h24: T('fmt_24'), h12: T('fmt_12')}, FMT.h12 ? 'h12' : 'h24', v => { FMT.h12 = v === 'h12'; saveFmt(); onchange(); })),
+      field(T('fmt_date'), select({dmy: T('fmt_dmy'), mdy: T('fmt_mdy'), ymd: T('fmt_ymd')}, FMT.date, v => { FMT.date = v; saveFmt(); onchange(); })));
   }
   function select(opts, value, onchange, id) {
     return el('select', {id, onchange: e => onchange(e.target.value)},
@@ -2225,9 +2298,11 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       old0170 = (cfg.pages.some(p => p.tiles.some(t => ['tg_video', 'call_me', 'torch', 'magnifier', 'where', 'music', 'news'].includes(t.type)))
         || ['blockPremium', 'blockInternational', 'simAlert', 'fallDetection', 'heatAlert', 'morningBrief'].some(k => cfg.phone[k])
         || cfg.phone.longCallMinutes || cfg.phone.inactivityHours || cfg.phone.safeZoneRadius || cfg.phone.callVolumePercent || cfg.phone.fontScale
-        || (cfg.emergency && Object.values(cfg.emergency).some(v => v))) && !newer(app, '0.17.0');
-    warn.hidden = !(app && (old090 || old0100 || old0101 || old0120 || old0130 || old0140 || old0170));
-    warn.textContent = old090 ? T('old_app_warn', app || '?') : old0100 ? T('old_app_warn_0100', app || '?') : old0101 ? T('old_app_warn_0101', app || '?') : old0120 ? T('old_app_warn_0120', app || '?') : old0130 ? T('old_app_warn_0130', app || '?') : old0140 ? T('old_app_warn_0140', app || '?') : T('old_app_warn_0170', app || '?');
+        || (cfg.emergency && Object.values(cfg.emergency).some(v => v))) && !newer(app, '0.17.0'),
+      old0270 = (cfg.pages.some(p => p.tiles.some(t => t.type === 'agenda'))
+        || (cfg.phone.remoteAppAllowed || []).length || (cfg.phone.remoteAppWords || []).length) && !newer(app, '0.27.0');
+    warn.hidden = !(app && (old090 || old0100 || old0101 || old0120 || old0130 || old0140 || old0170 || old0270));
+    warn.textContent = old090 ? T('old_app_warn', app || '?') : old0100 ? T('old_app_warn_0100', app || '?') : old0101 ? T('old_app_warn_0101', app || '?') : old0120 ? T('old_app_warn_0120', app || '?') : old0130 ? T('old_app_warn_0130', app || '?') : old0140 ? T('old_app_warn_0140', app || '?') : old0170 ? T('old_app_warn_0170', app || '?') : T('old_app_warn_0270', app || '?');
     const p = problems(), box = document.getElementById('issues');
     box.replaceChildren(...(p.length ? [el('b', {}, T('p_title')), el('ul', {}, p.map(x => el('li', {}, x)))] : []));
     document.getElementById('pubbtn').disabled = p.length > 0;
@@ -2374,6 +2449,19 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         el('p', {class: 'hint'}, T('album_zoom_hint')));
     }
     if (t.type === 'search') parts.push(el('p', {class: 'hint'}, T('search_hint')));
+    if (t.type === 'agenda') {
+      // Sezioni mostrate all'anziano; tutte = lista vuota (così le sezioni di versioni future compaiono da sole).
+      const all = AGENDA_TILE, on = (t.sections || []).filter(x => all.includes(x));
+      const chosen = on.length ? on : all.slice();
+      parts.push(el('p', {class: 'hint'}, T('agenda_hint')), el('label', {}, T('agenda_sections')),
+        el('div', {class: 'days'}, all.map(k => el('label', {}, el('input', {type: 'checkbox', checked: chosen.includes(k), onchange: e => {
+          let next = e.target.checked ? chosen.concat(k) : chosen.filter(x => x !== k);
+          if (!next.length) { e.target.checked = true; return; }
+          next = all.filter(x => next.includes(x));
+          if (next.length === all.length) delete t.sections; else t.sections = next;
+          changed();
+        }}), ' ' + T('agenda_' + k)))));
+    }
     if (['torch', 'magnifier', 'where'].includes(t.type)) parts.push(el('p', {class: 'hint'}, T(t.type + '_hint')));
     if (t.type === 'music') parts.push(el('p', {class: (t.folders || []).length ? 'msg' : 'hint'}, (t.folders || []).length ? T('music_folders_n', t.folders.length) : T('music_hint')));
     if (t.type === 'news') {
@@ -2490,26 +2578,35 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
 
   // -------- promemoria
   const STOCK = JSON.parse(document.getElementById('pubform').dataset.stock || '{}');
-  function renderRem() {
-    const box = document.getElementById('t-rem');
-    const items = cfg.reminders.slice().sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(r => {
+  /** Data locale «AAAA-MM-GG» fra [plus] giorni. */
+  function isoDay(plus) { const d = new Date(); d.setDate(d.getDate() + (plus || 0)); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  /** Sezione di un promemoria, come Agenda.kt sul telefono. */
+  function remSection(r) {
+    if (!r.date) { const ds = (r.days || []).filter(x => x >= 1 && x <= 7); return !ds.length || new Set(ds).size === 7 ? 'daily' : 'recurring'; }
+    if (r.date < isoDay(0)) return 'past';
+    return r.date === isoDay(0) ? 'today' : r.date === isoDay(1) ? 'tomorrow' : r.date === isoDay(2) ? 'after' : 'later';
+  }
+  const remOpen = new Set();
+  /** Nome breve del giorno ISO (1 = lunedì) nella lingua del portale: il 1° gennaio 2024 era lunedì. */
+  function dayName(i) { try { return new Date(2024, 0, i).toLocaleDateString(PLANG, {weekday: 'short'}); } catch (e) { return DAYS[i - 1]; } }
+  function remForm(r) {
       const set = (k, v) => { r[k] = v; changed(); };
       const all = !r.days || !r.days.length;
       const oneDay = !!r.date;
-      return el('div', {class: 'rem'},
+      return el('div', {class: 'rem', style: 'margin-top:0'},
         el('div', {style: 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'}, PRESETS.map(([ic, key]) =>
           el('button', {type: 'button', class: 'small sec', onclick: () => { r.icon = ic; r.title = T(key); changed(); renderRem(); }}, sym(ic), T(key)))),
         el('div', {class: 'row'},
-          field(T('hour'), el('input', {type: 'time', value: r.time || '08:00', onchange: e => { set('time', e.target.value); renderRem(); }})),
+          field(T('hour'), timeIn(r.time || '08:00', v => { set('time', v); renderRem(); })),
           field(T('rem_title'), el('input', {type: 'text', value: r.title || '', onchange: e => set('title', e.target.value)})),
           field(T('detail'), el('input', {type: 'text', value: r.detail || '', placeholder: T('detail_placeholder'), onchange: e => set('detail', e.target.value)}))),
         el('div', {class: 'row'},
           field(T('rem_icon'), symPicker(r.icon || 'pill', v => { set('icon', v); renderRem(); })),
           el('div', {}, el('label', {style: 'font-weight:600'}, el('input', {type: 'checkbox', checked: oneDay, onchange: e => {
-            if (e.target.checked) { const d = new Date(Date.now() + 86400000); set('date', d.toISOString().slice(0, 10)); } else { delete r.date; changed(); }
+            if (e.target.checked) { set('date', isoDay(1)); } else { delete r.date; changed(); }
             renderRem();
           }}), ' ' + T('rem_one_day')),
-          oneDay ? el('input', {type: 'date', value: r.date, onchange: e => set('date', e.target.value)}) : '')),
+          oneDay ? dateIn(r.date, v => { set('date', v); renderRem(); }) : '')),
         oneDay ? '' : el('label', {}, T('days')),
         oneDay ? '' : el('div', {class: 'days'}, DAYS.map((d, i) => el('label', {}, el('input', {type: 'checkbox', checked: all || r.days.includes(i + 1), onchange: e => {
           let ds = all ? [1, 2, 3, 4, 5, 6, 7] : r.days.slice();
@@ -2534,19 +2631,34 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         el('div', {class: 'row', style: 'align-items:center;margin-top:8px'},
           el('label', {style: 'margin:0;font-weight:400'}, el('input', {type: 'checkbox', checked: r.enabled !== false, onchange: e => set('enabled', e.target.checked)}), ' ' + T('active')),
           el('div', {style: 'flex:0 0 auto'}, el('button', {type: 'button', class: 'small danger', onclick: () => {
-            if (!confirm(T('delete_rem_confirm', r.time))) return;
-            cfg.reminders = cfg.reminders.filter(x => x !== r); changed(); renderRem();
+            if (!confirm(T('delete_rem_confirm', fmtTime(r.time)))) return;
+            cfg.reminders = cfg.reminders.filter(x => x !== r); remOpen.delete(r.id); changed(); renderRem();
           }}, T('delete')))));
-    });
+  }
+  function renderRem() {
+    const box = document.getElementById('t-rem');
+    const byTime = (a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').padStart(5, '0').localeCompare((b.time || '').padStart(5, '0')) || (a.title || '').localeCompare(b.title || '');
+    const groups = AGENDA_ALL.map(sec => [sec, cfg.reminders.filter(r => remSection(r) === sec).sort(byTime)]).filter(g => g[1].length);
+    const row = r => {
+      const open = remOpen.has(r.id), sec = remSection(r);
+      const when = sec === 'recurring' ? r.days.slice().sort().map(dayName).join(', ') : (sec === 'later' || sec === 'past') ? fmtDate(r.date) : '';
+      const info = [r.detail, when, r.enabled === false ? T('rem_off') : ''].filter(Boolean).join(' · ');
+      return el('div', {class: 'remitem' + (open ? ' open' : '')},
+        el('button', {type: 'button', class: 'remrow', 'aria-expanded': String(open), onclick: () => { if (open) remOpen.delete(r.id); else remOpen.add(r.id); renderRem(); }},
+          sym(r.icon || 'pill'), el('b', {class: 'remtime'}, fmtTime(r.time)),
+          el('span', {class: 'remtitle'}, r.title || '', info ? el('small', {}, info) : ''), sym('chevron', open ? 'up' : '')),
+        open ? remForm(r) : '');
+    };
     box.replaceChildren(
       el('p', {}, T('rem_intro')),
-      ...(items.length ? items : [el('p', {class: 'hint'}, T('no_reminders'))]),
-      el('p', {}, el('button', {type: 'button', class: 'sec', onclick: () => {
-        cfg.reminders.push({id: uid('r'), time: '08:00', days: [], title: T('def_reminder_title'), detail: '', icon: 'pill', snoozeMinutes: 10, repeatMinutes: 5, maxRepeats: 6, enabled: true});
-        changed(); renderRem();
-      }}, T('add_reminder'))));
+      el('p', {}, el('button', {type: 'button', onclick: () => {
+        const r = {id: uid('r'), time: '08:00', days: [], title: T('def_reminder_title'), detail: '', icon: 'pill', snoozeMinutes: 10, repeatMinutes: 5, maxRepeats: 6, enabled: true};
+        cfg.reminders.push(r); remOpen.add(r.id); changed(); renderRem();
+      }}, T('add_reminder'))),
+      fmtChooser(() => { renderRem(); renderPhone(); }),
+      ...(groups.length ? groups.flatMap(([sec, list]) => [el('h3', {class: 'remsec'}, T('agenda_' + sec)), ...list.map(row)]) : [el('p', {class: 'hint'}, T('no_reminders'))]));
     // Nomi leggibili nella tabella esiti
-    document.querySelectorAll('[data-rem]').forEach(td => { const r = cfg.reminders.find(x => x.id === td.dataset.rem); if (r) td.textContent = r.time + ' · ' + (r.title || ''); });
+    document.querySelectorAll('[data-rem]').forEach(td => { const r = cfg.reminders.find(x => x.id === td.dataset.rem); if (r) td.textContent = fmtTime(r.time) + ' · ' + (r.title || ''); });
   }
 
   // -------- telefono
@@ -2602,6 +2714,26 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       ),
       group('grp_safety',
         check('remoteAppAlert', T('remote_apps'), T('remote_apps_hint')),
+        p.remoteAppAlert ? (() => {
+          const allowed = p.remoteAppAllowed || [], inst = new Set(DEV.map(a => a.pkg));
+          // Stesso nome con più pacchetti (RustDesk): una sola casella per tutti.
+          const byName = {};
+          REMOTE_APPS.forEach(([pkg, nm]) => { (byName[nm] = byName[nm] || []).push(pkg); });
+          const list = Object.entries(byName).sort((a, b) => (b[1].some(x => inst.has(x)) - a[1].some(x => inst.has(x))));
+          return el('div', {style: 'margin:0 0 12px 24px'},
+            el('p', {class: 'hint'}, T('remote_apps_list')),
+            el('div', {style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px'}, list.map(([nm, pkgs]) =>
+              el('label', {style: 'font-weight:400;margin:0'}, el('input', {type: 'checkbox', checked: pkgs.every(x => allowed.includes(x)), onchange: e => {
+                const next = e.target.checked ? allowed.concat(pkgs) : allowed.filter(x => !pkgs.includes(x));
+                if (next.length) p.remoteAppAllowed = [...new Set(next)]; else delete p.remoteAppAllowed;
+                changed(); renderPhone();
+              }}), ' ' + nm, pkgs.some(x => inst.has(x)) ? el('b', {}, ' · ' + T('remote_apps_installed')) : ''))),
+            field(T('remote_apps_words'), el('input', {type: 'text', value: (p.remoteAppWords || []).join(', '), placeholder: 'pippolodesk', onchange: e => {
+              const w = e.target.value.split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+              if (w.length) p.remoteAppWords = w; else delete p.remoteAppWords;
+              changed();
+            }}), T('remote_apps_words_hint')));
+        })() : '',
         check('scamGuard', T('scam_guard'), T('scam_guard_hint')),
         check('blockPremium', T('block_premium'), T('block_premium_hint')),
         check('blockInternational', T('block_international'), T('block_international_hint')),

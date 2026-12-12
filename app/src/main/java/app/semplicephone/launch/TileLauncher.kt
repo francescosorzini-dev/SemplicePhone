@@ -65,7 +65,7 @@ class TileLauncher(
             TileType.WA_VIDEO, TileType.TG_VIDEO -> context.getString(R.string.voice_video, name)
             TileType.SMS -> context.getString(R.string.voice_sms, name)
             TileType.APP, TileType.URL, TileType.SHORTCUT, TileType.SEARCH, TileType.RADIO, TileType.MUSIC, TileType.NEWS,
-            TileType.MAGNIFIER, TileType.WHERE_AM_I -> context.getString(R.string.voice_open, name)
+            TileType.MAGNIFIER, TileType.WHERE_AM_I, TileType.AGENDA -> context.getString(R.string.voice_open, name)
             else -> null
         }
     }
@@ -109,7 +109,7 @@ class TileLauncher(
                 TileType.RADIO -> onRadio(tile)
                 TileType.MESSAGES -> perform(tile.copy(type = TileType.APP, target = "@sms"), sos)
                 TileType.TORCH -> app.semplicephone.tools.Torch.toggle(context)
-                TileType.MAGNIFIER, TileType.WHERE_AM_I, TileType.CALL_ME, TileType.MUSIC, TileType.NEWS -> onTool(tile)
+                TileType.MAGNIFIER, TileType.WHERE_AM_I, TileType.CALL_ME, TileType.MUSIC, TileType.NEWS, TileType.AGENDA -> onTool(tile)
                 TileType.CLOCK, TileType.WEATHER, TileType.PHOTOS, TileType.UNKNOWN -> Unit
             }
         } catch (e: ActivityNotFoundException) {

@@ -30,6 +30,9 @@ logiciel libre.
 - **Rappels pour les médicaments et les activités** (médicament, douche, courses, rendez-vous, partie de
   cartes…) : alarme en plein écran même téléphone verrouillé, avec la photo du comprimé. Elle sonne
   jusqu'à ce que quelqu'un appuie sur « Pris » ou « Fait ».
+- **Rendez-vous.** Une tuile montre les rappels en lecture seule, par Tous les jours, Récurrents,
+  Aujourd'hui, Demain, Après-demain et Prochainement (la famille choisit les sections) ; un appui long
+  lit une ligne à voix haute. Le bonjour parlé dit les rendez-vous du jour avec les heures en toutes lettres.
 - **Appels manqués.** La tuile montre qui a appelé sans être rappelé : un appui sur le nom et on
   rappelle.
 - **On ne se perd pas.** Un bouton « Accueil » reste visible dans les autres applis : un appui et on
@@ -52,7 +55,7 @@ logiciel libre.
   voix haute, « Tu m'appelles ? » à un proche, musique des dossiers du téléphone, actualités lues à
   voix haute.
 - **Contre les arnaques** : alerte si une appli de prise de contrôle à distance est installée (AnyDesk,
-  TeamViewer…), liens d'inconnus signalés et impossibles à ouvrir, blocage des numéros surtaxés et
+  TeamViewer… ; la famille peut autoriser celles qu'elle utilise et en ajouter d'autres par leur nom), liens d'inconnus signalés et impossibles à ouvrir, blocage des numéros surtaxés et
   étrangers, alerte à la famille en cas d'appels longs avec des inconnus.
 - **Sécurité** : détection des chutes avec « Ça va ? » et sensibilité réglable, alertes pour carte SIM
   retirée et téléphone inutilisé, forte chaleur, zone sûre (édition Avancée), fiche pour les secours

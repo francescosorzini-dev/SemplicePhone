@@ -1,3 +1,0 @@
-- Explications des tuiles mises à jour : album, loupe et nouvelles avec les nouvelles commandes par symboles
-- Portail : feuille à imprimer avec le X en haut et le SOS qui appelle le numéro suivant ; messages vidéo fermés avec le X
-- Documentation et politique de confidentialité revues
