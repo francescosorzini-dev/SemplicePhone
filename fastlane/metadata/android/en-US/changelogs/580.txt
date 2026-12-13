@@ -1,1 +1,2 @@
 - "Hold to open": the ring and the yellow border follow the real edge of the tile, with no frame in between
+- Removed the thin dark line around coloured tiles

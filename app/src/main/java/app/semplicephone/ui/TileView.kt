@@ -141,7 +141,7 @@ private fun ActionTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modif
         modifier
             .clip(TileShape)
             .background(bg)
-            .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+            .then(if (bg.isLight()) Modifier.border(2.dp, Palette.Ink, TileShape) else Modifier) // 0 dp disegnerebbe comunque una riga sottile
             .then(if (hold) Modifier.holdFeedback(interaction, nudge, fg) else Modifier)
             .combinedClickable(
                 interactionSource = interaction,
@@ -421,7 +421,7 @@ private fun ClockTile(tile: Tile, launcher: TileLauncher, modifier: Modifier, on
         modifier
             .clip(TileShape)
             .background(bg)
-            .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+            .then(if (bg.isLight()) Modifier.border(2.dp, Palette.Ink, TileShape) else Modifier) // 0 dp disegnerebbe comunque una riga sottile
             .secretTaps(taps, onLongPress = {
                 haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                 launcher.speakText(spoken)
@@ -460,7 +460,8 @@ private fun SosTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modifier
         modifier
             .clip(TileShape)
             .background(bg)
-            .border(if (sosFlash) 6.dp else 0.dp, HoldYellow, TileShape)
+            // Solo quando serve: un bordo di 0 dp disegna comunque una riga sottile.
+            .then(if (sosFlash) Modifier.border(6.dp, HoldYellow, TileShape) else Modifier)
             .semantics {
                 role = Role.Button
                 contentDescription = sosDesc
@@ -541,7 +542,7 @@ private fun WeatherTile(tile: Tile, launcher: TileLauncher, modifier: Modifier) 
         modifier
             .clip(TileShape)
             .background(bg)
-            .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+            .then(if (bg.isLight()) Modifier.border(2.dp, Palette.Ink, TileShape) else Modifier) // 0 dp disegnerebbe comunque una riga sottile
             .combinedClickable(onLongClick = { launcher.speakText(spoken) }, onClick = { launcher.speakText(spoken) })
             .semantics { contentDescription = spoken }
             .padding(12.dp),
@@ -694,7 +695,7 @@ private fun MissedCallsTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, 
     val base = modifier
         .clip(TileShape)
         .background(bg)
-        .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+        .then(if (bg.isLight()) Modifier.border(2.dp, Palette.Ink, TileShape) else Modifier) // 0 dp disegnerebbe comunque una riga sottile
         .semantics { contentDescription = spoken }
 
     if (!readable || rows.isEmpty()) {
@@ -811,7 +812,7 @@ private fun MessagesTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, mod
     val base = modifier
         .clip(TileShape)
         .background(bg)
-        .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+        .then(if (bg.isLight()) Modifier.border(2.dp, Palette.Ink, TileShape) else Modifier) // 0 dp disegnerebbe comunque una riga sottile
         .semantics { contentDescription = spokenAll }
 
     if (!readable || messages.isEmpty()) {

@@ -1,1 +1,2 @@
 - „Zum Öffnen halten“: Ring und gelber Rand folgen dem echten Rand der Kachel, ohne Rahmen dazwischen
+- Dünne dunkle Linie um farbige Kacheln entfernt

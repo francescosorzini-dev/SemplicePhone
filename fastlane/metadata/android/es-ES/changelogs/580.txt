@@ -1,1 +1,2 @@
 - «Mantener pulsado para abrir»: el anillo y el borde amarillo siguen el borde real del recuadro, sin marco en medio
+- Quitada la línea oscura fina alrededor de los recuadros de color
