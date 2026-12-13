@@ -123,7 +123,8 @@ fun HomeScreen(
             ) { MessageBanner(m, it) })
         }
         if (config.phone.permissionBanner && permissionProblems.isNotEmpty()) {
-            add(HomeAlert(stringResource(R.string.perm_banner, permissionProblems.joinToString(", ")), "alert", Palette.WarnSoft, Palette.Ink, onFixPermissions) { PermissionBanner(permissionProblems, it) })
+            // Nella riga solo il primo (quelli dell'SOS vengono prima), con «…» se ce ne sono altri: l'elenco completo è nella fascia.
+            add(HomeAlert(stringResource(R.string.perm_banner, permissionProblems.first() + if (permissionProblems.size > 1) " …" else ""), "alert", Palette.WarnSoft, Palette.Ink, onFixPermissions) { PermissionBanner(permissionProblems, it) })
         }
         lowBattery?.let { lv -> add(HomeAlert(stringResource(R.string.home_battery_low, lv), "battery", Palette.Warn, Color.White, null) { BatteryBanner(lv) }) }
         if (conn != 0) add(HomeAlert(stringResource(if (conn == 1) R.string.conn_airplane else R.string.conn_offline), "web", Palette.WarnSoft, Palette.Ink, { openConnectivity(context, conn) }) { ConnectivityBanner(conn, it) })
