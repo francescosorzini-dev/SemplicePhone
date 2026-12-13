@@ -169,7 +169,7 @@ private fun ActionTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modif
         if (fullPhoto) FullPhoto(tile, launcher) { StandardContent(tile, launcher, fg, wide) }
         else StandardContent(tile, launcher, fg, wide)
         if (badge > 0) Badge(badge, Modifier.align(Alignment.TopEnd).padding(6.dp))
-        if (hold) HoldNote(nudge, Modifier.align(Alignment.BottomCenter))
+        if (hold) HoldNote(nudge, Modifier.align(Alignment.TopCenter)) // in alto: il nome resta leggibile
     }
 }
 
