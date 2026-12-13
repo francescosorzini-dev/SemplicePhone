@@ -1,0 +1,5 @@
+    CallAudioModeStateMachine:
+      Looper (CallAudioModeStateMachine, tid 201) {5d6ff12}
+    CallAudioRouteStateMachine:
+      Current state: QuiescentSpeakerRoute
+        Looper (com.android.server.telecom.CallAudioRouteStateMachine, tid 200) {82e46e3}

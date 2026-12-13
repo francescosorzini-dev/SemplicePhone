@@ -1,0 +1,1 @@
+12-13 15:12:10.145   522  2200 W WindowManager: Exception thrown during dispatchAppVisibility Window{dd13375 u0 app.semplicephone/app.semplicephone.reminders.ReminderActivity EXITING}

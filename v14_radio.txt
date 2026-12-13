@@ -1,0 +1,5 @@
+    state=null
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33273, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=33295, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=37413, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=37420, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}

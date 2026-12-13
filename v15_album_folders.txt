@@ -1,0 +1,24 @@
+                    "folders": [],
+                    "zoom": false,
+                    "stations": [],
+                    "open": "default",
+--
+                    "folders": [],
+                    "zoom": false,
+                    "stations": [],
+                    "open": "default",
+--
+                    "folders": [
+                        "content://com.android.externalstorage.documents/tree/primary%3ARicordi"
+                    ],
+                    "zoom": false,
+--
+                    "folders": [],
+                    "zoom": false,
+                    "stations": [],
+                    "open": "default",
+--------- beginning of main
+12-13 15:24:07.451 11871 11914 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4
+12-13 15:24:19.009 11871 11912 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4
+12-13 15:24:32.095 11871 11912 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4
+12-13 15:25:18.994 11871 11912 I Album   : dalle cartelle: 3 (1 video): top.png, deep.png, clip.mp4

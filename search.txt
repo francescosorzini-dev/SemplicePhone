@@ -1,0 +1,1 @@
+text="Cerca un'app" text="sett" text="Nessuna app con «sett»"   mCurrentFocus=Window{5842318 u0 app.semplicephone/app.semplicephone.MainActivity}

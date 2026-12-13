@@ -1,0 +1,7 @@
+  mCurrentFocus=Window{7ee4c63 u0 app.semplicephone/app.semplicephone.MainActivity}
+  mCurrentFocus=Window{cccbd1e u0 com.google.android.contacts/com.google.android.apps.contacts.activities.OnboardingSignInActivity}
+  mCurrentFocus=Window{7ee4c63 u0 app.semplicephone/app.semplicephone.MainActivity}
+  mCurrentFocus=Window{cfda2fd u0 com.google.android.dialer/com.android.incallui.LegacyInCallActivity}
+  mCurrentFocus=Window{62d442e u0 com.google.android.contacts/com.google.android.apps.contacts.activities.OnboardingSignInActivity}
+  mCurrentFocus=Window{5842318 u0 app.semplicephone/app.semplicephone.MainActivity}
+  mCurrentFocus=Window{6c54499 u0 app.semplicephone/app.semplicephone.MainActivity}

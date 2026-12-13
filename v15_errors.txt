@@ -1,0 +1,60 @@
+12-13 15:15:09.797  9260  9260 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 15:15:09.800  9260  9260 I AndroidRuntime: Using default boot image
+12-13 15:15:09.800  9260  9260 I AndroidRuntime: Leaving lock profiling enabled
+12-13 15:15:09.802  9260  9260 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 15:15:09.802  9260  9260 I app_process: Using CollectorTypeCC GC.
+12-13 15:15:09.850  9260  9260 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 15:15:09.858  9260  9260 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 15:15:09.858  9260  9260 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 15:15:09.862  9260  9260 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 15:15:09.862  9260  9260 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 15:15:09.864  9260  9260 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+--
+12-13 15:15:09.876  9260  9260 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 15:15:09.877  9260  9260 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 15:15:09.877  9260  9260 I UiAutomation: Initialized for user 0 on display 0
+12-13 15:15:09.877  9260  9260 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 15:15:09.878   341  9240 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-13 15:15:09.878   522  2153 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 15:15:09.878   522  2153 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 15:15:09.884   522  2153 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 15:15:09.885  1642  2415 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+--
+12-13 15:15:10.989  9260  9260 D AndroidRuntime: Shutting down VM
+12-13 15:15:10.993   522   522 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-13 15:15:10.996  1642  2415 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 15:15:11.002  1642  1787 I AiAiEcho: Predicting[0]: 
+12-13 15:15:11.002  1642  1787 I AiAiEcho: EchoTargets: 
+12-13 15:15:11.002  1642  1787 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 15:15:11.009  1642  1787 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 15:15:11.010  1642  1787 I AiAiEcho: Predicting[0]: 
+12-13 15:15:11.010  1642  1787 I AiAiEcho: EchoTargets: 
+--
+12-13 15:15:19.822  9313  9313 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 15:15:19.825  9313  9313 I AndroidRuntime: Using default boot image
+12-13 15:15:19.825  9313  9313 I AndroidRuntime: Leaving lock profiling enabled
+12-13 15:15:19.827  9313  9313 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 15:15:19.827  9313  9313 I app_process: Using CollectorTypeCC GC.
+12-13 15:15:19.874  9313  9313 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 15:15:19.882  9313  9313 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 15:15:19.882  9313  9313 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 15:15:19.887  9313  9313 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 15:15:19.887  9313  9313 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 15:15:19.888  9313  9313 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+--
+12-13 15:15:19.900  9313  9313 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 15:15:19.902  9313  9313 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 15:15:19.902  9313  9313 I UiAutomation: Initialized for user 0 on display 0
+12-13 15:15:19.902  9313  9313 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 15:15:19.903   522  2674 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 15:15:19.903   522  2674 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 15:15:19.904   522  2674 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 15:15:19.905  1642  2415 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 15:15:19.905  1642  1787 I AiAiEcho: Predicting[0]: 
+--
+12-13 15:15:20.974  9313  9313 D AndroidRuntime: Shutting down VM
+12-13 15:15:21.779   522  2674 D OomAdjuster: Not killing cached processes
+12-13 15:15:21.834   522  1855 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-13 15:15:21.837  3654  3729 D SplashScreenView: Build android.window.SplashScreenView{a55ff60 V.E...... ......ID 0,0-0,0}
+12-13 15:15:21.837  3654  3729 D SplashScreenView: Icon: view: android.widget.ImageView{ead2c19 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@78194de size: 420
+12-13 15:15:21.837  3654  3729 D SplashScreenView: Branding: view: android.view.View{f3c36bf G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
