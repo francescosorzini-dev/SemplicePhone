@@ -62,6 +62,10 @@ publicidad, software libre.
 - **Comodidad**: respuestas de voz a los mensajes de la familia, existencias de pastillas, buenos días
   hablado, volumen de llamada alto, texto grande en todas las apps, aviso en el inicio si internet está
   apagado o el modo avión activado (se puede desactivar); un recuadro cuando falta un permiso (p. ej. el SOS solo abriría el teclado), con aviso a la familia.
+- **Avisos en el inicio sin mover los recuadros**: los avisos fijos (mensaje, permiso, batería, internet,
+  inicio) comparten una fila arriba con el más importante y «+N», que al tocarla abre la lista; los avisos
+  breves aparecen encima de la cuadrícula; con «mantener pulsado para abrir» el propio recuadro muestra un
+  anillo que se llena y, tras un toque demasiado corto, un borde amarillo con «Mantén pulsado».
 - **Álbum.** Las fotos subidas y las de las carpetas del teléfono (Cámara, WhatsApp) pasan solas; un
   toque abre la foto a pantalla completa solo con símbolos grandes (‹ ›, presentación, girar, X arriba);
   también gira con el teléfono; presentación sin botones hasta que se toca; vídeos con ▶/❚❚ en el centro,

@@ -131,18 +131,31 @@ private fun ActionTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modif
     // Riquadro senza scritta (solo icona): per TalkBack e per la voce vale il nome predefinito del tipo.
     val context = androidx.compose.ui.platform.LocalContext.current
     val name = tile.label.ifBlank { app.semplicephone.ui.settings.defaultLabel(context, tile.type) }
+    // «Tieni premuto per aprire»: il segnale sta sul riquadro stesso, la griglia non si muove mai.
+    val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    var nudge by remember { androidx.compose.runtime.mutableIntStateOf(0) }
 
     Box(
         modifier
             .clip(TileShape)
             .background(bg)
             .border(if (bg.isLight()) 2.dp else 0.dp, Palette.Ink, TileShape)
+            .then(if (hold) Modifier.holdFeedback(interaction, nudge, fg) else Modifier)
             .combinedClickable(
+                interactionSource = interaction,
+                indication = androidx.compose.foundation.LocalIndication.current,
                 role = Role.Button,
                 onClickLabel = name,
-                // «Tieni premuto per aprire» (tremore): il tocco breve dice solo il nome.
+                // «Tieni premuto per aprire» (tremore): il tocco breve dice il nome e lo ricorda sul riquadro.
                 onLongClick = { if (hold) launcher.launch(tile, sos) else launcher.speakLabel(tile) },
-                onClick = { if (hold) launcher.holdHint(tile) else launcher.launch(tile, sos) },
+                onClick = {
+                    if (hold) {
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                        nudge++
+                        launcher.holdHint(tile)
+                    } else launcher.launch(tile, sos)
+                },
             )
             .semantics {
                 if (tile.label.isBlank() && name.isNotBlank()) contentDescription = name
@@ -155,6 +168,59 @@ private fun ActionTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modif
         if (fullPhoto) FullPhoto(tile, launcher) { StandardContent(tile, launcher, fg, wide) }
         else StandardContent(tile, launcher, fg, wide)
         if (badge > 0) Badge(badge, Modifier.align(Alignment.TopEnd).padding(6.dp))
+        if (hold) HoldNote(nudge, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/**
+ * Con «tieni premuto per aprire»: mentre il dito è giù un anello percorre il bordo del riquadro (pieno =
+ * si apre); dopo un tocco troppo breve il bordo diventa giallo per due secondi.
+ */
+@Composable
+private fun Modifier.holdFeedback(interaction: androidx.compose.foundation.interaction.MutableInteractionSource, nudge: Int, fg: Color): Modifier {
+    val ring = remember { Animatable(0f) }
+    val longMs = androidx.compose.ui.platform.LocalViewConfiguration.current.longPressTimeoutMillis.toInt()
+    LaunchedEffect(interaction) {
+        var job: kotlinx.coroutines.Job? = null
+        interaction.interactions.collect { i ->
+            when (i) {
+                is androidx.compose.foundation.interaction.PressInteraction.Press -> {
+                    job?.cancel(); job = launch { ring.snapTo(0f); ring.animateTo(1f, tween(longMs, easing = LinearEasing)) }
+                }
+                is androidx.compose.foundation.interaction.PressInteraction.Release,
+                is androidx.compose.foundation.interaction.PressInteraction.Cancel -> { job?.cancel(); launch { ring.snapTo(0f) } }
+            }
+        }
+    }
+    var flash by remember { mutableStateOf(false) }
+    LaunchedEffect(nudge) { if (nudge > 0) { flash = true; kotlinx.coroutines.delay(2000); flash = false } }
+    val ringColor = if (fg == Palette.Ink) Palette.Ink else Color.White
+    return drawWithContent {
+        drawContent()
+        val stroke = 6.dp.toPx()
+        val outline = TileShape.createOutline(size.copy(size.width - stroke, size.height - stroke), layoutDirection, this)
+        val path = androidx.compose.ui.graphics.Path().apply { addOutline(outline); translate(androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2)) }
+        if (flash) drawPath(path, HoldYellow, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+        val p = ring.value
+        if (p > 0f) {
+            val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
+            val part = androidx.compose.ui.graphics.Path()
+            measure.getSegment(0f, measure.length * p, part, true)
+            drawPath(part, ringColor, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+    }
+}
+
+private val HoldYellow = Color(0xFFFFD54F)
+
+/** «Tieni premuto» scritto piccolo dentro il riquadro, per due secondi dopo un tocco troppo breve. */
+@Composable
+private fun HoldNote(nudge: Int, modifier: Modifier) {
+    var show by remember { mutableStateOf(false) }
+    LaunchedEffect(nudge) { if (nudge > 0) { show = true; kotlinx.coroutines.delay(2000); show = false } }
+    if (!show) return
+    Box(modifier.padding(8.dp).fillMaxWidth().clip(Ui.ShapeSmall).background(Palette.Ink).border(2.dp, HoldYellow, Ui.ShapeSmall).padding(horizontal = 8.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+        FitText(stringResource(R.string.hold_short), Color.White, TextSize.Small, maxLines = 1)
     }
 }
 
@@ -384,11 +450,15 @@ private fun SosTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modifier
     val fg = contentColorFor(bg)
     val sosDesc = stringResource(R.string.sos_tile_desc, tile.label.ifBlank { "SOS" }, sos.holdSeconds)
     val holdToast = stringResource(R.string.sos_hold_toast)
+    var sosNudge by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    var sosFlash by remember { mutableStateOf(false) }
+    LaunchedEffect(sosNudge) { if (sosNudge > 0) { sosFlash = true; kotlinx.coroutines.delay(2000); sosFlash = false } }
 
     Box(
         modifier
             .clip(TileShape)
             .background(bg)
+            .border(if (sosFlash) 6.dp else 0.dp, HoldYellow, TileShape)
             .semantics {
                 role = Role.Button
                 contentDescription = sosDesc
@@ -405,7 +475,9 @@ private fun SosTile(tile: Tile, sos: SosConfig, launcher: TileLauncher, modifier
                         if (job.isActive) {
                             job.cancel()
                             if (released) {
-                                Hint.show(context, holdToast, speak = false)
+                                // Tocco troppo breve: bordo giallo sul riquadro e la frase detta a voce (niente fascia).
+                                sosNudge++
+                                app.semplicephone.ui.Voice.speak(context, holdToast)
                             }
                         }
                         scope.launch { progress.snapTo(0f) }

@@ -1,0 +1,2 @@
+- Hinweise verschieben die Kacheln nicht mehr: dauerhafte (Nachricht, Berechtigung, Akku, Internet) in einer Zeile oben mit „+N“ und Liste beim Tippen; kurze über dem Raster
+- „Zum Öffnen halten“: Ring auf der Kachel beim Halten, gelber Rand und Stimme nach zu kurzem Tippen

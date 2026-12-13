@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -107,6 +108,29 @@ fun HomeScreen(
         monoIcons = config.phone.appIcons == "mono",
     )
     androidx.compose.runtime.CompositionLocalProvider(LocalTileLook provides look) {
+    // Avvisi fissi: una sola riga in alto con il più importante e «+N»; toccandola si vede l'elenco.
+    // La griglia si accorcia una volta sola (quando c'è almeno un avviso), non a ogni avviso in più.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val conn = if (config.phone.connectivityBanner) connectivityState() else 0
+    val threshold = config.phone.batteryAlertPercent.takeIf { it > 0 } ?: 15
+    val lowBattery = battery?.takeIf { !it.charging && it.level in 0..threshold }?.level
+    var showAlerts by remember { androidx.compose.runtime.mutableStateOf(false) }
+    val alerts = buildList {
+        message?.let { m ->
+            add(HomeAlert(
+                if (m.from.isNotBlank()) stringResource(R.string.message_from, m.from) else stringResource(R.string.message_title),
+                "message", Palette.Accent, Color.White, onOpenMessage,
+            ) { MessageBanner(m, it) })
+        }
+        if (config.phone.permissionBanner && permissionProblems.isNotEmpty()) {
+            add(HomeAlert(stringResource(R.string.perm_banner, permissionProblems.joinToString(", ")), "alert", Palette.WarnSoft, Palette.Ink, onFixPermissions) { PermissionBanner(permissionProblems, it) })
+        }
+        lowBattery?.let { lv -> add(HomeAlert(stringResource(R.string.home_battery_low, lv), "battery", Palette.Warn, Color.White, null) { BatteryBanner(lv) }) }
+        if (conn != 0) add(HomeAlert(stringResource(if (conn == 1) R.string.conn_airplane else R.string.conn_offline), "web", Palette.WarnSoft, Palette.Ink, { openConnectivity(context, conn) }) { ConnectivityBanner(conn, it) })
+        if (showSetHomeBanner) add(HomeAlert(stringResource(R.string.home_set_default), "home", Palette.Ink, Color.White, onSetHome) { SetHomeBanner(it) })
+    }
+    if (alerts.isEmpty()) showAlerts = false
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier
             .fillMaxSize()
@@ -115,12 +139,7 @@ fun HomeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(Gap),
     ) {
-        if (showSetHomeBanner) SetHomeBanner(onSetHome)
-        message?.let { MessageBanner(it, onOpenMessage) }
-        val threshold = config.phone.batteryAlertPercent.takeIf { it > 0 } ?: 15
-        battery?.let { b -> if (!b.charging && b.level in 0..threshold) BatteryBanner(b.level) }
-        if (config.phone.permissionBanner && permissionProblems.isNotEmpty()) PermissionBanner(permissionProblems, onFixPermissions)
-        if (config.phone.connectivityBanner) ConnectivityBanner()
+        if (alerts.isNotEmpty()) AlertRow(alerts) { showAlerts = true }
 
         HorizontalPager(
             state = pagerState,
@@ -131,8 +150,10 @@ fun HomeScreen(
         }
 
         if (pages.size > 1) PageDots(pages.size, pagerState.currentPage)
-        // Avvisi brevi («tieni premuto», app non disponibile): fascia grande e letta a voce.
-        Hint.Host()
+    }
+    // Avvisi brevi (numero mancante, app non disponibile…): sopra la griglia, che non si sposta.
+    Hint.Host(Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(start = 16.dp, end = 16.dp, bottom = 56.dp))
+    if (showAlerts) AlertList(alerts) { showAlerts = false }
     }
     }
     if (bedside) BedsideClock { bedside = false; lastTouch = android.os.SystemClock.elapsedRealtime() }
@@ -297,9 +318,8 @@ private fun SetHomeBanner(onClick: () -> Unit) {
 @Composable
 private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
     val text = androidx.compose.ui.res.stringResource(R.string.perm_banner, problems.joinToString(", "))
-    // Compatto (testo piccolo, una riga per «Sistema ›»): non deve rubare spazio ai riquadri.
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(Ui.ShapeSmall).background(Palette.WarnSoft)
+        Modifier.fillMaxWidth().clip(Ui.ShapeSmall).background(Palette.WarnSoft)
             .border(2.dp, Palette.Warn, Ui.ShapeSmall)
             .clickable(onClick = onFix)
             .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -321,8 +341,9 @@ private fun PermissionBanner(problems: List<String>, onFix: () -> Unit) {
     }
 }
 
+/** 0 = rete a posto, 1 = modalità aereo, 2 = internet spento. Detto a voce una volta per ogni volta che succede. */
 @Composable
-private fun ConnectivityBanner() {
+private fun connectivityState(): Int {
     val context = androidx.compose.ui.platform.LocalContext.current
     val state by androidx.compose.runtime.produceState(0) {
         while (true) {
@@ -333,17 +354,72 @@ private fun ConnectivityBanner() {
             kotlinx.coroutines.delay(10_000)
         }
     }
-    if (state == 0) return
-    val text = androidx.compose.ui.res.stringResource(if (state == 1) R.string.conn_airplane else R.string.conn_offline)
-    // Si dice una volta per ogni volta che succede (e dopo 15 s, per non confondere un attimo senza rete).
-    androidx.compose.runtime.LaunchedEffect(state) { kotlinx.coroutines.delay(15_000); app.semplicephone.ui.Voice.speak(context, text) }
+    if (state != 0) {
+        val text = androidx.compose.ui.res.stringResource(if (state == 1) R.string.conn_airplane else R.string.conn_offline)
+        // Dopo 15 s, per non confondere un attimo senza rete.
+        androidx.compose.runtime.LaunchedEffect(state) { kotlinx.coroutines.delay(15_000); app.semplicephone.ui.Voice.speak(context, text) }
+    }
+    return state
+}
+
+private fun openConnectivity(context: android.content.Context, state: Int) {
+    val action = if (state == 1) android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS else android.provider.Settings.Panel.ACTION_INTERNET_CONNECTIVITY
+    runCatching { context.startActivity(android.content.Intent(action).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** Un avviso fisso della Home: testo breve per la riga, azione al tocco, fascia completa per l'elenco. */
+private class HomeAlert(
+    val short: String, val symbol: String, val bg: Color, val fg: Color, val onClick: (() -> Unit)?,
+    val full: @Composable (onClick: () -> Unit) -> Unit,
+)
+
+/** La riga in alto: l'avviso più importante e, se ce ne sono altri, «+N ›». */
+@Composable
+private fun AlertRow(alerts: List<HomeAlert>, onOpenList: () -> Unit) {
+    val a = alerts.first()
+    val more = alerts.size - 1
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(Ui.ShapeSmall).background(Palette.WarnSoft)
-            .border(3.dp, Palette.Warn, Ui.ShapeSmall)
-            .clickable {
-                val action = if (state == 1) android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS else android.provider.Settings.Panel.ACTION_INTERNET_CONNECTIVITY
-                runCatching { context.startActivity(android.content.Intent(action).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        Modifier.fillMaxWidth().clip(Ui.ShapeSmall).background(a.bg)
+            .then(if (a.bg == Palette.WarnSoft) Modifier.border(2.dp, Palette.Warn, Ui.ShapeSmall) else Modifier)
+            .clickable { if (more > 0) onOpenList() else a.onClick?.invoke() }
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.Icon(Symbols.get(a.symbol), null, Modifier.size(28.dp), tint = if (a.bg == Palette.WarnSoft) Palette.Warn else a.fg)
+        FitText(shown(a.short), a.fg, TextSize.Label, Modifier.weight(1f).padding(horizontal = 10.dp), align = androidx.compose.ui.text.style.TextAlign.Start, maxLines = 2)
+        if (more > 0) {
+            Box(Modifier.clip(Ui.ShapeSmall).background(if (a.fg == Color.White) Color.White else Palette.Ink).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                Text("+$more ›", color = if (a.fg == Color.White) a.bg else Color.White, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
             }
+        } else if (a.onClick != null) Text("›", color = a.fg, fontSize = TextSize.Title, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Tutti gli avvisi, ognuno con la sua azione; la ✕ (o un tocco fuori) chiude. */
+@Composable
+private fun AlertList(alerts: List<HomeAlert>, onClose: () -> Unit) {
+    androidx.activity.compose.BackHandler(onBack = onClose)
+    Box(Modifier.fillMaxSize().background(Color(0x99000000)).clickable(onClick = onClose)) {
+        Column(
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).fillMaxWidth()
+                .clip(Ui.ShapeBig).background(Color.White)
+                .pointerInput(Unit) { detectTapGestures { } } // i tocchi sul riquadro non chiudono
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            ToolHeader(stringResource(R.string.home_alerts_title), "alert", onClose)
+            alerts.forEach { a -> a.full { onClose(); a.onClick?.invoke() } }
+        }
+    }
+}
+
+@Composable
+private fun ConnectivityBanner(state: Int, onClick: () -> Unit) {
+    val text = androidx.compose.ui.res.stringResource(if (state == 1) R.string.conn_airplane else R.string.conn_offline)
+    Row(
+        Modifier.fillMaxWidth().clip(Ui.ShapeSmall).background(Palette.WarnSoft)
+            .border(3.dp, Palette.Warn, Ui.ShapeSmall)
+            .clickable(onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

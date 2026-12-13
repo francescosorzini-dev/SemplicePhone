@@ -60,6 +60,10 @@ e una pagina web da cui la famiglia sistema tutto da lontano. Gratis, senza pubb
 - **Comodità**: risposte vocali ai messaggi della famiglia, scorta delle pastiglie, buongiorno parlato,
   volume delle chiamate alto, testo grande in tutte le app, avviso in Home se internet è spento o è
   attiva la modalità aereo (disattivabile); un riquadro quando manca un permesso (es. l’SOS aprirebbe solo il tastierino), con avviso alla famiglia.
+- **Avvisi in Home senza spostare i riquadri**: gli avvisi fissi (messaggio, permesso, batteria, internet, Home)
+  stanno in una sola riga in alto con il più importante e «+N», che toccata apre l'elenco; gli avvisi brevi
+  compaiono sopra la griglia; con «tieni premuto per aprire» il riquadro stesso mostra un anello che si riempie
+  e, dopo un tocco troppo breve, un bordo giallo con «Tieni premuto».
 - **Album.** Le foto caricate e quelle delle cartelle del telefono (Fotocamera, WhatsApp) scorrono da sole;
   un tocco apre la foto a tutto schermo con soli simboli grandi (‹ › presentazione, gira, X in alto);
   si gira anche girando il telefono; presentazione senza pulsanti finché non si tocca; video con
@@ -393,6 +397,7 @@ validazione.
 | M23 – SOS a cascata, schermo intero e sveglie segnalati, revisione completa dei testi | ✅ |
 | M24 – comandi a soli simboli negli strumenti, album e video che si girano | ✅ |
 | M25 – impegni in sola lettura, promemoria a sezioni, buongiorno naturale, app remote consentite | ✅ |
+| M26 – avvisi in Home che non spostano i riquadri, «tieni premuto» sul riquadro | ✅ |
 
 ### Limiti noti
 

@@ -132,8 +132,10 @@ class TileLauncher(
 
     /** Tocco breve con «tieni premuto per aprire»: dice il nome e ricorda come si apre. */
     fun holdHint(tile: Tile) {
-        speakLabel(tile)
-        app.semplicephone.ui.Hint.show(context, context.getString(R.string.hold_hint), speak = false)
+        // Il segnale si vede sul riquadro (bordo giallo, «Tieni premuto»): qui la voce, nome e come si apre.
+        val speakName = app.semplicephone.data.ConfigRepository.get(context).config.value.phone.speakTiles
+        val name = if (speakName) tile.label.ifBlank { app.semplicephone.ui.settings.defaultLabel(context, tile.type) } else ""
+        app.semplicephone.ui.Voice.speak(context, listOf(name, context.getString(R.string.hold_hint)).filter { it.isNotBlank() }.joinToString(". "))
     }
 
     /** Apre la conversazione del messaggio (azione della sua notifica); in mancanza, l'app che l'ha mandato. */

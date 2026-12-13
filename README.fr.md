@@ -64,6 +64,10 @@ logiciel libre.
 - **Confort** : réponses vocales aux messages de la famille, stock de comprimés, bonjour parlé, volume
   d'appel élevé, grand texte dans toutes les applis, avis sur l'accueil si internet est coupé ou si le
   mode avion est activé (désactivable) ; un cadre quand une autorisation manque (ex. le SOS ouvrirait seulement le clavier), avec alerte à la famille.
+- **Alertes de l'accueil sans déplacer les tuiles** : les alertes durables (message, autorisation, batterie,
+  internet, accueil) partagent une ligne en haut avec la plus importante et « +N », qui ouvre la liste ; les
+  alertes brèves apparaissent par-dessus la grille ; avec « maintenir pour ouvrir », la tuile elle-même montre
+  un anneau qui se remplit et, après un appui trop court, un bord jaune avec « Maintenez ».
 - **Album.** Les photos envoyées et celles des dossiers du téléphone (Appareil photo, WhatsApp)
   défilent toutes seules ; un appui ouvre la photo en plein écran avec seulement de grands symboles
   (‹ ›, diaporama, tourner, X en haut) ; elle tourne aussi avec le téléphone ; diaporama sans boutons

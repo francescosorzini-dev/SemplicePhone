@@ -1,0 +1,2 @@
+- Avvisi in Home che non spostano più i riquadri: quelli fissi (messaggio, permesso, batteria, internet) in una sola riga in alto con «+N» e l'elenco al tocco; quelli brevi sopra la griglia
+- «Tieni premuto per aprire»: anello sul riquadro mentre lo tieni, bordo giallo e voce dopo un tocco troppo breve

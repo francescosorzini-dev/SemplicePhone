@@ -1,0 +1,2 @@
+- Les alertes ne déplacent plus les tuiles : les durables (message, autorisation, batterie, internet) sur une ligne en haut avec « +N » et la liste au toucher ; les brèves par-dessus la grille
+- « Maintenir pour ouvrir » : anneau sur la tuile pendant l'appui, bord jaune et voix après un appui trop court

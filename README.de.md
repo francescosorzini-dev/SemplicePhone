@@ -64,6 +64,10 @@ ohne Werbung, freie Software.
 - **Komfort**: Sprachantworten auf Nachrichten der Familie, Tablettenvorrat, gesprochenes „Guten
   Morgen“, laute Anrufe, große Schrift in allen Apps, Hinweis auf dem Startbildschirm, wenn das
   Internet aus oder der Flugmodus an ist (abschaltbar); ein Feld, wenn eine Berechtigung fehlt (z. B. SOS würde nur die Wähltastatur öffnen), mit Hinweis an die Familie.
+- **Hinweise auf dem Startbildschirm, ohne dass die Kacheln rutschen**: dauerhafte Hinweise (Nachricht,
+  Berechtigung, Akku, Internet, Startbildschirm) teilen sich oben eine Zeile mit dem wichtigsten und „+N“, die
+  beim Tippen die Liste öffnet; kurze Hinweise erscheinen über dem Raster; mit „zum Öffnen halten“ zeigt die
+  Kachel selbst einen Ring, der sich füllt, und nach zu kurzem Tippen einen gelben Rand mit „Gedrückt halten“.
 - **Album.** Hochgeladene Fotos und die Ordner des Handys (Kamera, WhatsApp) wechseln von selbst; ein
   Tipp öffnet das Foto im Vollbild nur mit großen Symbolen (‹ ›, Diashow, Drehen, X oben); es dreht
   sich auch mit dem Handy; Diashow ohne Tasten, bis man tippt; Videos mit ▶/❚❚ in der Mitte, ⏮,

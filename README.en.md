@@ -57,6 +57,10 @@ and a web page where the family sets everything up from afar. Free, no ads, free
   phone unused, extreme heat, safe zone (Advanced edition), rescuers' card on the SOS screen.
 - **Comfort**: voice replies to family messages, pill stock, spoken good morning, loud calls, large text
   in all apps, a Home banner when internet is off or airplane mode is on (can be turned off); a box when a permission is missing (e.g. SOS would only open the dialer), with an alert to the family.
+- **Home alerts that never move the tiles**: the lasting alerts (message, permission, battery, internet, Home)
+  share one row at the top with the most important one and "+N", which opens the list when tapped; short
+  alerts appear over the grid; with "hold to open" the tile itself shows a ring that fills up and, after a
+  tap that was too short, a yellow border with "Hold it".
 - **Album.** Uploaded photos plus the phone's folders (Camera, WhatsApp) change by themselves; a tap on a
   tap opens the photo full screen with big symbols only (‹ ›, slideshow, rotate, X at the top); it
   also turns with the phone; slideshow without buttons until touched; videos with ▶/❚❚ in the middle,

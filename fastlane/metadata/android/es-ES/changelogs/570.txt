@@ -1,0 +1,2 @@
+- Los avisos ya no mueven los recuadros: los fijos (mensaje, permiso, batería, internet) en una fila arriba con «+N» y la lista al tocar; los breves encima de la cuadrícula
+- «Mantener pulsado para abrir»: anillo en el recuadro mientras lo pulsas, borde amarillo y voz tras un toque demasiado corto

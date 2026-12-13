@@ -1,0 +1,2 @@
+- Home alerts no longer move the tiles: lasting ones (message, permission, battery, internet) in a single top row with "+N" and the list on tap; short ones over the grid
+- "Hold to open": ring on the tile while you hold it, yellow border and voice after a tap that is too short

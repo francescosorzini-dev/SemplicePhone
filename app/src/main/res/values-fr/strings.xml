@@ -985,4 +985,6 @@
     <string name="phone_weather_from_hint">Utilisée par le bonjour parlé et l\'alerte de chaleur.</string>
     <string name="phone_weather_none">Aucune tuile Météo avec une ville : le bonjour ne dira pas le temps.</string>
     <string name="phone_weather_tile_name">%1$s (page %2$d)</string>
+    <string name="hold_short">Maintenez</string>
+    <string name="home_alerts_title">Alertes</string>
 </resources>
