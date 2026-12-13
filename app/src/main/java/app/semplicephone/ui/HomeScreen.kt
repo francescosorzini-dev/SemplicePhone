@@ -386,7 +386,7 @@ private fun AlertRow(alerts: List<HomeAlert>, onOpenList: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(Symbols.get(a.symbol), null, Modifier.size(28.dp), tint = if (a.bg == Palette.WarnSoft) Palette.Warn else a.fg)
-        FitText(shown(a.short), a.fg, TextSize.Label, Modifier.weight(1f).padding(horizontal = 10.dp), align = androidx.compose.ui.text.style.TextAlign.Start, maxLines = 2)
+        FitText(shown(a.short), a.fg, TextSize.Label, Modifier.weight(1f).padding(horizontal = 10.dp), align = androidx.compose.ui.text.style.TextAlign.Start, maxLines = 3)
         if (more > 0) {
             Box(Modifier.clip(Ui.ShapeSmall).background(if (a.fg == Color.White) Color.White else Palette.Ink).padding(horizontal = 10.dp, vertical = 4.dp)) {
                 Text("+$more ›", color = if (a.fg == Color.White) a.bg else Color.White, fontSize = TextSize.Body, fontWeight = FontWeight.Bold)
