@@ -56,7 +56,12 @@ nxt() {  # «Next» e verifica che il passo sia cambiato (sull'emulatore un tocc
     adb shell input keyevent WAKEUP
     wiz Next; sleep 2
     [ "$(step_now)" != "$before" ] && return 0
-  done; return 1
+  done
+  # Diagnosi (prova instabile su Android 14): finestra col fuoco, tocchi arrivati all'app, registro.
+  { echo "passo: $before"; adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mInputMethodTarget'
+    adb shell dumpsys input | grep -iE 'FocusedWindow|FocusedApplication|PointerCaptureFocused' | head -5
+    adb logcat -d -t 300; } > "$OUT/wizard_next_diag.txt" 2>&1
+  return 1
 }
 if has 'text="Languages"'; then
   # Il primo tocco dopo l'avvio a volte va perso: si riprova «Next» se la domanda non è cambiata.
