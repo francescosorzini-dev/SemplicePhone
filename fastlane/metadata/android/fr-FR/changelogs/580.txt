@@ -1,0 +1,1 @@
+- « Maintenir pour ouvrir » : l'anneau et le bord jaune suivent le vrai bord de la tuile, sans cadre entre les deux

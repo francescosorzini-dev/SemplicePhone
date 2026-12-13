@@ -198,9 +198,10 @@ private fun Modifier.holdFeedback(interaction: androidx.compose.foundation.inter
     val ringColor = if (fg == Palette.Ink) Palette.Ink else Color.White
     return drawWithContent {
         drawContent()
-        val stroke = 6.dp.toPx()
-        val outline = TileShape.createOutline(size.copy(size.width - stroke, size.height - stroke), layoutDirection, this)
-        val path = androidx.compose.ui.graphics.Path().apply { addOutline(outline); translate(androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2)) }
+        // Il tratto segue il bordo vero del riquadro: è largo il doppio e la metà esterna resta fuori dal
+        // ritaglio, così non resta una cornice del colore di prima tra il bordo e l'anello.
+        val stroke = 12.dp.toPx()
+        val path = androidx.compose.ui.graphics.Path().apply { addOutline(TileShape.createOutline(size, layoutDirection, this@drawWithContent)) }
         if (flash) drawPath(path, HoldYellow, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
         val p = ring.value
         if (p > 0f) {
